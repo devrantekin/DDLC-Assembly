@@ -192,6 +192,16 @@ section .rodata
     line100 db "Don't worry, the teachers gave us permission.", 0
     line101 db "After all, doesn't a hot cup of tea help you enjoy a good book?", 0
     line102 db "Ah... I-I guess...", 0
+    line103 db "Ehehe, don't let yourself get intimidated, Yuri's just trying to impress you.", 0
+    line104 db "Eh?! T-That's not...", 0
+    line105 db "Insulted, Yuri looks away.", 0
+    line106 db "I meant that, you know...", 0
+    line107 db "I believe you.", 0
+    line108 db "Well, tea and reading might not be a pastime for me, but I at least enjoy tea.", 0
+    line109 db "I'm glad...", 0
+    line110 db "Yuri faintly smiles to herself in relief.", 0
+    line111 db "Monika raises an eyebrow, then smiles at me.", 0
+    line112 db "So, what made you consider the Literature Club?", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -359,6 +369,21 @@ section .rodata
         dq ENTRY_SAY, name_yuri,   line100, -1, -1
         dq ENTRY_SAY, name_yuri,   line101, -1, -1
         dq ENTRY_SAY, name_mc,     line102, -1, -1
+
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 37, 9            ; show monika 4a at t22
+        dq ENTRY_SAY, name_monika, line103, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 19            ; show yuri at h21 (hop)
+        dq ENTRY_SAY, name_yuri,   line104, 38, -1      ; 3n
+        dq ENTRY_SAY, 0,           line105, -1, -1
+        dq ENTRY_SAY, name_yuri,   line106, 39, -1      ; 4b
+        dq ENTRY_SAY, name_mc,     line107, -1, -1
+        dq ENTRY_SAY, name_mc,     line108, -1, -1
+        dq ENTRY_SAY, name_yuri,   line109, 40, -1      ; 2u
+        dq ENTRY_SAY, 0,           line110, -1, -1
+        dq ENTRY_SAY, 0,           line111, -1, -1
+        dq ENTRY_HIDE, CHAR_YURI,  0, 0, 5              ; hide yuri (thide)
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 6            ; show monika at t11
+        dq ENTRY_SAY, name_monika, line112, 16, -1      ; 1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -407,6 +432,12 @@ section .rodata
     nf_d  db "assets/images/natsuki/d.png", 0
     nf_h  db "assets/images/natsuki/h.png", 0
     nf_2tc db "assets/images/natsuki/2tc.png", 0
+    mf_2l db "assets/images/monika/2l.png", 0
+    yf_2l db "assets/images/yuri/2l.png", 0
+    yf_n  db "assets/images/yuri/n.png", 0
+    yf_3  db "assets/images/yuri/3.png", 0
+    yf_b2 db "assets/images/yuri/b2.png", 0
+    yf_u  db "assets/images/yuri/u.png", 0
 
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
@@ -416,7 +447,7 @@ section .rodata
         dq mf_1l, mf_1r, mf_a, mf_k
         dq sf_x, yf_b, nf_s, nf_3, mf_2r, mf_3a
         dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
-        dq nf_h, nf_2tc
+        dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
     ;   sayori: 0 4p  1 5c  2 1a  3 1q  4 3a  5 4h  6 4j  7 4g  8 1h  9 4r  10 4
@@ -460,6 +491,10 @@ section .rodata
         dq 18, 32, 21, CHAR_NATSUKI
         dq 40, 29, -1, CHAR_NATSUKI
         dq 18, 32, 41, CHAR_NATSUKI
+        dq 42, 30, 24, CHAR_MONIKA
+        dq 43, 16, 44, CHAR_YURI
+        dq 45, 46, -1, CHAR_YURI
+        dq 13, 16, 47, CHAR_YURI
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -493,6 +528,7 @@ section .rodata
         dd ANIM_REPLACE, 1040.0, 0.84
         dd ANIM_REPLACE, 400.0,  0.84
         dd ANIM_REPLACE, 880.0,  0.84
+        dd ANIM_HOP,     400.0,  0.80
 
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
