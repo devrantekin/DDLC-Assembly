@@ -668,14 +668,14 @@ section .rodata
         dq ENTRY_SAY, name_monika, line222, 40, -1      ; 1j
         dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, 5
         dq ENTRY_HIDE, CHAR_YURI,  0, 0, 5
-        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 59, 22          ; show natsuki 1r at t42
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 58, 22          ; show natsuki 1r at t42
         dq ENTRY_SHOW, CHAR_SAYORI, CHAR_NATSUKI, 32, 7 ; show sayori 4q behind natsuki at l41
         dq ENTRY_SAY, name_sayori, line223, -1, -1
         dq ENTRY_SAY, name_sayori, line224, -1, -1
         dq ENTRY_SHOW, CHAR_SAYORI, CHAR_NATSUKI, -1, 10 ; show sayori behind natsuki at t21
         dq ENTRY_SAY, 0,           line225, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 24          ; show natsuki at h42 (hop)
-        dq ENTRY_SAY, name_natsuki, line226, 60, -1     ; 1v
+        dq ENTRY_SAY, name_natsuki, line226, 59, -1     ; 1v
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -750,6 +750,7 @@ section .rodata
         dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
         dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j, yf_j, mf_e
         dq yf_f, yf_m, nf_q, nf_o, nf_r, nf_v
+        dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
     ;   sayori: 0 4p  1 5c  2 1a  3 1q  4 3a  5 4h  6 4j  7 4g  8 1h  9 4r  10 4
@@ -841,8 +842,6 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
-        dd 0, 0, 0, 0, 0, 0
-        dd 18, 22, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
@@ -858,7 +857,6 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
-        dd 18, 22, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
@@ -882,14 +880,11 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
-        times 21*24 db 0
-        dd 18, 22, 0, 0, 0, 0
-        times 21*24 db 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
-    ; Transform -> animasyon turu, xcenter, zoom. 12 baytlik girdiler.
-    ;   0 t11  1 s11  2 h11  3 dip  4 panic  5 thide  6 t11(replace)
-    ;   7 l41  8 lhide 9 t22 10 t21 11 t31 12 t32 13 t33
-    ;  14 f31 15 f32 16 f33 17 f21 18 f22 (focus: zoom z*1.05 = 0.84)
     sprite_transforms:
         dd ANIM_SHOW,    640.0,  0.80
         dd ANIM_SINK,    640.0,  0.80
@@ -958,7 +953,7 @@ section .bss
     game_active     resd 1
 
     sprite_slots        resb MAX_SLOTS*SLOT_SIZE
-    expr_comp           resq 17
+    expr_comp           resq 64
 
     ; Sahne / gecis durumu.
     game_bg_prev     resq 1
@@ -998,6 +993,9 @@ section .text
     global game_bg_index
     global sprite_slots
     global sprite_exprs
+    global sprite_files
+    global expr_offsets
+    global ch0_script
     global sprite_transforms
 
     extern dialogue_show
@@ -1127,7 +1125,7 @@ game_init:
 
     xor eax, eax
 .tex_loop:
-    cmp eax, 17
+    cmp eax, 64
     jae .tex_done
     lea rcx, [rel expr_comp]
     mov qword [rcx + rax*8], 0
@@ -2687,7 +2685,7 @@ game_destroy:
     mov dword [rbp-4], 0
 .spr_loop:
     mov eax, [rbp-4]
-    cmp eax, 17
+    cmp eax, 64
     jae .spr_done
 
     lea rcx, [rel expr_comp]
