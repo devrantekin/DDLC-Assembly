@@ -140,6 +140,7 @@ section .rodata
     line48 db "D-Don't say things like that...", 0
     line49 db "Yuri, who appears comparably more mature and timid, seems to have a hard time keeping up with people like Sayori and Natsuki.", 0
     line50 db "Ah... Well, it's nice to meet both of you.", 0
+    line51 db "And it sounds like you already know Monika, is that right?", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -219,6 +220,10 @@ section .rodata
         dq ENTRY_SAY, 0,           line49, -1, -1
         dq ENTRY_SHOW, CHAR_YURI,  0, -1, 13            ; show yuri at t33
         dq ENTRY_SAY, name_mc,     line50, -1, -1
+        dq ENTRY_HIDE, CHAR_YURI,  0, 0,  5             ; hide yuri (thide)
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, 5            ; hide natsuki (thide)
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 2, 14            ; show sayori 1a at f31
+        dq ENTRY_SAY, name_sayori, line51, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
