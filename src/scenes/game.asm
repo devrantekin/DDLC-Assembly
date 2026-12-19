@@ -89,6 +89,7 @@ section .rodata
     name_yuri    db "Yuri", 0
     name_natsuki db "Natsuki", 0
     name_monika  db "Monika", 0
+    name_ny      db "Nat & Yuri", 0
 
     line01 db "Heeeeeeeyyy!!", 0
     line02 db "I see an annoying girl running toward me from the distance, waving her arms in the air like she's totally oblivious to any attention she might draw to herself.", 0
@@ -337,6 +338,14 @@ section .rodata
     line245 db "We all sit in silence for a moment.", 0
     line246 db "Okay!", 0
     line247 db "I have an idea, everyone~", 0
+    line248 db "...?", 0
+    line249 db "Natsuki and Yuri look quizzically at Monika.", 0
+    line250 db "Let's all go home and write a poem of our own!", 0
+    line251 db "Then, next time we meet, we'll all share them with each other.", 0
+    line252 db "That way, everyone is even!", 0
+    line253 db "U-Um...", 0
+    line254 db "...", 0
+    line255 db "Yeaaah! Let's do it!", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -734,6 +743,23 @@ section .rodata
         dq ENTRY_SAY, name_monika, line247, -1, -1
         dq ENTRY_SHOW, CHAR_YURI,  0, 65, 11            ; show yuri 3e at t31
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 66, 13          ; show natsuki 2k at t33
+
+        dq ENTRY_SAY, name_ny,     line248, -1, -1
+        dq ENTRY_SAY, 0,           line249, -1, -1
+        dq ENTRY_SAY, name_monika, line250, 30, -1      ; 2b
+        dq ENTRY_SAY, name_monika, line251, -1, -1
+        dq ENTRY_SAY, name_monika, line252, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12           ; show monika at t32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 16          ; show natsuki at f33
+        dq ENTRY_SAY, name_natsuki, line253, 56, -1     ; 5q
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 13          ; show natsuki at t33
+        dq ENTRY_SHOW, CHAR_YURI,  0, 67, 14            ; show yuri 3v at f31
+        dq ENTRY_SAY, name_yuri,   line254, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 20          ; show natsuki at t44
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 21           ; show monika at t43
+        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 22            ; show yuri at t42
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 29, 7            ; show sayori 4r at l41
+        dq ENTRY_SAY, name_sayori, line255, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -797,6 +823,7 @@ section .rodata
     yf_o  db "assets/images/yuri/o.png", 0
     yf_e  db "assets/images/yuri/e.png", 0
     nf_k  db "assets/images/natsuki/k.png", 0
+    yf_v  db "assets/images/yuri/v.png", 0
     nf_q  db "assets/images/natsuki/q.png", 0
     nf_o  db "assets/images/natsuki/o.png", 0
     nf_r  db "assets/images/natsuki/r.png", 0
@@ -812,7 +839,7 @@ section .rodata
         dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
         dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j, yf_j, mf_e
         dq yf_f, yf_m, nf_q, nf_o, nf_r, nf_v
-        dq yf_k, yf_o, yf_e, nf_k
+        dq yf_k, yf_o, yf_e, nf_k, yf_v
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -888,6 +915,7 @@ section .rodata
         dq 0, 3, 7, CHAR_SAYORI
         dq 43, 16, 59, CHAR_YURI
         dq 18, 20, 60, CHAR_NATSUKI
+        dq 43, 16, 61, CHAR_YURI
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -949,6 +977,7 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
