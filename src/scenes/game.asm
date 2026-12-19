@@ -45,6 +45,29 @@ default rel
 %define TRANS_WIPELEFT       2
 %define TRANS_WIPELEFT_SCENE 3
 
+; Sprite slotlari (ayni anda birden fazla karakter).
+%define MAX_SLOTS    5
+%define SLOT_SIZE    64
+%define SLOT_VISIBLE 0
+%define SLOT_CHAR    4
+%define SLOT_EXPR    8
+%define SLOT_XC      12
+%define SLOT_YPOS    16
+%define SLOT_ALPHA   20
+%define SLOT_RX      24
+%define SLOT_RY      28
+%define SLOT_RW      32
+%define SLOT_ANIM_ID 36
+%define SLOT_FROM_XC 40
+%define SLOT_FROM_YP 44
+%define SLOT_TGT_XC  48
+%define SLOT_ANIM_T  56
+
+%define CHAR_SAYORI  1
+%define CHAR_YURI    2
+%define CHAR_NATSUKI 3
+%define CHAR_MONIKA  4
+
 ; t11 transformu: yanchor 1.0, ypos 1.03, zoom 0.80.
 %define SPRITE_W 768.0
 %define SPRITE_X 256.0
@@ -57,8 +80,11 @@ section .rodata
     bg_paths:
         dq bg_residential, bg_corridor, bg_club
 
-    name_sayori db "Sayori", 0
-    name_mc     db "MC", 0
+    name_sayori  db "Sayori", 0
+    name_mc      db "MC", 0
+    name_yuri    db "Yuri", 0
+    name_natsuki db "Natsuki", 0
+    name_monika  db "Monika", 0
 
     line01 db "Heeeeeeeyyy!!", 0
     line02 db "I see an annoying girl running toward me from the distance, waving her arms in the air like she's totally oblivious to any attention she might draw to herself.", 0
@@ -85,8 +111,17 @@ section .rodata
     line23 db "Everyone! The new member is here~!", 0
     line24 db "I told you, don't call me a 'new member--'", 0
     line25 db "Eh? I glance around the room.", 0
+    line26 db "Welcome to the Literature Club. It's a pleasure meeting you.", 0
+    line27 db "Sayori always says nice things about you.", 0
+    line28 db "Seriously? You brought a boy?", 0
+    line29 db "Way to kill the atmosphere.", 0
+    line30 db "Ah, [player]! What a nice surprise!", 0
+    line31 db "Welcome to the club!", 0
+    line32 db "...", 0
+    line33 db "All words escape me in this situation.", 0
+    line34 db "This club...", 0
 
-    ; dq tip, isim, metin, ifade, animasyon
+    ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
         dq ENTRY_SAY, name_sayori, line01, -1, -1
         dq ENTRY_SAY, 0,           line02, -1, -1
@@ -95,35 +130,51 @@ section .rodata
         dq ENTRY_SAY, 0,           line05, -1, -1
         dq ENTRY_SAY, 0,           line06, -1, -1
         dq ENTRY_SAY, 0,           line07, -1, -1
-        dq ENTRY_SHOW, 0,          0,     0,  ANIM_SHOW   ; sayori 4p at t11
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 0,  0            ; sayori 4p at t11
         dq ENTRY_SAY, name_sayori, line08, -1, -1
         dq ENTRY_SAY, name_sayori, line09, -1, -1
         dq ENTRY_SAY, name_sayori, line10, -1, -1
         dq ENTRY_SAY, name_mc,     line11, -1, -1
-        dq ENTRY_SHOW, 0,          0,     -1, ANIM_SINK   ; show sayori at s11
-        dq ENTRY_SAY, name_sayori, line12, 1,  -1          ; 5c
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 1            ; show sayori at s11
+        dq ENTRY_SAY, name_sayori, line12, 1,  -1       ; 5c
         dq ENTRY_SAY, name_sayori, line13, -1, -1
         dq ENTRY_SAY, name_mc,     line14, -1, -1
-        dq ENTRY_SHOW, 0,          0,     -1, ANIM_REPLACE ; show sayori zorder 2 at t11
-        dq ENTRY_SAY, name_sayori, line15, 2,  -1          ; 1a
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 6            ; show sayori zorder 2 at t11
+        dq ENTRY_SAY, name_sayori, line15, 2,  -1       ; 1a
         dq ENTRY_SAY, name_sayori, line16, -1, -1
         dq ENTRY_SAY, name_sayori, line17, -1, -1
         dq ENTRY_SAY, name_mc,     line18, -1, -1
-        dq ENTRY_SAY, name_sayori, line19, 3,  -1          ; 1q
-        dq ENTRY_HIDE, 0,          0,      0,  ANIM_HIDE   ; hide sayori (thide)
+        dq ENTRY_SAY, name_sayori, line19, 3,  -1       ; 1q
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0,  5            ; hide sayori (thide)
         dq ENTRY_SAY, 0,           line20, -1, -1
-        dq ENTRY_SCENE, 1,         3,      -1, -1          ; scene bg corridor with wipeleft_scene
+        dq ENTRY_SCENE, 1,         3,      -1, -1       ; scene bg corridor with wipeleft_scene
         dq ENTRY_SAY, 0,           line21, -1, -1
         dq ENTRY_SAY, 0,           line22, -1, -1
-        dq ENTRY_SCENE, 2,         2,      -1, -1          ; scene bg club_day with wipeleft
-        dq ENTRY_SHOW, 0,          0,      10, ANIM_LEFTIN ; show sayori 4 at l41
+        dq ENTRY_SCENE, 2,         2,      -1, -1       ; scene bg club_day with wipeleft
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 10, 7            ; show sayori 4 at l41
         dq ENTRY_SAY, name_sayori, line23, -1, -1
         dq ENTRY_SAY, name_mc,     line24, -1, -1
-        dq ENTRY_HIDE, 0,          0,      0,  ANIM_LHIDE  ; show sayori at lhide; hide sayori
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0,  8            ; show sayori at lhide; hide sayori
         dq ENTRY_SAY, 0,           line25, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI,  0, 11, 0             ; show yuri 1a zorder 2 at t11
+        dq ENTRY_SAY, name_yuri,   line26, -1, -1
+        dq ENTRY_SAY, name_yuri,   line27, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 9             ; show yuri zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 13, 10          ; show natsuki 4c zorder 2 at t21
+        dq ENTRY_SAY, name_natsuki, line28, -1, -1
+        dq ENTRY_SAY, name_natsuki, line29, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 13            ; show yuri zorder 2 at t33
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 12          ; show natsuki zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 15, 11           ; show monika 1k zorder 2 at t31
+        dq ENTRY_SAY, name_monika, line30, -1, -1
+        dq ENTRY_SAY, name_monika, line31, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, -1           ; show monika 1a
+        dq ENTRY_SAY, name_mc,     line32, -1, -1
+        dq ENTRY_SAY, 0,           line33, -1, -1
+        dq ENTRY_SAY, 0,           line34, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
-    ; Sayori katman dosyalari (index ile).
+    ; Katman dosyalari (index ile).
     sf_1l db "assets/images/sayori/1l.png", 0
     sf_1r db "assets/images/sayori/1r.png", 0
     sf_2l db "assets/images/sayori/2l.png", 0
@@ -138,25 +189,71 @@ section .rodata
     sf_q  db "assets/images/sayori/q.png", 0
     sf_r  db "assets/images/sayori/r.png", 0
 
+    yf_1l db "assets/images/yuri/1l.png", 0
+    yf_1r db "assets/images/yuri/1r.png", 0
+    yf_a  db "assets/images/yuri/a.png", 0
+    yf_2r db "assets/images/yuri/2r.png", 0
+    yf_l  db "assets/images/yuri/l.png", 0
+
+    nf_1l db "assets/images/natsuki/1l.png", 0
+    nf_2l db "assets/images/natsuki/2l.png", 0
+    nf_2r db "assets/images/natsuki/2r.png", 0
+    nf_c  db "assets/images/natsuki/c.png", 0
+
+    mf_1l db "assets/images/monika/1l.png", 0
+    mf_1r db "assets/images/monika/1r.png", 0
+    mf_a  db "assets/images/monika/a.png", 0
+    mf_k  db "assets/images/monika/k.png", 0
+
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
         dq sf_a, sf_c, sf_g, sf_h, sf_j, sf_p, sf_q, sf_r
+        dq yf_1l, yf_1r, yf_a, yf_2r, yf_l
+        dq nf_1l, nf_2l, nf_2r, nf_c
+        dq mf_1l, mf_1r, mf_a, mf_k
 
-    ; Ifade -> 3 katman indexi (-1 = bos). 24 baytlik girdiler.
-    ;   0: 4p  1: 5c  2: 1a  3: 1q  4: 3a
-    ;   5: 4h  6: 4j  7: 4g  8: 1h  9: 4r  10: 4
+    ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
+    ;   sayori: 0 4p  1 5c  2 1a  3 1q  4 3a  5 4h  6 4j  7 4g  8 1h  9 4r  10 4
+    ;   yuri  : 11 1a 12 2l
+    ;   natsuki: 13 4c 14 2c
+    ;   monika: 15 1k 16 1a
     sprite_exprs:
-        dq 2, 3, 10
-        dq 4, -1, -1
-        dq 0, 1, 5
-        dq 0, 1, 11
-        dq 2, 1, 5
-        dq 2, 3, 8
-        dq 2, 3, 9
-        dq 2, 3, 7
-        dq 0, 1, 8
-        dq 2, 3, 12
-        dq 2, 3, 5
+        dq 2, 3, 10, CHAR_SAYORI
+        dq 4, -1, -1, CHAR_SAYORI
+        dq 0, 1, 5, CHAR_SAYORI
+        dq 0, 1, 11, CHAR_SAYORI
+        dq 2, 1, 5, CHAR_SAYORI
+        dq 2, 3, 8, CHAR_SAYORI
+        dq 2, 3, 9, CHAR_SAYORI
+        dq 2, 3, 7, CHAR_SAYORI
+        dq 0, 1, 8, CHAR_SAYORI
+        dq 2, 3, 12, CHAR_SAYORI
+        dq 2, 3, 5, CHAR_SAYORI
+        dq 13, 14, 15, CHAR_YURI
+        dq 13, 16, 17, CHAR_YURI
+        dq 19, 20, 21, CHAR_NATSUKI
+        dq 18, 20, 21, CHAR_NATSUKI
+        dq 22, 23, 25, CHAR_MONIKA
+        dq 22, 23, 24, CHAR_MONIKA
+
+    ; Transform -> animasyon turu + xcenter. 8 baytlik girdiler.
+    ;   0 t11  1 s11  2 h11  3 dip  4 panic  5 thide  6 t11(replace)
+    ;   7 l41  8 lhide 9 t22 10 t21 11 t31 12 t32 13 t33
+    sprite_transforms:
+        dd ANIM_SHOW,    640.0
+        dd ANIM_SINK,    640.0
+        dd ANIM_HOP,     640.0
+        dd ANIM_DIP,     640.0
+        dd ANIM_PANIC,   640.0
+        dd ANIM_HIDE,    640.0
+        dd ANIM_REPLACE, 640.0
+        dd ANIM_LEFTIN,  200.0
+        dd ANIM_LHIDE,  -300.0
+        dd ANIM_REPLACE, 880.0
+        dd ANIM_REPLACE, 400.0
+        dd ANIM_REPLACE, 240.0
+        dd ANIM_REPLACE, 640.0
+        dd ANIM_REPLACE, 1040.0
 
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
@@ -179,6 +276,9 @@ section .rodata
     f_1200_g    dd 1200.0
     f_960_g     dd 960.0
     f_640_g     dd 640.0
+    f_256_g     dd 256.0
+    f_768_g     dd 768.0
+    f_neg264_g  dd -26.4
     f_7416_g    dd 741.6
     f_7632_g    dd 763.2
     f_216_g     dd 21.6
@@ -195,10 +295,8 @@ section .bss
     game_start_ms   resq 1
     game_active     resd 1
 
-    game_sprite_visible resd 1
-    game_sprite_expr    resd 1
-    game_sprite_xc      resd 1
-    sprite_texs         resq 13
+    sprite_texs         resq 26
+    sprite_slots        resb MAX_SLOTS*SLOT_SIZE
 
     ; Sahne / gecis durumu.
     game_bg_prev     resq 1
@@ -208,10 +306,9 @@ section .bss
     game_trans_wait  resd 1
 
     ; Animasyon durumu.
-    game_anim_id    resd 1
-    game_anim_start resq 1
-    game_sprite_ypos resd 1
+    game_last_slot   resd 1
 
+    cur_xc     resd 1
     cur_zoom   resd 1
     cur_xoff   resd 1
     cur_yoff   resd 1
@@ -228,13 +325,14 @@ section .text
     global game_handle_event
     global game_destroy
     global game_play_anim
-    global game_set_expression
+    global game_show_expression
     global cur_x
     global cur_y
     global cur_w
     global cur_alpha
     global game_trans_kind
     global game_bg_index
+    global sprite_slots
 
     extern dialogue_show
     extern dialogue_hide
@@ -335,18 +433,27 @@ game_init:
     mov qword [rel game_trans_start], 0
     mov dword [rel game_trans_wait], 0
     mov dword [rel game_active], 0
-    mov dword [rel game_sprite_visible], 0
-    mov dword [rel game_sprite_expr], -1
-    mov dword [rel game_anim_id], 0
-    mov qword [rel game_anim_start], 0
-    movss xmm0, [rel f_640_g]
-    movss [rel game_sprite_xc], xmm0
-    movss xmm0, [rel f_7416_g]
-    movss [rel game_sprite_ypos], xmm0
+    mov dword [rel game_last_slot], 0
+
+    ; Slotlari sifirla.
+    xor eax, eax
+.slot_loop:
+    cmp eax, MAX_SLOTS
+    jae .slot_done
+    mov ecx, eax
+    shl ecx, 6
+    lea rdx, [rel sprite_slots]
+    mov dword [rdx + rcx + SLOT_VISIBLE], 0
+    mov dword [rdx + rcx + SLOT_CHAR], 0
+    mov dword [rdx + rcx + SLOT_EXPR], -1
+    mov dword [rdx + rcx + SLOT_ANIM_ID], 0
+    inc eax
+    jmp .slot_loop
+.slot_done:
 
     xor eax, eax
 .tex_loop:
-    cmp eax, 13
+    cmp eax, 26
     jae .tex_done
     lea rcx, [rel sprite_texs]
     mov qword [rcx + rax*8], 0
@@ -417,8 +524,31 @@ game_next_line:
     ; SAY
     mov [rbp-8], rax                  ; entry
 
-    mov rdi, [rax+8]                  ; isim
-    ; Oyuncu satirlarinda [player] yerine girilen isim kullanilir.
+    ; Once ifade / transform uygula.
+    mov rdx, [rax+32]                 ; transform
+    mov rcx, [rax+24]                 ; ifade
+    cmp rcx, -1
+    je .no_expr
+    mov [rbp-16], rdx
+    mov edi, ecx
+    call game_show_expression
+    mov [rbp-24], eax
+    mov rdx, [rbp-16]
+    jmp .check_anim
+.no_expr:
+    mov eax, [rel game_last_slot]
+    mov [rbp-24], eax
+.check_anim:
+    cmp rdx, -1
+    je .no_anim
+    mov edi, edx
+    mov esi, [rbp-24]
+    call game_start_transform
+.no_anim:
+
+    ; Konusan ismi ([player] ikamesi).
+    mov rax, [rbp-8]
+    mov rdi, [rax+8]
     lea rcx, [rel name_mc]
     cmp rdi, rcx
     jne .name_ready
@@ -430,28 +560,6 @@ game_next_line:
 .name_fallback:
     lea rdi, [rel name_mc]
 .name_ready:
-    mov rax, [rbp-8]
-
-    ; Satirda ifade degisikligi var mi?
-    mov rcx, [rax+24]
-    cmp rcx, -1
-    je .no_expr
-    mov [rbp-16], rdi
-    mov edi, ecx
-    call game_set_expression
-    mov rdi, [rbp-16]
-.no_expr:
-    mov rax, [rbp-8]
-
-    ; Satirda transform var mi?
-    mov rcx, [rax+32]
-    cmp rcx, -1
-    je .no_anim
-    mov [rbp-16], rdi
-    mov edi, ecx
-    call game_play_anim
-    mov rdi, [rbp-16]
-.no_anim:
     mov rax, [rbp-8]
     mov rsi, [rax+16]                 ; metin
 
@@ -466,16 +574,25 @@ game_next_line:
 
 .show:
     mov [rbp-8], rax
-    mov rdi, [rax+24]
-    cmp rdi, -1
-    je .show_anim
-    call game_set_expression
+    mov edi, [rax+8]                  ; karakter
+    mov [rbp-24], edi
+    mov edi, [rax+24]                 ; ifade
+    cmp edi, -1
+    je .show_slot
+    call game_show_expression
+    mov [rbp-24], eax
+    jmp .show_anim
+.show_slot:
+    mov edi, [rbp-24]
+    call game_get_slot
+    mov [rbp-24], eax
 .show_anim:
     mov rax, [rbp-8]
-    mov rdi, [rax+32]
-    cmp rdi, -1
+    mov edi, [rax+32]
+    cmp edi, -1
     je .show_advance
-    call game_play_anim
+    mov esi, [rbp-24]
+    call game_start_transform
 .show_advance:
     mov rax, [rbp-8]
     add rax, ENTRY_SIZE
@@ -484,14 +601,24 @@ game_next_line:
 
 .hide:
     mov [rbp-8], rax
-    mov rdi, [rax+32]
-    cmp rdi, -1
+    mov edi, [rax+8]                  ; karakter
+    call game_find_slot
+    cmp eax, -1
+    je .hide_advance
+    mov [rbp-24], eax
+    mov rax, [rbp-8]
+    mov edi, [rax+32]
+    cmp edi, -1
     je .hide_now
-    call game_play_anim
+    mov esi, [rbp-24]
+    call game_start_transform
     jmp .hide_advance
 .hide_now:
-    mov dword [rel game_sprite_visible], 0
-    mov dword [rel game_anim_id], 0
+    mov eax, [rbp-24]
+    shl eax, 6
+    lea rcx, [rel sprite_slots]
+    mov dword [rcx + rax + SLOT_VISIBLE], 0
+    mov dword [rcx + rax + SLOT_ANIM_ID], 0
 .hide_advance:
     mov rax, [rbp-8]
     add rax, ENTRY_SIZE
@@ -501,8 +628,18 @@ game_next_line:
 .scene:
     mov [rbp-8], rax
     ; Ren'Py "scene" master katmanini temizler: sprite ve diyalog kapanir.
-    mov dword [rel game_sprite_visible], 0
-    mov dword [rel game_anim_id], 0
+    xor eax, eax
+.slot_clear:
+    cmp eax, MAX_SLOTS
+    jae .slots_cleared
+    mov ecx, eax
+    shl ecx, 6
+    lea rdx, [rel sprite_slots]
+    mov dword [rdx + rcx + SLOT_VISIBLE], 0
+    mov dword [rdx + rcx + SLOT_ANIM_ID], 0
+    inc eax
+    jmp .slot_clear
+.slots_cleared:
     mov dword [rel game_active], 0
     call dialogue_hide
 
@@ -528,36 +665,124 @@ game_next_line:
 
 
 ; =========================================
-; game_set_expression
-; EDI = ifade index
+; game_find_slot
+; EDI = karakter -> EAX = slot (-1 = yok)
+; =========================================
+
+game_find_slot:
+    xor eax, eax
+.loop:
+    cmp eax, MAX_SLOTS
+    jae .none
+    mov ecx, eax
+    shl ecx, 6
+    lea rdx, [rel sprite_slots]
+    cmp dword [rdx + rcx + SLOT_CHAR], edi
+    jne .next
+    cmp dword [rdx + rcx + SLOT_VISIBLE], 0
+    je .next
+    ret
+.next:
+    inc eax
+    jmp .loop
+.none:
+    mov eax, -1
+    ret
+
+
+; =========================================
+; game_get_slot
+; EDI = karakter -> EAX = slot (bos slot ayrilir)
+; =========================================
+
+game_get_slot:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov [rbp-4], edi
+    call game_find_slot
+    cmp eax, -1
+    jne .done
+
+    xor eax, eax
+.loop:
+    cmp eax, MAX_SLOTS
+    jae .full
+    mov ecx, eax
+    shl ecx, 6
+    lea rdx, [rel sprite_slots]
+    cmp dword [rdx + rcx + SLOT_VISIBLE], 0
+    je .found
+    inc eax
+    jmp .loop
+.full:
+    mov eax, MAX_SLOTS - 1
+    jmp .done
+
+.found:
+    mov ecx, eax
+    shl ecx, 6
+    lea rdx, [rel sprite_slots]
+    mov edi, [rbp-4]
+    mov [rdx + rcx + SLOT_CHAR], edi
+    mov dword [rdx + rcx + SLOT_EXPR], -1
+    mov dword [rdx + rcx + SLOT_VISIBLE], 1
+    mov dword [rdx + rcx + SLOT_ALPHA], 255
+    movss xmm0, [rel f_640_g]
+    movss [rdx + rcx + SLOT_XC], xmm0
+    movss xmm0, [rel f_7416_g]
+    movss [rdx + rcx + SLOT_YPOS], xmm0
+    movss xmm0, [rel f_256_g]
+    movss [rdx + rcx + SLOT_RX], xmm0
+    movss xmm0, [rel f_neg264_g]
+    movss [rdx + rcx + SLOT_RY], xmm0
+    movss xmm0, [rel f_768_g]
+    movss [rdx + rcx + SLOT_RW], xmm0
+
+.done:
+    mov [rel game_last_slot], eax
+    leave
+    ret
+
+
+; =========================================
+; game_show_expression
+; EDI = ifade index -> EAX = slot
 ; Katman texture'lari gerektiginde yuklenir.
 ; =========================================
 
-game_set_expression:
+game_show_expression:
     push rbp
     mov rbp, rsp
     sub rsp, 32
 
     mov [rbp-4], edi
 
-    cmp edi, [rel game_sprite_expr]
-    je .done
-    mov [rel game_sprite_expr], edi
-
     mov ecx, edi
-    imul ecx, 24
+    shl ecx, 5
     lea rax, [rel sprite_exprs]
     add rax, rcx
     mov [rbp-16], rax
 
-    mov dword [rbp-8], 0
-.layer_loop:
-    mov eax, [rbp-8]
+    mov edi, [rax + 24]               ; karakter
+    call game_get_slot
+    mov [rbp-8], eax
+
+    mov ecx, eax
+    shl ecx, 6
+    lea rdx, [rel sprite_slots]
+    mov eax, [rbp-4]
+    mov [rdx + rcx + SLOT_EXPR], eax
+
+    mov dword [rbp-20], 0
+.layer:
+    mov eax, [rbp-20]
     cmp eax, 3
     jae .done
 
     mov rdx, [rbp-16]
-    mov rdi, [rdx + rax*8]            ; katman indexi
+    mov rdi, [rdx + rax*8]
     cmp rdi, -1
     je .next
 
@@ -573,15 +798,93 @@ game_set_expression:
     test rax, rax
     jz .next
 
-    mov ecx, [rbp-8]
+    mov ecx, [rbp-20]
     mov rdx, [rbp-16]
     mov rdi, [rdx + rcx*8]
     lea rdx, [rel sprite_texs]
     mov [rdx + rdi*8], rax
 
 .next:
-    inc dword [rbp-8]
-    jmp .layer_loop
+    inc dword [rbp-20]
+    jmp .layer
+
+.done:
+    mov eax, [rbp-8]
+    leave
+    ret
+
+
+; =========================================
+; game_start_transform
+; EDI = transform index, ESI = slot
+; =========================================
+
+game_start_transform:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    mov [rbp-4], edi
+    mov [rbp-8], esi
+
+    ; Slot tabani.
+    mov eax, esi
+    shl eax, 6
+    lea rcx, [rel sprite_slots]
+    add rcx, rax
+    mov [rbp-16], rcx
+
+    ; Transform parametreleri.
+    mov eax, edi
+    shl eax, 3
+    lea rdx, [rel sprite_transforms]
+    add rdx, rax
+    mov eax, [rdx]                   ; animasyon turu
+    movss xmm0, [rdx+4]              ; xcenter
+    movss [rbp-24], xmm0
+
+    mov [rbp-20], eax
+    call SDL_GetTicks wrt ..plt
+    mov rcx, [rbp-16]
+    mov [rcx + SLOT_ANIM_T], rax
+    mov eax, [rbp-20]
+    mov [rcx + SLOT_ANIM_ID], eax
+    movss xmm0, [rbp-24]
+    movss [rcx + SLOT_TGT_XC], xmm0
+
+    cmp eax, ANIM_HIDE
+    je .hide
+
+    mov dword [rcx + SLOT_VISIBLE], 1
+
+    cmp eax, ANIM_LEFTIN
+    je .leftin
+    cmp eax, ANIM_REPLACE
+    je .save_from
+
+    ; show / sink / hop / dip / panic: xcenter aninda hedefe.
+    movss [rcx + SLOT_XC], xmm0
+    cmp eax, ANIM_SHOW
+    jne .save_from
+    movss xmm1, [rel f_7416_g]
+    movss [rcx + SLOT_YPOS], xmm1
+    jmp .save_from
+
+.leftin:
+    subss xmm0, [rel f_500_g]
+    movss [rcx + SLOT_XC], xmm0
+
+.save_from:
+    movss xmm1, [rcx + SLOT_XC]
+    movss [rcx + SLOT_FROM_XC], xmm1
+    movss xmm1, [rcx + SLOT_YPOS]
+    movss [rcx + SLOT_FROM_YP], xmm1
+    jmp .done
+
+.hide:
+    cmp dword [rcx + SLOT_VISIBLE], 0
+    jne .save_from
+    mov dword [rcx + SLOT_ANIM_ID], ANIM_NONE
 
 .done:
     leave
@@ -590,52 +893,12 @@ game_set_expression:
 
 ; =========================================
 ; game_play_anim
-; EDI = ANIM_* (transform baslat)
+; EDI = transform index (son kullanilan slot uzerinde)
 ; =========================================
 
 game_play_anim:
-    push rbp
-    mov rbp, rsp
-    sub rsp, 16
-
-    mov [rbp-4], edi
-
-    call SDL_GetTicks wrt ..plt
-    mov [rel game_anim_start], rax
-
-    mov eax, [rbp-4]
-    mov [rel game_anim_id], eax
-
-    cmp eax, ANIM_HIDE
-    jne .show
-    ; Gizleme: sprite zaten gizliyse animasyonu iptal et.
-    cmp dword [rel game_sprite_visible], 0
-    jne .done
-    mov dword [rel game_anim_id], 0
-    jmp .done
-
-.show:
-    mov dword [rel game_sprite_visible], 1
-    cmp eax, ANIM_SHOW
-    je .reset_ypos
-    cmp eax, ANIM_REPLACE
-    je .reset_ypos
-    cmp eax, ANIM_LEFTIN
-    je .reset_xleft
-    jmp .done
-.reset_xleft:
-    movss xmm0, [rel f_neg300_g]
-    movss [rel game_sprite_xc], xmm0
-    jmp .done
-.reset_ypos:
-    movss xmm0, [rel f_7416_g]
-    movss [rel game_sprite_ypos], xmm0
-    movss xmm0, [rel f_640_g]
-    movss [rel game_sprite_xc], xmm0
-
-.done:
-    leave
-    ret
+    mov esi, [rel game_last_slot]
+    jmp game_start_transform
 
 
 ; =========================================
@@ -964,9 +1227,16 @@ game_draw_transition:
     ret
 
 
+
 ; =========================================
 ; game_anim_update
-; Animasyon durumunu cur_* degerlerine isler.
+; Aktif animasyonu cur_* ve slot dikdortgenine isler.
+; =========================================
+
+; =========================================
+; game_anim_update
+; Her slotun aktif animasyonunu isleyip
+; dikdortgen/alfa degerlerini gunceller.
 ; =========================================
 
 game_anim_update:
@@ -974,27 +1244,44 @@ game_anim_update:
     mov rbp, rsp
     sub rsp, 64
 
-    ; Dinlenme degerleri.
-    movss xmm0, [rel f_080_g]
-    movss [rel cur_zoom], xmm0
+    mov dword [rbp-40], 0
+.slot_loop:
+    mov eax, [rbp-40]
+    cmp eax, MAX_SLOTS
+    jae .done
+
+    shl eax, 6
+    lea rcx, [rel sprite_slots]
+    add rcx, rax
+    mov [rbp-32], rcx
+
+    mov eax, [rcx + SLOT_ANIM_ID]
+    test eax, eax
+    jz .next_slot
+    mov [rbp-36], eax
+
+    ; Gecen sure.
+    call SDL_GetTicks wrt ..plt
+    mov rcx, [rbp-32]
+    sub rax, [rcx + SLOT_ANIM_T]
+    mov [rbp-8], rax
+    cvtsi2ss xmm0, rax
+    movss [rbp-12], xmm0
+
+    ; Dinlenme degerleri (slot durumundan).
+    mov rcx, [rbp-32]
+    movss xmm0, [rcx + SLOT_XC]
+    movss [rel cur_xc], xmm0
+    movss xmm0, [rcx + SLOT_YPOS]
+    movss [rel cur_ypos], xmm0
     xorps xmm0, xmm0
     movss [rel cur_xoff], xmm0
     movss [rel cur_yoff], xmm0
+    movss xmm0, [rel f_080_g]
+    movss [rel cur_zoom], xmm0
     mov dword [rel cur_alpha], 255
-    movss xmm0, [rel game_sprite_ypos]
-    movss [rel cur_ypos], xmm0
 
-    mov eax, [rel game_anim_id]
-    test eax, eax
-    jz .finalize
-
-    call SDL_GetTicks wrt ..plt
-    sub rax, [rel game_anim_start]
-    mov [rbp-8], rax
-    cvtsi2ss xmm0, rax
-    movss [rbp-12], xmm0              ; elapsed (float ms)
-
-    mov eax, [rel game_anim_id]
+    mov eax, [rbp-36]
     cmp eax, ANIM_SHOW
     je .show
     cmp eax, ANIM_SINK
@@ -1043,7 +1330,8 @@ game_anim_update:
     movss xmm0, [rbp-16]
     comiss xmm0, [rel f_one_g]
     jb .finalize
-    mov dword [rel game_anim_id], ANIM_NONE
+    mov rcx, [rbp-32]
+    mov dword [rcx + SLOT_ANIM_ID], ANIM_NONE
     jmp .finalize
 
 ; ---------- s11 sink ----------
@@ -1053,16 +1341,20 @@ game_anim_update:
     call warp_clamp
     movss [rbp-16], xmm0
     call warp_easein
-    ; ypos = 741.6 + 21.6e
-    mulss xmm0, [rel f_216_g]
-    addss xmm0, [rel f_7416_g]
-    movss [rel cur_ypos], xmm0
+    ; ypos = slot + (763.2 - slot)e
+    mov rcx, [rbp-32]
+    movss xmm1, [rel f_7632_g]
+    subss xmm1, [rcx + SLOT_YPOS]
+    mulss xmm1, xmm0
+    addss xmm1, [rcx + SLOT_YPOS]
+    movss [rel cur_ypos], xmm1
     ; bitti mi?
-    movss xmm1, [rbp-16]
-    comiss xmm1, [rel f_one_g]
+    movss xmm0, [rbp-16]
+    comiss xmm0, [rel f_one_g]
     jb .finalize
-    mov dword [rel game_anim_id], ANIM_NONE
-    movss [rel game_sprite_ypos], xmm0
+    mov rcx, [rbp-32]
+    mov dword [rcx + SLOT_ANIM_ID], ANIM_NONE
+    movss [rcx + SLOT_YPOS], xmm1
     jmp .finalize
 
 ; ---------- h11 hop ----------
@@ -1095,7 +1387,8 @@ game_anim_update:
     movss xmm0, [rbp-16]
     comiss xmm0, [rel f_one_g]
     jb .finalize
-    mov dword [rel game_anim_id], ANIM_NONE
+    mov rcx, [rbp-32]
+    mov dword [rcx + SLOT_ANIM_ID], ANIM_NONE
     jmp .finalize
 
 ; ---------- dip ----------
@@ -1122,7 +1415,8 @@ game_anim_update:
     movss xmm0, [rbp-16]
     comiss xmm0, [rel f_one_g]
     jb .finalize
-    mov dword [rel game_anim_id], ANIM_NONE
+    mov rcx, [rbp-32]
+    mov dword [rcx + SLOT_ANIM_ID], ANIM_NONE
     jmp .finalize
 
 ; ---------- panic (tekrarlar) ----------
@@ -1228,29 +1522,40 @@ game_anim_update:
     movss xmm0, [rbp-16]
     comiss xmm0, [rel f_one_g]
     jb .finalize
-    mov dword [rel game_anim_id], ANIM_NONE
-    mov dword [rel game_sprite_visible], 0
+    mov rcx, [rbp-32]
+    mov dword [rcx + SLOT_ANIM_ID], ANIM_NONE
+    mov dword [rcx + SLOT_VISIBLE], 0
     jmp .finalize
 
 ; ---------- t11 replace ----------
 .replace:
     movss xmm0, [rbp-12]
-    divss xmm0, [rel f_150_g]
+    divss xmm0, [rel f_250_g]
     call warp_clamp
     movss [rbp-16], xmm0
     call warp_easein
-    ; ypos = from + (741.6-from)e
-    movss xmm1, [rel f_7416_g]
-    subss xmm1, [rel game_sprite_ypos]
+    mov rcx, [rbp-32]
+    ; xc = from + (hedef - from)e
+    movss xmm1, [rcx + SLOT_TGT_XC]
+    subss xmm1, [rcx + SLOT_FROM_XC]
     mulss xmm1, xmm0
-    addss xmm1, [rel game_sprite_ypos]
-    movss [rel cur_ypos], xmm1
+    addss xmm1, [rcx + SLOT_FROM_XC]
+    movss [rel cur_xc], xmm1
+    ; ypos = from + (741.6 - from)e
+    movss xmm2, [rel f_7416_g]
+    subss xmm2, [rcx + SLOT_FROM_YP]
+    mulss xmm2, xmm0
+    addss xmm2, [rcx + SLOT_FROM_YP]
+    movss [rel cur_ypos], xmm2
     ; bitti mi?
     movss xmm0, [rbp-16]
     comiss xmm0, [rel f_one_g]
     jb .finalize
-    mov dword [rel game_anim_id], ANIM_NONE
-    movss [rel game_sprite_ypos], xmm1
+    mov dword [rcx + SLOT_ANIM_ID], ANIM_NONE
+    movss xmm0, [rcx + SLOT_TGT_XC]
+    movss [rcx + SLOT_XC], xmm0
+    movss xmm0, [rel f_7416_g]
+    movss [rcx + SLOT_YPOS], xmm0
     jmp .finalize
 
 ; ---------- l41 leftin ----------
@@ -1260,17 +1565,19 @@ game_anim_update:
     call warp_clamp
     movss [rbp-16], xmm0
     call warp_easein
-    ; xc = -300 + 500e
-    mulss xmm0, [rel f_500_g]
-    addss xmm0, [rel f_neg300_g]
-    movss [rel game_sprite_xc], xmm0
+    mov rcx, [rbp-32]
+    movss xmm1, [rcx + SLOT_TGT_XC]
+    subss xmm1, [rcx + SLOT_FROM_XC]
+    mulss xmm1, xmm0
+    addss xmm1, [rcx + SLOT_FROM_XC]
+    movss [rel cur_xc], xmm1
     ; bitti mi?
     movss xmm0, [rbp-16]
     comiss xmm0, [rel f_one_g]
     jb .finalize
-    mov dword [rel game_anim_id], ANIM_NONE
-    movss xmm0, [rel f_200_g]
-    movss [rel game_sprite_xc], xmm0
+    mov dword [rcx + SLOT_ANIM_ID], ANIM_NONE
+    movss xmm0, [rcx + SLOT_TGT_XC]
+    movss [rcx + SLOT_XC], xmm0
     jmp .finalize
 
 ; ---------- lhide ----------
@@ -1280,19 +1587,20 @@ game_anim_update:
     call warp_clamp
     movss [rbp-16], xmm0
     call warp_easeout
-    ; xc = 200 - 500e
-    mulss xmm0, [rel f_500_g]
-    movss xmm1, [rel f_200_g]
-    subss xmm1, xmm0
-    movss [rel game_sprite_xc], xmm1
+    mov rcx, [rbp-32]
+    movss xmm1, [rcx + SLOT_TGT_XC]
+    subss xmm1, [rcx + SLOT_FROM_XC]
+    mulss xmm1, xmm0
+    addss xmm1, [rcx + SLOT_FROM_XC]
+    movss [rel cur_xc], xmm1
     ; bitti mi?
     movss xmm0, [rbp-16]
     comiss xmm0, [rel f_one_g]
     jb .finalize
-    mov dword [rel game_anim_id], ANIM_NONE
-    mov dword [rel game_sprite_visible], 0
-    movss xmm0, [rel f_neg300_g]
-    movss [rel game_sprite_xc], xmm0
+    mov dword [rcx + SLOT_ANIM_ID], ANIM_NONE
+    movss xmm0, [rcx + SLOT_TGT_XC]
+    movss [rcx + SLOT_XC], xmm0
+    mov dword [rcx + SLOT_VISIBLE], 0
     jmp .finalize
 
 ; ---------- dikdortgeni hesapla ----------
@@ -1304,7 +1612,7 @@ game_anim_update:
     ; x = xcenter + xoff - w/2
     movss xmm1, xmm0
     mulss xmm1, [rel f_half_g]
-    movss xmm2, [rel game_sprite_xc]
+    movss xmm2, [rel cur_xc]
     addss xmm2, [rel cur_xoff]
     subss xmm2, xmm1
     movss [rel cur_x], xmm2
@@ -1314,6 +1622,22 @@ game_anim_update:
     subss xmm2, xmm0
     movss [rel cur_y], xmm2
 
+    ; Slot dikdortgeni / alfa.
+    mov rcx, [rbp-32]
+    movss xmm0, [rel cur_x]
+    movss [rcx + SLOT_RX], xmm0
+    movss xmm0, [rel cur_y]
+    movss [rcx + SLOT_RY], xmm0
+    movss xmm0, [rel cur_w]
+    movss [rcx + SLOT_RW], xmm0
+    mov eax, [rel cur_alpha]
+    mov [rcx + SLOT_ALPHA], eax
+
+.next_slot:
+    inc dword [rbp-40]
+    jmp .slot_loop
+
+.done:
     leave
     ret
 
@@ -1370,50 +1694,65 @@ game_render:
     call game_draw_transition
 .bg_done:
 
-    ; Sayori sprite (katmanlar sirayla).
-    cmp dword [rel game_sprite_visible], 0
-    je .no_sprite
-    cmp dword [rel game_sprite_expr], 0
-    jl .no_sprite
-    cmp dword [rel cur_alpha], 0
-    jle .no_sprite
-
+    ; Sprite slotlari.
     mov dword [rbp-12], 0
-.spr_loop:
+.slot_loop:
     mov eax, [rbp-12]
-    cmp eax, 3
+    cmp eax, MAX_SLOTS
     jae .no_sprite
+    shl eax, 6
+    lea rdx, [rel sprite_slots]
+    add rdx, rax
+    mov [rbp-24], rdx
+    cmp dword [rdx + SLOT_VISIBLE], 0
+    je .slot_next
+    cmp dword [rdx + SLOT_ALPHA], 0
+    jle .slot_next
+    cmp dword [rdx + SLOT_EXPR], 0
+    jl .slot_next
 
-    mov ecx, [rel game_sprite_expr]
-    imul ecx, 24
+    mov dword [rbp-16], 0
+.layer_loop:
+    mov eax, [rbp-16]
+    cmp eax, 3
+    jae .slot_next
+
+    mov rdx, [rbp-24]
+    mov ecx, [rdx + SLOT_EXPR]
+    shl ecx, 5
     lea rdx, [rel sprite_exprs]
     add rdx, rcx
     mov rdi, [rdx + rax*8]
     cmp rdi, -1
-    je .spr_next
+    je .layer_next
 
     lea rdx, [rel sprite_texs]
     mov rsi, [rdx + rdi*8]
     test rsi, rsi
-    jz .spr_next
+    jz .layer_next
 
     ; Alfa uygula.
-    mov [rbp-24], rsi
+    mov [rbp-32], rsi
     mov rdi, rsi
-    mov esi, [rel cur_alpha]
+    mov rdx, [rbp-24]
+    mov esi, [rdx + SLOT_ALPHA]
     call SDL_SetTextureAlphaMod wrt ..plt
 
     mov rdi, [rbp-8]
-    mov rsi, [rbp-24]
-    movss xmm0, [rel cur_x]
-    movss xmm1, [rel cur_y]
-    movss xmm2, [rel cur_w]
-    movss xmm3, [rel cur_w]
+    mov rsi, [rbp-32]
+    mov rdx, [rbp-24]
+    movss xmm0, [rdx + SLOT_RX]
+    movss xmm1, [rdx + SLOT_RY]
+    movss xmm2, [rdx + SLOT_RW]
+    movss xmm3, [rdx + SLOT_RW]
     call image_draw_f
 
-.spr_next:
+.layer_next:
+    inc dword [rbp-16]
+    jmp .layer_loop
+.slot_next:
     inc dword [rbp-12]
-    jmp .spr_loop
+    jmp .slot_loop
 .no_sprite:
 
     ; Diyalog.
@@ -1445,20 +1784,13 @@ game_handle_event:
     cmp ecx, 0x1B
     je .esc
 
-    ; F1..F8: sprite efekt demosu (show, sink, hop, dip, panic, hide, leftin, lhide).
+    ; F1..F8: sprite efekt demosu (t11, s11, h11, dip, panic, thide, l41, lhide).
     cmp ecx, 0x4000003A
     jb .dialogue
-    cmp ecx, 0x4000003F
-    ja .f78
-    sub ecx, 0x4000003A
-    lea edi, [rcx+1]
-    jmp .demo
-.f78:
     cmp ecx, 0x40000041
     ja .dialogue
-    sub ecx, 0x40000040
-    lea edi, [rcx+8]
-.demo:
+    sub ecx, 0x4000003A
+    mov edi, ecx
     call game_play_anim
     xor eax, eax
     leave
@@ -1510,7 +1842,7 @@ game_destroy:
     mov dword [rbp-4], 0
 .spr_loop:
     mov eax, [rbp-4]
-    cmp eax, 13
+    cmp eax, 26
     jae .spr_done
 
     lea rcx, [rel sprite_texs]
@@ -1528,14 +1860,11 @@ game_destroy:
 .spr_done:
 
     mov dword [rel game_active], 0
-    mov dword [rel game_sprite_visible], 0
-    mov dword [rel game_sprite_expr], -1
-    mov dword [rel game_anim_id], 0
+    mov dword [rel game_last_slot], 0
     mov dword [rel game_bg_index], 0
     mov dword [rel game_trans_kind], TRANS_NONE
     mov dword [rel game_trans_wait], 0
     mov qword [rel game_trans_start], 0
-    mov qword [rel game_anim_start], 0
     mov qword [rel game_script_pos], 0
     mov qword [rel game_start_ms], 0
     mov qword [rel game_renderer], 0
