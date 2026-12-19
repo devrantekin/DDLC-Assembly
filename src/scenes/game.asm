@@ -220,6 +220,15 @@ section .rodata
     line128 db "And if it encourages others to get into literature, then I'm fulfilling that dream!", 0
     line129 db "Monika really is a great leader!", 0
     line130 db "Yuri also nods in agreement.", 0
+    line131 db "So we have four members so far! That's a good start.", 0
+    line132 db "And more importantly, everyone has their own unique talents!", 0
+    line133 db "Even if it's just a little, I hope you can find your place here among us.", 0
+    line134 db "Aw, Monika, that was so sweet!", 0
+    line135 db "But you're gonna make me blush if you keep going~", 0
+    line136 db "I'm still trying to get used to having a new member...", 0
+    line137 db "But I do look forward to reading your poems!", 0
+    line138 db "By the way, [player], do you like poetry?", 0
+    line139 db "Not that I dislike it, but I'm not really into it...", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -425,6 +434,23 @@ section .rodata
         dq ENTRY_SAY, name_sayori, line129, -1, -1
         dq ENTRY_SHOW, CHAR_YURI,  0, 11, 13            ; show yuri 1 at t33
         dq ENTRY_SAY, 0,           line130, -1, -1
+
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14           ; show monika at f31
+        dq ENTRY_SAY, name_monika, line131, 16, -1      ; 1a
+        dq ENTRY_SAY, name_monika, line132, -1, -1
+        dq ENTRY_SAY, name_monika, line133, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11           ; show monika at t31
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 15           ; show sayori at f32
+        dq ENTRY_SAY, name_sayori, line134, 44, -1      ; 1r
+        dq ENTRY_SAY, name_sayori, line135, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12           ; show sayori at t32
+        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 16            ; show yuri at f33
+        dq ENTRY_SAY, name_yuri,   line136, 45, -1      ; 2j
+        dq ENTRY_SAY, name_yuri,   line137, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 13            ; show yuri at t33
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14           ; show monika at f31
+        dq ENTRY_SAY, name_monika, line138, 46, -1      ; 1d
+        dq ENTRY_SAY, name_mc,     line139, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -480,6 +506,7 @@ section .rodata
     yf_b2 db "assets/images/yuri/b2.png", 0
     yf_u  db "assets/images/yuri/u.png", 0
     mf_j  db "assets/images/monika/j.png", 0
+    yf_j  db "assets/images/yuri/j.png", 0
 
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
@@ -489,7 +516,7 @@ section .rodata
         dq mf_1l, mf_1r, mf_a, mf_k
         dq sf_x, yf_b, nf_s, nf_3, mf_2r, mf_3a
         dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
-        dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j
+        dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j, yf_j
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
     ;   sayori: 0 4p  1 5c  2 1a  3 1q  4 3a  5 4h  6 4j  7 4g  8 1h  9 4r  10 4
@@ -541,6 +568,9 @@ section .rodata
         dq 22, 23, 38, CHAR_MONIKA
         dq 31, -1, -1, CHAR_MONIKA
         dq 2, 1, 11, CHAR_SAYORI
+        dq 0, 1, 12, CHAR_SAYORI
+        dq 13, 16, 49, CHAR_YURI
+        dq 22, 23, 37, CHAR_MONIKA
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -548,7 +578,7 @@ section .rodata
         dd 18, 22, 0, 0, 0, 0
         times 13*24 db 0
         dd 18, 22, 0, 0, 0, 0
-        times 2*24 db 0
+        times 12*24 db 0
 
     ; Transform -> animasyon turu, xcenter, zoom. 12 baytlik girdiler.
     ;   0 t11  1 s11  2 h11  3 dip  4 panic  5 thide  6 t11(replace)
