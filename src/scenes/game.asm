@@ -346,6 +346,14 @@ section .rodata
     line253 db "U-Um...", 0
     line254 db "...", 0
     line255 db "Yeaaah! Let's do it!", 0
+    line256 db "Plus, now that we have a new member, I think it will help us all get a little more comfortable with each other, and strengthen the bond of the club.", 0
+    line257 db "Isn't that right, [player]?", 0
+    line258 db "Monika smiles warmly at me once again.", 0
+    line259 db "Hold on...there's still one problem.", 0
+    line260 db "Eh? What's that?", 0
+    line261 db "Now that we're back to the original topic of me joining the club, I bluntly come forth with what's been on my mind the entire time.", 0
+    line262 db "I never said I would join this club!", 0
+    line263 db "Sayori may have convinced me to stop by, but I never made any decision.", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -760,6 +768,19 @@ section .rodata
         dq ENTRY_SHOW, CHAR_YURI,  0, -1, 22            ; show yuri at t42
         dq ENTRY_SHOW, CHAR_SAYORI, 0, 29, 7            ; show sayori 4r at l41
         dq ENTRY_SAY, name_sayori, line255, -1, -1
+
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 27           ; show monika at f43
+        dq ENTRY_SAY, name_monika, line256, 16, -1      ; 1a
+        dq ENTRY_SAY, name_monika, line257, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 21           ; show monika at t43
+        dq ENTRY_SAY, 0,           line258, -1, -1
+        dq ENTRY_SAY, name_mc,     line259, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 27           ; show monika at f43
+        dq ENTRY_SAY, name_monika, line260, 46, -1      ; 1d
+        dq ENTRY_SAY, 0,           line261, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 21           ; show monika at t43
+        dq ENTRY_SAY, name_mc,     line262, -1, -1
+        dq ENTRY_SAY, name_mc,     line263, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -1017,6 +1038,7 @@ section .rodata
         dd ANIM_HOP,     493.0,  0.80
         dd ANIM_SHOW,    240.0,  0.80
         dd ANIM_SINK,    240.0,  0.80
+        dd ANIM_REPLACE, 786.0,  0.84
 
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
