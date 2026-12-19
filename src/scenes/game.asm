@@ -202,6 +202,24 @@ section .rodata
     line110 db "Yuri faintly smiles to herself in relief.", 0
     line111 db "Monika raises an eyebrow, then smiles at me.", 0
     line112 db "So, what made you consider the Literature Club?", 0
+    line113 db "Um...", 0
+    line114 db "I was afraid of this question.", 0
+    line115 db "Something tells me I shouldn't tell Monika that I was practically dragged here by Sayori.", 0
+    line116 db "Well, I haven't joined any clubs yet, and Sayori seemed really happy here, so...", 0
+    line117 db "That's okay! Don't be embarrassed!", 0
+    line118 db "We'll make sure you feel right at home, okay?", 0
+    line119 db "As president of the Literature Club, it's my duty to make the club fun and exciting for everyone!", 0
+    line120 db "Monika, I'm surprised.", 0
+    line121 db "How come you decided to start your own club?", 0
+    line122 db "You could probably be a board member for any of the major clubs.", 0
+    line123 db "Weren't you a leader of the debate club last year?", 0
+    line124 db "Ahaha, well, you know...", 0
+    line125 db "To be honest, I can't stand all of the politics around the major clubs.", 0
+    line126 db "It feels like nothing but arguing about the budget and publicity and how to prepare for events...", 0
+    line127 db "I'd much rather take something I personally enjoy and make something special out of it.", 0
+    line128 db "And if it encourages others to get into literature, then I'm fulfilling that dream!", 0
+    line129 db "Monika really is a great leader!", 0
+    line130 db "Yuri also nods in agreement.", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -370,20 +388,43 @@ section .rodata
         dq ENTRY_SAY, name_yuri,   line101, -1, -1
         dq ENTRY_SAY, name_mc,     line102, -1, -1
 
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 37, 9            ; show monika 4a at t22
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 36, 9            ; show monika 4a at t22
         dq ENTRY_SAY, name_monika, line103, -1, -1
         dq ENTRY_SHOW, CHAR_YURI,  0, -1, 19            ; show yuri at h21 (hop)
-        dq ENTRY_SAY, name_yuri,   line104, 38, -1      ; 3n
+        dq ENTRY_SAY, name_yuri,   line104, 37, -1      ; 3n
         dq ENTRY_SAY, 0,           line105, -1, -1
-        dq ENTRY_SAY, name_yuri,   line106, 39, -1      ; 4b
+        dq ENTRY_SAY, name_yuri,   line106, 38, -1      ; 4b
         dq ENTRY_SAY, name_mc,     line107, -1, -1
         dq ENTRY_SAY, name_mc,     line108, -1, -1
-        dq ENTRY_SAY, name_yuri,   line109, 40, -1      ; 2u
+        dq ENTRY_SAY, name_yuri,   line109, 39, -1      ; 2u
         dq ENTRY_SAY, 0,           line110, -1, -1
         dq ENTRY_SAY, 0,           line111, -1, -1
         dq ENTRY_HIDE, CHAR_YURI,  0, 0, 5              ; hide yuri (thide)
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 6            ; show monika at t11
         dq ENTRY_SAY, name_monika, line112, 16, -1      ; 1
+
+        dq ENTRY_SAY, name_mc,     line113, -1, -1
+        dq ENTRY_SAY, 0,           line114, -1, -1
+        dq ENTRY_SAY, 0,           line115, -1, -1
+        dq ENTRY_SAY, name_mc,     line116, -1, -1
+        dq ENTRY_SAY, name_monika, line117, 40, -1      ; 1j
+        dq ENTRY_SAY, name_monika, line118, 41, -1      ; 1b
+        dq ENTRY_SAY, name_monika, line119, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, -1           ; show monika 1a
+        dq ENTRY_SAY, name_mc,     line120, -1, -1
+        dq ENTRY_SAY, name_mc,     line121, -1, -1
+        dq ENTRY_SAY, name_mc,     line122, -1, -1
+        dq ENTRY_SAY, name_mc,     line123, -1, -1
+        dq ENTRY_SAY, name_monika, line124, 42, -1      ; 5
+        dq ENTRY_SAY, name_monika, line125, -1, -1
+        dq ENTRY_SAY, name_monika, line126, -1, -1
+        dq ENTRY_SAY, name_monika, line127, -1, -1
+        dq ENTRY_SAY, name_monika, line128, 42, -1      ; 1b
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, -1           ; show monika 1a
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 43, 11           ; show sayori 3q at t31
+        dq ENTRY_SAY, name_sayori, line129, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI,  0, 11, 13            ; show yuri 1 at t33
+        dq ENTRY_SAY, 0,           line130, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -438,6 +479,7 @@ section .rodata
     yf_3  db "assets/images/yuri/3.png", 0
     yf_b2 db "assets/images/yuri/b2.png", 0
     yf_u  db "assets/images/yuri/u.png", 0
+    mf_j  db "assets/images/monika/j.png", 0
 
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
@@ -447,7 +489,7 @@ section .rodata
         dq mf_1l, mf_1r, mf_a, mf_k
         dq sf_x, yf_b, nf_s, nf_3, mf_2r, mf_3a
         dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
-        dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u
+        dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
     ;   sayori: 0 4p  1 5c  2 1a  3 1q  4 3a  5 4h  6 4j  7 4g  8 1h  9 4r  10 4
@@ -495,6 +537,10 @@ section .rodata
         dq 43, 16, 44, CHAR_YURI
         dq 45, 46, -1, CHAR_YURI
         dq 13, 16, 47, CHAR_YURI
+        dq 22, 23, 48, CHAR_MONIKA
+        dq 22, 23, 38, CHAR_MONIKA
+        dq 31, -1, -1, CHAR_MONIKA
+        dq 2, 1, 11, CHAR_SAYORI
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -610,6 +656,8 @@ section .text
     global game_trans_kind
     global game_bg_index
     global sprite_slots
+    global sprite_exprs
+    global sprite_transforms
 
     extern dialogue_show
     extern dialogue_hide
