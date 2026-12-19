@@ -294,6 +294,16 @@ section .rodata
     line202 db "Ah, I read a horror book once...", 0
     line203 db "I desperately grasp something I can relate to at the minimal level.", 0
     line204 db "At this rate, Yuri might as well be having a conversation with a rock.", 0
+    line205 db "Really? I wouldn't have expected that, Yuri.", 0
+    line206 db "For someone as gentle as you...", 0
+    line207 db "I guess you could say that.", 0
+    line208 db "But if a story makes me think, or takes me to another world, then I really can't put it down.", 0
+    line209 db "Surreal horror is often very successful at changing the way you look at the world, if only for a brief moment.", 0
+    line210 db "Ugh, I hate horror...", 0
+    line211 db "Oh? Why's that?", 0
+    line212 db "Well, I just...", 0
+    line213 db "Natsuki's eyes dart over to me for a split second.", 0
+    line214 db "Never mind.", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -606,6 +616,26 @@ section .rodata
         dq ENTRY_SAY, name_mc,     line202, -1, -1
         dq ENTRY_SAY, 0,           line203, -1, -1
         dq ENTRY_SAY, 0,           line204, -1, -1
+
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 46, 16           ; show monika 1d at f33
+        dq ENTRY_SAY, name_monika, line205, -1, -1
+        dq ENTRY_SAY, name_monika, line206, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 13           ; show monika at t33
+        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 15            ; show yuri at f32
+        dq ENTRY_SAY, name_yuri,   line207, 11, -1      ; 1a
+        dq ENTRY_SAY, name_yuri,   line208, -1, -1
+        dq ENTRY_SAY, name_yuri,   line209, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 12            ; show yuri at t32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 56, 14          ; show natsuki 5q at f31
+        dq ENTRY_SAY, name_natsuki, line210, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11          ; show natsuki at t31
+        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 15            ; show yuri at f32
+        dq ENTRY_SAY, name_yuri,   line211, 54, -1      ; 1f
+        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 12            ; show yuri at t32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 14          ; show natsuki at f31
+        dq ENTRY_SAY, name_natsuki, line212, 57, -1     ; 5c
+        dq ENTRY_SAY, 0,           line213, -1, -1
+        dq ENTRY_SAY, name_natsuki, line214, 56, -1     ; 5q
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -665,6 +695,7 @@ section .rodata
     mf_e  db "assets/images/monika/e.png", 0
     yf_f  db "assets/images/yuri/f.png", 0
     yf_m  db "assets/images/yuri/m.png", 0
+    nf_q  db "assets/images/natsuki/q.png", 0
 
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
@@ -675,7 +706,7 @@ section .rodata
         dq sf_x, yf_b, nf_s, nf_3, mf_2r, mf_3a
         dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
         dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j, yf_j, mf_e
-        dq yf_f, yf_m
+        dq yf_f, yf_m, nf_q
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
     ;   sayori: 0 4p  1 5c  2 1a  3 1q  4 3a  5 4h  6 4j  7 4g  8 1h  9 4r  10 4
@@ -739,10 +770,68 @@ section .rodata
         dq 13, 16, 15, CHAR_YURI
         dq 13, 14, 51, CHAR_YURI
         dq 19, 20, 39, CHAR_NATSUKI
+        dq 53, 29, -1, CHAR_NATSUKI
+        dq 21, 29, -1, CHAR_NATSUKI
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
-        times 20*24 db 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 18, 22, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 18, 22, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 18, 22, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
         times 21*24 db 0
         dd 18, 22, 0, 0, 0, 0
