@@ -141,6 +141,14 @@ section .rodata
     line49 db "Yuri, who appears comparably more mature and timid, seems to have a hard time keeping up with people like Sayori and Natsuki.", 0
     line50 db "Ah... Well, it's nice to meet both of you.", 0
     line51 db "And it sounds like you already know Monika, is that right?", 0
+    line52 db "That's right.", 0
+    line53 db "It's great to see you again, [player].", 0
+    line54 db "Monika smiles sweetly.", 0
+    line55 db "We do know each other - well, we rarely talked, but we were in the same class last year.", 0
+    line56 db "Monika was probably the most popular girl in class - smart, beautiful, athletic.", 0
+    line57 db "Basically, completely out of my league.", 0
+    line58 db "So, having her smile at me so genuinely feels a little...", 0
+    line59 db "Y-You too, Monika.", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -224,6 +232,17 @@ section .rodata
         dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, 5            ; hide natsuki (thide)
         dq ENTRY_SHOW, CHAR_SAYORI, 0, 2, 14            ; show sayori 1a at f31
         dq ENTRY_SAY, name_sayori, line51, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 11           ; show sayori at t31
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 21, 15           ; show monika 2a at f32
+        dq ENTRY_SAY, name_monika, line52, -1, -1
+        dq ENTRY_SAY, name_monika, line53, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 22, 2            ; show monika 5a at hop
+        dq ENTRY_SAY, 0,           line54, -1, -1
+        dq ENTRY_SAY, 0,           line55, -1, -1
+        dq ENTRY_SAY, 0,           line56, -1, -1
+        dq ENTRY_SAY, 0,           line57, -1, -1
+        dq ENTRY_SAY, 0,           line58, -1, -1
+        dq ENTRY_SAY, name_mc,     line59, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -260,6 +279,8 @@ section .rodata
     yf_b  db "assets/images/yuri/b.png", 0
     nf_s  db "assets/images/natsuki/s.png", 0
     nf_3  db "assets/images/natsuki/3.png", 0
+    mf_2r db "assets/images/monika/2r.png", 0
+    mf_3a db "assets/images/monika/3a.png", 0
 
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
@@ -267,7 +288,7 @@ section .rodata
         dq yf_1l, yf_1r, yf_a, yf_2r, yf_l
         dq nf_1l, nf_2l, nf_2r, nf_c
         dq mf_1l, mf_1r, mf_a, mf_k
-        dq sf_x, yf_b, nf_s, nf_3
+        dq sf_x, yf_b, nf_s, nf_3, mf_2r, mf_3a
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
     ;   sayori: 0 4p  1 5c  2 1a  3 1q  4 3a  5 4h  6 4j  7 4g  8 1h  9 4r  10 4
@@ -296,6 +317,8 @@ section .rodata
         dq 0, 1, 26, CHAR_SAYORI
         dq 2, 3, 27, CHAR_YURI
         dq 28, 29, -1, CHAR_NATSUKI
+        dq 22, 30, 24, CHAR_MONIKA
+        dq 31, -1, -1, CHAR_MONIKA
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
