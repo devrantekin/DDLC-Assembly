@@ -125,6 +125,12 @@ section .rodata
     line36 db "What are you looking at?", 0
     line37 db "If you want to say something, say it.", 0
     line38 db "S-Sorry...", 0
+    line39 db "Natsuki...", 0
+    line40 db "Hmph.", 0
+    line41 db "The girl with the sour attitude, whose name is apparently Natsuki, is one I don't recognize.", 0
+    line42 db "Her small figure makes me think she's probably a first-year.", 0
+    line43 db "She is also the one who made cupcakes, according to Sayori.", 0
+    line44 db "You can just ignore her when she gets moody~", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -184,6 +190,16 @@ section .rodata
         dq ENTRY_SAY, name_natsuki, line36, 14, -1      ; 2c
         dq ENTRY_SAY, name_natsuki, line37, -1, -1
         dq ENTRY_SAY, name_mc,     line38, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI,  0, 12, 13            ; show yuri 2l at f33 (zoom yok)
+        dq ENTRY_SAY, name_yuri,   line39, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 6           ; show natsuki at f32 (zoom yok)
+        dq ENTRY_SAY, name_natsuki, line40, 14, -1      ; 5s -> 2c
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 12          ; show natsuki at t32
+        dq ENTRY_SAY, 0,           line41, -1, -1
+        dq ENTRY_SAY, 0,           line42, -1, -1
+        dq ENTRY_SAY, 0,           line43, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 17, 11           ; show sayori 2q at f31 (zoom yok)
+        dq ENTRY_SAY, name_sayori, line44, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -247,6 +263,7 @@ section .rodata
         dq 18, 20, 21, CHAR_NATSUKI
         dq 22, 23, 25, CHAR_MONIKA
         dq 22, 23, 24, CHAR_MONIKA
+        dq 0, 3, 11, CHAR_SAYORI
 
     ; Transform -> animasyon turu + xcenter. 8 baytlik girdiler.
     ;   0 t11  1 s11  2 h11  3 dip  4 panic  5 thide  6 t11(replace)
