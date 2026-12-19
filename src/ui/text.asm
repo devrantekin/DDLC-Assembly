@@ -1,5 +1,7 @@
 default rel
 
+section .rodata
+
 section .text
 
     global text_init
@@ -22,11 +24,14 @@ section .text
     extern TTF_Quit
 
     extern SDL_CreateTextureFromSurface
+    extern SDL_CreateSurface
     extern SDL_DestroySurface
     extern SDL_DestroyTexture
     extern SDL_GetTextureSize
     extern SDL_RenderTexture
     extern SDL_BlitSurface
+    extern SDL_FillSurfaceRect
+    extern SDL_SetSurfaceColorMod
 
 
 ; -----------------------------------------
@@ -55,9 +60,19 @@ text_load_font:
     push rbp
     mov rbp, rsp
 
+    test rdi, rdi
+    jz .failed
+    test esi, esi
+    jle .failed
+
     cvtsi2ss xmm0, esi
     call TTF_OpenFont wrt ..plt
 
+    leave
+    ret
+
+.failed:
+    xor eax, eax
     leave
     ret
 
@@ -78,6 +93,13 @@ text_create_texture:
     mov [rbp-8], rdi
     mov [rbp-16], rsi
     mov [rbp-24], rdx
+
+    test rdi, rdi
+    jz .failed
+    test rsi, rsi
+    jz .failed
+    test rdx, rdx
+    jz .failed
 
     ; Metni beyaz renkte render et.
     mov rdi, [rbp-16]
@@ -134,6 +156,13 @@ text_create_texture_wrapped:
     mov [rbp-16], rsi
     mov [rbp-24], rdx
     mov [rbp-28], r8d
+
+    test rdi, rdi
+    jz .failed
+    test rsi, rsi
+    jz .failed
+    test rdx, rdx
+    jz .failed
 
     ; Metni istenen renkte ve genişlikte render et.
     mov rdi, [rbp-16]
@@ -193,7 +222,14 @@ text_create_texture_outlined:
     mov [rbp-32], ecx
     mov [rbp-36], r8d
 
-    ; 1) Outline'li siyah katman.
+    test rdi, rdi
+    jz .failed_no_surface
+    test rsi, rsi
+    jz .failed_no_surface
+    test rdx, rdx
+    jz .failed_no_surface
+
+    ; 1) 2px outline katmani (siyah, gercek glyph outline).
     mov rdi, [rbp-16]
     mov esi, 2
     call TTF_SetFontOutline wrt ..plt
@@ -206,7 +242,7 @@ text_create_texture_outlined:
     call TTF_RenderText_Blended_Wrapped wrt ..plt
 
     test rax, rax
-    jz .failed
+    jz .failed_outline_set
 
     mov [rbp-48], rax
 
@@ -223,11 +259,11 @@ text_create_texture_outlined:
     call TTF_RenderText_Blended_Wrapped wrt ..plt
 
     test rax, rax
-    jz .failed_black
+    jz .failed_after_first
 
     mov [rbp-56], rax
 
-    ; 3) Renkli katmani siyah katmanin uzerine (2,2) ile bindir.
+    ; 3) Renkli katmani outline uzerine (2,2) ile bindir.
     mov dword [rbp-80], 2
     mov dword [rbp-76], 2
     mov dword [rbp-72], 0
@@ -238,6 +274,8 @@ text_create_texture_outlined:
     mov rdx, [rbp-48]
     lea rcx, [rbp-80]
     call SDL_BlitSurface wrt ..plt
+    test eax, eax
+    jz .failed_after_both
 
     ; 4) Texture olustur.
     mov rdi, [rbp-8]
@@ -256,11 +294,25 @@ text_create_texture_outlined:
     leave
     ret
 
-.failed_black:
+.failed_after_both:
+    mov rdi, [rbp-56]
+    call SDL_DestroySurface wrt ..plt
+
+.failed_after_first:
     mov rdi, [rbp-48]
     call SDL_DestroySurface wrt ..plt
 
-.failed:
+    xor eax, eax
+    leave
+    ret
+
+.failed_outline_set:
+    ; Font outline'ini hata halinde de sifirla; sonraki cizimler etkilenmesin.
+    mov rdi, [rbp-16]
+    xor esi, esi
+    call TTF_SetFontOutline wrt ..plt
+
+.failed_no_surface:
     xor eax, eax
     leave
     ret
@@ -288,6 +340,13 @@ text_create_texture_outline2:
     mov [rbp-32], ecx
     mov [rbp-36], r8d
 
+    test rdi, rdi
+    jz .failed_no_surface
+    test rsi, rsi
+    jz .failed_no_surface
+    test rdx, rdx
+    jz .failed_no_surface
+
     ; 1) 4px outline katmani.
     mov rdi, [rbp-16]
     mov esi, 4
@@ -301,7 +360,7 @@ text_create_texture_outline2:
     call TTF_RenderText_Blended_Wrapped wrt ..plt
 
     test rax, rax
-    jz .failed
+    jz .failed_outline4
 
     mov [rbp-48], rax
 
@@ -318,7 +377,7 @@ text_create_texture_outline2:
     call TTF_RenderText_Blended_Wrapped wrt ..plt
 
     test rax, rax
-    jz .failed_black
+    jz .failed_outline2
 
     mov [rbp-56], rax
 
@@ -335,7 +394,7 @@ text_create_texture_outline2:
     call TTF_RenderText_Blended_Wrapped wrt ..plt
 
     test rax, rax
-    jz .failed_two
+    jz .failed_fill
 
     mov [rbp-64], rax
 
@@ -350,6 +409,8 @@ text_create_texture_outline2:
     mov rdx, [rbp-48]
     lea rcx, [rbp-96]
     call SDL_BlitSurface wrt ..plt
+    test eax, eax
+    jz .failed_three
 
     ; 5) Dolgu katmanini (4,4) ile bindir.
     mov dword [rbp-96], 4
@@ -360,6 +421,8 @@ text_create_texture_outline2:
     mov rdx, [rbp-48]
     lea rcx, [rbp-96]
     call SDL_BlitSurface wrt ..plt
+    test eax, eax
+    jz .failed_three
 
     ; 6) Texture olustur.
     mov rdi, [rbp-8]
@@ -381,15 +444,35 @@ text_create_texture_outline2:
     leave
     ret
 
-.failed_two:
+.failed_three:
+    mov rdi, [rbp-64]
+    call SDL_DestroySurface wrt ..plt
+
+.failed_fill:
     mov rdi, [rbp-56]
     call SDL_DestroySurface wrt ..plt
 
-.failed_black:
+.failed_after_4px:
     mov rdi, [rbp-48]
     call SDL_DestroySurface wrt ..plt
 
-.failed:
+    xor eax, eax
+    leave
+    ret
+
+.failed_outline2:
+    ; 2px outline aktifken hata olustu; sifirla ve 4px yuzeyi temizle.
+    mov rdi, [rbp-16]
+    xor esi, esi
+    call TTF_SetFontOutline wrt ..plt
+    jmp .failed_after_4px
+
+.failed_outline4:
+    mov rdi, [rbp-16]
+    xor esi, esi
+    call TTF_SetFontOutline wrt ..plt
+
+.failed_no_surface:
     xor eax, eax
     leave
     ret
@@ -408,6 +491,11 @@ text_draw_texture:
     push rbp
     mov rbp, rsp
     sub rsp, 48
+
+    test rdi, rdi
+    jz .failed
+    test rsi, rsi
+    jz .failed
 
     mov [rbp-8], rdi
     mov [rbp-16], rsi
@@ -504,3 +592,6 @@ text_quit:
 
     leave
     ret
+
+
+section .note.GNU-stack noalloc noexec nowrite progbits

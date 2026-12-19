@@ -3,6 +3,7 @@ build/
 
 # Calisma zamani dosyalari
 firstrun
+playername
 
 # Uretilen ses (build.sh 1.ogg dan uretir)
 assets/bgm/1.wav

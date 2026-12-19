@@ -1,0 +1,991 @@
+default rel
+
+; DDLC say ekrani (diyalog kutusu) - SDL3 karsiligi.
+;
+; Yerlesim (gui.rpy / screens.rpy, 1280x720):
+;   textbox.png 816x146 @ (232, 568)
+;   namebox.png 168x39  @ (266, 529)   (window xpos 350, ypos -3)
+;   diyalog metni       @ (268, 595), sarma 744, Aller 24, beyaz + 2px siyah outline
+;   isim metni          @ namebox ortasi, RifficFree-Bold 24, beyaz + outline
+;
+; Metin daktilo efektiyle acilir (preferences.text_cps = 50).
+; Tiklama once satiri tamamlar, sonra sonraki satira gecer.
+
+%define MAX_LINES 8
+; Elle sarma sirasinda satir sonu icin eklenen baytlar dahil tampon payi.
+%define DLG_TEXT_COPY_MAX 1023
+%define DLG_TEXT_BUF_SIZE (DLG_TEXT_COPY_MAX + MAX_LINES + 1)
+%define DLG_DEFAULT_LINE_STEP 32
+
+section .rodata
+    dlg_textbox_path   db "assets/images/gui/textbox.png", 0
+    dlg_namebox_path   db "assets/images/gui/namebox.png", 0
+    dlg_ctc_path       db "assets/images/gui/ctc.png", 0
+    dlg_text_font_path db "assets/fonts/Aller_Rg.ttf", 0
+    dlg_name_font_path db "assets/fonts/RifficFree-Bold.ttf", 0
+
+    quick_history  db "History", 0
+    quick_skip     db "Skip", 0
+    quick_auto     db "Auto", 0
+    quick_save     db "Save", 0
+    quick_load     db "Load", 0
+    quick_settings db "Settings", 0
+
+    quick_labels:
+        dq quick_history, quick_skip, quick_auto, quick_save, quick_load, quick_settings
+
+    QUICK_COUNT equ 6
+    dlg_empty_string db 0
+
+    DLG_TEXTBOX_X  equ 232
+    DLG_TEXTBOX_Y  equ 569
+    DLG_NAMEBOX_X  equ 266
+    DLG_NAMEBOX_Y  equ 528
+    DLG_NAMEBOX_W  equ 168
+    DLG_NAMEBOX_H  equ 39
+    DLG_TEXT_X     equ 268
+    DLG_TEXT_Y     equ 595
+    DLG_WRAP_WIDTH equ 744
+    DLG_CPS        equ 50
+    DLG_CTC_X      equ 1017
+    DLG_CTC_Y      equ 688
+
+    f_q_one    dd 1.0
+    f_q_half   dd 0.5
+    f_q_4      dd 4.0
+    f_q_8      dd 8.0
+    f_q_716    dd 716.4
+    f_q_1280   dd 1280.0
+
+section .bss
+    dlg_renderer    resq 1
+    dlg_textbox     resq 1
+    dlg_namebox     resq 1
+    dlg_text_font   resq 1
+    dlg_name_font   resq 1
+    dlg_name_tex    resq 1
+
+    dlg_line_count  resd 1
+    dlg_line_ptrs   resq MAX_LINES
+    dlg_line_lens   resd MAX_LINES
+    dlg_line_tex    resq MAX_LINES
+    dlg_line_step   resd 1
+    dlg_total_chars resd 1
+
+    dlg_reveal_start resq 1
+    dlg_skip         resd 1
+    dlg_prefix_tex   resq 1
+    dlg_prefix_len   resd 1
+
+    dlg_text_buffer  resb DLG_TEXT_BUF_SIZE
+    dlg_prefix_buf   resb DLG_TEXT_BUF_SIZE
+
+    dlg_quick_font   resq 1
+    quick_tex        resq QUICK_COUNT
+    quick_w          resd QUICK_COUNT
+    quick_h          resd 1
+    quick_x          resd QUICK_COUNT
+    quick_y          resd 1
+    dlg_ctc_tex      resq 1
+    dlg_quick_menu   resd 1
+
+section .text
+
+    global dialogue_init
+    global dialogue_show
+    global dialogue_render
+    global dialogue_handle_event
+    global dialogue_hide
+    global dialogue_set_quick_menu
+    global dialogue_destroy
+
+    extern image_load
+    extern image_draw
+    extern image_destroy
+
+    extern text_load_font
+    extern text_create_texture_outlined
+    extern text_create_texture_wrapped
+    extern text_create_texture_outline2
+    extern text_draw_texture
+    extern text_destroy_font
+    extern text_destroy_texture
+
+    extern SDL_GetTicks
+    extern SDL_GetTextureSize
+    extern SDL_SetTextureAlphaMod
+
+    extern TTF_MeasureString
+    extern strlen
+
+
+; -----------------------------------------
+; dialogue_init
+; RDI = SDL_Renderer*
+; EAX = basari durumu
+; -----------------------------------------
+
+dialogue_init:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    mov [rbp-8], rdi
+    mov [rel dlg_renderer], rdi
+
+    mov qword [rel dlg_textbox], 0
+    mov qword [rel dlg_namebox], 0
+    mov qword [rel dlg_text_font], 0
+    mov qword [rel dlg_name_font], 0
+    mov qword [rel dlg_name_tex], 0
+    mov qword [rel dlg_prefix_tex], 0
+    mov dword [rel dlg_line_count], 0
+    mov dword [rel dlg_total_chars], 0
+    mov dword [rel dlg_skip], 0
+    mov dword [rel dlg_prefix_len], 0
+    mov qword [rel dlg_reveal_start], 0
+    mov dword [rel dlg_line_step], 0
+    mov dword [rel dlg_quick_menu], 1
+    mov qword [rel dlg_quick_font], 0
+    mov qword [rel dlg_ctc_tex], 0
+
+    ; Satir texture isaretcilerini sifirla (kismi init temizligi icin).
+    xor eax, eax
+.z_lines:
+    cmp eax, MAX_LINES
+    jae .z_lines_done
+    lea rcx, [rel dlg_line_tex]
+    mov qword [rcx + rax*8], 0
+    lea rcx, [rel dlg_line_lens]
+    mov dword [rcx + rax*4], 0
+    inc eax
+    jmp .z_lines
+.z_lines_done:
+
+    xor eax, eax
+.qz:
+    cmp eax, QUICK_COUNT
+    jae .qzdone
+    lea rcx, [rel quick_tex]
+    mov qword [rcx + rax*8], 0
+    inc eax
+    jmp .qz
+.qzdone:
+
+    ; Textbox ve namebox.
+    mov rdi, [rbp-8]
+    lea rsi, [rel dlg_textbox_path]
+    call image_load
+    test rax, rax
+    jz .failed
+    mov [rel dlg_textbox], rax
+
+    mov rdi, [rbp-8]
+    lea rsi, [rel dlg_namebox_path]
+    call image_load
+    test rax, rax
+    jz .failed
+    mov [rel dlg_namebox], rax
+
+    ; Fontlar.
+    lea rdi, [rel dlg_text_font_path]
+    mov esi, 24
+    call text_load_font
+    test rax, rax
+    jz .failed
+    mov [rel dlg_text_font], rax
+
+    lea rdi, [rel dlg_name_font_path]
+    mov esi, 24
+    call text_load_font
+    test rax, rax
+    jz .failed
+    mov [rel dlg_name_font], rax
+
+    ; Hizli menu fontu (14px).
+    lea rdi, [rel dlg_text_font_path]
+    mov esi, 14
+    call text_load_font
+    test rax, rax
+    jz .failed
+    mov [rel dlg_quick_font], rax
+
+    ; ctc oku.
+    mov rdi, [rbp-8]
+    lea rsi, [rel dlg_ctc_path]
+    call image_load
+    test rax, rax
+    jz .failed
+    mov [rel dlg_ctc_tex], rax
+
+    ; Hizli menu etiketleri.
+    mov dword [rbp-12], 0
+.q_loop:
+    mov eax, [rbp-12]
+    cmp eax, QUICK_COUNT
+    jae .q_done
+
+    lea rcx, [rel quick_labels]
+    mov rdx, [rcx + rax*8]
+
+    mov rdi, [rbp-8]
+    mov rsi, [rel dlg_quick_font]
+    mov ecx, 0xFF222255
+    xor r8d, r8d
+    call text_create_texture_wrapped
+
+    test rax, rax
+    jz .failed
+
+    mov ecx, [rbp-12]
+    lea rdx, [rel quick_tex]
+    mov [rdx + rcx*8], rax
+
+    mov rdi, rax
+    lea rdx, [rel quick_w]
+    lea rsi, [rdx + rcx*4]
+    lea rdx, [rel quick_h]
+    call SDL_GetTextureSize wrt ..plt
+
+    inc dword [rbp-12]
+    jmp .q_loop
+.q_done:
+
+    ; Yatay yerlesim: toplam genislik (w + 8) -> ortala.
+    xorps xmm0, xmm0
+    xor edx, edx
+.qsum:
+    cmp edx, QUICK_COUNT
+    jae .qsum_done
+    lea rax, [rel quick_w]
+    addss xmm0, [rax + rdx*4]
+    addss xmm0, [rel f_q_8]
+    inc edx
+    jmp .qsum
+.qsum_done:
+    movss xmm1, [rel f_q_1280]
+    subss xmm1, xmm0
+    mulss xmm1, [rel f_q_half]
+
+    xor edx, edx
+.qpos:
+    cmp edx, QUICK_COUNT
+    jae .qpos_done
+    lea rax, [rel quick_x]
+    movss [rax + rdx*4], xmm1
+    lea rax, [rel quick_w]
+    addss xmm1, [rax + rdx*4]
+    addss xmm1, [rel f_q_8]
+    inc edx
+    jmp .qpos
+.qpos_done:
+
+    ; y = 716.4 - h - 4
+    movss xmm0, [rel f_q_716]
+    movss xmm1, [rel quick_h]
+    subss xmm0, xmm1
+    subss xmm0, [rel f_q_4]
+    cvttss2si eax, xmm0
+    mov [rel quick_y], eax
+
+    mov eax, 1
+    leave
+    ret
+
+.failed:
+    call dialogue_destroy
+
+    xor eax, eax
+    leave
+    ret
+
+
+; -----------------------------------------
+; dialogue_show
+; RDI = isim pointer'i (0 = isimsiz)
+; RSI = metin pointer'i
+; EAX = basari durumu
+; -----------------------------------------
+
+dialogue_show:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 96
+
+    mov [rbp-8], rdi
+    mov [rbp-16], rsi
+
+    ; NULL metin yerine bos metin kullan.
+    test rsi, rsi
+    jnz .have_text
+    lea rsi, [rel dlg_empty_string]
+    mov [rbp-16], rsi
+.have_text:
+
+    ; Onceki satiri temizle.
+    call dialogue_hide
+
+    ; Isim texture'i (outline'li).
+    mov rdx, [rbp-8]
+    test rdx, rdx
+    jz .no_name
+
+    mov rdi, [rel dlg_renderer]
+    mov rsi, [rel dlg_name_font]
+    mov ecx, 0xFFFFFFFF
+    mov r8d, 0xFF9955BB               ; pembemsi outline (#b59)
+    call text_create_texture_outline2
+    mov [rel dlg_name_tex], rax
+
+.no_name:
+
+    ; Metni calisma tamponuna kopyala.
+    lea rdi, [rel dlg_text_buffer]
+    mov rsi, [rbp-16]
+    mov edx, DLG_TEXT_COPY_MAX
+    call splash_copy_string_into
+
+    ; Satirlara bol (kelime bazli sarma).
+    lea rax, [rel dlg_text_buffer]
+    mov [rbp-24], rax                  ; cur ptr
+    mov dword [rbp-28], 0              ; line idx
+
+.wrap_loop:
+    mov eax, [rbp-28]
+    cmp eax, MAX_LINES
+    jae .wrap_done
+
+    ; line_ptrs[i] = cur
+    lea rcx, [rel dlg_line_ptrs]
+    mov rdx, [rbp-24]
+    mov [rcx + rax*8], rdx
+
+    ; Kalan metnin uzunlugu.
+    mov rdi, [rbp-24]
+    call strlen wrt ..plt
+    mov [rbp-48], rax
+
+    ; Son izin verilen satirda bolmeyi birak (tasmasin).
+    mov eax, [rbp-28]
+    cmp eax, MAX_LINES - 1
+    jae .last_line
+
+    ; Ne kadari 744px'e sigiyor?
+    mov qword [rbp-40], 0
+    mov rdi, [rel dlg_text_font]
+    mov rsi, [rbp-24]
+    xor edx, edx
+    mov ecx, DLG_WRAP_WIDTH
+    lea r8, [rbp-32]
+    lea r9, [rbp-40]
+    call TTF_MeasureString wrt ..plt
+    test al, al
+    jz .last_line
+
+    mov rax, [rbp-40]                  ; sigdirilabilen bayt
+    test rax, rax
+    jz .last_line
+    cmp rax, [rbp-48]
+    jae .last_line
+
+    ; Son boslugu geriye dogru ara.
+    mov rdx, rax
+    dec rdx
+.find_space:
+    cmp rdx, 0
+    jle .hard_cut
+    mov rsi, [rbp-24]
+    cmp byte [rsi + rdx], 32
+    je .found_space
+    dec rdx
+    jmp .find_space
+
+.found_space:
+    ; line_lens[i] = rdx
+    mov eax, [rbp-28]
+    lea rcx, [rel dlg_line_lens]
+    mov [rcx + rax*4], edx
+
+    ; Boslugu sonlandirici yap, sonraki satira gec.
+    mov rsi, [rbp-24]
+    mov byte [rsi + rdx], 0
+    lea rsi, [rsi + rdx + 1]
+    mov [rbp-24], rsi
+    jmp .line_done_advance
+
+.hard_cut:
+    ; Bosluk yok: kelimeyi bolmeden sigdigi kadarini al. Kalan baytlari
+    ; kaybetmemek icin metni bir bayt saga kaydirip sonlandirici koy.
+    mov eax, [rbp-40]
+    mov ecx, [rbp-28]
+    lea rdi, [rel dlg_line_lens]
+    mov [rdi + rcx*4], eax
+    mov rsi, [rbp-24]
+    mov rdx, [rbp-48]
+.shift_tail:
+    mov cl, [rsi + rdx]
+    mov [rsi + rdx + 1], cl
+    cmp rdx, rax
+    jbe .shift_done
+    dec rdx
+    jmp .shift_tail
+.shift_done:
+    mov byte [rsi + rax], 0
+    lea rsi, [rsi + rax + 1]
+    mov [rbp-24], rsi
+
+.line_done_advance:
+    mov rsi, [rbp-24]
+    cmp byte [rsi], 0
+    je .wrap_done
+    inc dword [rbp-28]
+    jmp .wrap_loop
+
+.last_line:
+    mov eax, [rbp-28]
+    lea rcx, [rel dlg_line_lens]
+    mov rdx, [rbp-48]
+    mov [rcx + rax*4], edx
+
+.wrap_done:
+    mov eax, [rbp-28]
+    inc eax
+    mov [rel dlg_line_count], eax
+
+    ; Toplam karakter ve satir texture'lari.
+    mov dword [rel dlg_total_chars], 0
+    mov dword [rbp-56], 0
+
+.line_loop:
+    mov eax, [rbp-56]
+    cmp eax, [rel dlg_line_count]
+    jae .lines_done
+
+    ; Toplam karakter.
+    lea rcx, [rel dlg_line_lens]
+    mov edx, [rcx + rax*4]
+    add [rel dlg_total_chars], edx
+
+    ; Tam satir texture'i.
+    lea rcx, [rel dlg_line_ptrs]
+    mov rdx, [rcx + rax*8]
+
+    mov rdi, [rel dlg_renderer]
+    mov rsi, [rel dlg_text_font]
+    mov ecx, 0xFFFFFFFF
+    xor r8d, r8d
+    call text_create_texture_outlined
+
+    mov ecx, [rbp-56]
+    lea rdx, [rel dlg_line_tex]
+    mov [rdx + rcx*8], rax
+
+    ; Ilk satirdan satir yuksekligini al.
+    cmp ecx, 0
+    jne .next_line
+
+    test rax, rax
+    jz .default_line_step
+    mov rdi, rax
+    lea rsi, [rbp-64]
+    lea rdx, [rbp-68]
+    call SDL_GetTextureSize wrt ..plt
+    test eax, eax
+    jz .default_line_step
+    cvttss2si eax, dword [rbp-68]
+    test eax, eax
+    jle .default_line_step
+    mov [rel dlg_line_step], eax
+    jmp .next_line
+
+.default_line_step:
+    mov dword [rel dlg_line_step], DLG_DEFAULT_LINE_STEP
+
+.next_line:
+    inc dword [rbp-56]
+    jmp .line_loop
+
+.lines_done:
+    ; Daktilo baslangici.
+    mov dword [rel dlg_skip], 0
+    mov dword [rel dlg_prefix_len], 0
+    mov qword [rel dlg_prefix_tex], 0
+
+    call SDL_GetTicks wrt ..plt
+    mov [rel dlg_reveal_start], rax
+
+    mov eax, 1
+    leave
+    ret
+
+
+; -----------------------------------------
+; splash_copy_string_into
+; RDI = hedef, RSI = kaynak, EDX = maksimum
+; -----------------------------------------
+
+splash_copy_string_into:
+    xor eax, eax
+.loop:
+    cmp eax, edx
+    jae .end
+
+    mov cl, [rsi + rax]
+    mov [rdi + rax], cl
+
+    test cl, cl
+    jz .end
+
+    inc eax
+    jmp .loop
+.end:
+    mov byte [rdi + rax], 0
+    ret
+
+
+; -----------------------------------------
+; dialogue_shown_chars
+; EAX = su an gorunen karakter sayisi
+; -----------------------------------------
+
+dialogue_shown_chars:
+    cmp dword [rel dlg_skip], 0
+    jne .all
+
+    push rbp
+    mov rbp, rsp
+
+    call SDL_GetTicks wrt ..plt
+    sub rax, [rel dlg_reveal_start]
+
+    xor edx, edx
+    mov ecx, 20                       ; 1000 ms / 50 cps
+    div ecx
+
+    cmp eax, [rel dlg_total_chars]
+    jbe .ret_clamped
+    mov eax, [rel dlg_total_chars]
+
+.ret_clamped:
+    leave
+    ret
+
+.all:
+    mov eax, [rel dlg_total_chars]
+    ret
+
+
+; -----------------------------------------
+; dialogue_render
+; RDI = SDL_Renderer*
+; EAX = basari durumu
+; -----------------------------------------
+
+dialogue_render:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    mov [rbp-8], rdi
+
+    ; Textbox.
+    mov rdi, [rbp-8]
+    mov rsi, [rel dlg_textbox]
+    mov edx, DLG_TEXTBOX_X
+    mov ecx, DLG_TEXTBOX_Y
+    mov r8d, 816
+    mov r9d, 146
+    call image_draw
+
+    ; Namebox ve isim.
+    mov rdi, [rel dlg_name_tex]
+    test rdi, rdi
+    jz .no_name
+
+    mov rdi, [rbp-8]
+    mov rsi, [rel dlg_namebox]
+    mov edx, DLG_NAMEBOX_X
+    mov ecx, DLG_NAMEBOX_Y
+    mov r8d, DLG_NAMEBOX_W
+    mov r9d, DLG_NAMEBOX_H
+    call image_draw
+
+    mov rdi, [rel dlg_name_tex]
+    lea rsi, [rbp-24]
+    lea rdx, [rbp-20]
+    call SDL_GetTextureSize wrt ..plt
+    test eax, eax
+    jz .no_name
+
+    cvttss2si eax, dword [rbp-24]
+    mov ecx, DLG_NAMEBOX_W
+    sub ecx, eax
+    sar ecx, 1
+    add ecx, DLG_NAMEBOX_X
+    mov [rbp-32], ecx
+
+    cvttss2si eax, dword [rbp-20]
+    mov ecx, DLG_NAMEBOX_H
+    sub ecx, eax
+    sar ecx, 1
+    add ecx, DLG_NAMEBOX_Y
+    mov [rbp-36], ecx
+
+    mov rdi, [rbp-8]
+    mov rsi, [rel dlg_name_tex]
+    mov edx, [rbp-32]
+    mov ecx, [rbp-36]
+    call text_draw_texture
+
+.no_name:
+
+    ; Gorunen karakter sayisi.
+    call dialogue_shown_chars
+    mov [rbp-12], eax
+
+    ; Satirlari ciz.
+    mov dword [rbp-44], 0             ; biriken karakter
+    mov dword [rbp-48], 0             ; satir index
+.line_loop:
+    mov eax, [rbp-48]
+    cmp eax, [rel dlg_line_count]
+    jae .lines_end
+
+    lea rcx, [rel dlg_line_lens]
+    mov edx, [rcx + rax*4]            ; satir uzunlugu
+
+    mov eax, [rbp-12]
+    mov ecx, [rbp-44]
+    sub eax, ecx                     ; bu satirda gorunen
+    jle .lines_end
+
+    cmp eax, edx
+    jb .partial
+
+    ; Tam satir: onbellekten ciz.
+    mov ecx, [rbp-48]
+    lea rdx, [rel dlg_line_tex]
+    mov rsi, [rdx + rcx*8]
+
+    mov ecx, [rel dlg_line_step]
+    imul ecx, [rbp-48]
+    add ecx, DLG_TEXT_Y
+
+    mov rdi, [rbp-8]
+    mov edx, DLG_TEXT_X
+    call text_draw_texture
+
+    lea rcx, [rel dlg_line_lens]
+    mov eax, [rbp-48]
+    mov edx, [rcx + rax*4]
+    add [rbp-44], edx
+
+    inc dword [rbp-48]
+    jmp .line_loop
+
+.partial:
+    ; Kismi satir: prefix texture'i olustur/ciz.
+    mov [rbp-52], eax                 ; gorunen karakter
+
+    cmp eax, [rel dlg_prefix_len]
+    je .prefix_ready
+
+    ; Eski prefix'i sil.
+    mov rdi, [rel dlg_prefix_tex]
+    call text_destroy_texture
+    mov qword [rel dlg_prefix_tex], 0
+
+    ; Prefix metnini tampona kopyala.
+    mov ecx, [rbp-48]
+    lea rax, [rel dlg_line_ptrs]
+    mov rsi, [rax + rcx*8]
+
+    lea rdi, [rel dlg_prefix_buf]
+    mov edx, [rbp-52]
+    xor eax, eax
+.copy_prefix:
+    cmp eax, edx
+    jae .copy_done
+    mov cl, [rsi + rax]
+    mov [rdi + rax], cl
+    inc eax
+    jmp .copy_prefix
+.copy_done:
+    mov byte [rdi + rax], 0
+
+    mov rdi, [rel dlg_renderer]
+    mov rsi, [rel dlg_text_font]
+    lea rdx, [rel dlg_prefix_buf]
+    mov ecx, 0xFFFFFFFF
+    xor r8d, r8d
+    call text_create_texture_outlined
+    mov [rel dlg_prefix_tex], rax
+
+    mov eax, [rbp-52]
+    mov [rel dlg_prefix_len], eax
+
+.prefix_ready:
+    mov rdi, [rbp-8]
+    mov rsi, [rel dlg_prefix_tex]
+
+    mov ecx, [rel dlg_line_step]
+    imul ecx, [rbp-48]
+    add ecx, DLG_TEXT_Y
+
+    mov edx, DLG_TEXT_X
+    call text_draw_texture
+    jmp .done
+
+.lines_end:
+
+    ; Hizli menu.
+    cmp dword [rel dlg_quick_menu], 0
+    je .quick_done
+
+    mov dword [rbp-52], 0
+.quick_loop:
+    cmp dword [rbp-52], QUICK_COUNT
+    jae .quick_done
+
+    mov ecx, [rbp-52]
+    lea rax, [rel quick_x]
+    cvttss2si edx, dword [rax + rcx*4]
+    lea rax, [rel quick_tex]
+    mov rsi, [rax + rcx*8]
+    mov ecx, [rel quick_y]
+    mov rdi, [rbp-8]
+    call text_draw_texture
+
+    inc dword [rbp-52]
+    jmp .quick_loop
+.quick_done:
+
+    ; ctc oku (yalnizca satir tamamen yazildiysa).
+    mov eax, [rbp-12]
+    cmp eax, [rel dlg_total_chars]
+    jb .done
+
+    call SDL_GetTicks wrt ..plt
+
+    xor edx, edx
+    mov ecx, 1500
+    div ecx
+
+    cmp edx, 750
+    ja .ctc_second
+
+    mov eax, edx
+    imul eax, 255
+    xor edx, edx
+    mov ecx, 750
+    div ecx
+    jmp .ctc_alpha
+
+.ctc_second:
+    sub edx, 750
+    mov eax, edx
+    imul eax, 127
+    xor edx, edx
+    mov ecx, 750
+    div ecx
+    mov ecx, 255
+    sub ecx, eax
+    mov eax, ecx
+
+.ctc_alpha:
+    mov rdi, [rel dlg_ctc_tex]
+    mov esi, eax
+    call SDL_SetTextureAlphaMod wrt ..plt
+
+    mov rdi, [rbp-8]
+    mov rsi, [rel dlg_ctc_tex]
+    mov edx, DLG_CTC_X
+    mov ecx, DLG_CTC_Y
+    mov r8d, 18
+    mov r9d, 18
+    call image_draw
+
+.done:
+    mov eax, 1
+    leave
+    ret
+
+
+; -----------------------------------------
+; dialogue_handle_event
+; RDI = SDL_Event*
+; EAX = 1 ise satir bitti (oyun sonraki satira gecmeli)
+; -----------------------------------------
+
+dialogue_handle_event:
+    push rbp
+    mov rbp, rsp
+
+    test rdi, rdi
+    jz .no
+
+    mov eax, [rdi]
+
+    ; Tus basimi.
+    cmp eax, 0x300
+    je .advance
+
+    ; Sol tik.
+    cmp eax, 0x401
+    jne .no
+    cmp byte [rdi+24], 1
+    jne .no
+
+.advance:
+    ; Metin hala yaziliyor mu? Once tamamla.
+    call dialogue_shown_chars
+    cmp eax, [rel dlg_total_chars]
+    jae .finished
+
+    mov dword [rel dlg_skip], 1
+    xor eax, eax
+    leave
+    ret
+
+.finished:
+    mov eax, 1
+    leave
+    ret
+
+.no:
+    xor eax, eax
+    leave
+    ret
+
+
+; -----------------------------------------
+; dialogue_hide
+; Aktif satirin texture'larini temizler.
+; -----------------------------------------
+
+dialogue_hide:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov rdi, [rel dlg_name_tex]
+    call text_destroy_texture
+    mov qword [rel dlg_name_tex], 0
+
+    mov rdi, [rel dlg_prefix_tex]
+    call text_destroy_texture
+    mov qword [rel dlg_prefix_tex], 0
+    mov dword [rel dlg_prefix_len], 0
+
+    mov dword [rbp-4], 0
+.loop:
+    mov eax, [rbp-4]
+    cmp eax, MAX_LINES
+    jae .done
+
+    lea rcx, [rel dlg_line_tex]
+    mov rdi, [rcx + rax*8]
+    test rdi, rdi
+    jz .next
+
+    call text_destroy_texture
+
+    lea rcx, [rel dlg_line_tex]
+    mov eax, [rbp-4]
+    mov qword [rcx + rax*8], 0
+
+.next:
+    inc dword [rbp-4]
+    jmp .loop
+.done:
+    mov dword [rel dlg_line_count], 0
+    mov dword [rel dlg_total_chars], 0
+    mov dword [rel dlg_skip], 0
+    mov dword [rel dlg_line_step], 0
+    mov qword [rel dlg_reveal_start], 0
+
+    leave
+    ret
+
+
+; -----------------------------------------
+; dialogue_set_quick_menu
+; EDI = 1 goster, 0 gizle
+; -----------------------------------------
+
+dialogue_set_quick_menu:
+    mov [rel dlg_quick_menu], edi
+    ret
+
+
+; -----------------------------------------
+; dialogue_destroy
+; -----------------------------------------
+
+dialogue_destroy:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    call dialogue_hide
+
+    mov rdi, [rel dlg_textbox]
+    call image_destroy
+    mov qword [rel dlg_textbox], 0
+
+    mov rdi, [rel dlg_namebox]
+    call image_destroy
+    mov qword [rel dlg_namebox], 0
+
+    mov rdi, [rel dlg_text_font]
+    test rdi, rdi
+    jz .name_font
+    call text_destroy_font
+    mov qword [rel dlg_text_font], 0
+
+.name_font:
+    mov rdi, [rel dlg_name_font]
+    test rdi, rdi
+    jz .quick_font
+    call text_destroy_font
+    mov qword [rel dlg_name_font], 0
+
+.quick_font:
+    mov rdi, [rel dlg_quick_font]
+    test rdi, rdi
+    jz .ctc
+    call text_destroy_font
+    mov qword [rel dlg_quick_font], 0
+
+.ctc:
+    mov rdi, [rel dlg_ctc_tex]
+    call image_destroy
+    mov qword [rel dlg_ctc_tex], 0
+
+    mov dword [rbp-4], 0
+.quick_loop:
+    mov eax, [rbp-4]
+    cmp eax, QUICK_COUNT
+    jae .done
+
+    lea rcx, [rel quick_tex]
+    mov rdi, [rcx + rax*8]
+    test rdi, rdi
+    jz .quick_next
+
+    call text_destroy_texture
+    lea rcx, [rel quick_tex]
+    mov eax, [rbp-4]
+    mov qword [rcx + rax*8], 0
+
+.quick_next:
+    inc dword [rbp-4]
+    jmp .quick_loop
+
+.done:
+    mov qword [rel dlg_renderer], 0
+    leave
+    ret
+
+
+section .note.GNU-stack noalloc noexec nowrite progbits

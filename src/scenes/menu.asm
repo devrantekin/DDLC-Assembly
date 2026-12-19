@@ -91,6 +91,7 @@ section .rodata
     f_p275      dd 2.75
     f_75625     dd 7.5625
     f_onehalf   dd 1.5
+    f_25        dd 2.5
     f_225       dd 2.25
     f_2625      dd 2.625
 
@@ -125,6 +126,7 @@ section .text
 
     extern image_load
     extern image_draw
+    extern image_draw_f
     extern image_destroy
 
     extern text_load_font
@@ -133,9 +135,18 @@ section .text
     extern text_destroy_font
     extern text_destroy_texture
 
+    extern name_input_init
+    extern name_input_show
+    extern name_input_is_active
+    extern name_input_render
+    extern name_input_handle_event
+    extern name_input_has_name
+    extern name_input_destroy
+
     extern SDL_GetTicks
     extern SDL_GetMouseState
     extern SDL_GetTextureSize
+    extern SDL_SetTextureScaleMode
     extern SDL_SetRenderDrawColor
     extern SDL_SetRenderDrawBlendMode
     extern SDL_RenderFillRect
@@ -184,10 +195,30 @@ menu_init:
     jmp .nzloop
 .nzdone:
 
+    ; Yerlesim dizilerini sifirla (SDL_GetTextureSize hata verirse cop kalmasin).
+    lea rdi, [rel art_widths]
+    xor eax, eax
+    mov ecx, 4
+    rep stosd
+    lea rdi, [rel art_heights]
+    mov ecx, 4
+    rep stosd
+    lea rdi, [rel nav_widths]
+    mov ecx, NAV_COUNT
+    rep stosd
+    lea rdi, [rel nav_heights]
+    mov ecx, NAV_COUNT
+    rep stosd
+    lea rdi, [rel nav_ypos]
+    mov ecx, NAV_COUNT
+    rep stosd
+
     ; Blend modu.
     mov rdi, [rbp-8]
     mov esi, 1
     call SDL_SetRenderDrawBlendMode wrt ..plt
+    test eax, eax
+    jz .failed
 
     ; Arka plan, logo, panel.
     mov rdi, [rbp-8]
@@ -203,6 +234,9 @@ menu_init:
     test rax, rax
     jz .failed
     mov [rel menu_logo_tex], rax
+    mov rdi, rax
+    mov esi, 1                        ; SDL_SCALEMODE_LINEAR (subpixel olcekleme)
+    call SDL_SetTextureScaleMode wrt ..plt
 
     mov rdi, [rbp-8]
     lea rsi, [rel menu_nav_path]
@@ -230,12 +264,21 @@ menu_init:
     lea rdx, [rel art_textures]
     mov [rdx + rcx*8], rax
 
+    ; Yumusak olcekleme (animasyon titremesini onler).
     mov rdi, rax
+    mov esi, 1                        ; SDL_SCALEMODE_LINEAR
+    call SDL_SetTextureScaleMode wrt ..plt
+
+    mov ecx, [rbp-12]
+    lea rdx, [rel art_textures]
+    mov rdi, [rdx + rcx*8]
     lea rdx, [rel art_widths]
     lea rsi, [rdx + rcx*4]
     lea rdx, [rel art_heights]
     lea rdx, [rdx + rcx*4]
     call SDL_GetTextureSize wrt ..plt
+    test eax, eax
+    jz .failed
 
     inc dword [rbp-12]
     jmp .art_loop
@@ -278,6 +321,8 @@ menu_init:
     lea rdx, [rel nav_heights]
     lea rdx, [rdx + rcx*4]
     call SDL_GetTextureSize wrt ..plt
+    test eax, eax
+    jz .failed
 
     ; hover
     mov eax, [rbp-12]
@@ -332,6 +377,12 @@ menu_init:
     jmp .y_loop
 .y_done:
 
+    ; Isim girme ekrani (modal) altyapisi.
+    mov rdi, [rbp-8]
+    call name_input_init
+    test eax, eax
+    jz .failed
+
     call SDL_GetTicks wrt ..plt
     mov [rel menu_start_ms], rax
 
@@ -380,6 +431,14 @@ menu_render:
 
     call menu_draw_fade
 
+    ; Isim girme ekrani aciksa ustune ciz.
+    call name_input_is_active
+    test eax, eax
+    jz .no_modal
+    mov rdi, [rel menu_renderer]
+    call name_input_render
+.no_modal:
+
     mov eax, 1
     leave
     ret
@@ -394,7 +453,22 @@ menu_render:
 menu_handle_event:
     push rbp
     mov rbp, rsp
+    sub rsp, 16
 
+    mov [rbp-8], rdi
+
+    ; Isim girme ekrani modal: tum olaylar once oraya.
+    call name_input_is_active
+    test eax, eax
+    jz .normal
+
+    mov rdi, [rbp-8]
+    call name_input_handle_event
+    leave
+    ret
+
+.normal:
+    mov rdi, [rbp-8]
     mov eax, [rdi]
 
     ; ESC tusu cikis.
@@ -412,10 +486,31 @@ menu_handle_event:
     cmp byte [rdi+24], 1
     jne .no
 
+    ; Tiklama anindaki gercek fare konumuna gore hover'i tazele.
+    call menu_update_hover
+
     mov eax, [rel menu_hover]
     cmp eax, 4                        ; "Quit"
-    jne .no
+    jne .not_quit
     mov eax, 1
+    leave
+    ret
+
+.not_quit:
+    cmp eax, 0                        ; "New Game"
+    jne .no
+
+    ; Orijinal davranis: isim varsa dogrudan basla, yoksa isim sor.
+    call name_input_has_name
+    test eax, eax
+    jnz .start_game
+    call name_input_show
+    xor eax, eax
+    leave
+    ret
+
+.start_game:
+    mov eax, 2                        ; oyunu baslat
     leave
     ret
 
@@ -495,18 +590,14 @@ menu_update_hover:
 ; menu_draw_tex
 ; RDI = renderer, RSI = texture
 ; XMM0 = x, XMM1 = y, XMM2 = w, XMM3 = h
+; Ren'Py "subpixel True" gibi yuvarlamadan cizer.
 ; =========================================
 
 menu_draw_tex:
     push rbp
     mov rbp, rsp
 
-    cvttss2si edx, xmm0
-    cvttss2si ecx, xmm1
-    cvttss2si r8d, xmm2
-    cvttss2si r9d, xmm3
-
-    call image_draw
+    call image_draw_f
 
     leave
     ret
@@ -634,7 +725,7 @@ warp_easein_bounce:
     movss xmm0, xmm2
     ret
 .b3:
-    movss xmm1, [rel f_225]
+    movss xmm1, [rel f_25]
     divss xmm1, [rel f_p275]
     comiss xmm0, xmm1
     jae .b4
@@ -810,14 +901,16 @@ menu_draw_art:
     movss [rbp-32], xmm2              ; zoom
 
     ; ---------- ciz ----------
-    ; w = art_w * zoom, h = art_h * zoom
+    ; Ren'Py "subpixel True": konum ve boyut float kalir, tam sayiya
+    ; yuvarlanmaz (yuvarlama animasyonda titremeye yol acar).
     mov ecx, [rbp-4]
     lea rax, [rel art_widths]
     movss xmm2, [rax + rcx*4]
-    mulss xmm2, [rbp-32]              ; w
+    mulss xmm2, [rbp-32]              ; w = art_w * zoom
+
     lea rax, [rel art_heights]
     movss xmm3, [rax + rcx*4]
-    mulss xmm3, [rbp-32]              ; h
+    mulss xmm3, [rbp-32]              ; h = art_h * zoom
 
     ; x = cx + xoff - w/2
     movss xmm0, [rbp-8]
@@ -834,9 +927,9 @@ menu_draw_art:
     subss xmm1, xmm4
 
     mov rdi, [rel menu_renderer]
-    lea rax, [rel art_textures]
-    mov ecx, [rbp-4]
-    mov rsi, [rax + rcx*8]
+    mov eax, [rbp-4]
+    lea r10, [rel art_textures]
+    mov rsi, [r10 + rax*8]
     call menu_draw_tex
 
     leave
@@ -1036,6 +1129,9 @@ menu_destroy:
     mov rbp, rsp
     sub rsp, 16
 
+    ; Isim girme ekrani kaynaklari.
+    call name_input_destroy
+
     ; Navigasyon metinleri.
     mov dword [rbp-4], 0
 .nav_loop:
@@ -1111,5 +1207,9 @@ menu_destroy:
 
 .done:
     mov dword [rel menu_hover], -1
+    mov qword [rel menu_renderer], 0
     leave
     ret
+
+
+section .note.GNU-stack noalloc noexec nowrite progbits

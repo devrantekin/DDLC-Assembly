@@ -113,6 +113,11 @@ section .text
     extern image_draw
     extern image_destroy
 
+    extern dialogue_show
+    extern dialogue_render
+    extern dialogue_handle_event
+    extern dialogue_set_quick_menu
+
     extern text_load_font
     extern text_create_texture_wrapped
     extern text_create_texture_outlined
@@ -167,11 +172,25 @@ splash_init:
     mov dword [rel warn_count], 0
     mov qword [rel audio_stream], 0
     mov qword [rel wav_data], 0
+    mov dword [rel wav_len], 0
+
+    ; Uyari satir texture isaretcilerini sifirla (kismi init temizligi icin).
+    xor eax, eax
+.z_warn_lines:
+    cmp eax, 4
+    jae .z_warn_lines_done
+    lea rcx, [rel warn_lines]
+    mov qword [rcx + rax*8], 0
+    inc eax
+    jmp .z_warn_lines
+.z_warn_lines_done:
 
     ; Alfa karisimi icin blend modunu ac.
     mov rdi, [rbp-8]
     mov esi, 1                          ; SDL_BLENDMODE_BLEND
     call SDL_SetRenderDrawBlendMode wrt ..plt
+    test eax, eax
+    jz .failed
 
     ; Gorselleri yukle.
     mov rdi, [rbp-8]
@@ -225,6 +244,10 @@ splash_init:
 
     ; Ana menü muzigini hazirla (audio.t1 = bgm/1.ogg).
     call splash_init_music
+
+    ; Tos ekraninda hizli menuyu gizle.
+    xor edi, edi
+    call dialogue_set_quick_menu
 
     ; firstrun dosyasi okunur: '1' ise tos ekrani atlanir.
     lea rdi, [rel firstrun_path]
@@ -286,6 +309,32 @@ splash_build_warning:
     sub rsp, 48
 
     mov [rbp-8], rsi
+
+    ; Onceki uyari satiri texture'larini temizle (tekrar cagrilabilirlik).
+    xor eax, eax
+.clear_old:
+    cmp eax, 4
+    jae .clear_done
+    lea rcx, [rel warn_lines]
+    mov rdi, [rcx + rax*8]
+    test rdi, rdi
+    jz .clear_next
+    mov [rbp-12], eax
+    call text_destroy_texture
+    mov eax, [rbp-12]
+    lea rcx, [rel warn_lines]
+    mov qword [rcx + rax*8], 0
+.clear_next:
+    inc eax
+    jmp .clear_old
+.clear_done:
+    lea rdi, [rel warn_widths]
+    xor eax, eax
+    mov ecx, 4
+    rep stosd
+    lea rdi, [rel warn_heights]
+    mov ecx, 4
+    rep stosd
 
     ; Mesaji calisma tamponuna kopyala.
     lea rdi, [rel message_buffer]
@@ -355,6 +404,8 @@ splash_build_warning:
     lea rdx, [rel warn_heights]
     lea rdx, [rdx + rcx*4]
     call SDL_GetTextureSize wrt ..plt
+    test eax, eax
+    jz .failed
 
     inc dword [rbp-12]
     jmp .line_loop
@@ -508,10 +559,33 @@ splash_advance_phase:
     mov [rel phase_start_ms], rax
 
     cmp dword [rel splash_phase], PHASE_INTRO
-    jne .ret
+    jne .tos_text
 
     mov [rel intro_start_ms], rax
     call splash_start_music
+    jmp .ret
+
+.tos_text:
+    mov eax, [rel splash_phase]
+    cmp eax, PHASE_TOS_SAY1
+    jne .tos_c2
+    xor edi, edi
+    lea rsi, [rel tos_say_line1]
+    call dialogue_show
+    jmp .ret
+.tos_c2:
+    cmp eax, PHASE_TOS_SAY2
+    jne .tos_c3
+    xor edi, edi
+    lea rsi, [rel tos_say_line2]
+    call dialogue_show
+    jmp .ret
+.tos_c3:
+    cmp eax, PHASE_TOS_AGREE
+    jne .ret
+    xor edi, edi
+    lea rsi, [rel tos_agree_caption]
+    call dialogue_show
 
 .ret:
     leave
@@ -550,9 +624,11 @@ splash_init_music:
     mov rbp, rsp
     sub rsp, 32
 
-    ; Ses altsistemini baslat.
+    ; Ses altsistemini baslat. Basarisizsa sessiz devam et.
     mov edi, 0x10                      ; SDL_INIT_AUDIO
     call SDL_InitSubSystem wrt ..plt
+    test al, al
+    jz .done
 
     ; WAV yukle.
     lea rdi, [rel music_path]
@@ -581,7 +657,17 @@ splash_init_music:
     lea rdx, [rel music_callback]
     xor ecx, ecx
     call SDL_OpenAudioDeviceStream wrt ..plt
+    test rax, rax
+    jz .stream_failed
     mov [rel audio_stream], rax
+    jmp .done
+
+.stream_failed:
+    ; Cihaz yoksa 23 MB WAV verisini bosta tutma.
+    mov rdi, [rel wav_data]
+    call SDL_free wrt ..plt
+    mov qword [rel wav_data], 0
+    mov dword [rel wav_len], 0
 
 .done:
     leave
@@ -627,11 +713,25 @@ music_callback:
     cmp dword [rbp-12], 0
     jle .done
 
+    ; Gecersiz/azaltilmis tamponla sonsuz donguye girme.
+    cmp qword [rel wav_data], 0
+    je .done
+    mov eax, [rel wav_len]
+    test eax, eax
+    jle .done
+
     ; Dosya bittiyse dongu noktasina don.
     mov eax, [rel music_pos]
     cmp eax, [rel wav_len]
     jb .pos_ok
     mov eax, [rel music_loop_pos]
+    test eax, eax
+    js .reset_pos
+    cmp eax, [rel wav_len]
+    jb .store_pos
+.reset_pos:
+    xor eax, eax
+.store_pos:
     mov [rel music_pos], eax
 .pos_ok:
 
@@ -642,6 +742,8 @@ music_callback:
     jbe .chunk_ok
     mov ecx, [rbp-12]
 .chunk_ok:
+    test ecx, ecx
+    jle .done
     mov [rbp-16], ecx
 
     ; SDL_PutAudioStreamData(stream, wav_data + pos, chunk)
@@ -650,6 +752,8 @@ music_callback:
     add rsi, rax
     mov edx, ecx
     call SDL_PutAudioStreamData wrt ..plt
+    test al, al
+    jz .done
 
     mov eax, [rbp-16]
     add [rel music_pos], eax
@@ -682,17 +786,12 @@ splash_handle_event:
     jmp .ignored
 
 .say:
-    ; Sol tik veya herhangi bir tus basimi ile ilerle.
-    mov eax, [rdi]
-    cmp eax, 0x300                     ; SDL_EVENT_KEY_DOWN
-    je .advance_say
-    cmp eax, 0x401                     ; SDL_EVENT_MOUSE_BUTTON_DOWN
-    jne .ignored
-    cmp byte [rdi+24], 1               ; sol tus
-    jne .ignored
+    ; Once diyalog motoru (daktiloyu tamamlar), bitince sonraki faz.
+    call dialogue_handle_event
 
-.advance_say:
-    call splash_clear_text_textures
+    test eax, eax
+    jz .ignored
+
     call splash_advance_phase
     jmp .handled
 
@@ -835,6 +934,7 @@ splash_render:
     jb .draw
 
     call splash_advance_phase
+    mov qword [rbp-24], 0               ; yeni faz bu karede basladi
     jmp .draw
 
 .intro_check:
@@ -911,6 +1011,10 @@ splash_render:
 ; ---------------- TOS: warning.png bekleme ----------------
 
 .draw_hold1:
+    mov rdi, [rel warning_texture]
+    mov esi, 255
+    call SDL_SetTextureAlphaMod wrt ..plt
+
     mov rdi, [rbp-8]
     mov rsi, [rel warning_texture]
     call splash_draw_full
@@ -925,36 +1029,7 @@ splash_render:
     call splash_draw_full
 
     mov rdi, [rbp-8]
-    mov rsi, [rel textbox_texture]
-    mov edx, TEXTBOX_X
-    mov ecx, TEXTBOX_Y
-    mov r8d, 816
-    mov r9d, 146
-    call image_draw
-
-    ; Say texture'i yoksa olustur.
-    mov rdi, [rel say_texture]
-    test rdi, rdi
-    jnz .say_draw
-
-    lea rdx, [rel tos_say_line1]
-    cmp dword [rel splash_phase], PHASE_TOS_SAY2
-    jne .say_create
-    lea rdx, [rel tos_say_line2]
-.say_create:
-    mov rdi, [rbp-8]
-    mov rsi, [rel splash_font]
-    mov ecx, 0xFFFFFFFF                ; beyaz
-    mov r8d, SAY_WRAP_WIDTH
-    call text_create_texture_outlined
-    mov [rel say_texture], rax
-
-.say_draw:
-    mov rdi, [rbp-8]
-    mov rsi, [rel say_texture]
-    mov edx, SAY_TEXT_X
-    mov ecx, SAY_TEXT_Y
-    call splash_draw_text
+    call dialogue_render
     jmp .done
 
 
@@ -966,32 +1041,7 @@ splash_render:
     call splash_draw_full
 
     mov rdi, [rbp-8]
-    mov rsi, [rel textbox_texture]
-    mov edx, TEXTBOX_X
-    mov ecx, TEXTBOX_Y
-    mov r8d, 816
-    mov r9d, 146
-    call image_draw
-
-    ; Aciklama metni.
-    mov rdi, [rel say_texture]
-    test rdi, rdi
-    jnz .agree_caption_draw
-
-    mov rdi, [rbp-8]
-    mov rsi, [rel splash_font]
-    lea rdx, [rel tos_agree_caption]
-    mov ecx, 0xFFFFFFFF
-    mov r8d, SAY_WRAP_WIDTH
-    call text_create_texture_outlined
-    mov [rel say_texture], rax
-
-.agree_caption_draw:
-    mov rdi, [rbp-8]
-    mov rsi, [rel say_texture]
-    mov edx, SAY_TEXT_X
-    mov ecx, SAY_TEXT_Y
-    call splash_draw_text
+    call dialogue_render
 
     ; Secim butonu arka plani.
     mov rdi, [rbp-8]
@@ -1014,11 +1064,15 @@ splash_render:
     xor r8d, r8d
     call text_create_texture_wrapped
     mov [rel choice_texture], rax
+    test rax, rax
+    jz .done                           ; texture olusmazsa secim yazisiz cizilir
 
     mov rdi, rax
     lea rsi, [rel choice_w]
     lea rdx, [rel choice_h]
     call SDL_GetTextureSize wrt ..plt
+    test eax, eax
+    jz .done
 
 .agree_text_draw:
     ; x = CHOICE_X + (CHOICE_WIDTH - w) / 2
@@ -1076,6 +1130,10 @@ splash_render:
 ; ---------------- TOS: warning2.png bekleme ----------------
 
 .draw_hold2:
+    mov rdi, [rel warning2_texture]
+    mov esi, 255
+    call SDL_SetTextureAlphaMod wrt ..plt
+
     mov rdi, [rbp-8]
     mov rsi, [rel warning2_texture]
     call splash_draw_full
@@ -1294,6 +1352,12 @@ splash_destroy:
     mov qword [rel wav_data], 0
 
 .no_wav:
+    mov dword [rel wav_len], 0
+    mov dword [rel music_pos], 0
+    mov dword [rel music_loop_pos], 0
     mov dword [rel warn_count], 0
     leave
     ret
+
+
+section .note.GNU-stack noalloc noexec nowrite progbits

@@ -1,6 +1,6 @@
 default rel
 
-section .data
+section .rodata
     window_title db "Doki Doki Literature Club: Assembly Edition", 0
 
 section .text
@@ -64,3 +64,6 @@ window_destroy:
 
     leave
     ret
+
+
+section .note.GNU-stack noalloc noexec nowrite progbits
