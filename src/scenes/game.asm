@@ -309,7 +309,13 @@ section .rodata
     line217 db "What gives you that idea?", 0
     line218 db "You left a piece of scrap paper behind last club meeting.", 0
     line219 db "It looked like you were working on a poem called--", 0
-    line220 db "Don't say it!!", 0
+    line220 db "Don't say it out loud!!", 0
+    line221 db "And give that back!", 0
+    line222 db "Fine, fine~", 0
+    line223 db "Ehehe, your cupcakes, your poems...", 0
+    line224 db "Everything you do is just as cute as you are~", 0
+    line225 db "Sayori sidles up behind Natsuki and puts her hands on her shoulders.", 0
+    line226 db "{i}I'm not cute!!{/i}", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -655,6 +661,21 @@ section .rodata
         dq ENTRY_SAY, name_monika, line218, 48, -1      ; 3b
         dq ENTRY_SAY, name_monika, line219, -1, -1
         dq ENTRY_SAY, name_natsuki, line220, -1, -1
+
+        dq ENTRY_SAY, name_natsuki, line221, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11          ; show natsuki at t31
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 16           ; show monika at f33
+        dq ENTRY_SAY, name_monika, line222, 40, -1      ; 1j
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, 5
+        dq ENTRY_HIDE, CHAR_YURI,  0, 0, 5
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 59, 22          ; show natsuki 1r at t42
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 32, 7            ; show sayori 4q at l41
+        dq ENTRY_SAY, name_sayori, line223, -1, -1
+        dq ENTRY_SAY, name_sayori, line224, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 10           ; show sayori at t21
+        dq ENTRY_SAY, 0,           line225, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 24          ; show natsuki at h42 (hop)
+        dq ENTRY_SAY, name_natsuki, line226, 60, -1     ; 1v
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -716,6 +737,8 @@ section .rodata
     yf_m  db "assets/images/yuri/m.png", 0
     nf_q  db "assets/images/natsuki/q.png", 0
     nf_o  db "assets/images/natsuki/o.png", 0
+    nf_r  db "assets/images/natsuki/r.png", 0
+    nf_v  db "assets/images/natsuki/v.png", 0
 
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
@@ -726,7 +749,7 @@ section .rodata
         dq sf_x, yf_b, nf_s, nf_3, mf_2r, mf_3a
         dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
         dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j, yf_j, mf_e
-        dq yf_f, yf_m, nf_q, nf_o
+        dq yf_f, yf_m, nf_q, nf_o, nf_r, nf_v
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
     ;   sayori: 0 4p  1 5c  2 1a  3 1q  4 3a  5 4h  6 4j  7 4g  8 1h  9 4r  10 4
@@ -793,9 +816,12 @@ section .rodata
         dq 53, 29, -1, CHAR_NATSUKI
         dq 21, 29, -1, CHAR_NATSUKI
         dq 18, 32, 54, CHAR_NATSUKI
+        dq 18, 32, 55, CHAR_NATSUKI
+        dq 18, 32, 56, CHAR_NATSUKI
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
+        dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
@@ -889,6 +915,7 @@ section .rodata
         dd ANIM_REPLACE, 786.0,  0.80
         dd ANIM_REPLACE, 493.0,  0.80
         dd ANIM_REPLACE, 200.0,  0.80
+        dd ANIM_HOP,     493.0,  0.80
 
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
