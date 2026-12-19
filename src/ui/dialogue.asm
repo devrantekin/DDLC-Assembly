@@ -80,6 +80,8 @@ section .bss
 
     dlg_text_buffer  resb DLG_TEXT_BUF_SIZE
     dlg_prefix_buf   resb DLG_TEXT_BUF_SIZE
+    dlg_style_flags  resb DLG_TEXT_BUF_SIZE
+    dlg_line_italic  resd MAX_LINES
 
     dlg_quick_font   resq 1
     quick_tex        resq QUICK_COUNT
@@ -100,6 +102,8 @@ section .text
     global dialogue_set_quick_menu
     global dialogue_destroy
     global dialogue_expand_text
+    global dlg_style_flags
+    global dlg_line_italic
 
     extern image_load
     extern image_draw
@@ -118,6 +122,7 @@ section .text
     extern SDL_SetTextureAlphaMod
 
     extern TTF_MeasureString
+    extern TTF_SetFontStyle
     extern strlen
 
     extern name_input_get_name
@@ -364,6 +369,12 @@ dialogue_show:
     mov rdx, [rbp-24]
     mov [rcx + rax*8], rdx
 
+    ; Stil bayraklari icin satir basi offseti.
+    mov rdx, [rbp-24]
+    lea rcx, [rel dlg_text_buffer]
+    sub rdx, rcx
+    mov [rbp-80], rdx
+
     ; Kalan metnin uzunlugu.
     mov rdi, [rbp-24]
     call strlen wrt ..plt
@@ -429,6 +440,11 @@ dialogue_show:
 .shift_tail:
     mov cl, [rsi + rdx]
     mov [rsi + rdx + 1], cl
+    mov rdi, [rbp-80]
+    add rdi, rdx
+    lea r8, [rel dlg_style_flags]
+    mov cl, [r8 + rdi]
+    mov [r8 + rdi + 1], cl
     cmp rdx, rax
     jbe .shift_done
     dec rdx
@@ -456,6 +472,39 @@ dialogue_show:
     inc eax
     mov [rel dlg_line_count], eax
 
+    ; Satir bazinda italik bayragi.
+    mov dword [rbp-56], 0
+.italic_loop:
+    mov eax, [rbp-56]
+    cmp eax, [rel dlg_line_count]
+    jae .italic_done
+    lea rcx, [rel dlg_line_ptrs]
+    mov rdx, [rcx + rax*8]
+    lea rcx, [rel dlg_text_buffer]
+    sub rdx, rcx
+    lea rcx, [rel dlg_line_lens]
+    mov r8d, [rcx + rax*4]
+    lea rcx, [rel dlg_style_flags]
+    add rcx, rdx
+    xor r9d, r9d
+    xor r10d, r10d
+.italic_scan:
+    cmp r10d, r8d
+    jae .italic_store
+    cmp byte [rcx + r10], 0
+    jne .italic_yes
+    inc r10d
+    jmp .italic_scan
+.italic_yes:
+    mov r9d, 1
+.italic_store:
+    lea rcx, [rel dlg_line_italic]
+    mov eax, [rbp-56]
+    mov [rcx + rax*4], r9d
+    inc dword [rbp-56]
+    jmp .italic_loop
+.italic_done:
+
     ; Toplam karakter ve satir texture'lari.
     mov dword [rel dlg_total_chars], 0
     mov dword [rbp-56], 0
@@ -470,7 +519,17 @@ dialogue_show:
     mov edx, [rcx + rax*4]
     add [rel dlg_total_chars], edx
 
-    ; Tam satir texture'i.
+    ; Tam satir texture'i (italik satirlarda font stili).
+    lea rcx, [rel dlg_line_italic]
+    mov eax, [rbp-56]
+    mov esi, [rcx + rax*4]
+    test esi, esi
+    jz .line_style_done
+    mov rdi, [rel dlg_text_font]
+    mov esi, 1                       ; TTF_STYLE_ITALIC
+    call TTF_SetFontStyle wrt ..plt
+.line_style_done:
+    mov eax, [rbp-56]
     lea rcx, [rel dlg_line_ptrs]
     mov rdx, [rcx + rax*8]
 
@@ -479,6 +538,12 @@ dialogue_show:
     mov ecx, 0xFFFFFFFF
     xor r8d, r8d
     call text_create_texture_outlined
+
+    mov [rbp-72], rax
+    mov rdi, [rel dlg_text_font]
+    xor esi, esi
+    call TTF_SetFontStyle wrt ..plt
+    mov rax, [rbp-72]
 
     mov ecx, [rbp-56]
     lea rdx, [rel dlg_line_tex]
@@ -561,6 +626,7 @@ dialogue_expand_text:
     mov [rbp-8], rdi
     mov [rbp-16], rsi
     mov [rbp-20], edx
+    mov dword [rbp-24], 0             ; italik durumu
 
     call name_input_get_name
     mov [rbp-32], rax
@@ -578,9 +644,12 @@ dialogue_expand_text:
     jz .end
 
     cmp dl, '['
-    jne .copy
+    je .try_player
+    cmp dl, '{'
+    je .tag
+    jmp .copy
 
-    ; "[player]" ile karsilastir.
+.try_player:
     lea r9, [rel tok_player]
     xor r10d, r10d
 .cmp:
@@ -605,6 +674,9 @@ dialogue_expand_text:
     jae .end
     mov rdi, [rbp-8]
     mov [rdi + r8], dl
+    lea rdi, [rel dlg_style_flags]
+    mov eax, [rbp-24]
+    mov [rdi + r8], al
     inc r8d
     inc r10d
     jmp .name_copy
@@ -612,17 +684,48 @@ dialogue_expand_text:
     add ecx, 8
     jmp .loop
 
+.tag:
+    ; {i} italigi acar, {/i} kapatir; diger etiketler yalnizca atlanir.
+    mov rax, [rbp-16]
+    cmp byte [rax + rcx + 1], 'i'
+    jne .tag_close
+    cmp byte [rax + rcx + 2], '}'
+    jne .tag_skip
+    mov dword [rbp-24], 1
+    jmp .tag_skip
+.tag_close:
+    cmp byte [rax + rcx + 1], '/'
+    jne .tag_skip
+    cmp byte [rax + rcx + 2], 'i'
+    jne .tag_skip
+    mov dword [rbp-24], 0
+.tag_skip:
+    mov rax, [rbp-16]
+.skip_loop:
+    mov dl, [rax + rcx]
+    test dl, dl
+    jz .end
+    inc ecx
+    cmp dl, '}'
+    jne .skip_loop
+    jmp .loop
+
 .copy:
     mov rax, [rbp-16]
     mov dl, [rax + rcx]
     mov rdi, [rbp-8]
     mov [rdi + r8], dl
+    lea rdi, [rel dlg_style_flags]
+    mov eax, [rbp-24]
+    mov [rdi + r8], al
     inc r8d
     inc ecx
     jmp .loop
 
 .end:
     mov rdi, [rbp-8]
+    mov byte [rdi + r8], 0
+    lea rdi, [rel dlg_style_flags]
     mov byte [rdi + r8], 0
     leave
     ret
@@ -798,6 +901,16 @@ dialogue_render:
 .copy_done:
     mov byte [rdi + rax], 0
 
+    ; Italik satirlarda font stili.
+    mov eax, [rbp-48]
+    lea rcx, [rel dlg_line_italic]
+    mov eax, [rcx + rax*4]
+    test eax, eax
+    jz .prefix_style_done
+    mov rdi, [rel dlg_text_font]
+    mov esi, 1
+    call TTF_SetFontStyle wrt ..plt
+.prefix_style_done:
     mov rdi, [rel dlg_renderer]
     mov rsi, [rel dlg_text_font]
     lea rdx, [rel dlg_prefix_buf]
@@ -805,6 +918,9 @@ dialogue_render:
     xor r8d, r8d
     call text_create_texture_outlined
     mov [rel dlg_prefix_tex], rax
+    mov rdi, [rel dlg_text_font]
+    xor esi, esi
+    call TTF_SetFontStyle wrt ..plt
 
     mov eax, [rbp-52]
     mov [rel dlg_prefix_len], eax

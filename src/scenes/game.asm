@@ -121,6 +121,10 @@ section .rodata
     line32 db "...", 0
     line33 db "All words escape me in this situation.", 0
     line34 db "This club...", 0
+    line35 db "{i}...is full of incredibly cute girls!!{/i}", 0
+    line36 db "What are you looking at?", 0
+    line37 db "If you want to say something, say it.", 0
+    line38 db "S-Sorry...", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -173,6 +177,13 @@ section .rodata
         dq ENTRY_SAY, name_mc,     line32, -1, -1
         dq ENTRY_SAY, 0,           line33, -1, -1
         dq ENTRY_SAY, 0,           line34, -1, -1
+        dq ENTRY_SAY, 0,           line35, -1, -1
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0,  5            ; hide monika (thide)
+        dq ENTRY_HIDE, CHAR_YURI,  0, 0,  5             ; hide yuri (thide)
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 6           ; show natsuki at f32 (yakinlasma yok)
+        dq ENTRY_SAY, name_natsuki, line36, 14, -1      ; 2c
+        dq ENTRY_SAY, name_natsuki, line37, -1, -1
+        dq ENTRY_SAY, name_mc,     line38, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
