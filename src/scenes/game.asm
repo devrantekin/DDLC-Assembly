@@ -186,6 +186,12 @@ section .rodata
     line94 db "Well, maybe!", 0
     line95 db "But not for, y-you know, {i}you!{/i} Dummy...", 0
     line96 db "Alright, alright...", 0
+    line97 db "Yuri returns to the table, carrying a tea set.", 0
+    line98 db "She carefully places a teacup in front of each of us before setting down the teapot next to the cupcake tray.", 0
+    line99 db "You keep a whole tea set in this classroom?", 0
+    line100 db "Don't worry, the teachers gave us permission.", 0
+    line101 db "After all, doesn't a hot cup of tea help you enjoy a good book?", 0
+    line102 db "Ah... I-I guess...", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -345,6 +351,14 @@ section .rodata
         dq ENTRY_SAY, name_natsuki, line94, 35, -1      ; 12c
         dq ENTRY_SAY, name_natsuki, line95, -1, -1
         dq ENTRY_SAY, name_mc,     line96, -1, -1
+
+        dq ENTRY_SAY, 0,           line97, -1, -1
+        dq ENTRY_SAY, 0,           line98, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI,  0, 11, 10            ; show yuri 1a at t21
+        dq ENTRY_SAY, name_mc,     line99, -1, -1
+        dq ENTRY_SAY, name_yuri,   line100, -1, -1
+        dq ENTRY_SAY, name_yuri,   line101, -1, -1
+        dq ENTRY_SAY, name_mc,     line102, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
