@@ -57,6 +57,11 @@ section .rodata
     f_q_8      dd 8.0
     f_q_716    dd 716.4
     f_q_1280   dd 1280.0
+    f_q_750    dd 750.0
+    f_q_255    dd 255.0
+    f_q_127    dd 127.0
+    f_q_5      dd 5.0
+    f_q_halfpi dd 1.57079633
 
 section .bss
     dlg_renderer    resq 1
@@ -124,6 +129,7 @@ section .text
     extern TTF_MeasureString
     extern TTF_SetFontStyle
     extern strlen
+    extern cosf
 
     extern name_input_get_name
 
@@ -962,12 +968,13 @@ dialogue_render:
 .quick_done:
 
     ; ctc oku (yalnizca satir tamamen yazildiysa).
+    ; ATL: -5,0 -> easeout .75: alpha 1, xoffset 0 -> easein .75: alpha .5, xoffset -5
     mov eax, [rbp-12]
     cmp eax, [rel dlg_total_chars]
     jb .done
 
     call SDL_GetTicks wrt ..plt
-
+    sub rax, [rel dlg_reveal_start]
     xor edx, edx
     mov ecx, 1500
     div ecx
@@ -975,32 +982,43 @@ dialogue_render:
     cmp edx, 750
     ja .ctc_second
 
-    mov eax, edx
-    imul eax, 255
-    xor edx, edx
-    mov ecx, 750
-    div ecx
+    ; Ilk yari: alpha 0 -> 1, xoffset -5 -> 0 (easeout)
+    cvtsi2ss xmm0, edx
+    divss xmm0, [rel f_q_750]
+    call dlg_warp_easeout
+    movss [rbp-20], xmm0              ; p
+    mulss xmm0, [rel f_q_255]
+    cvttss2si eax, xmm0
     jmp .ctc_alpha
 
 .ctc_second:
+    ; Ikinci yari: alpha 1 -> 0.5, xoffset 0 -> -5 (easein)
     sub edx, 750
-    mov eax, edx
-    imul eax, 127
-    xor edx, edx
-    mov ecx, 750
-    div ecx
-    mov ecx, 255
-    sub ecx, eax
-    mov eax, ecx
+    cvtsi2ss xmm0, edx
+    divss xmm0, [rel f_q_750]
+    call dlg_warp_easein
+    movss xmm1, [rel f_q_one]
+    subss xmm1, xmm0
+    movss [rbp-20], xmm1              ; p
+    mulss xmm0, [rel f_q_127]
+    cvttss2si ecx, xmm0
+    mov eax, 255
+    sub eax, ecx
 
 .ctc_alpha:
+    mov [rbp-16], eax
     mov rdi, [rel dlg_ctc_tex]
     mov esi, eax
     call SDL_SetTextureAlphaMod wrt ..plt
 
+    movss xmm0, [rel f_q_5]
+    mulss xmm0, [rbp-20]
+    cvttss2si eax, xmm0
+    add eax, DLG_CTC_X
+
     mov rdi, [rbp-8]
     mov rsi, [rel dlg_ctc_tex]
-    mov edx, DLG_CTC_X
+    mov edx, eax
     mov ecx, DLG_CTC_Y
     mov r8d, 18
     mov r9d, 18
@@ -1185,6 +1203,34 @@ dialogue_destroy:
 
 .done:
     mov qword [rel dlg_renderer], 0
+    leave
+    ret
+
+
+; -----------------------------------------
+; dlg_warp_easeout: XMM0 = x -> 1 - cos(x*pi/2)
+; dlg_warp_easein : XMM0 = x -> cos((1-x)*pi/2)
+; -----------------------------------------
+
+dlg_warp_easeout:
+    push rbp
+    mov rbp, rsp
+    mulss xmm0, [rel f_q_halfpi]
+    call cosf wrt ..plt
+    movss xmm1, [rel f_q_one]
+    subss xmm1, xmm0
+    movss xmm0, xmm1
+    leave
+    ret
+
+dlg_warp_easein:
+    push rbp
+    mov rbp, rsp
+    movss xmm1, [rel f_q_one]
+    subss xmm1, xmm0
+    mulss xmm1, [rel f_q_halfpi]
+    movss xmm0, xmm1
+    call cosf wrt ..plt
     leave
     ret
 
