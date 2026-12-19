@@ -154,6 +154,23 @@ section .rodata
     line62 db "Hey! I made them, I'll get them!", 0
     line63 db "Sorry, I got a little too excited~", 0
     line64 db "Then, how about I make some tea as well?", 0
+    line65 db "The girls have a few desks arranged to form a table.", 0
+    line66 db "As Sayori mentioned, it's been widened so that there is one space next to Monika and one space next to Sayori.", 0
+    line67 db "Natsuki and Yuri walk over to the corner of the room, where Natsuki grabs a wrapped tray and Yuri opens the closet.", 0
+    line68 db "Still feeling awkward, I take a seat next to Sayori.", 0
+    line69 db "Natsuki proudly marches back to the table, tray in hand.", 0
+    line70 db "Okaaay, are you ready?", 0
+    line71 db "...Ta-daa!", 0
+    line72 db "Uwooooah!", 0
+    line73 db "Natsuki lifts the foil off the tray to reveal a dozen white, fluffy cupcakes decorated to look like little cats.", 0
+    line74 db "The whiskers are drawn with icing, and little pieces of chocolate were used to make ears.", 0
+    line75 db "So cuuuute~!", 0
+    line76 db "I had no idea you were so good at baking, Natsuki!", 0
+    line77 db "Ehehe. Well, you know.", 0
+    line78 db "Just hurry and take one!", 0
+    line79 db "Sayori grabs one first, then Monika. I follow.", 0
+    line80 db "It's delicious!", 0
+    line81 db "Sayori talks with her mouth full and has already managed to get icing on her face.", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -261,6 +278,36 @@ section .rodata
         dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 11           ; show sayori at t31
         dq ENTRY_SHOW, CHAR_YURI,  0, 11, 16            ; show yuri 1a at f33
         dq ENTRY_SAY, name_yuri,   line64, -1, -1
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0,  -1   ; hide sayori
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, -1   ; hide natsuki
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0,    -1   ; hide yuri
+        dq ENTRY_SAY, 0, line65, -1, -1
+        dq ENTRY_SAY, 0, line66, -1, -1
+        dq ENTRY_SAY, 0, line67, -1, -1
+        dq ENTRY_SAY, 0, line68, -1, -1
+        dq ENTRY_SAY, 0, line69, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 26, 12   ; natsuki 2z at t32
+        dq ENTRY_SAY, name_natsuki, line70, -1, -1
+        dq ENTRY_SAY, name_natsuki, line71, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 27, 11   ; sayori 4m at t31
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 28, 13   ; monika 2d at t33
+        dq ENTRY_SAY, name_sayori, line72, -1, -1
+        dq ENTRY_SAY, 0, line73, -1, -1
+        dq ENTRY_SAY, 0, line74, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 14   ; sayori at f31
+        dq ENTRY_SAY, name_sayori, line75, 29, -1   ; 4r
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 11   ; sayori at t31
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 16   ; monika at f33
+        dq ENTRY_SAY, name_monika, line76, 30, -1   ; 2b
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 13   ; monika at t33
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 15   ; natsuki at f32
+        dq ENTRY_SAY, name_natsuki, line77, 31, -1   ; 2d
+        dq ENTRY_SAY, name_natsuki, line78, -1, -1
+        dq ENTRY_SAY, 0, line79, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 12   ; natsuki at t32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 14   ; sayori at f31
+        dq ENTRY_SAY, name_sayori, line80, 32, -1   ; 4q
+        dq ENTRY_SAY, 0, line81, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -302,6 +349,11 @@ section .rodata
     nf_1r db "assets/images/natsuki/1r.png", 0
     nf_e  db "assets/images/natsuki/e.png", 0
     sf_3a db "assets/images/sayori/3a.png", 0
+    nf_z  db "assets/images/natsuki/z.png", 0
+    sf_m  db "assets/images/sayori/m.png", 0
+    mf_d  db "assets/images/monika/d.png", 0
+    mf_b  db "assets/images/monika/b.png", 0
+    nf_d  db "assets/images/natsuki/d.png", 0
 
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
@@ -310,7 +362,7 @@ section .rodata
         dq nf_1l, nf_2l, nf_2r, nf_c
         dq mf_1l, mf_1r, mf_a, mf_k
         dq sf_x, yf_b, nf_s, nf_3, mf_2r, mf_3a
-        dq nf_1r, nf_e, sf_3a
+        dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
     ;   sayori: 0 4p  1 5c  2 1a  3 1q  4 3a  5 4h  6 4j  7 4g  8 1h  9 4r  10 4
@@ -344,6 +396,13 @@ section .rodata
         dq 2, 3, 26, CHAR_SAYORI
         dq 18, 32, 33, CHAR_NATSUKI
         dq 34, -1, -1, CHAR_SAYORI
+        dq 19, 20, 35, CHAR_NATSUKI
+        dq 2, 3, 36, CHAR_SAYORI
+        dq 22, 30, 37, CHAR_MONIKA
+        dq 2, 3, 12, CHAR_SAYORI
+        dq 22, 30, 38, CHAR_MONIKA
+        dq 18, 20, 39, CHAR_NATSUKI
+        dq 2, 3, 11, CHAR_SAYORI
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
