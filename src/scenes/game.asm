@@ -251,6 +251,19 @@ section .rodata
     line159 db "Monika! Are we going to start the poem game soon?", 0
     line160 db "Oh, right! I almost forgot.", 0
     line161 db "We're all going to be writing poems, so let's get started!", 0
+    line162 db "Then I'm surprised there aren't more people in the club yet.", 0
+    line163 db "It must be hard to start a new club.", 0
+    line164 db "You could put it that way.", 0
+    line165 db "Not many people are very interested in putting out all the effort to start something brand new...", 0
+    line166 db "Especially when it's something that doesn't grab your attention, like literature.", 0
+    line167 db "You have to work hard to convince people that you're both fun and worthwhile.", 0
+    line168 db "But it makes school events, like the festival, that much more important.", 0
+    line169 db "I'm confident that we can all really grow this club before we graduate!", 0
+    line170 db "Right, everyone?", 0
+    line171 db "Yeah!", 0
+    line172 db "We'll do our best.", 0
+    line173 db "You know it!", 0
+    line174 db "Everyone enthusiastically agrees.", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -500,6 +513,31 @@ section .rodata
         dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 13           ; show sayori at t33
         dq ENTRY_SAY, name_monika, line160, 22, -1      ; 3a
         dq ENTRY_SAY, name_monika, line161, -1, -1
+
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, 5             ; hide sayori
+        dq ENTRY_HIDE, CHAR_YURI,  0, 0, 5              ; hide yuri
+        dq ENTRY_SAY, name_mc,     line162, -1, -1
+        dq ENTRY_SAY, name_mc,     line163, -1, -1
+        dq ENTRY_SAY, name_monika, line164, 48, -1      ; 3b
+        dq ENTRY_SAY, name_monika, line165, -1, -1
+        dq ENTRY_SAY, name_monika, line166, -1, -1
+        dq ENTRY_SAY, name_monika, line167, -1, -1
+        dq ENTRY_SAY, name_monika, line168, -1, -1
+        dq ENTRY_SAY, name_monika, line169, 49, -1      ; 2k
+        dq ENTRY_SAY, name_monika, line170, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 21, 9            ; show monika 2a at t22
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 29, 10           ; show sayori 4r at t21
+        dq ENTRY_SAY, name_sayori, line171, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 13           ; show monika at t33
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12           ; show sayori at t32
+        dq ENTRY_SHOW, CHAR_YURI,  0, 11, 11            ; show yuri 1a at t31
+        dq ENTRY_SAY, name_yuri,   line172, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 20           ; show monika at t44
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 21           ; show sayori at t43
+        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 22            ; show yuri at t42
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 51, 23          ; show natsuki 4d at t41
+        dq ENTRY_SAY, name_natsuki, line173, -1, -1
+        dq ENTRY_SAY, 0,           line174, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -622,14 +660,18 @@ section .rodata
         dq 13, 16, 49, CHAR_YURI
         dq 22, 23, 37, CHAR_MONIKA
         dq 22, 30, 50, CHAR_MONIKA
+        dq 42, 23, 38, CHAR_MONIKA
+        dq 22, 30, 25, CHAR_MONIKA
+        dq 43, 16, 47, CHAR_YURI
+        dq 19, 20, 39, CHAR_NATSUKI
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
         times 20*24 db 0
         dd 18, 22, 0, 0, 0, 0
-        times 13*24 db 0
+        times 18*24 db 0
         dd 18, 22, 0, 0, 0, 0
-        times 13*24 db 0
+        times 18*24 db 0
 
     ; Transform -> animasyon turu, xcenter, zoom. 12 baytlik girdiler.
     ;   0 t11  1 s11  2 h11  3 dip  4 panic  5 thide  6 t11(replace)
@@ -656,6 +698,10 @@ section .rodata
         dd ANIM_REPLACE, 400.0,  0.84
         dd ANIM_REPLACE, 880.0,  0.84
         dd ANIM_HOP,     400.0,  0.80
+        dd ANIM_REPLACE, 1080.0, 0.80
+        dd ANIM_REPLACE, 786.0,  0.80
+        dd ANIM_REPLACE, 493.0,  0.80
+        dd ANIM_REPLACE, 200.0,  0.80
 
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
