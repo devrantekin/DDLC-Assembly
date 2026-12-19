@@ -5,7 +5,8 @@ default rel
 ;
 ; Senaryo girdileri 40 bayt:
 ;   dq tip, isim, metin, ifade, animasyon
-; tip: 0 = SAY, 1 = END, 2 = SHOW, 3 = HIDE
+; tip: 0 = SAY, 1 = END, 2 = SHOW, 3 = HIDE, 4 = SCENE
+; SCENE: isim = arka plan index, metin = gecis (TRANS_*)
 ; ifade: sprite_exprs index (-1 = degistirme)
 ; animasyon: ANIM_* (-1 = yok)
 ;
@@ -17,6 +18,8 @@ default rel
 ;   panic   : tekrarlayan yoffset 25 / xoffset sarsintisi
 ;   thide   : kaybolma (zoom z*0.95, yoffset -20, alpha 0, easein .25)
 ;   t11 (replace): ypos 1.03'e geri donus (easein)
+;   l41     : soldan girme (xcenter -300 -> 200, easein .25)
+;   lhide   : sola cikma (xcenter 200 -> -300, easeout .25)
 ; Warper'lar renpy/common/000atl.rpy ile ayni.
 
 %define ENTRY_SIZE 40
@@ -24,6 +27,7 @@ default rel
 %define ENTRY_END  1
 %define ENTRY_SHOW 2
 %define ENTRY_HIDE 3
+%define ENTRY_SCENE 4
 
 %define ANIM_NONE    0
 %define ANIM_SHOW    1
@@ -33,13 +37,25 @@ default rel
 %define ANIM_PANIC   5
 %define ANIM_HIDE    6
 %define ANIM_REPLACE 7
+%define ANIM_LEFTIN  8
+%define ANIM_LHIDE   9
+
+%define TRANS_NONE           0
+%define TRANS_DISSOLVE       1
+%define TRANS_WIPELEFT       2
+%define TRANS_WIPELEFT_SCENE 3
 
 ; t11 transformu: yanchor 1.0, ypos 1.03, zoom 0.80.
 %define SPRITE_W 768.0
 %define SPRITE_X 256.0
 
 section .rodata
-    game_bg_path db "assets/images/bg/residential.png", 0
+    bg_residential db "assets/images/bg/residential.png", 0
+    bg_corridor    db "assets/images/bg/corridor.png", 0
+    bg_club        db "assets/images/bg/club.png", 0
+
+    bg_paths:
+        dq bg_residential, bg_corridor, bg_club
 
     name_sayori db "Sayori", 0
     name_mc     db "MC", 0
@@ -64,6 +80,11 @@ section .rodata
     line18 db "Whatever you say, Sayori...", 0
     line19 db "Ehehe~", 0
     line20 db "We cross the street together and make our way to school.", 0
+    line21 db "And thus, today marks the day I sold my soul for a cupcake.", 0
+    line22 db "I dejectedly follow Sayori across the school and upstairs - a section of the school I rarely visit, being generally used for third-year classes and activities.", 0
+    line23 db "Everyone! The new member is here~!", 0
+    line24 db "I told you, don't call me a 'new member--'", 0
+    line25 db "Eh? I glance around the room.", 0
 
     ; dq tip, isim, metin, ifade, animasyon
     ch0_script:
@@ -91,6 +112,15 @@ section .rodata
         dq ENTRY_SAY, name_sayori, line19, 3,  -1          ; 1q
         dq ENTRY_HIDE, 0,          0,      0,  ANIM_HIDE   ; hide sayori (thide)
         dq ENTRY_SAY, 0,           line20, -1, -1
+        dq ENTRY_SCENE, 1,         3,      -1, -1          ; scene bg corridor with wipeleft_scene
+        dq ENTRY_SAY, 0,           line21, -1, -1
+        dq ENTRY_SAY, 0,           line22, -1, -1
+        dq ENTRY_SCENE, 2,         2,      -1, -1          ; scene bg club_day with wipeleft
+        dq ENTRY_SHOW, 0,          0,      10, ANIM_LEFTIN ; show sayori 4 at l41
+        dq ENTRY_SAY, name_sayori, line23, -1, -1
+        dq ENTRY_SAY, name_mc,     line24, -1, -1
+        dq ENTRY_HIDE, 0,          0,      0,  ANIM_LHIDE  ; show sayori at lhide; hide sayori
+        dq ENTRY_SAY, 0,           line25, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Sayori katman dosyalari (index ile).
@@ -114,7 +144,7 @@ section .rodata
 
     ; Ifade -> 3 katman indexi (-1 = bos). 24 baytlik girdiler.
     ;   0: 4p  1: 5c  2: 1a  3: 1q  4: 3a
-    ;   5: 4h  6: 4j  7: 4g  8: 1h  9: 4r
+    ;   5: 4h  6: 4j  7: 4g  8: 1h  9: 4r  10: 4
     sprite_exprs:
         dq 2, 3, 10
         dq 4, -1, -1
@@ -126,6 +156,7 @@ section .rodata
         dq 2, 3, 7
         dq 0, 1, 8
         dq 2, 3, 12
+        dq 2, 3, 5
 
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
@@ -151,6 +182,11 @@ section .rodata
     f_7416_g    dd 741.6
     f_7632_g    dd 763.2
     f_216_g     dd 21.6
+    f_720_g     dd 720.0
+    f_1280_g    dd 1280.0
+    f_1250_g    dd 1250.0
+    f_750_g     dd 750.0
+    f_neg300_g  dd -300.0
 
 section .bss
     game_renderer   resq 1
@@ -161,7 +197,15 @@ section .bss
 
     game_sprite_visible resd 1
     game_sprite_expr    resd 1
+    game_sprite_xc      resd 1
     sprite_texs         resq 13
+
+    ; Sahne / gecis durumu.
+    game_bg_prev     resq 1
+    game_bg_index    resd 1
+    game_trans_kind  resd 1
+    game_trans_start resq 1
+    game_trans_wait  resd 1
 
     ; Animasyon durumu.
     game_anim_id    resd 1
@@ -189,6 +233,8 @@ section .text
     global cur_y
     global cur_w
     global cur_alpha
+    global game_trans_kind
+    global game_bg_index
 
     extern dialogue_show
     extern dialogue_hide
@@ -206,6 +252,9 @@ section .text
 
     extern SDL_GetTicks
     extern SDL_SetTextureAlphaMod
+    extern SDL_RenderTexture
+    extern SDL_RenderFillRect
+    extern SDL_SetRenderDrawColor
     extern cosf
 
 
@@ -280,11 +329,18 @@ game_init:
     mov [rel game_renderer], rdi
 
     mov qword [rel game_bg_tex], 0
+    mov qword [rel game_bg_prev], 0
+    mov dword [rel game_bg_index], 0
+    mov dword [rel game_trans_kind], TRANS_NONE
+    mov qword [rel game_trans_start], 0
+    mov dword [rel game_trans_wait], 0
     mov dword [rel game_active], 0
     mov dword [rel game_sprite_visible], 0
     mov dword [rel game_sprite_expr], -1
     mov dword [rel game_anim_id], 0
     mov qword [rel game_anim_start], 0
+    movss xmm0, [rel f_640_g]
+    movss [rel game_sprite_xc], xmm0
     movss xmm0, [rel f_7416_g]
     movss [rel game_sprite_ypos], xmm0
 
@@ -304,7 +360,8 @@ game_init:
 
     ; Arka plan.
     mov rdi, [rbp-8]
-    lea rsi, [rel game_bg_path]
+    lea rax, [rel bg_paths]
+    mov rsi, [rax]
     call image_load
     test rax, rax
     jz .failed
@@ -354,6 +411,8 @@ game_next_line:
     je .show
     cmp rcx, ENTRY_HIDE
     je .hide
+    cmp rcx, ENTRY_SCENE
+    je .scene
 
     ; SAY
     mov [rbp-8], rax                  ; entry
@@ -438,6 +497,29 @@ game_next_line:
     add rax, ENTRY_SIZE
     mov [rel game_script_pos], rax
     jmp .next
+
+.scene:
+    mov [rbp-8], rax
+    ; Ren'Py "scene" master katmanini temizler: sprite ve diyalog kapanir.
+    mov dword [rel game_sprite_visible], 0
+    mov dword [rel game_anim_id], 0
+    mov dword [rel game_active], 0
+    call dialogue_hide
+
+    mov rax, [rbp-8]
+    mov edi, [rax+8]                  ; arka plan index
+    mov esi, [rax+16]                 ; gecis
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+
+    call game_start_scene
+
+    ; Gecis varsa bitene kadar senaryoyu beklet.
+    cmp dword [rel game_trans_kind], TRANS_NONE
+    je .next
+    mov dword [rel game_trans_wait], 1
+    leave
+    ret
 
 .end:
     mov dword [rel game_active], 0
@@ -537,10 +619,345 @@ game_play_anim:
     cmp eax, ANIM_SHOW
     je .reset_ypos
     cmp eax, ANIM_REPLACE
-    jne .done
+    je .reset_ypos
+    cmp eax, ANIM_LEFTIN
+    je .reset_xleft
+    jmp .done
+.reset_xleft:
+    movss xmm0, [rel f_neg300_g]
+    movss [rel game_sprite_xc], xmm0
+    jmp .done
 .reset_ypos:
     movss xmm0, [rel f_7416_g]
     movss [rel game_sprite_ypos], xmm0
+    movss xmm0, [rel f_640_g]
+    movss [rel game_sprite_xc], xmm0
+
+.done:
+    leave
+    ret
+
+
+; =========================================
+; game_start_scene
+; EDI = arka plan index, ESI = gecis (TRANS_*)
+; =========================================
+
+game_start_scene:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    mov [rbp-4], edi
+    mov [rbp-8], esi
+
+    cmp edi, [rel game_bg_index]
+    je .done                          ; ayni arka plan
+
+    ; Yeni arka plani yukle.
+    mov eax, [rbp-4]
+    lea rcx, [rel bg_paths]
+    mov rsi, [rcx + rax*8]
+    mov rdi, [rel game_renderer]
+    call image_load
+    test rax, rax
+    jz .done
+    mov [rbp-16], rax
+
+    ; Eski aktif arka plan "onceki" olur.
+    mov rdi, [rel game_bg_prev]
+    test rdi, rdi
+    jz .no_prev
+    call image_destroy
+.no_prev:
+    mov rax, [rel game_bg_tex]
+    mov [rel game_bg_prev], rax
+    mov rax, [rbp-16]
+    mov [rel game_bg_tex], rax
+    mov eax, [rbp-4]
+    mov [rel game_bg_index], eax
+
+    ; Gecis.
+    mov eax, [rbp-8]
+    mov [rel game_trans_kind], eax
+    test eax, eax
+    jz .no_trans
+    call SDL_GetTicks wrt ..plt
+    mov [rel game_trans_start], rax
+    jmp .done
+
+.no_trans:
+    mov rdi, [rel game_bg_prev]
+    call image_destroy
+    mov qword [rel game_bg_prev], 0
+
+.done:
+    leave
+    ret
+
+
+; =========================================
+; game_transition_update
+; Gecis bittiyse temizler ve bekleyen senaryoyu surdurur.
+; =========================================
+
+game_transition_update:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov eax, [rel game_trans_kind]
+    test eax, eax
+    jz .done
+
+    call SDL_GetTicks wrt ..plt
+    sub rax, [rel game_trans_start]
+
+    mov ecx, 500
+    cmp dword [rel game_trans_kind], TRANS_WIPELEFT_SCENE
+    jne .dur
+    mov ecx, 1250
+.dur:
+    cmp rax, rcx
+    jb .done                          ; devam ediyor
+
+    ; Gecis bitti.
+    mov dword [rel game_trans_kind], TRANS_NONE
+    mov rdi, [rel game_bg_prev]
+    call image_destroy
+    mov qword [rel game_bg_prev], 0
+
+    cmp dword [rel game_trans_wait], 0
+    je .done
+    mov dword [rel game_trans_wait], 0
+    call game_next_line
+
+.done:
+    leave
+    ret
+
+
+; =========================================
+; game_draw_tex_src
+; RDI = texture, XMM0 = kaynak x, XMM1 = hedef x, XMM2 = genislik
+; (y = 0, yukseklik = 720)
+; =========================================
+
+game_draw_tex_src:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 48
+
+    mov [rbp-8], rdi
+    movss [rbp-24], xmm0              ; src x
+    mov dword [rbp-20], 0             ; src y
+    movss [rbp-16], xmm2              ; src w
+    movss xmm3, [rel f_720_g]
+    movss [rbp-12], xmm3              ; src h
+
+    movss [rbp-40], xmm1              ; dst x
+    mov dword [rbp-36], 0             ; dst y
+    movss [rbp-32], xmm2              ; dst w
+    movss [rbp-28], xmm3              ; dst h
+
+    mov rdi, [rel game_renderer]
+    mov rsi, [rbp-8]
+    lea rdx, [rbp-24]
+    lea rcx, [rbp-40]
+    call SDL_RenderTexture wrt ..plt
+
+    leave
+    ret
+
+
+; =========================================
+; game_fill_black_full
+; =========================================
+
+game_fill_black_full:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov rdi, [rel game_renderer]
+    xor esi, esi
+    xor edx, edx
+    xor ecx, ecx
+    mov r8d, 255
+    call SDL_SetRenderDrawColor wrt ..plt
+
+    mov dword [rbp-16], 0
+    mov dword [rbp-12], 0
+    movss xmm0, [rel f_1280_g]
+    movss [rbp-8], xmm0
+    movss xmm0, [rel f_720_g]
+    movss [rbp-4], xmm0
+
+    mov rdi, [rel game_renderer]
+    lea rsi, [rbp-16]
+    call SDL_RenderFillRect wrt ..plt
+
+    leave
+    ret
+
+
+; =========================================
+; game_fill_black_right
+; XMM0 = kenar x (kenardan saga siyah)
+; =========================================
+
+game_fill_black_right:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    movss [rbp-20], xmm0
+    mov rdi, [rel game_renderer]
+    xor esi, esi
+    xor edx, edx
+    xor ecx, ecx
+    mov r8d, 255
+    call SDL_SetRenderDrawColor wrt ..plt
+
+    movss xmm0, [rbp-20]
+    movss [rbp-16], xmm0
+    mov dword [rbp-12], 0
+    movss xmm1, [rel f_1280_g]
+    subss xmm1, xmm0
+    movss [rbp-8], xmm1
+    movss xmm1, [rel f_720_g]
+    movss [rbp-4], xmm1
+
+    mov rdi, [rel game_renderer]
+    lea rsi, [rbp-16]
+    call SDL_RenderFillRect wrt ..plt
+
+    leave
+    ret
+
+
+; =========================================
+; game_draw_transition
+; Aktif sahne gecisini cizer.
+; =========================================
+
+game_draw_transition:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    ; p = (now - start) / sure (0..1)
+    call SDL_GetTicks wrt ..plt
+    sub rax, [rel game_trans_start]
+    cvtsi2ss xmm0, rax
+    mov ecx, 500
+    cmp dword [rel game_trans_kind], TRANS_WIPELEFT_SCENE
+    jne .dur
+    mov ecx, 1250
+.dur:
+    cvtsi2ss xmm1, ecx
+    divss xmm0, xmm1
+    call warp_clamp
+    movss [rbp-4], xmm0               ; p
+
+    ; Eski sahne tam.
+    mov rdi, [rel game_bg_prev]
+    mov esi, 255
+    call SDL_SetTextureAlphaMod wrt ..plt
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel game_bg_prev]
+    xor edx, edx
+    xor ecx, ecx
+    mov r8d, 1280
+    mov r9d, 720
+    call image_draw
+
+    mov eax, [rel game_trans_kind]
+    cmp eax, TRANS_DISSOLVE
+    je .dissolve
+    cmp eax, TRANS_WIPELEFT
+    je .wipeleft
+    jmp .scene_wipe
+
+; ---------- dissolve ----------
+.dissolve:
+    movss xmm0, [rbp-4]
+    mulss xmm0, [rel f_255_g]
+    cvttss2si esi, xmm0
+    mov rdi, [rel game_bg_tex]
+    call SDL_SetTextureAlphaMod wrt ..plt
+
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel game_bg_tex]
+    xor edx, edx
+    xor ecx, ecx
+    mov r8d, 1280
+    mov r9d, 720
+    call image_draw
+    jmp .done
+
+; ---------- wipeleft (0.5sn) ----------
+.wipeleft:
+    mov rdi, [rel game_bg_tex]
+    mov esi, 255
+    call SDL_SetTextureAlphaMod wrt ..plt
+
+    movss xmm0, [rel f_one_g]
+    subss xmm0, [rbp-4]
+    mulss xmm0, [rel f_1280_g]        ; kenar
+    movss xmm1, xmm0                 ; hedef x
+    movss xmm2, [rel f_1280_g]
+    subss xmm2, xmm0                 ; genislik
+    mov rdi, [rel game_bg_tex]
+    call game_draw_tex_src
+    jmp .done
+
+; ---------- wipeleft_scene (eski -> siyah -> yeni) ----------
+.scene_wipe:
+    movss xmm0, [rbp-4]
+    mulss xmm0, [rel f_1250_g]        ; gecen ms
+    movss [rbp-12], xmm0
+
+    comiss xmm0, [rel f_750_g]
+    jae .scene_phase3
+    comiss xmm0, [rel f_500_g]
+    jae .black_full
+
+    ; Faz 1: siyah sagdan girer.
+    divss xmm0, [rel f_500_g]
+    movss xmm1, [rel f_one_g]
+    subss xmm1, xmm0
+    mulss xmm1, [rel f_1280_g]
+    movss xmm0, xmm1
+    call game_fill_black_right
+    jmp .done
+
+.scene_phase3:
+    ; Faz 3: tam siyah uzerine yeni sahne sagdan.
+    call game_fill_black_full
+
+    movss xmm0, [rbp-12]
+    subss xmm0, [rel f_750_g]
+    divss xmm0, [rel f_500_g]
+    movss xmm1, [rel f_one_g]
+    subss xmm1, xmm0
+    mulss xmm1, [rel f_1280_g]        ; kenar
+    movss [rbp-8], xmm1
+
+    mov rdi, [rel game_bg_tex]
+    mov esi, 255
+    call SDL_SetTextureAlphaMod wrt ..plt
+
+    movss xmm0, [rbp-8]               ; src x
+    movss xmm1, [rbp-8]               ; dst x
+    movss xmm2, [rel f_1280_g]
+    subss xmm2, [rbp-8]               ; genislik
+    mov rdi, [rel game_bg_tex]
+    call game_draw_tex_src
+    jmp .done
+
+.black_full:
+    call game_fill_black_full
 
 .done:
     leave
@@ -592,6 +1009,10 @@ game_anim_update:
     je .hide
     cmp eax, ANIM_REPLACE
     je .replace
+    cmp eax, ANIM_LEFTIN
+    je .leftin
+    cmp eax, ANIM_LHIDE
+    je .lhide
     jmp .finalize
 
 ; ---------- t11 show ----------
@@ -832,16 +1253,58 @@ game_anim_update:
     movss [rel game_sprite_ypos], xmm1
     jmp .finalize
 
+; ---------- l41 leftin ----------
+.leftin:
+    movss xmm0, [rbp-12]
+    divss xmm0, [rel f_250_g]
+    call warp_clamp
+    movss [rbp-16], xmm0
+    call warp_easein
+    ; xc = -300 + 500e
+    mulss xmm0, [rel f_500_g]
+    addss xmm0, [rel f_neg300_g]
+    movss [rel game_sprite_xc], xmm0
+    ; bitti mi?
+    movss xmm0, [rbp-16]
+    comiss xmm0, [rel f_one_g]
+    jb .finalize
+    mov dword [rel game_anim_id], ANIM_NONE
+    movss xmm0, [rel f_200_g]
+    movss [rel game_sprite_xc], xmm0
+    jmp .finalize
+
+; ---------- lhide ----------
+.lhide:
+    movss xmm0, [rbp-12]
+    divss xmm0, [rel f_250_g]
+    call warp_clamp
+    movss [rbp-16], xmm0
+    call warp_easeout
+    ; xc = 200 - 500e
+    mulss xmm0, [rel f_500_g]
+    movss xmm1, [rel f_200_g]
+    subss xmm1, xmm0
+    movss [rel game_sprite_xc], xmm1
+    ; bitti mi?
+    movss xmm0, [rbp-16]
+    comiss xmm0, [rel f_one_g]
+    jb .finalize
+    mov dword [rel game_anim_id], ANIM_NONE
+    mov dword [rel game_sprite_visible], 0
+    movss xmm0, [rel f_neg300_g]
+    movss [rel game_sprite_xc], xmm0
+    jmp .finalize
+
 ; ---------- dikdortgeni hesapla ----------
 .finalize:
     ; w = 960*zoom
     movss xmm0, [rel cur_zoom]
     mulss xmm0, [rel f_960_g]
     movss [rel cur_w], xmm0
-    ; x = 640 + xoff - w/2
+    ; x = xcenter + xoff - w/2
     movss xmm1, xmm0
     mulss xmm1, [rel f_half_g]
-    movss xmm2, [rel f_640_g]
+    movss xmm2, [rel game_sprite_xc]
     addss xmm2, [rel cur_xoff]
     subss xmm2, xmm1
     movss [rel cur_x], xmm2
@@ -868,8 +1331,15 @@ game_render:
 
     mov [rbp-8], rdi
 
+    ; Sahne gecisi (bittiyse senaryoyu surdurur).
+    call game_transition_update
+
     ; Animasyon degerleri.
     call game_anim_update
+
+    ; Gecis varsa onu ciz.
+    cmp dword [rel game_trans_kind], TRANS_NONE
+    jne .bg_transition
 
     ; Arka plani 0.5sn'de belirterek ciz.
     call SDL_GetTicks wrt ..plt
@@ -894,6 +1364,11 @@ game_render:
     mov r8d, 1280
     mov r9d, 720
     call image_draw
+    jmp .bg_done
+
+.bg_transition:
+    call game_draw_transition
+.bg_done:
 
     ; Sayori sprite (katmanlar sirayla).
     cmp dword [rel game_sprite_visible], 0
@@ -970,13 +1445,20 @@ game_handle_event:
     cmp ecx, 0x1B
     je .esc
 
-    ; F1..F6: sprite efekt demosu (show, sink, hop, dip, panic, hide).
+    ; F1..F8: sprite efekt demosu (show, sink, hop, dip, panic, hide, leftin, lhide).
     cmp ecx, 0x4000003A
     jb .dialogue
     cmp ecx, 0x4000003F
-    ja .dialogue
+    ja .f78
     sub ecx, 0x4000003A
     lea edi, [rcx+1]
+    jmp .demo
+.f78:
+    cmp ecx, 0x40000041
+    ja .dialogue
+    sub ecx, 0x40000040
+    lea edi, [rcx+8]
+.demo:
     call game_play_anim
     xor eax, eax
     leave
@@ -1020,6 +1502,10 @@ game_destroy:
     call image_destroy
     mov qword [rel game_bg_tex], 0
 
+    mov rdi, [rel game_bg_prev]
+    call image_destroy
+    mov qword [rel game_bg_prev], 0
+
     ; Sprite katmanlari.
     mov dword [rbp-4], 0
 .spr_loop:
@@ -1045,6 +1531,10 @@ game_destroy:
     mov dword [rel game_sprite_visible], 0
     mov dword [rel game_sprite_expr], -1
     mov dword [rel game_anim_id], 0
+    mov dword [rel game_bg_index], 0
+    mov dword [rel game_trans_kind], TRANS_NONE
+    mov dword [rel game_trans_wait], 0
+    mov qword [rel game_trans_start], 0
     mov qword [rel game_anim_start], 0
     mov qword [rel game_script_pos], 0
     mov qword [rel game_start_ms], 0
