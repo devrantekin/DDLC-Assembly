@@ -61,6 +61,7 @@ default rel
 %define SLOT_FROM_XC 40
 %define SLOT_FROM_YP 44
 %define SLOT_TGT_XC  48
+%define SLOT_Z       52
 %define SLOT_ANIM_T  56
 
 %define CHAR_SAYORI  1
@@ -307,6 +308,7 @@ section .bss
 
     ; Animasyon durumu.
     game_last_slot   resd 1
+    game_z_counter   resd 1
 
     cur_xc     resd 1
     cur_zoom   resd 1
@@ -434,6 +436,7 @@ game_init:
     mov dword [rel game_trans_wait], 0
     mov dword [rel game_active], 0
     mov dword [rel game_last_slot], 0
+    mov dword [rel game_z_counter], 0
 
     ; Slotlari sifirla.
     xor eax, eax
@@ -447,6 +450,7 @@ game_init:
     mov dword [rdx + rcx + SLOT_CHAR], 0
     mov dword [rdx + rcx + SLOT_EXPR], -1
     mov dword [rdx + rcx + SLOT_ANIM_ID], 0
+    mov dword [rdx + rcx + SLOT_Z], 0
     inc eax
     jmp .slot_loop
 .slot_done:
@@ -739,6 +743,9 @@ game_get_slot:
     movss [rdx + rcx + SLOT_RY], xmm0
     movss xmm0, [rel f_768_g]
     movss [rdx + rcx + SLOT_RW], xmm0
+    inc dword [rel game_z_counter]
+    mov edi, [rel game_z_counter]
+    mov [rdx + rcx + SLOT_Z], edi
 
 .done:
     mov [rel game_last_slot], eax
@@ -1651,7 +1658,7 @@ game_anim_update:
 game_render:
     push rbp
     mov rbp, rsp
-    sub rsp, 32
+    sub rsp, 64
 
     mov [rbp-8], rdi
 
@@ -1694,18 +1701,48 @@ game_render:
     call game_draw_transition
 .bg_done:
 
-    ; Sprite slotlari.
-    mov dword [rbp-12], 0
-.slot_loop:
-    mov eax, [rbp-12]
-    cmp eax, MAX_SLOTS
+    ; Sprite slotlari (Ren'Py gibi gosterim sirasina gore: z kucukten buyuge).
+    mov dword [rbp-36], 0            ; son z
+    mov dword [rbp-12], 0            ; cizilen slot sayisi
+.slot_pass:
+    cmp dword [rbp-12], MAX_SLOTS
     jae .no_sprite
+
+    ; En kucuk z > son z olan gorunur slotu bul.
+    mov dword [rbp-40], -1
+    mov dword [rbp-44], 0x7FFFFFFF
+    xor ecx, ecx
+.scan:
+    cmp ecx, MAX_SLOTS
+    jae .scan_done
+    mov eax, ecx
+    shl eax, 6
+    lea rdx, [rel sprite_slots]
+    add rdx, rax
+    cmp dword [rdx + SLOT_VISIBLE], 0
+    je .scan_next
+    mov eax, [rdx + SLOT_Z]
+    cmp eax, [rbp-36]
+    jle .scan_next
+    cmp eax, [rbp-44]
+    jge .scan_next
+    mov [rbp-44], eax
+    mov [rbp-40], ecx
+.scan_next:
+    inc ecx
+    jmp .scan
+.scan_done:
+    cmp dword [rbp-40], -1
+    je .no_sprite
+
+    mov eax, [rbp-40]
     shl eax, 6
     lea rdx, [rel sprite_slots]
     add rdx, rax
     mov [rbp-24], rdx
-    cmp dword [rdx + SLOT_VISIBLE], 0
-    je .slot_next
+    mov eax, [rbp-44]
+    mov [rbp-36], eax
+
     cmp dword [rdx + SLOT_ALPHA], 0
     jle .slot_next
     cmp dword [rdx + SLOT_EXPR], 0
@@ -1752,7 +1789,7 @@ game_render:
     jmp .layer_loop
 .slot_next:
     inc dword [rbp-12]
-    jmp .slot_loop
+    jmp .slot_pass
 .no_sprite:
 
     ; Diyalog.
@@ -1861,6 +1898,7 @@ game_destroy:
 
     mov dword [rel game_active], 0
     mov dword [rel game_last_slot], 0
+    mov dword [rel game_z_counter], 0
     mov dword [rel game_bg_index], 0
     mov dword [rel game_trans_kind], TRANS_NONE
     mov dword [rel game_trans_wait], 0
