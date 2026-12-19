@@ -1294,11 +1294,12 @@ game_next_line:
     call game_start_transform
     jmp .hide_advance
 .hide_now:
+    mov edi, [rbp-24]
+    call game_finish_slot_anim
     mov eax, [rbp-24]
     shl eax, 7
     lea rcx, [rel sprite_slots]
     mov dword [rcx + rax + SLOT_VISIBLE], 0
-    mov dword [rcx + rax + SLOT_ANIM_ID], 0
 .hide_advance:
     mov rax, [rbp-8]
     add rax, ENTRY_SIZE
@@ -1371,6 +1372,99 @@ game_find_slot:
 
 
 ; =========================================
+; game_find_slot_any
+; EDI = karakter -> EAX = slot (-1 = yok)
+; Gorunurluk sarti yok.
+; =========================================
+
+game_find_slot_any:
+    xor eax, eax
+.loop:
+    cmp eax, MAX_SLOTS
+    jae .none
+    mov ecx, eax
+    shl ecx, 7
+    lea rdx, [rel sprite_slots]
+    cmp dword [rdx + rcx + SLOT_CHAR], edi
+    je .done
+    inc eax
+    jmp .loop
+.none:
+    mov eax, -1
+.done:
+    ret
+
+
+; =========================================
+; game_finish_slot_anim
+; EDI = slot
+; Yarida kalan animasyonu hedef durumuna oturtur.
+; =========================================
+
+game_finish_slot_anim:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov eax, edi
+    shl eax, 7
+    lea rcx, [rel sprite_slots]
+    add rcx, rax
+    mov [rbp-8], rcx
+
+    mov eax, [rcx + SLOT_ANIM_ID]
+    test eax, eax
+    jz .done
+    cmp eax, ANIM_SHOW
+    je .fin_show
+    cmp eax, ANIM_SINK
+    je .fin_sink
+    cmp eax, ANIM_REPLACE
+    je .fin_replace
+    cmp eax, ANIM_LEFTIN
+    je .fin_leftin
+    cmp eax, ANIM_LHIDE
+    je .fin_lhide
+    cmp eax, ANIM_HIDE
+    je .fin_hide
+    jmp .clear
+
+.fin_show:
+    movss xmm0, [rcx + SLOT_TGT_ZOOM]
+    movss [rcx + SLOT_ZOOM], xmm0
+    jmp .clear
+.fin_sink:
+    movss xmm0, [rel f_7632_g]
+    movss [rcx + SLOT_YPOS], xmm0
+    jmp .clear
+.fin_replace:
+    movss xmm0, [rcx + SLOT_TGT_XC]
+    movss [rcx + SLOT_XC], xmm0
+    movss xmm0, [rel f_7416_g]
+    movss [rcx + SLOT_YPOS], xmm0
+    movss xmm0, [rcx + SLOT_TGT_ZOOM]
+    movss [rcx + SLOT_ZOOM], xmm0
+    jmp .clear
+.fin_leftin:
+    movss xmm0, [rcx + SLOT_TGT_XC]
+    movss [rcx + SLOT_XC], xmm0
+    jmp .clear
+.fin_lhide:
+    movss xmm0, [rcx + SLOT_TGT_XC]
+    movss [rcx + SLOT_XC], xmm0
+    mov dword [rcx + SLOT_VISIBLE], 0
+    jmp .clear
+.fin_hide:
+    mov dword [rcx + SLOT_VISIBLE], 0
+.clear:
+    mov rcx, [rbp-8]
+    mov dword [rcx + SLOT_ANIM_ID], ANIM_NONE
+.done:
+    leave
+    ret
+
+
+; =========================================
 ; game_get_slot
 ; EDI = karakter -> EAX = slot (bos slot ayrilir)
 ; =========================================
@@ -1385,6 +1479,12 @@ game_get_slot:
     cmp eax, -1
     jne .done
 
+    ; Ayni karakterin gorunmez eski slotu varsa onu kullan.
+    mov edi, [rbp-4]
+    call game_find_slot_any
+    cmp eax, -1
+    jne .have_index
+
     xor eax, eax
 .loop:
     cmp eax, MAX_SLOTS
@@ -1393,17 +1493,20 @@ game_get_slot:
     shl ecx, 7
     lea rdx, [rel sprite_slots]
     cmp dword [rdx + rcx + SLOT_VISIBLE], 0
-    je .found
+    je .have_index
     inc eax
     jmp .loop
 .full:
     mov eax, MAX_SLOTS - 1
-    jmp .done
-
-.found:
+.have_index:
+    mov [rbp-8], eax
+    mov edi, eax
+    call game_finish_slot_anim
+    mov eax, [rbp-8]
     mov ecx, eax
     shl ecx, 7
     lea rdx, [rel sprite_slots]
+
     mov edi, [rbp-4]
     mov [rdx + rcx + SLOT_CHAR], edi
     mov dword [rdx + rcx + SLOT_EXPR], -1
@@ -1582,15 +1685,20 @@ game_start_transform:
     mov [rbp-4], edi
     mov [rbp-8], esi
 
-    ; Slot tabani.
-    mov eax, esi
+    ; Yarida kalan animasyonu hedef durumuna oturt.
+    mov edi, [rbp-8]
+    call game_finish_slot_anim
+
+    ; Slot tabani (argumanlar cagri sonrasi yeniden yuklenir).
+    mov eax, [rbp-8]
     shl eax, 7
     lea rcx, [rel sprite_slots]
     add rcx, rax
     mov [rbp-16], rcx
 
     ; Transform parametreleri (12 bayt: tur, xcenter, zoom).
-    imul eax, edi, 12
+    mov eax, [rbp-4]
+    imul eax, eax, 12
     lea rdx, [rel sprite_transforms]
     add rdx, rax
     mov eax, [rdx]                   ; animasyon turu
