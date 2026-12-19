@@ -179,6 +179,13 @@ section .rodata
     line87 db "The icing is sweet and full of flavor - I wonder if she made it herself.", 0
     line88 db "This is really good.", 0
     line89 db "Thank you, Natsuki.", 0
+    line90 db "W-Why are you thanking me? It's not like I...!", 0
+    line91 db "{i}(Haven't I heard this somewhere before...?){/i}", 0
+    line92 db "...Made them for you or anything.", 0
+    line93 db "Eh? I thought you technically did. Sayori said--", 0
+    line94 db "Well, maybe!", 0
+    line95 db "But not for, y-you know, {i}you!{/i} Dummy...", 0
+    line96 db "Alright, alright...", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -328,6 +335,16 @@ section .rodata
         dq ENTRY_SAY, 0,           line87, -1, -1
         dq ENTRY_SAY, name_mc,     line88, -1, -1
         dq ENTRY_SAY, name_mc,     line89, -1, -1
+
+        dq ENTRY_SAY, name_natsuki, line90, 34, -1      ; 5h
+        dq ENTRY_SAY, 0,           line91, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 1           ; show natsuki at s32
+        dq ENTRY_SAY, name_natsuki, line92, 20, -1      ; 5s
+        dq ENTRY_SAY, name_mc,     line93, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 12          ; show natsuki at t32
+        dq ENTRY_SAY, name_natsuki, line94, 35, -1      ; 12c
+        dq ENTRY_SAY, name_natsuki, line95, -1, -1
+        dq ENTRY_SAY, name_mc,     line96, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -374,6 +391,8 @@ section .rodata
     mf_d  db "assets/images/monika/d.png", 0
     mf_b  db "assets/images/monika/b.png", 0
     nf_d  db "assets/images/natsuki/d.png", 0
+    nf_h  db "assets/images/natsuki/h.png", 0
+    nf_2tc db "assets/images/natsuki/2tc.png", 0
 
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
@@ -383,6 +402,7 @@ section .rodata
         dq mf_1l, mf_1r, mf_a, mf_k
         dq sf_x, yf_b, nf_s, nf_3, mf_2r, mf_3a
         dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
+        dq nf_h, nf_2tc
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
     ;   sayori: 0 4p  1 5c  2 1a  3 1q  4 3a  5 4h  6 4j  7 4g  8 1h  9 4r  10 4
@@ -424,11 +444,16 @@ section .rodata
         dq 18, 20, 39, CHAR_NATSUKI
         dq 2, 3, 11, CHAR_SAYORI
         dq 18, 32, 21, CHAR_NATSUKI
+        dq 40, 29, -1, CHAR_NATSUKI
+        dq 18, 32, 41, CHAR_NATSUKI
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
         times 20*24 db 0
         dd 18, 22, 0, 0, 0, 0
+        times 13*24 db 0
+        dd 18, 22, 0, 0, 0, 0
+        times 2*24 db 0
 
     ; Transform -> animasyon turu, xcenter, zoom. 12 baytlik girdiler.
     ;   0 t11  1 s11  2 h11  3 dip  4 panic  5 thide  6 t11(replace)
