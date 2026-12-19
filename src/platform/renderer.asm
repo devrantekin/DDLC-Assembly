@@ -1,0 +1,85 @@
+default rel
+
+section .text
+
+    global renderer_create
+    global renderer_begin_frame
+    global renderer_present_frame
+    global renderer_destroy
+
+    extern SDL_CreateRenderer
+    extern SDL_SetRenderDrawColor
+    extern SDL_RenderClear
+    extern SDL_RenderPresent
+    extern SDL_DestroyRenderer
+
+
+renderer_create:
+    push rbp
+    mov rbp, rsp
+
+    xor esi, esi
+    call SDL_CreateRenderer wrt ..plt
+
+    leave
+    ret
+
+
+; RDI = SDL_Renderer*
+
+renderer_begin_frame:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov [rbp-8], rdi
+
+    ; DDLC koyu mor arka plan
+    mov esi, 24
+    mov edx, 20
+    mov ecx, 38
+    mov r8d, 255
+
+    call SDL_SetRenderDrawColor wrt ..plt
+
+    test eax, eax
+    jz .failed
+
+    mov rdi, [rbp-8]
+    call SDL_RenderClear wrt ..plt
+
+    leave
+    ret
+
+.failed:
+    xor eax, eax
+    leave
+    ret
+
+
+; RDI = SDL_Renderer*
+
+renderer_present_frame:
+    push rbp
+    mov rbp, rsp
+
+    call SDL_RenderPresent wrt ..plt
+
+    mov eax, 1
+
+    leave
+    ret
+
+
+renderer_destroy:
+    push rbp
+    mov rbp, rsp
+
+    test rdi, rdi
+    jz .done
+
+    call SDL_DestroyRenderer wrt ..plt
+
+.done:
+    leave
+    ret
