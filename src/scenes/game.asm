@@ -244,6 +244,13 @@ section .rodata
     line152 db "I looked everywhere for it, but I couldn't find it...", 0
     line153 db "So I was wondering if you could keep an eye out for it?", 0
     line154 db "Yeah, sure.", 0
+    line155 db "Ah, and one more thing -", 0
+    line156 db "I left a note in your locker with some instructions.", 0
+    line157 db "If you could just sign it before you leave, that would be great!", 0
+    line158 db "Alright...", 0
+    line159 db "Monika! Are we going to start the poem game soon?", 0
+    line160 db "Oh, right! I almost forgot.", 0
+    line161 db "We're all going to be writing poems, so let's get started!", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -482,6 +489,17 @@ section .rodata
         dq ENTRY_SAY, name_monika, line152, -1, -1
         dq ENTRY_SAY, name_monika, line153, -1, -1
         dq ENTRY_SAY, name_mc,     line154, -1, -1
+
+        dq ENTRY_SAY, name_monika, line155, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, -1           ; show monika 1a
+        dq ENTRY_SAY, name_monika, line156, -1, -1
+        dq ENTRY_SAY, name_monika, line157, -1, -1
+        dq ENTRY_SAY, name_mc,     line158, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 5, 16            ; show sayori 4h at f33
+        dq ENTRY_SAY, name_sayori, line159, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 13           ; show sayori at t33
+        dq ENTRY_SAY, name_monika, line160, 22, -1      ; 3a
+        dq ENTRY_SAY, name_monika, line161, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
