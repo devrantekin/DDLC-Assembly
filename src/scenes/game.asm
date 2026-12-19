@@ -3,22 +3,40 @@ default rel
 ; Oyun sahnesi ve basit senaryo calistirici.
 ; Ilk ornek: script-ch0.rpy prologunun basi.
 ;
-; Senaryo girdileri 32 bayt:
-;   dq tip, isim, metin, ifade
+; Senaryo girdileri 40 bayt:
+;   dq tip, isim, metin, ifade, animasyon
 ; tip: 0 = SAY, 1 = END, 2 = SHOW, 3 = HIDE
-; ifade: sprite_exprs tablosundaki index (-1 = degistirme)
+; ifade: sprite_exprs index (-1 = degistirme)
+; animasyon: ANIM_* (-1 = yok)
+;
+; Sprite transformlari transforms.rpy'den:
+;   t11     : belirme (zoom 0.95z -> z, yoffset -20 -> 0, alpha 0 -> 1, easein .25)
+;   s11     : sink (ypos 1.03 -> 1.06, easein .5)
+;   h11     : hop (yoffset 0 -> -20 easein .1, -20 -> 0 easeout .1)
+;   dip     : yoffset 0 -> 25 easein .25, 25 -> 0 easeout .25
+;   panic   : tekrarlayan yoffset 25 / xoffset sarsintisi
+;   thide   : kaybolma (zoom z*0.95, yoffset -20, alpha 0, easein .25)
+;   t11 (replace): ypos 1.03'e geri donus (easein)
+; Warper'lar renpy/common/000atl.rpy ile ayni.
 
-%define ENTRY_SIZE 32
+%define ENTRY_SIZE 40
 %define ENTRY_SAY  0
 %define ENTRY_END  1
 %define ENTRY_SHOW 2
 %define ENTRY_HIDE 3
 
-; t11 transformu (transforms.rpy): yanchor 1.0, ypos 1.03, zoom 0.80.
-; 960x960 sprite -> 768x768; x = 640 - 384; y = 720*1.03 - 768.
+%define ANIM_NONE    0
+%define ANIM_SHOW    1
+%define ANIM_SINK    2
+%define ANIM_HOP     3
+%define ANIM_DIP     4
+%define ANIM_PANIC   5
+%define ANIM_HIDE    6
+%define ANIM_REPLACE 7
+
+; t11 transformu: yanchor 1.0, ypos 1.03, zoom 0.80.
 %define SPRITE_W 768.0
 %define SPRITE_X 256.0
-%define SPRITE_Y -26.4
 
 section .rodata
     game_bg_path db "assets/images/bg/residential.png", 0
@@ -47,31 +65,33 @@ section .rodata
     line19 db "Ehehe~", 0
     line20 db "We cross the street together and make our way to school.", 0
 
-    ; dq tip, isim, metin, ifade
+    ; dq tip, isim, metin, ifade, animasyon
     ch0_script:
-        dq ENTRY_SAY, name_sayori, line01, -1
-        dq ENTRY_SAY, 0,           line02, -1
-        dq ENTRY_SAY, 0,           line03, -1
-        dq ENTRY_SAY, 0,           line04, -1
-        dq ENTRY_SAY, 0,           line05, -1
-        dq ENTRY_SAY, 0,           line06, -1
-        dq ENTRY_SAY, 0,           line07, -1
-        dq ENTRY_SHOW, 0,          0,     0   ; sayori 4p
-        dq ENTRY_SAY, name_sayori, line08, -1
-        dq ENTRY_SAY, name_sayori, line09, -1
-        dq ENTRY_SAY, name_sayori, line10, -1
-        dq ENTRY_SAY, name_mc,     line11, -1
-        dq ENTRY_SAY, name_sayori, line12, 1   ; 5c
-        dq ENTRY_SAY, name_sayori, line13, -1
-        dq ENTRY_SAY, name_mc,     line14, -1
-        dq ENTRY_SAY, name_sayori, line15, 2   ; 1a
-        dq ENTRY_SAY, name_sayori, line16, -1
-        dq ENTRY_SAY, name_sayori, line17, -1
-        dq ENTRY_SAY, name_mc,     line18, -1
-        dq ENTRY_SAY, name_sayori, line19, 3   ; 1q
-        dq ENTRY_HIDE, 0,          0,     0
-        dq ENTRY_SAY, 0,           line20, -1
-        dq ENTRY_END, 0,           0,     0
+        dq ENTRY_SAY, name_sayori, line01, -1, -1
+        dq ENTRY_SAY, 0,           line02, -1, -1
+        dq ENTRY_SAY, 0,           line03, -1, -1
+        dq ENTRY_SAY, 0,           line04, -1, -1
+        dq ENTRY_SAY, 0,           line05, -1, -1
+        dq ENTRY_SAY, 0,           line06, -1, -1
+        dq ENTRY_SAY, 0,           line07, -1, -1
+        dq ENTRY_SHOW, 0,          0,     0,  ANIM_SHOW   ; sayori 4p at t11
+        dq ENTRY_SAY, name_sayori, line08, -1, -1
+        dq ENTRY_SAY, name_sayori, line09, -1, -1
+        dq ENTRY_SAY, name_sayori, line10, -1, -1
+        dq ENTRY_SAY, name_mc,     line11, -1, -1
+        dq ENTRY_SHOW, 0,          0,     -1, ANIM_SINK   ; show sayori at s11
+        dq ENTRY_SAY, name_sayori, line12, 1,  -1          ; 5c
+        dq ENTRY_SAY, name_sayori, line13, -1, -1
+        dq ENTRY_SAY, name_mc,     line14, -1, -1
+        dq ENTRY_SHOW, 0,          0,     -1, ANIM_REPLACE ; show sayori zorder 2 at t11
+        dq ENTRY_SAY, name_sayori, line15, 2,  -1          ; 1a
+        dq ENTRY_SAY, name_sayori, line16, -1, -1
+        dq ENTRY_SAY, name_sayori, line17, -1, -1
+        dq ENTRY_SAY, name_mc,     line18, -1, -1
+        dq ENTRY_SAY, name_sayori, line19, 3,  -1          ; 1q
+        dq ENTRY_HIDE, 0,          0,      0,  ANIM_HIDE   ; hide sayori (thide)
+        dq ENTRY_SAY, 0,           line20, -1, -1
+        dq ENTRY_END, 0,           0,      0,  -1
 
     ; Sayori katman dosyalari (index ile).
     sf_1l db "assets/images/sayori/1l.png", 0
@@ -107,15 +127,30 @@ section .rodata
         dq 0, 1, 8
         dq 2, 3, 12
 
+    f_zero_g    dd 0.0
+    f_one_g     dd 1.0
     f_half_g    dd 0.5
+    f_pi_g      dd 3.14159265
+    f_halfpi_g  dd 1.57079633
+    f_080_g     dd 0.80
+    f_095_g     dd 0.95
+    f_005_g     dd 0.05
+    f_20_g      dd 20.0
+    f_25_g      dd 25.0
+    f_40_g      dd 40.0
     f_255_g     dd 255.0
+    f_250_g     dd 250.0
+    f_200_g     dd 200.0
+    f_150_g     dd 150.0
     f_500_g     dd 500.0
-    f_sprite_x  dd SPRITE_X
-    f_sprite_y  dd SPRITE_Y
-    f_sprite_w  dd SPRITE_W
-    f_sprite_h  dd SPRITE_W
-
-    SPRITE_FILE_COUNT equ 13
+    f_300_g     dd 300.0
+    f_600_g     dd 600.0
+    f_1200_g    dd 1200.0
+    f_960_g     dd 960.0
+    f_640_g     dd 640.0
+    f_7416_g    dd 741.6
+    f_7632_g    dd 763.2
+    f_216_g     dd 21.6
 
 section .bss
     game_renderer   resq 1
@@ -126,7 +161,21 @@ section .bss
 
     game_sprite_visible resd 1
     game_sprite_expr    resd 1
-    sprite_texs         resq SPRITE_FILE_COUNT
+    sprite_texs         resq 13
+
+    ; Animasyon durumu.
+    game_anim_id    resd 1
+    game_anim_start resq 1
+    game_sprite_ypos resd 1
+
+    cur_zoom   resd 1
+    cur_xoff   resd 1
+    cur_yoff   resd 1
+    cur_ypos   resd 1
+    cur_alpha  resd 1
+    cur_x      resd 1
+    cur_y      resd 1
+    cur_w      resd 1
 
 section .text
 
@@ -134,6 +183,12 @@ section .text
     global game_render
     global game_handle_event
     global game_destroy
+    global game_play_anim
+    global game_set_expression
+    global cur_x
+    global cur_y
+    global cur_w
+    global cur_alpha
 
     extern dialogue_show
     extern dialogue_hide
@@ -151,13 +206,70 @@ section .text
 
     extern SDL_GetTicks
     extern SDL_SetTextureAlphaMod
+    extern cosf
 
 
-; -----------------------------------------
+; =========================================
+; Warper'lar (renpy/common/000atl.rpy)
+; XMM0 = t -> XMM0 = egimli deger
+; =========================================
+
+; easein(x) = cos((1-x) * pi/2)
+warp_easein:
+    push rbp
+    mov rbp, rsp
+    movss xmm1, [rel f_one_g]
+    subss xmm1, xmm0
+    mulss xmm1, [rel f_halfpi_g]
+    movss xmm0, xmm1
+    call cosf wrt ..plt
+    leave
+    ret
+
+; easeout(x) = 1 - cos(x * pi/2)
+warp_easeout:
+    push rbp
+    mov rbp, rsp
+    mulss xmm0, [rel f_halfpi_g]
+    call cosf wrt ..plt
+    movss xmm1, [rel f_one_g]
+    subss xmm1, xmm0
+    movss xmm0, xmm1
+    leave
+    ret
+
+; ease(x) = 0.5 - cos(pi*x)/2
+warp_ease:
+    push rbp
+    mov rbp, rsp
+    mulss xmm0, [rel f_pi_g]
+    call cosf wrt ..plt
+    mulss xmm0, [rel f_half_g]
+    movss xmm1, [rel f_half_g]
+    subss xmm1, xmm0
+    movss xmm0, xmm1
+    leave
+    ret
+
+; XMM0 = t -> XMM0 = min(max(t, 0), 1)
+warp_clamp:
+    xorps xmm1, xmm1
+    comiss xmm0, xmm1
+    jae .lo_ok
+    movss xmm0, xmm1
+.lo_ok:
+    comiss xmm0, [rel f_one_g]
+    jbe .hi_ok
+    movss xmm0, [rel f_one_g]
+.hi_ok:
+    ret
+
+
+; =========================================
 ; game_init
 ; RDI = SDL_Renderer*
 ; EAX = basari durumu
-; -----------------------------------------
+; =========================================
 
 game_init:
     push rbp
@@ -171,10 +283,14 @@ game_init:
     mov dword [rel game_active], 0
     mov dword [rel game_sprite_visible], 0
     mov dword [rel game_sprite_expr], -1
+    mov dword [rel game_anim_id], 0
+    mov qword [rel game_anim_start], 0
+    movss xmm0, [rel f_7416_g]
+    movss [rel game_sprite_ypos], xmm0
 
     xor eax, eax
 .tex_loop:
-    cmp eax, SPRITE_FILE_COUNT
+    cmp eax, 13
     jae .tex_done
     lea rcx, [rel sprite_texs]
     mov qword [rcx + rax*8], 0
@@ -216,11 +332,11 @@ game_init:
     ret
 
 
-; -----------------------------------------
+; =========================================
 ; game_next_line
-; Senaryodaki sonraki SAY satirini gosterir;
-; SHOW/HIDE girdilerini isler.
-; -----------------------------------------
+; SHOW/HIDE girdilerini isler, sonraki SAY
+; satirini gosterir.
+; =========================================
 
 game_next_line:
     push rbp
@@ -267,6 +383,17 @@ game_next_line:
     mov rdi, [rbp-16]
 .no_expr:
     mov rax, [rbp-8]
+
+    ; Satirda transform var mi?
+    mov rcx, [rax+32]
+    cmp rcx, -1
+    je .no_anim
+    mov [rbp-16], rdi
+    mov edi, ecx
+    call game_play_anim
+    mov rdi, [rbp-16]
+.no_anim:
+    mov rax, [rbp-8]
     mov rsi, [rax+16]                 ; metin
 
     add rax, ENTRY_SIZE
@@ -279,16 +406,37 @@ game_next_line:
     ret
 
 .show:
+    mov [rbp-8], rax
     mov rdi, [rax+24]
+    cmp rdi, -1
+    je .show_anim
+    call game_set_expression
+.show_anim:
+    mov rax, [rbp-8]
+    mov rdi, [rax+32]
+    cmp rdi, -1
+    je .show_advance
+    call game_play_anim
+.show_advance:
+    mov rax, [rbp-8]
     add rax, ENTRY_SIZE
     mov [rel game_script_pos], rax
-    call game_set_expression
     jmp .next
 
 .hide:
+    mov [rbp-8], rax
+    mov rdi, [rax+32]
+    cmp rdi, -1
+    je .hide_now
+    call game_play_anim
+    jmp .hide_advance
+.hide_now:
+    mov dword [rel game_sprite_visible], 0
+    mov dword [rel game_anim_id], 0
+.hide_advance:
+    mov rax, [rbp-8]
     add rax, ENTRY_SIZE
     mov [rel game_script_pos], rax
-    mov dword [rel game_sprite_visible], 0
     jmp .next
 
 .end:
@@ -297,12 +445,11 @@ game_next_line:
     ret
 
 
-; -----------------------------------------
+; =========================================
 ; game_set_expression
 ; EDI = ifade index
-; Sprite'i gorunur yapar; katman texture'lari
-; gerektiginde yuklenir (onbellek).
-; -----------------------------------------
+; Katman texture'lari gerektiginde yuklenir.
+; =========================================
 
 game_set_expression:
     push rbp
@@ -310,7 +457,6 @@ game_set_expression:
     sub rsp, 32
 
     mov [rbp-4], edi
-    mov dword [rel game_sprite_visible], 1
 
     cmp edi, [rel game_sprite_expr]
     je .done
@@ -360,11 +506,360 @@ game_set_expression:
     ret
 
 
-; -----------------------------------------
+; =========================================
+; game_play_anim
+; EDI = ANIM_* (transform baslat)
+; =========================================
+
+game_play_anim:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov [rbp-4], edi
+
+    call SDL_GetTicks wrt ..plt
+    mov [rel game_anim_start], rax
+
+    mov eax, [rbp-4]
+    mov [rel game_anim_id], eax
+
+    cmp eax, ANIM_HIDE
+    jne .show
+    ; Gizleme: sprite zaten gizliyse animasyonu iptal et.
+    cmp dword [rel game_sprite_visible], 0
+    jne .done
+    mov dword [rel game_anim_id], 0
+    jmp .done
+
+.show:
+    mov dword [rel game_sprite_visible], 1
+    cmp eax, ANIM_SHOW
+    je .reset_ypos
+    cmp eax, ANIM_REPLACE
+    jne .done
+.reset_ypos:
+    movss xmm0, [rel f_7416_g]
+    movss [rel game_sprite_ypos], xmm0
+
+.done:
+    leave
+    ret
+
+
+; =========================================
+; game_anim_update
+; Animasyon durumunu cur_* degerlerine isler.
+; =========================================
+
+game_anim_update:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    ; Dinlenme degerleri.
+    movss xmm0, [rel f_080_g]
+    movss [rel cur_zoom], xmm0
+    xorps xmm0, xmm0
+    movss [rel cur_xoff], xmm0
+    movss [rel cur_yoff], xmm0
+    mov dword [rel cur_alpha], 255
+    movss xmm0, [rel game_sprite_ypos]
+    movss [rel cur_ypos], xmm0
+
+    mov eax, [rel game_anim_id]
+    test eax, eax
+    jz .finalize
+
+    call SDL_GetTicks wrt ..plt
+    sub rax, [rel game_anim_start]
+    mov [rbp-8], rax
+    cvtsi2ss xmm0, rax
+    movss [rbp-12], xmm0              ; elapsed (float ms)
+
+    mov eax, [rel game_anim_id]
+    cmp eax, ANIM_SHOW
+    je .show
+    cmp eax, ANIM_SINK
+    je .sink
+    cmp eax, ANIM_HOP
+    je .hop
+    cmp eax, ANIM_DIP
+    je .dip
+    cmp eax, ANIM_PANIC
+    je .panic
+    cmp eax, ANIM_HIDE
+    je .hide
+    cmp eax, ANIM_REPLACE
+    je .replace
+    jmp .finalize
+
+; ---------- t11 show ----------
+.show:
+    movss xmm0, [rbp-12]
+    divss xmm0, [rel f_250_g]
+    call warp_clamp
+    movss [rbp-16], xmm0              ; t
+    call warp_easein                 ; e
+    ; zoom = 0.8*(0.95+0.05e)
+    movss xmm1, [rel f_005_g]
+    mulss xmm1, xmm0
+    addss xmm1, [rel f_095_g]
+    mulss xmm1, [rel f_080_g]
+    movss [rel cur_zoom], xmm1
+    ; yoff = -20*(1-e)
+    movss xmm1, [rel f_one_g]
+    subss xmm1, xmm0
+    mulss xmm1, [rel f_20_g]
+    xorps xmm2, xmm2
+    subss xmm2, xmm1
+    movss [rel cur_yoff], xmm2
+    ; alpha = 255e
+    mulss xmm0, [rel f_255_g]
+    cvttss2si eax, xmm0
+    mov [rel cur_alpha], eax
+    ; bitti mi?
+    movss xmm0, [rbp-16]
+    comiss xmm0, [rel f_one_g]
+    jb .finalize
+    mov dword [rel game_anim_id], ANIM_NONE
+    jmp .finalize
+
+; ---------- s11 sink ----------
+.sink:
+    movss xmm0, [rbp-12]
+    divss xmm0, [rel f_500_g]
+    call warp_clamp
+    movss [rbp-16], xmm0
+    call warp_easein
+    ; ypos = 741.6 + 21.6e
+    mulss xmm0, [rel f_216_g]
+    addss xmm0, [rel f_7416_g]
+    movss [rel cur_ypos], xmm0
+    ; bitti mi?
+    movss xmm1, [rbp-16]
+    comiss xmm1, [rel f_one_g]
+    jb .finalize
+    mov dword [rel game_anim_id], ANIM_NONE
+    movss [rel game_sprite_ypos], xmm0
+    jmp .finalize
+
+; ---------- h11 hop ----------
+.hop:
+    movss xmm0, [rbp-12]
+    divss xmm0, [rel f_200_g]
+    call warp_clamp
+    movss [rbp-16], xmm0
+    comiss xmm0, [rel f_half_g]
+    jae .hop_up
+    ; in: u=2t easein, yoff=-20u
+    addss xmm0, xmm0
+    call warp_easein
+    mulss xmm0, [rel f_20_g]
+    xorps xmm1, xmm1
+    subss xmm1, xmm0
+    movss [rel cur_yoff], xmm1
+    jmp .finalize
+.hop_up:
+    ; out: u=(t-.5)*2 easeout, yoff=-20(1-u)
+    subss xmm0, [rel f_half_g]
+    addss xmm0, xmm0
+    call warp_easeout
+    movss xmm1, [rel f_one_g]
+    subss xmm1, xmm0
+    mulss xmm1, [rel f_20_g]
+    xorps xmm2, xmm2
+    subss xmm2, xmm1
+    movss [rel cur_yoff], xmm2
+    movss xmm0, [rbp-16]
+    comiss xmm0, [rel f_one_g]
+    jb .finalize
+    mov dword [rel game_anim_id], ANIM_NONE
+    jmp .finalize
+
+; ---------- dip ----------
+.dip:
+    movss xmm0, [rbp-12]
+    divss xmm0, [rel f_500_g]
+    call warp_clamp
+    movss [rbp-16], xmm0
+    comiss xmm0, [rel f_half_g]
+    jae .dip_up
+    addss xmm0, xmm0
+    call warp_easein
+    mulss xmm0, [rel f_25_g]
+    movss [rel cur_yoff], xmm0
+    jmp .finalize
+.dip_up:
+    subss xmm0, [rel f_half_g]
+    addss xmm0, xmm0
+    call warp_easeout
+    movss xmm1, [rel f_one_g]
+    subss xmm1, xmm0
+    mulss xmm1, [rel f_25_g]
+    movss [rel cur_yoff], xmm1
+    movss xmm0, [rbp-16]
+    comiss xmm0, [rel f_one_g]
+    jb .finalize
+    mov dword [rel game_anim_id], ANIM_NONE
+    jmp .finalize
+
+; ---------- panic (tekrarlar) ----------
+.panic:
+    ; q = elapsed % 2400
+    mov eax, [rbp-8]
+    xor edx, edx
+    mov ecx, 2400
+    div ecx
+    mov [rbp-20], edx
+
+    ; y: 0..1200 ease -> 25 ; 1200..2400 ease -> 0
+    mov eax, edx
+    cmp eax, 1200
+    jae .panic_y_up
+    cvtsi2ss xmm0, eax
+    divss xmm0, [rel f_1200_g]
+    call warp_ease
+    mulss xmm0, [rel f_25_g]
+    jmp .panic_y_done
+.panic_y_up:
+    sub eax, 1200
+    cvtsi2ss xmm0, eax
+    divss xmm0, [rel f_1200_g]
+    call warp_ease
+    movss xmm1, [rel f_one_g]
+    subss xmm1, xmm0
+    mulss xmm1, [rel f_25_g]
+    movss xmm0, xmm1
+.panic_y_done:
+    movss [rel cur_yoff], xmm0
+
+    ; x: p = q % 1200
+    ;   0..300  easein -> 20
+    ;   300..900 ease -> -20
+    ;   900..1200 easeout -> 0
+    mov eax, [rbp-20]
+    xor edx, edx
+    mov ecx, 1200
+    div ecx
+    cmp edx, 300
+    jae .panic_x2
+    cvtsi2ss xmm0, edx
+    divss xmm0, [rel f_300_g]
+    call warp_easein
+    mulss xmm0, [rel f_20_g]
+    jmp .panic_x_done
+.panic_x2:
+    cmp edx, 900
+    jae .panic_x3
+    sub edx, 300
+    cvtsi2ss xmm0, edx
+    divss xmm0, [rel f_600_g]
+    call warp_ease
+    mulss xmm0, [rel f_40_g]
+    movss xmm1, [rel f_20_g]
+    subss xmm1, xmm0
+    movss xmm0, xmm1
+    jmp .panic_x_done
+.panic_x3:
+    sub edx, 900
+    cvtsi2ss xmm0, edx
+    divss xmm0, [rel f_300_g]
+    call warp_easeout
+    mulss xmm0, [rel f_20_g]
+    movss xmm1, [rel f_20_g]
+    xorps xmm2, xmm2
+    subss xmm2, xmm1
+    addss xmm2, xmm0
+    movss xmm0, xmm2
+.panic_x_done:
+    movss [rel cur_xoff], xmm0
+    jmp .finalize
+
+; ---------- thide ----------
+.hide:
+    movss xmm0, [rbp-12]
+    divss xmm0, [rel f_250_g]
+    call warp_clamp
+    movss [rbp-16], xmm0
+    call warp_easein
+    movss [rbp-20], xmm0              ; e
+    ; zoom = 0.8*(1-0.05e)
+    movss xmm1, [rel f_005_g]
+    mulss xmm1, xmm0
+    movss xmm2, [rel f_one_g]
+    subss xmm2, xmm1
+    mulss xmm2, [rel f_080_g]
+    movss [rel cur_zoom], xmm2
+    ; yoff = -20e
+    movss xmm1, [rbp-20]
+    mulss xmm1, [rel f_20_g]
+    xorps xmm2, xmm2
+    subss xmm2, xmm1
+    movss [rel cur_yoff], xmm2
+    ; alpha = 255(1-e)
+    movss xmm1, [rel f_one_g]
+    subss xmm1, [rbp-20]
+    mulss xmm1, [rel f_255_g]
+    cvttss2si eax, xmm1
+    mov [rel cur_alpha], eax
+    ; bitti mi?
+    movss xmm0, [rbp-16]
+    comiss xmm0, [rel f_one_g]
+    jb .finalize
+    mov dword [rel game_anim_id], ANIM_NONE
+    mov dword [rel game_sprite_visible], 0
+    jmp .finalize
+
+; ---------- t11 replace ----------
+.replace:
+    movss xmm0, [rbp-12]
+    divss xmm0, [rel f_150_g]
+    call warp_clamp
+    movss [rbp-16], xmm0
+    call warp_easein
+    ; ypos = from + (741.6-from)e
+    movss xmm1, [rel f_7416_g]
+    subss xmm1, [rel game_sprite_ypos]
+    mulss xmm1, xmm0
+    addss xmm1, [rel game_sprite_ypos]
+    movss [rel cur_ypos], xmm1
+    ; bitti mi?
+    movss xmm0, [rbp-16]
+    comiss xmm0, [rel f_one_g]
+    jb .finalize
+    mov dword [rel game_anim_id], ANIM_NONE
+    movss [rel game_sprite_ypos], xmm1
+    jmp .finalize
+
+; ---------- dikdortgeni hesapla ----------
+.finalize:
+    ; w = 960*zoom
+    movss xmm0, [rel cur_zoom]
+    mulss xmm0, [rel f_960_g]
+    movss [rel cur_w], xmm0
+    ; x = 640 + xoff - w/2
+    movss xmm1, xmm0
+    mulss xmm1, [rel f_half_g]
+    movss xmm2, [rel f_640_g]
+    addss xmm2, [rel cur_xoff]
+    subss xmm2, xmm1
+    movss [rel cur_x], xmm2
+    ; y = ypos + yoff - w
+    movss xmm2, [rel cur_ypos]
+    addss xmm2, [rel cur_yoff]
+    subss xmm2, xmm0
+    movss [rel cur_y], xmm2
+
+    leave
+    ret
+
+
+; =========================================
 ; game_render
 ; RDI = SDL_Renderer*
 ; EAX = basari durumu
-; -----------------------------------------
+; =========================================
 
 game_render:
     push rbp
@@ -372,6 +867,9 @@ game_render:
     sub rsp, 32
 
     mov [rbp-8], rdi
+
+    ; Animasyon degerleri.
+    call game_anim_update
 
     ; Arka plani 0.5sn'de belirterek ciz.
     call SDL_GetTicks wrt ..plt
@@ -400,6 +898,10 @@ game_render:
     ; Sayori sprite (katmanlar sirayla).
     cmp dword [rel game_sprite_visible], 0
     je .no_sprite
+    cmp dword [rel game_sprite_expr], 0
+    jl .no_sprite
+    cmp dword [rel cur_alpha], 0
+    jle .no_sprite
 
     mov dword [rbp-12], 0
 .spr_loop:
@@ -420,11 +922,18 @@ game_render:
     test rsi, rsi
     jz .spr_next
 
+    ; Alfa uygula.
+    mov [rbp-24], rsi
+    mov rdi, rsi
+    mov esi, [rel cur_alpha]
+    call SDL_SetTextureAlphaMod wrt ..plt
+
     mov rdi, [rbp-8]
-    movss xmm0, [rel f_sprite_x]
-    movss xmm1, [rel f_sprite_y]
-    movss xmm2, [rel f_sprite_w]
-    movss xmm3, [rel f_sprite_h]
+    mov rsi, [rbp-24]
+    movss xmm0, [rel cur_x]
+    movss xmm1, [rel cur_y]
+    movss xmm2, [rel cur_w]
+    movss xmm3, [rel cur_w]
     call image_draw_f
 
 .spr_next:
@@ -441,23 +950,39 @@ game_render:
     ret
 
 
-; -----------------------------------------
+; =========================================
 ; game_handle_event
 ; RDI = SDL_Event*
 ; EAX = 0 (cikis istegi yok)
-; -----------------------------------------
+; =========================================
 
 game_handle_event:
     push rbp
     mov rbp, rsp
     sub rsp, 16
 
-    ; ESC: ana menuye don (EAX = 2).
     mov eax, [rdi]
     cmp eax, 0x300
     jne .dialogue
-    cmp dword [rdi+28], 0x1B
-    jne .dialogue
+    mov ecx, [rdi+28]
+
+    ; ESC: ana menuye don (EAX = 2).
+    cmp ecx, 0x1B
+    je .esc
+
+    ; F1..F6: sprite efekt demosu (show, sink, hop, dip, panic, hide).
+    cmp ecx, 0x4000003A
+    jb .dialogue
+    cmp ecx, 0x4000003F
+    ja .dialogue
+    sub ecx, 0x4000003A
+    lea edi, [rcx+1]
+    call game_play_anim
+    xor eax, eax
+    leave
+    ret
+
+.esc:
     mov eax, 2
     leave
     ret
@@ -480,9 +1005,9 @@ game_handle_event:
     ret
 
 
-; -----------------------------------------
+; =========================================
 ; game_destroy
-; -----------------------------------------
+; =========================================
 
 game_destroy:
     push rbp
@@ -499,7 +1024,7 @@ game_destroy:
     mov dword [rbp-4], 0
 .spr_loop:
     mov eax, [rbp-4]
-    cmp eax, SPRITE_FILE_COUNT
+    cmp eax, 13
     jae .spr_done
 
     lea rcx, [rel sprite_texs]
@@ -519,6 +1044,8 @@ game_destroy:
     mov dword [rel game_active], 0
     mov dword [rel game_sprite_visible], 0
     mov dword [rel game_sprite_expr], -1
+    mov dword [rel game_anim_id], 0
+    mov qword [rel game_anim_start], 0
     mov qword [rel game_script_pos], 0
     mov qword [rel game_start_ms], 0
     mov qword [rel game_renderer], 0
