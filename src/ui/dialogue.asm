@@ -36,6 +36,7 @@ section .rodata
 
     QUICK_COUNT equ 6
     dlg_empty_string db 0
+    tok_player db "[player]", 0
 
     DLG_TEXTBOX_X  equ 232
     DLG_TEXTBOX_Y  equ 569
@@ -98,6 +99,7 @@ section .text
     global dialogue_hide
     global dialogue_set_quick_menu
     global dialogue_destroy
+    global dialogue_expand_text
 
     extern image_load
     extern image_draw
@@ -117,6 +119,8 @@ section .text
 
     extern TTF_MeasureString
     extern strlen
+
+    extern name_input_get_name
 
 
 ; -----------------------------------------
@@ -339,11 +343,11 @@ dialogue_show:
 
 .no_name:
 
-    ; Metni calisma tamponuna kopyala.
+    ; Metni calisma tamponuna kopyala ([player] genisletilerek).
     lea rdi, [rel dlg_text_buffer]
     mov rsi, [rbp-16]
     mov edx, DLG_TEXT_COPY_MAX
-    call splash_copy_string_into
+    call dialogue_expand_text
 
     ; Satirlara bol (kelime bazli sarma).
     lea rax, [rel dlg_text_buffer]
@@ -540,6 +544,87 @@ splash_copy_string_into:
     jmp .loop
 .end:
     mov byte [rdi + rax], 0
+    ret
+
+
+; -----------------------------------------
+; dialogue_expand_text
+; RDI = hedef, RSI = kaynak, EDX = maksimum
+; "[player]" yer tutucusunu oyuncu ismiyle degistirir.
+; -----------------------------------------
+
+dialogue_expand_text:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    mov [rbp-8], rdi
+    mov [rbp-16], rsi
+    mov [rbp-20], edx
+
+    call name_input_get_name
+    mov [rbp-32], rax
+
+    xor ecx, ecx                     ; kaynak index
+    xor r8d, r8d                     ; hedef index
+
+.loop:
+    cmp r8d, [rbp-20]
+    jae .end
+
+    mov rax, [rbp-16]
+    mov dl, [rax + rcx]
+    test dl, dl
+    jz .end
+
+    cmp dl, '['
+    jne .copy
+
+    ; "[player]" ile karsilastir.
+    lea r9, [rel tok_player]
+    xor r10d, r10d
+.cmp:
+    cmp r10d, 8
+    jae .match
+    mov rax, [rbp-16]
+    add rax, rcx
+    mov dl, [rax + r10]
+    cmp dl, [r9 + r10]
+    jne .copy
+    inc r10d
+    jmp .cmp
+
+.match:
+    mov rsi, [rbp-32]
+    xor r10d, r10d
+.name_copy:
+    mov dl, [rsi + r10]
+    test dl, dl
+    jz .name_done
+    cmp r8d, [rbp-20]
+    jae .end
+    mov rdi, [rbp-8]
+    mov [rdi + r8], dl
+    inc r8d
+    inc r10d
+    jmp .name_copy
+.name_done:
+    add ecx, 8
+    jmp .loop
+
+.copy:
+    mov rax, [rbp-16]
+    mov dl, [rax + rcx]
+    mov rdi, [rbp-8]
+    mov [rdi + r8], dl
+    inc r8d
+    inc ecx
+    jmp .loop
+
+.end:
+    mov rdi, [rbp-8]
+    mov byte [rdi + r8], 0
+    leave
     ret
 
 
