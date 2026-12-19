@@ -171,6 +171,14 @@ section .rodata
     line79 db "Sayori grabs one first, then Monika. I follow.", 0
     line80 db "It's delicious!", 0
     line81 db "Sayori talks with her mouth full and has already managed to get icing on her face.", 0
+    line82 db "I turn the cupcake around in my fingers, looking for the best angle to take a bite.", 0
+    line83 db "Natsuki is quiet.", 0
+    line84 db "I can't help but notice her sneaking glances in my direction.", 0
+    line85 db "Is she waiting for me to take a bite?", 0
+    line86 db "I finally bite down.", 0
+    line87 db "The icing is sweet and full of flavor - I wonder if she made it herself.", 0
+    line88 db "This is really good.", 0
+    line89 db "Thank you, Natsuki.", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -308,6 +316,18 @@ section .rodata
         dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 14   ; sayori at f31
         dq ENTRY_SAY, name_sayori, line80, 32, -1   ; 4q
         dq ENTRY_SAY, 0, line81, -1, -1
+
+        dq ENTRY_SAY, 0,           line82, -1, -1
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0,  5            ; hide sayori (thide)
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0,  5            ; hide monika (thide)
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 33, 12          ; show natsuki 1c at t32
+        dq ENTRY_SAY, 0,           line83, -1, -1
+        dq ENTRY_SAY, 0,           line84, -1, -1
+        dq ENTRY_SAY, 0,           line85, -1, -1
+        dq ENTRY_SAY, 0,           line86, -1, -1
+        dq ENTRY_SAY, 0,           line87, -1, -1
+        dq ENTRY_SAY, name_mc,     line88, -1, -1
+        dq ENTRY_SAY, name_mc,     line89, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -403,6 +423,7 @@ section .rodata
         dq 22, 30, 38, CHAR_MONIKA
         dq 18, 20, 39, CHAR_NATSUKI
         dq 2, 3, 11, CHAR_SAYORI
+        dq 18, 32, 21, CHAR_NATSUKI
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
