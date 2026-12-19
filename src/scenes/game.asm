@@ -296,8 +296,8 @@ section .bss
     game_start_ms   resq 1
     game_active     resd 1
 
-    sprite_texs         resq 26
     sprite_slots        resb MAX_SLOTS*SLOT_SIZE
+    expr_comp           resq 17
 
     ; Sahne / gecis durumu.
     game_bg_prev     resq 1
@@ -328,6 +328,7 @@ section .text
     global game_destroy
     global game_play_anim
     global game_show_expression
+    global game_get_expr_texture
     global cur_x
     global cur_y
     global cur_w
@@ -353,6 +354,12 @@ section .text
     extern SDL_GetTicks
     extern SDL_SetTextureAlphaMod
     extern SDL_RenderTexture
+    extern SDL_CreateSurface
+    extern SDL_FillSurfaceRect
+    extern SDL_BlitSurface
+    extern SDL_CreateTextureFromSurface
+    extern SDL_DestroySurface
+    extern IMG_Load
     extern SDL_RenderFillRect
     extern SDL_SetRenderDrawColor
     extern cosf
@@ -457,9 +464,9 @@ game_init:
 
     xor eax, eax
 .tex_loop:
-    cmp eax, 26
+    cmp eax, 17
     jae .tex_done
-    lea rcx, [rel sprite_texs]
+    lea rcx, [rel expr_comp]
     mov qword [rcx + rax*8], 0
     inc eax
     jmp .tex_loop
@@ -758,6 +765,102 @@ game_get_slot:
 ; EDI = ifade index -> EAX = slot
 ; Katman texture'lari gerektiginde yuklenir.
 ; =========================================
+; game_get_expr_texture
+; EDI = ifade index -> RAX = kompozit texture
+; Katmanlar once dogal boyutta (960x960) birlestirilir,
+; sonra tek texture olarak olceklenir (Ren'Py Composite gibi).
+; =========================================
+
+game_get_expr_texture:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    mov [rbp-4], edi
+    lea rcx, [rel expr_comp]
+    mov rax, [rcx + rdi*8]
+    test rax, rax
+    jnz .done
+
+    mov qword [rbp-16], 0            ; kompozit yuzey
+    mov dword [rbp-8], 0             ; katman indexi
+.layer:
+    mov eax, [rbp-8]
+    cmp eax, 3
+    jae .compose
+
+    mov ecx, [rbp-4]
+    shl ecx, 5
+    lea rdx, [rel sprite_exprs]
+    add rdx, rcx
+    mov rdi, [rdx + rax*8]           ; dosya indexi
+    cmp rdi, -1
+    je .next
+    lea rdx, [rel sprite_files]
+    mov rdi, [rdx + rdi*8]
+    call IMG_Load wrt ..plt
+    test rax, rax
+    jz .next
+    mov [rbp-24], rax               ; yuklenen yuzey
+
+    cmp qword [rbp-16], 0
+    jne .blit
+
+    ; Ilk katman: ayni formatta kompozit yuzeyi olustur.
+    mov edx, [rax+4]                ; SDL_Surface.format
+    mov edi, 960
+    mov esi, 960
+    call SDL_CreateSurface wrt ..plt
+    test rax, rax
+    jz .destroy_layer
+    mov [rbp-16], rax
+    mov rdi, rax
+    xor esi, esi
+    xor edx, edx
+    call SDL_FillSurfaceRect wrt ..plt
+
+.blit:
+    mov rdi, [rbp-24]
+    xor esi, esi
+    mov rdx, [rbp-16]
+    xor ecx, ecx
+    call SDL_BlitSurface wrt ..plt
+
+.destroy_layer:
+    mov rdi, [rbp-24]
+    call SDL_DestroySurface wrt ..plt
+
+.next:
+    inc dword [rbp-8]
+    jmp .layer
+
+.compose:
+    mov rdi, [rbp-16]
+    test rdi, rdi
+    jz .fail
+    mov rdi, [rel game_renderer]
+    mov rsi, [rbp-16]
+    call SDL_CreateTextureFromSurface wrt ..plt
+    mov [rbp-32], rax
+
+    mov rdi, [rbp-16]
+    call SDL_DestroySurface wrt ..plt
+
+    mov rax, [rbp-32]
+    mov ecx, [rbp-4]
+    lea rdx, [rel expr_comp]
+    mov [rdx + rcx*8], rax
+    jmp .done
+
+.fail:
+    xor eax, eax
+
+.done:
+    leave
+    ret
+
+
+; =========================================
 
 game_show_expression:
     push rbp
@@ -782,50 +885,10 @@ game_show_expression:
     mov eax, [rbp-4]
     mov [rdx + rcx + SLOT_EXPR], eax
 
-    mov dword [rbp-20], 0
-.layer:
-    mov eax, [rbp-20]
-    cmp eax, 3
-    jae .done
-
-    mov rdx, [rbp-16]
-    mov rdi, [rdx + rax*8]
-    cmp rdi, -1
-    je .next
-
-    lea rdx, [rel sprite_texs]
-    mov rcx, [rdx + rdi*8]
-    test rcx, rcx
-    jnz .next                        ; zaten yuklu
-
-    lea rdx, [rel sprite_files]
-    mov rsi, [rdx + rdi*8]
-    mov rdi, [rel game_renderer]
-    call image_load
-    test rax, rax
-    jz .next
-
-    mov ecx, [rbp-20]
-    mov rdx, [rbp-16]
-    mov rdi, [rdx + rcx*8]
-    lea rdx, [rel sprite_texs]
-    mov [rdx + rdi*8], rax
-
-.next:
-    inc dword [rbp-20]
-    jmp .layer
-
 .done:
     mov eax, [rbp-8]
     leave
     ret
-
-
-; =========================================
-; game_start_transform
-; EDI = transform index, ESI = slot
-; =========================================
-
 game_start_transform:
     push rbp
     mov rbp, rsp
@@ -1748,29 +1811,15 @@ game_render:
     cmp dword [rdx + SLOT_EXPR], 0
     jl .slot_next
 
-    mov dword [rbp-16], 0
-.layer_loop:
-    mov eax, [rbp-16]
-    cmp eax, 3
-    jae .slot_next
-
-    mov rdx, [rbp-24]
-    mov ecx, [rdx + SLOT_EXPR]
-    shl ecx, 5
-    lea rdx, [rel sprite_exprs]
-    add rdx, rcx
-    mov rdi, [rdx + rax*8]
-    cmp rdi, -1
-    je .layer_next
-
-    lea rdx, [rel sprite_texs]
-    mov rsi, [rdx + rdi*8]
-    test rsi, rsi
-    jz .layer_next
+    ; Kompozit texture (katmanlar dogal boyutta birlestirilmis).
+    mov edi, [rdx + SLOT_EXPR]
+    call game_get_expr_texture
+    test rax, rax
+    jz .slot_next
+    mov [rbp-32], rax
 
     ; Alfa uygula.
-    mov [rbp-32], rsi
-    mov rdi, rsi
+    mov rdi, rax
     mov rdx, [rbp-24]
     mov esi, [rdx + SLOT_ALPHA]
     call SDL_SetTextureAlphaMod wrt ..plt
@@ -1784,9 +1833,6 @@ game_render:
     movss xmm3, [rdx + SLOT_RW]
     call image_draw_f
 
-.layer_next:
-    inc dword [rbp-16]
-    jmp .layer_loop
 .slot_next:
     inc dword [rbp-12]
     jmp .slot_pass
@@ -1875,19 +1921,19 @@ game_destroy:
     call image_destroy
     mov qword [rel game_bg_prev], 0
 
-    ; Sprite katmanlari.
+    ; Kompozit sprite texture'lari.
     mov dword [rbp-4], 0
 .spr_loop:
     mov eax, [rbp-4]
-    cmp eax, 26
+    cmp eax, 17
     jae .spr_done
 
-    lea rcx, [rel sprite_texs]
+    lea rcx, [rel expr_comp]
     mov rdi, [rcx + rax*8]
     test rdi, rdi
     jz .spr_next
     call image_destroy
-    lea rcx, [rel sprite_texs]
+    lea rcx, [rel expr_comp]
     mov eax, [rbp-4]
     mov qword [rcx + rax*8], 0
 
