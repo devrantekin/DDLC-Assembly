@@ -229,6 +229,21 @@ section .rodata
     line137 db "But I do look forward to reading your poems!", 0
     line138 db "By the way, [player], do you like poetry?", 0
     line139 db "Not that I dislike it, but I'm not really into it...", 0
+    line140 db "That's fine! After all, you can always grow to like it.", 0
+    line141 db "In any case, you'll be writing one poem each day from now on!", 0
+    line142 db "A poem?", 0
+    line143 db "Each day, you and the other members will write a poem.", 0
+    line144 db "Then, we'll all share them with each other.", 0
+    line145 db "That way, everyone will get to know a little more about each other!", 0
+    line146 db "Plus, you never know - the poem that you write might be the one that makes us want to keep you around!", 0
+    line147 db "That's a scary way of putting it...", 0
+    line148 db "Oh, by the way, [player]...", 0
+    line149 db "I have a little favor to ask of you.", 0
+    line150 db "?", 0
+    line151 db "Yesterday, I noticed that my pen was missing.", 0
+    line152 db "I looked everywhere for it, but I couldn't find it...", 0
+    line153 db "So I was wondering if you could keep an eye out for it?", 0
+    line154 db "Yeah, sure.", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -451,6 +466,22 @@ section .rodata
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14           ; show monika at f31
         dq ENTRY_SAY, name_monika, line138, 46, -1      ; 1d
         dq ENTRY_SAY, name_mc,     line139, -1, -1
+
+        dq ENTRY_SAY, name_monika, line140, 16, -1      ; 1a
+        dq ENTRY_SAY, name_monika, line141, -1, -1
+        dq ENTRY_SAY, name_mc,     line142, -1, -1
+        dq ENTRY_SAY, name_monika, line143, -1, -1
+        dq ENTRY_SAY, name_monika, line144, -1, -1
+        dq ENTRY_SAY, name_monika, line145, -1, -1
+        dq ENTRY_SAY, name_monika, line146, -1, -1
+        dq ENTRY_SAY, name_mc,     line147, -1, -1
+        dq ENTRY_SAY, name_monika, line148, 47, -1      ; 2e
+        dq ENTRY_SAY, name_monika, line149, -1, -1
+        dq ENTRY_SAY, name_mc,     line150, -1, -1
+        dq ENTRY_SAY, name_monika, line151, -1, -1
+        dq ENTRY_SAY, name_monika, line152, -1, -1
+        dq ENTRY_SAY, name_monika, line153, -1, -1
+        dq ENTRY_SAY, name_mc,     line154, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -507,6 +538,7 @@ section .rodata
     yf_u  db "assets/images/yuri/u.png", 0
     mf_j  db "assets/images/monika/j.png", 0
     yf_j  db "assets/images/yuri/j.png", 0
+    mf_e  db "assets/images/monika/e.png", 0
 
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
@@ -516,7 +548,7 @@ section .rodata
         dq mf_1l, mf_1r, mf_a, mf_k
         dq sf_x, yf_b, nf_s, nf_3, mf_2r, mf_3a
         dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
-        dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j, yf_j
+        dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j, yf_j, mf_e
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
     ;   sayori: 0 4p  1 5c  2 1a  3 1q  4 3a  5 4h  6 4j  7 4g  8 1h  9 4r  10 4
@@ -571,6 +603,7 @@ section .rodata
         dq 0, 1, 12, CHAR_SAYORI
         dq 13, 16, 49, CHAR_YURI
         dq 22, 23, 37, CHAR_MONIKA
+        dq 22, 30, 50, CHAR_MONIKA
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -578,7 +611,7 @@ section .rodata
         dd 18, 22, 0, 0, 0, 0
         times 13*24 db 0
         dd 18, 22, 0, 0, 0, 0
-        times 12*24 db 0
+        times 13*24 db 0
 
     ; Transform -> animasyon turu, xcenter, zoom. 12 baytlik girdiler.
     ;   0 t11  1 s11  2 h11  3 dip  4 panic  5 thide  6 t11(replace)
