@@ -316,6 +316,19 @@ section .rodata
     line224 db "Everything you do is just as cute as you are~", 0
     line225 db "Sayori sidles up behind Natsuki and puts her hands on her shoulders.", 0
     line226 db "{i}I'm not cute!!{/i}", 0
+    line227 db "Natsuki, you write your own poems?", 0
+    line228 db "Eh? Well, I guess sometimes.", 0
+    line229 db "Why do you care?", 0
+    line230 db "I think that's impressive.", 0
+    line231 db "Why don't you share them sometime?", 0
+    line232 db "N-No!", 0
+    line233 db "Natsuki averts her eyes.", 0
+    line234 db "You wouldn't...like them...", 0
+    line235 db "Ah...not a very confident writer yet?", 0
+    line236 db "I understand how Natsuki feels.", 0
+    line237 db "Sharing that level of writing takes more than just confidence.", 0
+    line238 db "The truest form of writing is writing to oneself.", 0
+    line239 db "You must be willing to open up to your readers, exposing your vulnerabilities and showing even the deepest reaches of your heart.", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -676,6 +689,23 @@ section .rodata
         dq ENTRY_SAY, 0,           line225, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 24          ; show natsuki at h42 (hop)
         dq ENTRY_SAY, name_natsuki, line226, 59, -1     ; 1v
+
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 6           ; show natsuki at t11 (replace)
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, 5             ; hide sayori
+        dq ENTRY_SAY, name_mc,     line227, -1, -1
+        dq ENTRY_SAY, name_natsuki, line228, 33, -1     ; 1c
+        dq ENTRY_SAY, name_natsuki, line229, -1, -1
+        dq ENTRY_SAY, name_mc,     line230, -1, -1
+        dq ENTRY_SAY, name_mc,     line231, -1, -1
+        dq ENTRY_SAY, name_natsuki, line232, 56, -1     ; 5q
+        dq ENTRY_SAY, 0,           line233, -1, -1
+        dq ENTRY_SAY, name_natsuki, line234, -1, -1
+        dq ENTRY_SAY, name_mc,     line235, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI,  0, 61, 25            ; show yuri 2f at t31
+        dq ENTRY_SAY, name_yuri,   line236, -1, -1
+        dq ENTRY_SAY, name_yuri,   line237, -1, -1
+        dq ENTRY_SAY, name_yuri,   line238, 62, -1      ; 2k
+        dq ENTRY_SAY, name_yuri,   line239, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -735,6 +765,7 @@ section .rodata
     mf_e  db "assets/images/monika/e.png", 0
     yf_f  db "assets/images/yuri/f.png", 0
     yf_m  db "assets/images/yuri/m.png", 0
+    yf_k  db "assets/images/yuri/k.png", 0
     nf_q  db "assets/images/natsuki/q.png", 0
     nf_o  db "assets/images/natsuki/o.png", 0
     nf_r  db "assets/images/natsuki/r.png", 0
@@ -750,6 +781,7 @@ section .rodata
         dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
         dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j, yf_j, mf_e
         dq yf_f, yf_m, nf_q, nf_o, nf_r, nf_v
+        dq yf_k
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -819,6 +851,8 @@ section .rodata
         dq 18, 32, 54, CHAR_NATSUKI
         dq 18, 32, 55, CHAR_NATSUKI
         dq 18, 32, 56, CHAR_NATSUKI
+        dq 13, 16, 51, CHAR_YURI
+        dq 13, 16, 57, CHAR_YURI
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -883,6 +917,8 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:
@@ -911,6 +947,7 @@ section .rodata
         dd ANIM_REPLACE, 493.0,  0.80
         dd ANIM_REPLACE, 200.0,  0.80
         dd ANIM_HOP,     493.0,  0.80
+        dd ANIM_SHOW,    240.0,  0.80
 
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
@@ -1808,6 +1845,25 @@ game_place_behind:
     shl eax, 7
     lea rdx, [rel sprite_slots]
     mov [rdx + rax + SLOT_Z], r8d
+
+    ; Sayaci en buyuk z'nin ustune tasi (cakismasin).
+    xor eax, eax
+    xor r9d, r9d
+.max_loop:
+    cmp eax, MAX_SLOTS
+    jae .max_done
+    mov ecx, eax
+    shl ecx, 7
+    lea rdx, [rel sprite_slots]
+    mov r10d, [rdx + rcx + SLOT_Z]
+    cmp r10d, r9d
+    jle .max_next
+    mov r9d, r10d
+.max_next:
+    inc eax
+    jmp .max_loop
+.max_done:
+    mov [rel game_z_counter], r9d
 
 .done:
     leave
