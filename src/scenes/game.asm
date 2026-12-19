@@ -669,10 +669,10 @@ section .rodata
         dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, 5
         dq ENTRY_HIDE, CHAR_YURI,  0, 0, 5
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 59, 22          ; show natsuki 1r at t42
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, 32, 7            ; show sayori 4q at l41
+        dq ENTRY_SHOW, CHAR_SAYORI, CHAR_NATSUKI, 32, 7 ; show sayori 4q behind natsuki at l41
         dq ENTRY_SAY, name_sayori, line223, -1, -1
         dq ENTRY_SAY, name_sayori, line224, -1, -1
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 10           ; show sayori at t21
+        dq ENTRY_SHOW, CHAR_SAYORI, CHAR_NATSUKI, -1, 10 ; show sayori behind natsuki at t21
         dq ENTRY_SAY, 0,           line225, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 24          ; show natsuki at h42 (hop)
         dq ENTRY_SAY, name_natsuki, line226, 60, -1     ; 1v
@@ -1261,6 +1261,14 @@ game_next_line:
     call game_get_slot
     mov [rbp-24], eax
 .show_anim:
+    ; "behind" istegi: verilen karakterin arkasina yerles.
+    mov rax, [rbp-8]
+    mov edi, [rax+16]
+    test edi, edi
+    jz .show_transform
+    mov esi, [rbp-24]
+    call game_place_behind
+.show_transform:
     mov rax, [rbp-8]
     mov edi, [rax+32]
     cmp edi, -1
@@ -1647,6 +1655,53 @@ game_start_transform:
     cmp dword [rcx + SLOT_VISIBLE], 0
     jne .done
     mov dword [rcx + SLOT_ANIM_ID], ANIM_NONE
+
+.done:
+    leave
+    ret
+
+
+; =========================================
+; game_place_behind
+; EDI = hedef karakter, ESI = yeni slot
+; Yeni slotu hedefin hemen arkasina alir.
+; =========================================
+
+game_place_behind:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov [rbp-8], esi
+    call game_find_slot
+    cmp eax, -1
+    je .done
+
+    mov ecx, eax
+    shl ecx, 7
+    lea rdx, [rel sprite_slots]
+    mov r8d, [rdx + rcx + SLOT_Z]     ; hedef z
+
+    ; z >= hedef olanlari bir yukari kaydir.
+    xor eax, eax
+.loop:
+    cmp eax, MAX_SLOTS
+    jae .place
+    mov ecx, eax
+    shl ecx, 7
+    lea rdx, [rel sprite_slots]
+    cmp dword [rdx + rcx + SLOT_Z], r8d
+    jl .next
+    inc dword [rdx + rcx + SLOT_Z]
+.next:
+    inc eax
+    jmp .loop
+
+.place:
+    mov eax, [rbp-8]
+    shl eax, 7
+    lea rdx, [rel sprite_slots]
+    mov [rdx + rax + SLOT_Z], r8d
 
 .done:
     leave
