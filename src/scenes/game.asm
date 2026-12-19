@@ -202,7 +202,7 @@ section .rodata
         dq ENTRY_SHOW, CHAR_YURI,  0, 12, 16            ; show yuri 2l at f33
         dq ENTRY_SAY, name_yuri,   line39, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 15          ; show natsuki at f32
-        dq ENTRY_SAY, name_natsuki, line40, 14, -1      ; 5s -> 2c
+        dq ENTRY_SAY, name_natsuki, line40, 20, -1      ; 5s
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 12          ; show natsuki at t32
         dq ENTRY_SAY, 0,           line41, -1, -1
         dq ENTRY_SAY, 0,           line42, -1, -1
@@ -253,6 +253,8 @@ section .rodata
     mf_k  db "assets/images/monika/k.png", 0
     sf_x  db "assets/images/sayori/x.png", 0
     yf_b  db "assets/images/yuri/b.png", 0
+    nf_s  db "assets/images/natsuki/s.png", 0
+    nf_3  db "assets/images/natsuki/3.png", 0
 
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
@@ -260,7 +262,7 @@ section .rodata
         dq yf_1l, yf_1r, yf_a, yf_2r, yf_l
         dq nf_1l, nf_2l, nf_2r, nf_c
         dq mf_1l, mf_1r, mf_a, mf_k
-        dq sf_x, yf_b
+        dq sf_x, yf_b, nf_s, nf_3
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
     ;   sayori: 0 4p  1 5c  2 1a  3 1q  4 3a  5 4h  6 4j  7 4g  8 1h  9 4r  10 4
@@ -288,6 +290,12 @@ section .rodata
         dq 0, 3, 11, CHAR_SAYORI
         dq 0, 1, 26, CHAR_SAYORI
         dq 2, 3, 27, CHAR_YURI
+        dq 28, 29, -1, CHAR_NATSUKI
+
+    ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
+    expr_offsets:
+        times 20*24 db 0
+        dd 18, 22, 0, 0, 0, 0
 
     ; Transform -> animasyon turu, xcenter, zoom. 12 baytlik girdiler.
     ;   0 t11  1 s11  2 h11  3 dip  4 panic  5 thide  6 t11(replace)
@@ -880,10 +888,24 @@ game_get_expr_texture:
     call SDL_FillSurfaceRect wrt ..plt
 
 .blit:
+    ; Katman ofseti (x, y).
+    mov rdi, [rbp-4]
+    imul edi, edi, 24
+    mov eax, [rbp-8]
+    lea ecx, [rdi + rax*8]
+    lea rdx, [rel expr_offsets]
+    add rdx, rcx
+    mov eax, [rdx]
+    mov [rbp-48], eax
+    mov eax, [rdx+4]
+    mov [rbp-44], eax
+    mov dword [rbp-40], 0
+    mov dword [rbp-36], 0
+
     mov rdi, [rbp-24]
     xor esi, esi
     mov rdx, [rbp-16]
-    xor ecx, ecx
+    lea rcx, [rbp-48]
     call SDL_BlitSurface wrt ..plt
 
 .destroy_layer:
