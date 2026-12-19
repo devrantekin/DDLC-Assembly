@@ -47,7 +47,7 @@ default rel
 
 ; Sprite slotlari (ayni anda birden fazla karakter).
 %define MAX_SLOTS    5
-%define SLOT_SIZE    64
+%define SLOT_SIZE    128
 %define SLOT_VISIBLE 0
 %define SLOT_CHAR    4
 %define SLOT_EXPR    8
@@ -63,6 +63,9 @@ default rel
 %define SLOT_TGT_XC  48
 %define SLOT_Z       52
 %define SLOT_ANIM_T  56
+%define SLOT_ZOOM     64
+%define SLOT_FROM_ZOOM 68
+%define SLOT_TGT_ZOOM 72
 
 %define CHAR_SAYORI  1
 %define CHAR_YURI    2
@@ -190,15 +193,15 @@ section .rodata
         dq ENTRY_SAY, name_natsuki, line36, 14, -1      ; 2c
         dq ENTRY_SAY, name_natsuki, line37, -1, -1
         dq ENTRY_SAY, name_mc,     line38, -1, -1
-        dq ENTRY_SHOW, CHAR_YURI,  0, 12, 13            ; show yuri 2l at f33 (zoom yok)
+        dq ENTRY_SHOW, CHAR_YURI,  0, 12, 16            ; show yuri 2l at f33
         dq ENTRY_SAY, name_yuri,   line39, -1, -1
-        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 6           ; show natsuki at f32 (zoom yok)
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 15          ; show natsuki at f32
         dq ENTRY_SAY, name_natsuki, line40, 14, -1      ; 5s -> 2c
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 12          ; show natsuki at t32
         dq ENTRY_SAY, 0,           line41, -1, -1
         dq ENTRY_SAY, 0,           line42, -1, -1
         dq ENTRY_SAY, 0,           line43, -1, -1
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, 17, 11           ; show sayori 2q at f31 (zoom yok)
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 17, 14           ; show sayori 2q at f31
         dq ENTRY_SAY, name_sayori, line44, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
@@ -265,24 +268,30 @@ section .rodata
         dq 22, 23, 24, CHAR_MONIKA
         dq 0, 3, 11, CHAR_SAYORI
 
-    ; Transform -> animasyon turu + xcenter. 8 baytlik girdiler.
+    ; Transform -> animasyon turu, xcenter, zoom. 12 baytlik girdiler.
     ;   0 t11  1 s11  2 h11  3 dip  4 panic  5 thide  6 t11(replace)
     ;   7 l41  8 lhide 9 t22 10 t21 11 t31 12 t32 13 t33
+    ;  14 f31 15 f32 16 f33 17 f21 18 f22 (focus: zoom 1.05)
     sprite_transforms:
-        dd ANIM_SHOW,    640.0
-        dd ANIM_SINK,    640.0
-        dd ANIM_HOP,     640.0
-        dd ANIM_DIP,     640.0
-        dd ANIM_PANIC,   640.0
-        dd ANIM_HIDE,    640.0
-        dd ANIM_REPLACE, 640.0
-        dd ANIM_LEFTIN,  200.0
-        dd ANIM_LHIDE,  -300.0
-        dd ANIM_REPLACE, 880.0
-        dd ANIM_REPLACE, 400.0
-        dd ANIM_REPLACE, 240.0
-        dd ANIM_REPLACE, 640.0
-        dd ANIM_REPLACE, 1040.0
+        dd ANIM_SHOW,    640.0,  0.80
+        dd ANIM_SINK,    640.0,  0.80
+        dd ANIM_HOP,     640.0,  0.80
+        dd ANIM_DIP,     640.0,  0.80
+        dd ANIM_PANIC,   640.0,  0.80
+        dd ANIM_HIDE,    640.0,  0.80
+        dd ANIM_REPLACE, 640.0,  0.80
+        dd ANIM_LEFTIN,  200.0,  0.80
+        dd ANIM_LHIDE,  -300.0,  0.80
+        dd ANIM_REPLACE, 880.0,  0.80
+        dd ANIM_REPLACE, 400.0,  0.80
+        dd ANIM_REPLACE, 240.0,  0.80
+        dd ANIM_REPLACE, 640.0,  0.80
+        dd ANIM_REPLACE, 1040.0, 0.80
+        dd ANIM_REPLACE, 240.0,  1.05
+        dd ANIM_REPLACE, 640.0,  1.05
+        dd ANIM_REPLACE, 1040.0, 1.05
+        dd ANIM_REPLACE, 400.0,  1.05
+        dd ANIM_REPLACE, 880.0,  1.05
 
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
@@ -479,7 +488,7 @@ game_init:
     cmp eax, MAX_SLOTS
     jae .slot_done
     mov ecx, eax
-    shl ecx, 6
+    shl ecx, 7
     lea rdx, [rel sprite_slots]
     mov dword [rdx + rcx + SLOT_VISIBLE], 0
     mov dword [rdx + rcx + SLOT_CHAR], 0
@@ -654,7 +663,7 @@ game_next_line:
     jmp .hide_advance
 .hide_now:
     mov eax, [rbp-24]
-    shl eax, 6
+    shl eax, 7
     lea rcx, [rel sprite_slots]
     mov dword [rcx + rax + SLOT_VISIBLE], 0
     mov dword [rcx + rax + SLOT_ANIM_ID], 0
@@ -672,7 +681,7 @@ game_next_line:
     cmp eax, MAX_SLOTS
     jae .slots_cleared
     mov ecx, eax
-    shl ecx, 6
+    shl ecx, 7
     lea rdx, [rel sprite_slots]
     mov dword [rdx + rcx + SLOT_VISIBLE], 0
     mov dword [rdx + rcx + SLOT_ANIM_ID], 0
@@ -714,7 +723,7 @@ game_find_slot:
     cmp eax, MAX_SLOTS
     jae .none
     mov ecx, eax
-    shl ecx, 6
+    shl ecx, 7
     lea rdx, [rel sprite_slots]
     cmp dword [rdx + rcx + SLOT_CHAR], edi
     jne .next
@@ -749,7 +758,7 @@ game_get_slot:
     cmp eax, MAX_SLOTS
     jae .full
     mov ecx, eax
-    shl ecx, 6
+    shl ecx, 7
     lea rdx, [rel sprite_slots]
     cmp dword [rdx + rcx + SLOT_VISIBLE], 0
     je .found
@@ -761,7 +770,7 @@ game_get_slot:
 
 .found:
     mov ecx, eax
-    shl ecx, 6
+    shl ecx, 7
     lea rdx, [rel sprite_slots]
     mov edi, [rbp-4]
     mov [rdx + rcx + SLOT_CHAR], edi
@@ -778,6 +787,8 @@ game_get_slot:
     movss [rdx + rcx + SLOT_RY], xmm0
     movss xmm0, [rel f_768_g]
     movss [rdx + rcx + SLOT_RW], xmm0
+    movss xmm0, [rel f_080_g]
+    movss [rdx + rcx + SLOT_ZOOM], xmm0
     inc dword [rel game_z_counter]
     mov edi, [rel game_z_counter]
     mov [rdx + rcx + SLOT_Z], edi
@@ -908,7 +919,7 @@ game_show_expression:
     mov [rbp-8], eax
 
     mov ecx, eax
-    shl ecx, 6
+    shl ecx, 7
     lea rdx, [rel sprite_slots]
     mov eax, [rbp-4]
     mov [rdx + rcx + SLOT_EXPR], eax
@@ -927,21 +938,22 @@ game_start_transform:
 
     ; Slot tabani.
     mov eax, esi
-    shl eax, 6
+    shl eax, 7
     lea rcx, [rel sprite_slots]
     add rcx, rax
     mov [rbp-16], rcx
 
-    ; Transform parametreleri.
-    mov eax, edi
-    shl eax, 3
+    ; Transform parametreleri (12 bayt: tur, xcenter, zoom).
+    imul eax, edi, 12
     lea rdx, [rel sprite_transforms]
     add rdx, rax
     mov eax, [rdx]                   ; animasyon turu
     movss xmm0, [rdx+4]              ; xcenter
+    movss xmm1, [rdx+8]              ; zoom
     movss [rbp-24], xmm0
-
+    movss [rbp-28], xmm1
     mov [rbp-20], eax
+
     call SDL_GetTicks wrt ..plt
     mov rcx, [rbp-16]
     mov [rcx + SLOT_ANIM_T], rax
@@ -949,39 +961,51 @@ game_start_transform:
     mov [rcx + SLOT_ANIM_ID], eax
     movss xmm0, [rbp-24]
     movss [rcx + SLOT_TGT_XC], xmm0
+    movss xmm1, [rbp-28]
+    movss [rcx + SLOT_TGT_ZOOM], xmm1
+
+    ; Baslangic degerleri.
+    movss xmm2, [rcx + SLOT_XC]
+    movss [rcx + SLOT_FROM_XC], xmm2
+    movss xmm2, [rcx + SLOT_YPOS]
+    movss [rcx + SLOT_FROM_YP], xmm2
+    movss xmm2, [rcx + SLOT_ZOOM]
+    movss [rcx + SLOT_FROM_ZOOM], xmm2
 
     cmp eax, ANIM_HIDE
     je .hide
 
     mov dword [rcx + SLOT_VISIBLE], 1
 
+    ; Zoom aninda ayarlanan turler (show/replace/hide disinda).
+    cmp eax, ANIM_REPLACE
+    je .no_instant_zoom
+    cmp eax, ANIM_SHOW
+    je .no_instant_zoom
+    movss [rcx + SLOT_ZOOM], xmm1
+.no_instant_zoom:
+
     cmp eax, ANIM_LEFTIN
     je .leftin
     cmp eax, ANIM_REPLACE
-    je .save_from
+    je .done
 
     ; show / sink / hop / dip / panic: xcenter aninda hedefe.
     movss [rcx + SLOT_XC], xmm0
     cmp eax, ANIM_SHOW
-    jne .save_from
+    jne .done
     movss xmm1, [rel f_7416_g]
     movss [rcx + SLOT_YPOS], xmm1
-    jmp .save_from
+    jmp .done
 
 .leftin:
     subss xmm0, [rel f_500_g]
     movss [rcx + SLOT_XC], xmm0
-
-.save_from:
-    movss xmm1, [rcx + SLOT_XC]
-    movss [rcx + SLOT_FROM_XC], xmm1
-    movss xmm1, [rcx + SLOT_YPOS]
-    movss [rcx + SLOT_FROM_YP], xmm1
     jmp .done
 
 .hide:
     cmp dword [rcx + SLOT_VISIBLE], 0
-    jne .save_from
+    jne .done
     mov dword [rcx + SLOT_ANIM_ID], ANIM_NONE
 
 .done:
@@ -1348,7 +1372,7 @@ game_anim_update:
     cmp eax, MAX_SLOTS
     jae .done
 
-    shl eax, 6
+    shl eax, 7
     lea rcx, [rel sprite_slots]
     add rcx, rax
     mov [rbp-32], rcx
@@ -1375,7 +1399,7 @@ game_anim_update:
     xorps xmm0, xmm0
     movss [rel cur_xoff], xmm0
     movss [rel cur_yoff], xmm0
-    movss xmm0, [rel f_080_g]
+    movss xmm0, [rcx + SLOT_ZOOM]
     movss [rel cur_zoom], xmm0
     mov dword [rel cur_alpha], 255
 
@@ -1407,11 +1431,12 @@ game_anim_update:
     call warp_clamp
     movss [rbp-16], xmm0              ; t
     call warp_easein                 ; e
-    ; zoom = 0.8*(0.95+0.05e)
+    ; zoom = z*(0.95+0.05e)
     movss xmm1, [rel f_005_g]
     mulss xmm1, xmm0
     addss xmm1, [rel f_095_g]
-    mulss xmm1, [rel f_080_g]
+    mov rcx, [rbp-32]
+    mulss xmm1, [rcx + SLOT_TGT_ZOOM]
     movss [rel cur_zoom], xmm1
     ; yoff = -20*(1-e)
     movss xmm1, [rel f_one_g]
@@ -1430,6 +1455,8 @@ game_anim_update:
     jb .finalize
     mov rcx, [rbp-32]
     mov dword [rcx + SLOT_ANIM_ID], ANIM_NONE
+    movss xmm0, [rcx + SLOT_TGT_ZOOM]
+    movss [rcx + SLOT_ZOOM], xmm0
     jmp .finalize
 
 ; ---------- s11 sink ----------
@@ -1597,13 +1624,14 @@ game_anim_update:
     movss [rbp-16], xmm0
     call warp_easein
     movss [rbp-20], xmm0              ; e
-    ; zoom = 0.8*(1-0.05e)
-    movss xmm1, [rel f_005_g]
-    mulss xmm1, xmm0
-    movss xmm2, [rel f_one_g]
-    subss xmm2, xmm1
-    mulss xmm2, [rel f_080_g]
-    movss [rel cur_zoom], xmm2
+    ; zoom = from + (z*0.95 - from)e
+    mov rcx, [rbp-32]
+    movss xmm1, [rcx + SLOT_TGT_ZOOM]
+    mulss xmm1, [rel f_095_g]
+    subss xmm1, [rcx + SLOT_FROM_ZOOM]
+    mulss xmm1, [rbp-20]
+    addss xmm1, [rcx + SLOT_FROM_ZOOM]
+    movss [rel cur_zoom], xmm1
     ; yoff = -20e
     movss xmm1, [rbp-20]
     mulss xmm1, [rel f_20_g]
@@ -1623,6 +1651,9 @@ game_anim_update:
     mov rcx, [rbp-32]
     mov dword [rcx + SLOT_ANIM_ID], ANIM_NONE
     mov dword [rcx + SLOT_VISIBLE], 0
+    movss xmm0, [rcx + SLOT_TGT_ZOOM]
+    mulss xmm0, [rel f_095_g]
+    movss [rcx + SLOT_ZOOM], xmm0
     jmp .finalize
 
 ; ---------- t11 replace ----------
@@ -1645,6 +1676,12 @@ game_anim_update:
     mulss xmm2, xmm0
     addss xmm2, [rcx + SLOT_FROM_YP]
     movss [rel cur_ypos], xmm2
+    ; zoom = from + (hedef - from)e
+    movss xmm3, [rcx + SLOT_TGT_ZOOM]
+    subss xmm3, [rcx + SLOT_FROM_ZOOM]
+    mulss xmm3, xmm0
+    addss xmm3, [rcx + SLOT_FROM_ZOOM]
+    movss [rel cur_zoom], xmm3
     ; bitti mi?
     movss xmm0, [rbp-16]
     comiss xmm0, [rel f_one_g]
@@ -1654,6 +1691,8 @@ game_anim_update:
     movss [rcx + SLOT_XC], xmm0
     movss xmm0, [rel f_7416_g]
     movss [rcx + SLOT_YPOS], xmm0
+    movss xmm0, [rcx + SLOT_TGT_ZOOM]
+    movss [rcx + SLOT_ZOOM], xmm0
     jmp .finalize
 
 ; ---------- l41 leftin ----------
@@ -1807,7 +1846,7 @@ game_render:
     cmp ecx, MAX_SLOTS
     jae .scan_done
     mov eax, ecx
-    shl eax, 6
+    shl eax, 7
     lea rdx, [rel sprite_slots]
     add rdx, rax
     cmp dword [rdx + SLOT_VISIBLE], 0
@@ -1827,7 +1866,7 @@ game_render:
     je .no_sprite
 
     mov eax, [rbp-40]
-    shl eax, 6
+    shl eax, 7
     lea rdx, [rel sprite_slots]
     add rdx, rax
     mov [rbp-24], rdx
