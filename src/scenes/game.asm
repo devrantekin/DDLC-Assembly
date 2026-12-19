@@ -335,6 +335,8 @@ section .rodata
     line243 db "I guess it's the same for Yuri...", 0
     line244 db "Aww... I wanted to read everyone's poems...", 0
     line245 db "We all sit in silence for a moment.", 0
+    line246 db "Okay!", 0
+    line247 db "I have an idea, everyone~", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -726,6 +728,12 @@ section .rodata
         dq ENTRY_HIDE, CHAR_YURI,  0, 0, 5
         dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, 5
         dq ENTRY_SAY, 0,           line245, -1, -1
+
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 22, 15           ; show monika 5a at f32
+        dq ENTRY_SAY, name_monika, line246, -1, -1
+        dq ENTRY_SAY, name_monika, line247, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI,  0, 65, 11            ; show yuri 3e at t31
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 66, 13          ; show natsuki 2k at t33
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -787,6 +795,8 @@ section .rodata
     yf_m  db "assets/images/yuri/m.png", 0
     yf_k  db "assets/images/yuri/k.png", 0
     yf_o  db "assets/images/yuri/o.png", 0
+    yf_e  db "assets/images/yuri/e.png", 0
+    nf_k  db "assets/images/natsuki/k.png", 0
     nf_q  db "assets/images/natsuki/q.png", 0
     nf_o  db "assets/images/natsuki/o.png", 0
     nf_r  db "assets/images/natsuki/r.png", 0
@@ -802,7 +812,7 @@ section .rodata
         dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
         dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j, yf_j, mf_e
         dq yf_f, yf_m, nf_q, nf_o, nf_r, nf_v
-        dq yf_k, yf_o
+        dq yf_k, yf_o, yf_e, nf_k
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -876,6 +886,8 @@ section .rodata
         dq 13, 16, 57, CHAR_YURI
         dq 43, 16, 58, CHAR_YURI
         dq 0, 3, 7, CHAR_SAYORI
+        dq 43, 16, 59, CHAR_YURI
+        dq 18, 20, 60, CHAR_NATSUKI
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -937,6 +949,8 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
