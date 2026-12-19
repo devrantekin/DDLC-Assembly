@@ -264,6 +264,18 @@ section .rodata
     line172 db "We'll do our best.", 0
     line173 db "You know it!", 0
     line174 db "Everyone enthusiastically agrees.", 0
+    line175 db "Such different girls, all interested in the same goal...", 0
+    line176 db "Monika must have worked really hard just to find these three.", 0
+    line177 db "Maybe that's why they were all so delighted by the idea of a new member joining.", 0
+    line178 db "Though I still don't really know if I can keep up with their level of enthusiasm about literature...", 0
+    line179 db "So, [player], what kinds of things do you like to read?", 0
+    line180 db "Well... Ah...", 0
+    line181 db "Considering how little I've read these past few years, I don't really have a good way of answering that.", 0
+    line182 db "...Manga...", 0
+    line183 db "I mutter quietly to myself, half-joking.", 0
+    line184 db "Natsuki's head suddenly perks up.", 0
+    line185 db "It looks like she wants to say something, but she keeps quiet.", 0
+    line186 db "N-Not much of a reader, I guess...", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -538,6 +550,25 @@ section .rodata
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 51, 23          ; show natsuki 4d at t41
         dq ENTRY_SAY, name_natsuki, line173, -1, -1
         dq ENTRY_SAY, 0,           line174, -1, -1
+
+        dq ENTRY_SAY, 0,           line175, -1, -1
+        dq ENTRY_SAY, 0,           line176, -1, -1
+        dq ENTRY_SAY, 0,           line177, -1, -1
+        dq ENTRY_SAY, 0,           line178, -1, -1
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, 5             ; hide sayori
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, 5             ; hide monika
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, 5            ; hide natsuki
+        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 12            ; show yuri at t32
+        dq ENTRY_SAY, name_yuri,   line179, -1, -1
+        dq ENTRY_SAY, name_mc,     line180, -1, -1
+        dq ENTRY_SAY, 0,           line181, -1, -1
+        dq ENTRY_SAY, name_mc,     line182, -1, -1
+        dq ENTRY_SAY, 0,           line183, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 33, 23          ; show natsuki 1c at t41
+        dq ENTRY_SAY, 0,           line184, -1, -1
+        dq ENTRY_SAY, 0,           line185, -1, -1
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, 5            ; hide natsuki
+        dq ENTRY_SAY, name_yuri,   line186, 50, -1      ; 3u
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
