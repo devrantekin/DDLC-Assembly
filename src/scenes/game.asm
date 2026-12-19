@@ -300,7 +300,7 @@ section .rodata
     ; Transform -> animasyon turu, xcenter, zoom. 12 baytlik girdiler.
     ;   0 t11  1 s11  2 h11  3 dip  4 panic  5 thide  6 t11(replace)
     ;   7 l41  8 lhide 9 t22 10 t21 11 t31 12 t32 13 t33
-    ;  14 f31 15 f32 16 f33 17 f21 18 f22 (focus: zoom 1.05)
+    ;  14 f31 15 f32 16 f33 17 f21 18 f22 (focus: zoom z*1.05 = 0.84)
     sprite_transforms:
         dd ANIM_SHOW,    640.0,  0.80
         dd ANIM_SINK,    640.0,  0.80
@@ -316,11 +316,11 @@ section .rodata
         dd ANIM_REPLACE, 240.0,  0.80
         dd ANIM_REPLACE, 640.0,  0.80
         dd ANIM_REPLACE, 1040.0, 0.80
-        dd ANIM_REPLACE, 240.0,  1.05
-        dd ANIM_REPLACE, 640.0,  1.05
-        dd ANIM_REPLACE, 1040.0, 1.05
-        dd ANIM_REPLACE, 400.0,  1.05
-        dd ANIM_REPLACE, 880.0,  1.05
+        dd ANIM_REPLACE, 240.0,  0.84
+        dd ANIM_REPLACE, 640.0,  0.84
+        dd ANIM_REPLACE, 1040.0, 0.84
+        dd ANIM_REPLACE, 400.0,  0.84
+        dd ANIM_REPLACE, 880.0,  0.84
 
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
