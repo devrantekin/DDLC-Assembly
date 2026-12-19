@@ -134,6 +134,12 @@ section .rodata
     line42 db "Her small figure makes me think she's probably a first-year.", 0
     line43 db "She is also the one who made cupcakes, according to Sayori.", 0
     line44 db "You can just ignore her when she gets moody~", 0
+    line45 db "Sayori says that quietly into my ear, then turns back toward the other girls.", 0
+    line46 db "Anyway! This is Natsuki, always full of energy.", 0
+    line47 db "And this is Yuri, the smartest in the club!", 0
+    line48 db "D-Don't say things like that...", 0
+    line49 db "Yuri, who appears comparably more mature and timid, seems to have a hard time keeping up with people like Sayori and Natsuki.", 0
+    line50 db "Ah... Well, it's nice to meet both of you.", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -203,6 +209,16 @@ section .rodata
         dq ENTRY_SAY, 0,           line43, -1, -1
         dq ENTRY_SHOW, CHAR_SAYORI, 0, 17, 14           ; show sayori 2q at f31
         dq ENTRY_SAY, name_sayori, line44, -1, -1
+        dq ENTRY_SAY, 0,           line45, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 18, 11           ; show sayori 1x at t31
+        dq ENTRY_SAY, name_sayori, line46, -1, -1
+        dq ENTRY_SAY, name_sayori, line47, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 11           ; show sayori at t31
+        dq ENTRY_SHOW, CHAR_YURI,  0, 19, 16            ; show yuri 4b at f33
+        dq ENTRY_SAY, name_yuri,   line48, -1, -1
+        dq ENTRY_SAY, 0,           line49, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 13            ; show yuri at t33
+        dq ENTRY_SAY, name_mc,     line50, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -235,6 +251,8 @@ section .rodata
     mf_1r db "assets/images/monika/1r.png", 0
     mf_a  db "assets/images/monika/a.png", 0
     mf_k  db "assets/images/monika/k.png", 0
+    sf_x  db "assets/images/sayori/x.png", 0
+    yf_b  db "assets/images/yuri/b.png", 0
 
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
@@ -242,6 +260,7 @@ section .rodata
         dq yf_1l, yf_1r, yf_a, yf_2r, yf_l
         dq nf_1l, nf_2l, nf_2r, nf_c
         dq mf_1l, mf_1r, mf_a, mf_k
+        dq sf_x, yf_b
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
     ;   sayori: 0 4p  1 5c  2 1a  3 1q  4 3a  5 4h  6 4j  7 4g  8 1h  9 4r  10 4
@@ -267,6 +286,8 @@ section .rodata
         dq 22, 23, 25, CHAR_MONIKA
         dq 22, 23, 24, CHAR_MONIKA
         dq 0, 3, 11, CHAR_SAYORI
+        dq 0, 1, 26, CHAR_SAYORI
+        dq 2, 3, 27, CHAR_YURI
 
     ; Transform -> animasyon turu, xcenter, zoom. 12 baytlik girdiler.
     ;   0 t11  1 s11  2 h11  3 dip  4 panic  5 thide  6 t11(replace)
