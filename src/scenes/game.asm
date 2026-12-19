@@ -304,6 +304,12 @@ section .rodata
     line212 db "Well, I just...", 0
     line213 db "Natsuki's eyes dart over to me for a split second.", 0
     line214 db "Never mind.", 0
+    line215 db "That's right, you usually like to write about cute things, don't you, Natsuki?", 0
+    line216 db "W-What?", 0
+    line217 db "What gives you that idea?", 0
+    line218 db "You left a piece of scrap paper behind last club meeting.", 0
+    line219 db "It looked like you were working on a poem called--", 0
+    line220 db "Don't say it!!", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -636,6 +642,19 @@ section .rodata
         dq ENTRY_SAY, name_natsuki, line212, 57, -1     ; 5c
         dq ENTRY_SAY, 0,           line213, -1, -1
         dq ENTRY_SAY, name_natsuki, line214, 56, -1     ; 5q
+
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11          ; show natsuki at t31
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 16           ; show monika at f33
+        dq ENTRY_SAY, name_monika, line215, 16, -1      ; 1a
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 13           ; show monika at t33
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 58, 14          ; show natsuki 1o at f31
+        dq ENTRY_SAY, name_natsuki, line216, -1, -1
+        dq ENTRY_SAY, name_natsuki, line217, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11          ; show natsuki at t31
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 16           ; show monika at f33
+        dq ENTRY_SAY, name_monika, line218, 48, -1      ; 3b
+        dq ENTRY_SAY, name_monika, line219, -1, -1
+        dq ENTRY_SAY, name_natsuki, line220, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -696,6 +715,7 @@ section .rodata
     yf_f  db "assets/images/yuri/f.png", 0
     yf_m  db "assets/images/yuri/m.png", 0
     nf_q  db "assets/images/natsuki/q.png", 0
+    nf_o  db "assets/images/natsuki/o.png", 0
 
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
@@ -706,7 +726,7 @@ section .rodata
         dq sf_x, yf_b, nf_s, nf_3, mf_2r, mf_3a
         dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
         dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j, yf_j, mf_e
-        dq yf_f, yf_m, nf_q
+        dq yf_f, yf_m, nf_q, nf_o
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
     ;   sayori: 0 4p  1 5c  2 1a  3 1q  4 3a  5 4h  6 4j  7 4g  8 1h  9 4r  10 4
@@ -772,6 +792,7 @@ section .rodata
         dq 19, 20, 39, CHAR_NATSUKI
         dq 53, 29, -1, CHAR_NATSUKI
         dq 21, 29, -1, CHAR_NATSUKI
+        dq 18, 32, 54, CHAR_NATSUKI
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -796,6 +817,7 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
+        dd 18, 22, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
@@ -809,6 +831,7 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
+        dd 18, 22, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
