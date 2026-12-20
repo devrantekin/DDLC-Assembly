@@ -368,6 +368,11 @@ section .rodata
     line275 db "...Right.", 0
     line276 db "Okay, I've decided, then.", 0
     line277 db "I'll join the Literature Club.", 0
+    line278 db "One by one, the girls' eyes light up.", 0
+    line279 db "Yesss! I'm so happyyy~", 0
+    line280 db "Sayori wraps her arms around me, jumping up and down.", 0
+    line281 db "H-Hey--", 0
+    line282 db "You really did scare me for a moment...", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -818,6 +823,18 @@ section .rodata
         dq ENTRY_SAY, name_mc,     line275, -1, -1
         dq ENTRY_SAY, name_mc,     line276, -1, -1
         dq ENTRY_SAY, name_mc,     line277, -1, -1
+
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 75, 21           ; show monika 1e at t43
+        dq ENTRY_SHOW, CHAR_YURI,  0, 76, 22            ; show yuri 3f at t42
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 77, 20          ; show natsuki 1k at t44
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 78, 23           ; show sayori 4b at t41
+        dq ENTRY_SAY, 0,           line278, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 32           ; show sayori at h41
+        dq ENTRY_SAY, name_sayori, line279, 29, -1      ; 4r
+        dq ENTRY_SAY, 0,           line280, -1, -1
+        dq ENTRY_SAY, name_mc,     line281, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 33            ; show yuri at f42
+        dq ENTRY_SAY, name_yuri,   line282, 79, -1      ; 1m
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -885,6 +902,7 @@ section .rodata
     mg_f  db "assets/images/monika/g.png", 0
     mp_f  db "assets/images/monika/p.png", 0
     sk_f  db "assets/images/sayori/k.png", 0
+    sb_f  db "assets/images/sayori/b.png", 0
     nf_q  db "assets/images/natsuki/q.png", 0
     nf_o  db "assets/images/natsuki/o.png", 0
     nf_r  db "assets/images/natsuki/r.png", 0
@@ -900,7 +918,7 @@ section .rodata
         dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
         dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j, yf_j, mf_e
         dq yf_f, yf_m, nf_q, nf_o, nf_r, nf_v
-        dq yf_k, yf_o, yf_e, nf_k, yf_v, mg_f, mp_f, sk_f
+        dq yf_k, yf_o, yf_e, nf_k, yf_v, mg_f, mp_f, sk_f, sb_f
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -984,6 +1002,11 @@ section .rodata
         dq 0, 1, 7, 1
         dq 19, 20, 7, 3
         dq 13, 16, 59, 2
+        dq 22, 23, 50, 4
+        dq 43, 16, 51, 2
+        dq 18, 32, 60, 3
+        dq 2, 3, 65, 1
+        dq 13, 14, 52, 2
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -1062,6 +1085,11 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:
@@ -1097,6 +1125,8 @@ section .rodata
         dd ANIM_SINK, 493.0, 0.80
         dd ANIM_SINK, 1080.0, 0.80
         dd ANIM_SINK, 200.0, 0.80
+        dd ANIM_HOP, 200.0, 0.80
+        dd ANIM_REPLACE, 493.0, 0.84
 
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
@@ -1139,7 +1169,7 @@ section .bss
     game_active     resd 1
 
     sprite_slots        resb MAX_SLOTS*SLOT_SIZE
-    expr_comp           resq 64
+    expr_comp           resq 256
 
     ; Sahne / gecis durumu.
     game_bg_prev     resq 1
@@ -1311,7 +1341,7 @@ game_init:
 
     xor eax, eax
 .tex_loop:
-    cmp eax, 64
+    cmp eax, 256
     jae .tex_done
     lea rcx, [rel expr_comp]
     mov qword [rcx + rax*8], 0
@@ -2998,7 +3028,7 @@ game_destroy:
     mov dword [rbp-4], 0
 .spr_loop:
     mov eax, [rbp-4]
-    cmp eax, 64
+    cmp eax, 256
     jae .spr_done
 
     lea rcx, [rel expr_comp]
