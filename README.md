@@ -27,6 +27,26 @@ Oyun varlıkları (`assets/`) çalışma dizinine göre çözülür; ikili başk
 dizinden başlatılsa bile proje kökü otomatik bulunur. `firstrun` ve
 `playername` gibi çalışma zamanı dosyaları proje kökünde oluşur.
 
+### Windows (win64) çapraz derlemesi
+
+Assembly System V ABI'sinde kalır; Win64 ABI'ye geçiş `src/win64/shim.c`
+köprüsüyle yapılır (her harici çağrı `__attribute__((sysv_abi))` sarmalayıcıdan
+geçer). Gerekenler:
+
+- `nasm`
+- bir mingw derleyicisi: `x86_64-w64-mingw32-clang` veya `x86_64-w64-mingw32-gcc`
+  (ör. llvm-mingw tarball'ı root gerektirmeden açılabilir)
+- SDL3 / SDL3_ttf / SDL3_image'ın Windows (mingw) geliştirme paketleri,
+  `build/win64/sdl` altında `include/`, `lib/`, `bin/` olarak birleştirilmiş
+
+```bash
+./scripts/build_win64.sh
+wine build/win64/ddlc-assembly.exe
+```
+
+Çıktı `build/win64/ddlc-assembly.exe` olur; SDL DLL'leri yanına kopyalanır.
+
+
 ## Testler
 
 ```bash
@@ -74,6 +94,9 @@ onaylanmaz. Girilen isim `playername` dosyasında saklanır ve diyaloglarda
 | `src/scenes/menu.asm` | Ana menü, arka plan kayması, karakter çizimi, menü animasyonları |
 | `src/scenes/game.asm` | Oyun sahnesi, senaryo çalıştırıcısı, sprite slotları, ifade/transform tabloları, geçişler, ch0 senaryosu |
 | `scripts/build.sh` | Derleme + bağlama |
+| `scripts/build_win64.sh` | Windows (win64) çapraz derleme |
+| `src/win64/compat.inc` | win64'te harici sembolleri köprüye yönlendirir |
+| `src/win64/shim.c` | SysV ↔ Win64 ABI köprüsü |
 | `scripts/run_tests.sh` | C test koşumları |
 | `scripts/tests/*.c` | exprcheck, scriptcheck, allcomp |
 | `assets/` | Görseller, fontlar, müzik |

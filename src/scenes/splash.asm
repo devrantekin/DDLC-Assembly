@@ -96,6 +96,7 @@ section .text
     global splash_handle_event
     global music_play_track
     global music_stop
+    global music_callback
     global splash_get_phase
     global splash_is_done
     global splash_destroy
