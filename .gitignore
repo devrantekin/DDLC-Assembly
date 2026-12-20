@@ -5,5 +5,5 @@ build/
 firstrun
 playername
 
-# Uretilen ses (build.sh 1.ogg dan uretir)
-assets/bgm/1.wav
+# Uretilen ses (build.sh ogg'lardan uretir)
+assets/bgm/*.wav
