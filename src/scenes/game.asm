@@ -373,6 +373,18 @@ section .rodata
     line280 db "Sayori wraps her arms around me, jumping up and down.", 0
     line281 db "H-Hey--", 0
     line282 db "You really did scare me for a moment...", 0
+    line283 db "If you really just came for the cupcakes, I would be super pissed.", 0
+    line284 db "Then that makes it official!", 0
+    line285 db "Welcome to the Literature Club!", 0
+    line286 db "Ah...thanks, I guess.", 0
+    line287 db "Okay, everyone!", 0
+    line288 db "I think with that, we can officially end today's meeting on a good note.", 0
+    line289 db "Everyone remember tonight's assignment:", 0
+    line290 db "Write a poem to bring to the next meeting, so we can all share!", 0
+    line291 db "Monika looks over at me once more.", 0
+    line292 db "[player], I look forward to seeing how you express yourself.", 0
+    line293 db "Ehehe~", 0
+    line294 db "Y-Yeah...", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -835,6 +847,29 @@ section .rodata
         dq ENTRY_SAY, name_mc,     line281, -1, -1
         dq ENTRY_SHOW, CHAR_YURI,  0, -1, 33            ; show yuri at f42
         dq ENTRY_SAY, name_yuri,   line282, 79, -1      ; 1m
+
+        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 22            ; show yuri at t42
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 34          ; show natsuki at f44
+        dq ENTRY_SAY, name_natsuki, line283, 56, -1     ; 5q
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 20          ; show natsuki at t44
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 27           ; show monika at f43
+        dq ENTRY_SAY, name_monika, line284, 42, -1      ; 5
+        dq ENTRY_SAY, name_monika, line285, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 21           ; show monika at t43
+        dq ENTRY_SAY, name_mc,     line286, -1, -1
+        dq ENTRY_HIDE, CHAR_YURI,  0, 0, 5
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, 5
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, 5
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 6            ; show monika at t11
+        dq ENTRY_SAY, name_monika, line287, 48, -1      ; 3b
+        dq ENTRY_SAY, name_monika, line288, -1, -1
+        dq ENTRY_SAY, name_monika, line289, -1, -1
+        dq ENTRY_SAY, name_monika, line290, -1, -1
+        dq ENTRY_SAY, 0,           line291, -1, -1
+        dq ENTRY_SAY, name_monika, line292, 16, -1      ; 1a
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 2            ; show monika 5 at hop
+        dq ENTRY_SAY, name_monika, line293, -1, -1
+        dq ENTRY_SAY, name_mc,     line294, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -1127,6 +1162,7 @@ section .rodata
         dd ANIM_SINK, 200.0, 0.80
         dd ANIM_HOP, 200.0, 0.80
         dd ANIM_REPLACE, 493.0, 0.84
+        dd ANIM_REPLACE, 1080.0, 0.84
 
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
