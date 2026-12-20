@@ -2074,13 +2074,9 @@ game_start_transform:
     cmp eax, ANIM_REPLACE
     je .done
 
-    ; show / sink / hop / dip / panic: xcenter aninda hedefe.
+    ; show / sink / hop / dip / panic / lhide: xcenter aninda hedefe.
     movss [rcx + SLOT_XC], xmm0
-    cmp eax, ANIM_SHOW
-    jne .done
-    movss xmm1, [rel f_7416_g]
-    movss [rcx + SLOT_YPOS], xmm1
-    jmp .done
+    jmp .ypos_base
 
 .leftin:
     ; leftin: ekran disindan (hedefin 500 px solundan) girer. Slot yeniden
@@ -2088,6 +2084,11 @@ game_start_transform:
     subss xmm0, [rel f_500_g]
     movss [rcx + SLOT_XC], xmm0
     movss [rcx + SLOT_FROM_XC], xmm0
+
+.ypos_base:
+    ; Bu transformlarin hepsi ypos 1.03 (741.6) tabanindan baslar.
+    movss xmm1, [rel f_7416_g]
+    movss [rcx + SLOT_YPOS], xmm1
     jmp .done
 
 .hide:
@@ -2823,18 +2824,23 @@ game_anim_update:
     mulss xmm1, xmm0
     addss xmm1, [rcx + SLOT_FROM_XC]
     movss [rel cur_xc], xmm1
-    ; ypos = from + (741.6 - from)e
-    movss xmm2, [rel f_7416_g]
-    subss xmm2, [rcx + SLOT_FROM_YP]
-    mulss xmm2, xmm0
-    addss xmm2, [rcx + SLOT_FROM_YP]
-    movss [rel cur_ypos], xmm2
     ; zoom = from + (hedef - from)e
     movss xmm3, [rcx + SLOT_TGT_ZOOM]
     subss xmm3, [rcx + SLOT_FROM_ZOOM]
     mulss xmm3, xmm0
     addss xmm3, [rcx + SLOT_FROM_ZOOM]
     movss [rel cur_zoom], xmm3
+    ; ypos = from + (741.6 - from)e150  (orijinalde ypos 150 ms'de doner)
+    movss xmm0, [rbp-12]
+    divss xmm0, [rel f_150_g]
+    call warp_clamp
+    call warp_easein
+    mov rcx, [rbp-32]
+    movss xmm2, [rel f_7416_g]
+    subss xmm2, [rcx + SLOT_FROM_YP]
+    mulss xmm2, xmm0
+    addss xmm2, [rcx + SLOT_FROM_YP]
+    movss [rel cur_ypos], xmm2
     ; bitti mi?
     movss xmm0, [rbp-16]
     comiss xmm0, [rel f_one_g]

@@ -86,6 +86,9 @@ renderer_present_frame:
 
     call SDL_RenderPresent wrt ..plt
 
+    test al, al
+    jz .failed
+
     mov eax, 1
     leave
     ret

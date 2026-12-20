@@ -83,7 +83,7 @@ section .text
 app_str_concat:
     xor eax, eax
     dec ecx
-    js .done
+    js .return
 
 .copy_base:
     cmp eax, ecx
@@ -108,6 +108,7 @@ app_str_concat:
 
 .done:
     mov byte [rdx + rax], 0
+.return:
     ret
 
 

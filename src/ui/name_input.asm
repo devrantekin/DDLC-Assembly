@@ -982,6 +982,13 @@ ni_save_name:
     mov rbp, rsp
     sub rsp, 32
 
+    ; Ismi once bellekte guncelle: dosya yazilamasa da oturum
+    ; dogru isimle devam eder.
+    lea rdi, [rel ni_saved_name]
+    lea rsi, [rel ni_buf]
+    mov edx, NI_MAX + 1
+    call ni_strncpy
+
     lea rdi, [rel ni_name_file]
     mov esi, 577                    ; O_WRONLY|O_CREAT|O_TRUNC
     mov edx, 420                    ; 0644
@@ -1001,11 +1008,6 @@ ni_save_name:
 
     mov edi, [rbp-4]
     call close wrt ..plt
-
-    lea rdi, [rel ni_saved_name]
-    lea rsi, [rel ni_buf]
-    mov edx, NI_MAX + 1
-    call ni_strncpy
 
 .done:
     leave
