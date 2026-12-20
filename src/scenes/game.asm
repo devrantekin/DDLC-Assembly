@@ -233,37 +233,6 @@ section .rodata
     line128 db "And if it encourages others to get into literature, then I'm fulfilling that dream!", 0
     line129 db "Monika really is a great leader!", 0
     line130 db "Yuri also nods in agreement.", 0
-    line131 db "So we have four members so far! That's a good start.", 0
-    line132 db "And more importantly, everyone has their own unique talents!", 0
-    line133 db "Even if it's just a little, I hope you can find your place here among us.", 0
-    line134 db "Aw, Monika, that was so sweet!", 0
-    line135 db "But you're gonna make me blush if you keep going~", 0
-    line136 db "I'm still trying to get used to having a new member...", 0
-    line137 db "But I do look forward to reading your poems!", 0
-    line138 db "By the way, [player], do you like poetry?", 0
-    line139 db "Not that I dislike it, but I'm not really into it...", 0
-    line140 db "That's fine! After all, you can always grow to like it.", 0
-    line141 db "In any case, you'll be writing one poem each day from now on!", 0
-    line142 db "A poem?", 0
-    line143 db "Each day, you and the other members will write a poem.", 0
-    line144 db "Then, we'll all share them with each other.", 0
-    line145 db "That way, everyone will get to know a little more about each other!", 0
-    line146 db "Plus, you never know - the poem that you write might be the one that makes us want to keep you around!", 0
-    line147 db "That's a scary way of putting it...", 0
-    line148 db "Oh, by the way, [player]...", 0
-    line149 db "I have a little favor to ask of you.", 0
-    line150 db "?", 0
-    line151 db "Yesterday, I noticed that my pen was missing.", 0
-    line152 db "I looked everywhere for it, but I couldn't find it...", 0
-    line153 db "So I was wondering if you could keep an eye out for it?", 0
-    line154 db "Yeah, sure.", 0
-    line155 db "Ah, and one more thing -", 0
-    line156 db "I left a note in your locker with some instructions.", 0
-    line157 db "If you could just sign it before you leave, that would be great!", 0
-    line158 db "Alright...", 0
-    line159 db "Monika! Are we going to start the poem game soon?", 0
-    line160 db "Oh, right! I almost forgot.", 0
-    line161 db "We're all going to be writing poems, so let's get started!", 0
     line162 db "Then I'm surprised there aren't more people in the club yet.", 0
     line163 db "It must be hard to start a new club.", 0
     line164 db "You could put it that way.", 0
@@ -289,7 +258,7 @@ section .rodata
     line184 db "Natsuki's head suddenly perks up.", 0
     line185 db "It looks like she wants to say something, but she keeps quiet.", 0
     line186 db "N-Not much of a reader, I guess...", 0
-    line187 db "Well, that can change...", 0
+    line187 db "...Well, that can change...", 0
     line188 db "What am I saying?", 0
     line189 db "I spoke without thinking after seeing Yuri's sad smile.", 0
     line190 db "Anyway, what about you, Yuri?", 0
@@ -761,49 +730,6 @@ section .rodata
         dq ENTRY_SHOW, CHAR_YURI,  0, 11, 13            ; show yuri 1 at t33
         dq ENTRY_SAY, 0,           line130, -1, -1
 
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14           ; show monika at f31
-        dq ENTRY_SAY, name_monika, line131, 16, -1      ; 1a
-        dq ENTRY_SAY, name_monika, line132, -1, -1
-        dq ENTRY_SAY, name_monika, line133, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11           ; show monika at t31
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 15           ; show sayori at f32
-        dq ENTRY_SAY, name_sayori, line134, 44, -1      ; 1r
-        dq ENTRY_SAY, name_sayori, line135, -1, -1
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12           ; show sayori at t32
-        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 16            ; show yuri at f33
-        dq ENTRY_SAY, name_yuri,   line136, 45, -1      ; 2j
-        dq ENTRY_SAY, name_yuri,   line137, -1, -1
-        dq ENTRY_SHOW, CHAR_YURI,  0, -1, 13            ; show yuri at t33
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14           ; show monika at f31
-        dq ENTRY_SAY, name_monika, line138, 46, -1      ; 1d
-        dq ENTRY_SAY, name_mc,     line139, -1, -1
-
-        dq ENTRY_SAY, name_monika, line140, 16, -1      ; 1a
-        dq ENTRY_SAY, name_monika, line141, -1, -1
-        dq ENTRY_SAY, name_mc,     line142, -1, -1
-        dq ENTRY_SAY, name_monika, line143, -1, -1
-        dq ENTRY_SAY, name_monika, line144, -1, -1
-        dq ENTRY_SAY, name_monika, line145, -1, -1
-        dq ENTRY_SAY, name_monika, line146, -1, -1
-        dq ENTRY_SAY, name_mc,     line147, -1, -1
-        dq ENTRY_SAY, name_monika, line148, 47, -1      ; 2e
-        dq ENTRY_SAY, name_monika, line149, -1, -1
-        dq ENTRY_SAY, name_mc,     line150, -1, -1
-        dq ENTRY_SAY, name_monika, line151, -1, -1
-        dq ENTRY_SAY, name_monika, line152, -1, -1
-        dq ENTRY_SAY, name_monika, line153, -1, -1
-        dq ENTRY_SAY, name_mc,     line154, -1, -1
-
-        dq ENTRY_SAY, name_monika, line155, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, -1           ; show monika 1a
-        dq ENTRY_SAY, name_monika, line156, -1, -1
-        dq ENTRY_SAY, name_monika, line157, -1, -1
-        dq ENTRY_SAY, name_mc,     line158, -1, -1
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, 5, 16            ; show sayori 4h at f33
-        dq ENTRY_SAY, name_sayori, line159, -1, -1
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 13           ; show sayori at t33
-        dq ENTRY_SAY, name_monika, line160, 22, -1      ; 3a
-        dq ENTRY_SAY, name_monika, line161, -1, -1
 
         dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, 5             ; hide sayori
         dq ENTRY_HIDE, CHAR_YURI,  0, 0, 5              ; hide yuri

@@ -1,7 +1,10 @@
 # DDLC Assembly
 
 Doki Doki Literature Club'ın SDL3 üzerinde, saf x86-64 assembly (NASM) ile
-yazılan bir portu.
+yazılan bir portu. Oyun mantığı, arayüz ve senaryo çalıştırıcısı tamamen
+assembly; SDL3 yalnızca pencere, çizim, yazı ve ses için kullanılıyor.
+
+Hedef platform: Linux x86-64 (ELF, System V ABI).
 
 ## Gereksinimler
 
@@ -16,8 +19,32 @@ yazılan bir portu.
 ./build/ddlc-assembly
 ```
 
+`build.sh` her `.asm` dosyasını ayrı ayrı derler (`nasm -f elf64`), ardından
+SDL3 kütüphaneleriyle bağlar. `assets/bgm/*.ogg` dosyaları SDL3 tarafından
+doğrudan çalınamadığı için gerekirse ffmpeg ile `.wav`'a dönüştürülür.
+
 Oyun varlıkları (`assets/`) çalışma dizinine göre çözülür; ikili başka bir
-dizinden başlatılsa bile proje kökü otomatik bulunur.
+dizinden başlatılsa bile proje kökü otomatik bulunur. `firstrun` ve
+`playername` gibi çalışma zamanı dosyaları proje kökünde oluşur.
+
+## Testler
+
+```bash
+./scripts/run_tests.sh
+```
+
+Testler SDL penceresi gerektirmez (`SDL_VIDEODRIVER=offscreen`,
+`SDL_AUDIODRIVER=dummy`) ve üç şeyi denetler:
+
+- **exprcheck** - ifade tablosundaki her katman indeksinin geçerli bir dosyaya
+  işaret ettiğini ve karakter alanının tutarlı olduğunu.
+- **scriptcheck** - senaryo girdilerindeki tip, karakter, ifade, transform,
+  arka plan ve müzik indekslerinin geçerli olduğunu.
+- **allcomp** - her ifadenin gerçekten boş olmayan bir texture'a derlendiğini
+  (tüm katmanları yükleyip piksel sayarak).
+
+Ek olarak geliştirme sırasında tüm ch0 senaryosunu headless baştan sona
+oynatan bir duman testi kullanıldı; çökme olmadan tamamlanıyor.
 
 ## Kontroller
 
@@ -27,16 +54,55 @@ dizinden başlatılsa bile proje kökü otomatik bulunur.
 | ESC | Menüde: çıkış. Oyun sahnesinde: ana menüye dön |
 | F1-F8 | (Oyun sahnesi, demo) sprite efektleri: belirme, sink, hop, dip, panic, kaybolma, soldan girme, sola çıkma |
 
-İsim ekranında yalnızca harfler kabul edilir, en fazla 12 karakter. Girilen
-isim `playername` dosyasında saklanır ve diyaloglarda `[player]` yerine
-kullanılır.
+İsim ekranında yalnızca harfler kabul edilir, en fazla 12 karakter; boş isim
+onaylanmaz. Girilen isim `playername` dosyasında saklanır ve diyaloglarda
+`[player]` yerine kullanılır.
+
+## Mimari
+
+| Konum | Görev |
+| --- | --- |
+| `src/main.asm` | Giriş noktası (`main` -> `app_run`) |
+| `src/core/app.asm` | Ana döngü, olay yönlendirme, proje kökü/varlık yolu çözümü |
+| `src/platform/window.asm` | SDL3 pencere oluşturma/yok etme |
+| `src/platform/renderer.asm` | Renderer, kare başlatma/sunma |
+| `src/platform/image.asm` | PNG yükleme, texture çizimi (ölçekli dahil) |
+| `src/ui/text.asm` | TTF font yükleme, metin texture'ı (outline'lı varyantlar) |
+| `src/ui/dialogue.asm` | Diyalog kutusu, kelime sarma, daktilo efekti, isim kutusu, CTC, hızlı menü, `{i}` ve `[player]` işleme |
+| `src/ui/name_input.asm` | İsim giriş ekranı, karakter filtresi, `playername` kalıcılığı |
+| `src/scenes/splash.asm` | Açılış/uyarı ekranları, TOS akışı, ses akışı ve müzik çalma |
+| `src/scenes/menu.asm` | Ana menü, arka plan kayması, karakter çizimi, menü animasyonları |
+| `src/scenes/game.asm` | Oyun sahnesi, senaryo çalıştırıcısı, sprite slotları, ifade/transform tabloları, geçişler, ch0 senaryosu |
+| `scripts/build.sh` | Derleme + bağlama |
+| `scripts/run_tests.sh` | C test koşumları |
+| `scripts/tests/*.c` | exprcheck, scriptcheck, allcomp |
+| `assets/` | Görseller, fontlar, müzik |
 
 ## Durum
 
-- Ana menü, splash, isim girişi: orijinalle piksel düzeyinde eşleşiyor.
-- Diyalog sistemi: kelime sarma, daktilo efekti, isim kutusu, CTC animasyonu,
-  hızlı menü, `{i}` italik etiketi.
-- Oyun sahnesi: çok karakterli sprite slotları, ifade tablosu, orijinal ATL
-  transformları (`t11`, `s11`, `h11`, `dip`, `panic`, `thide`, `l41`, `lhide`,
-  `f31/f32/f33` focus), sahne geçişleri (`wipeleft`, `wipeleft_scene`).
-- Hikâye: ch0 port edildi; şiir mini-oyunu ve ch1-ch4 henüz yok.
+Proje şu an **ch0'ın tamamını oynatabilecek** seviyede.
+
+### Hazır
+
+- **Açılış, ana menü, isim girişi:** orijinal yerleşim ve animasyonlarla;
+  projenin kendi ölçümlerine göre orijinalle piksel düzeyinde eşleşiyor.
+- **Diyalog sistemi:** kelime sarma (744 px), 50 cps daktilo efekti, isim
+  kutusu, CTC animasyonu, hızlı menü, `{i}` italik etiketi ve `[player]`
+  yer tutucusu.
+- **Oyun sahnesi:** aynı anda 5 sprite slotu, z-sıralaması, 72 katman
+  görselinden 85 ifade, 35 transform (`t/s/h/f/l`, `dip`, `panic`, `thide`,
+  `lhide`), `dissolve`/`wipeleft`/`wipeleft_scene` geçişleri ve sahne bazlı
+  müzik (orijinal döngü noktalarıyla).
+- **Hikâye:** ch0 port edildi. Resmî DDLC 1.1.1 senaryosundaki 345 konuşma
+  satırının tamamı sırası ve konuşanlarıyla eşleşiyor; senaryo 523 girdiden
+  oluşuyor ve sonuna kadar çökmeden çalışıyor.
+
+### Henüz yok
+
+- **Şiir mini-oyunu** (kelime seçimi) ve şiir paylaşımı
+- **ch1-ch4** hikâyesi
+- **Hızlı menü işlevleri:** History/Skip/Auto/Save/Load/Settings yalnızca
+  çiziliyor, tıklamaları işlenmiyor
+- **Kaydetme/yükleme sistemi**
+- **`ch0_kill` anti-tamper dalı:** orijinalde `characters/monika.chr` yoksa
+  tetiklenir; portta .chr mekanizması olmadığı için bu dal yok
