@@ -89,6 +89,7 @@ section .rodata
     music_1 db "assets/bgm/1.wav", 0
     music_2 db "assets/bgm/2.wav", 0
     music_3 db "assets/bgm/3.wav", 0
+    music_4 db "assets/bgm/4.wav", 0
     music_paths:
         dq music_1, music_2, music_3
     music_loops:
@@ -1594,6 +1595,8 @@ section .bss
     game_renderer   resq 1
     game_script_pos resq 1
     game_script_next resq 1
+    game_poem_active resd 1
+    game_poem_done   resd 1
     game_bg_tex     resq 1
     game_start_ms   resq 1
     game_active     resd 1
@@ -1660,6 +1663,11 @@ section .text
     extern name_input_get_name
     extern music_play_track
     extern music_stop
+
+    extern poem_init
+    extern poem_render
+    extern poem_handle_event
+    extern poem_destroy
 
     extern SDL_GetTicks
     extern SDL_SetTextureAlphaMod
@@ -1754,6 +1762,8 @@ game_init:
     mov dword [rel game_active], 0
     mov dword [rel game_last_slot], 0
     mov dword [rel game_z_counter], 0
+    mov dword [rel game_poem_active], 0
+    mov dword [rel game_poem_done], 0
 
     ; Slotlari sifirla.
     xor eax, eax
@@ -2013,13 +2023,31 @@ game_next_line:
     ret
 
 .end:
-    ; Zincirde sonraki senaryo varsa ona gec.
+    ; Zincirde sonraki senaryo varsa once siir mini-oyunu, sonra ona gec.
+    cmp qword [rel game_script_next], 0
+    je .stop
+    cmp dword [rel game_poem_done], 0
+    jne .chain
+
+    ; Siir oyunu (bir kez). Muzik t4.
+    lea rdi, [rel music_4]
+    mov esi, 19451                   ; loop 19.451 sn
+    call music_play_track
+
+    mov rdi, [rel game_renderer]
+    call poem_init
+    test eax, eax
+    jz .chain
+    mov dword [rel game_poem_active], 1
+    leave
+    ret
+
+.chain:
     mov rax, [rel game_script_next]
-    test rax, rax
-    jz .stop
     mov qword [rel game_script_next], 0
     mov [rel game_script_pos], rax
     jmp .next
+
 .stop:
     mov dword [rel game_active], 0
     leave
@@ -3302,6 +3330,15 @@ game_render:
 
     mov [rbp-8], rdi
 
+    ; Siir mini-oyunu aktifse ayri cizilir.
+    cmp dword [rel game_poem_active], 0
+    je .normal
+    mov rdi, [rbp-8]
+    call poem_render
+    leave
+    ret
+.normal:
+
     ; Sahne gecisi (bittiyse senaryoyu surdurur).
     call game_transition_update
 
@@ -3462,6 +3499,23 @@ game_handle_event:
     ret
 
 .dialogue:
+    ; Siir modu.
+    cmp dword [rel game_poem_active], 0
+    je .dialogue_normal
+    mov [rbp-8], rdi
+    call poem_handle_event
+    test eax, eax
+    jz .no
+    ; Siir bitti: ch1'e gec.
+    mov dword [rel game_poem_active], 0
+    mov dword [rel game_poem_done], 1
+    mov rax, [rel game_script_next]
+    mov qword [rel game_script_next], 0
+    mov [rel game_script_pos], rax
+    call game_next_line
+    jmp .no
+
+.dialogue_normal:
     cmp dword [rel game_active], 0
     je .no
 
@@ -3529,6 +3583,11 @@ game_destroy:
     mov qword [rel game_script_pos], 0
     mov qword [rel game_start_ms], 0
     mov qword [rel game_renderer], 0
+
+    ; Siir sahnesi kaynaklarini birak (aktif olmasa da guvenli).
+    call poem_destroy
+    mov dword [rel game_poem_active], 0
+    mov dword [rel game_poem_done], 0
 
     leave
     ret

@@ -54,6 +54,7 @@ SOURCES=(
     src/ui/dialogue.asm
     src/ui/name_input.asm
     src/scenes/game.asm
+    src/scenes/poem.asm
 )
 
 OBJECTS=()

@@ -116,16 +116,21 @@ Proje şu an **ch0'ın tamamını oynatabilecek** seviyede.
   görselinden 85 ifade, 35 transform (`t/s/h/f/l`, `dip`, `panic`, `thide`,
   `lhide`), `dissolve`/`wipeleft`/`wipeleft_scene` geçişleri ve sahne bazlı
   müzik (orijinal döngü noktalarıyla).
+- **Şiir mini-oyunu:** defter sahnesi, 228 kelimelik havuz (orijinal
+  `poemwords.txt` puanlarıyla), 2x5 kelime ızgarası, fare ile seçim, ilerleme
+  göstergesi ve karakter tepkileri. 20 kelime sonunda kazanan ve itibar
+  puanları (-1/0/+1) orijinal eşiklerle hesaplanır. Sticker'ların sürekli
+  salınımı ve glitch varyantları henüz yok.
 - **Hikâye:** ch0 tamamen port edildi. Resmî DDLC 1.1.1 senaryosundaki 345
   konuşma satırının tamamı sırası ve konuşanlarıyla eşleşiyor. ch1'in giriş
   bölümü (`ch1_main`: kulüp günü, karakter atışmaları, şiir değişimi) de port
-  edildi. Şiir mini-oyunu henüz olmadığı için ch0 bitince doğrudan ch1'e
-  geçiliyor.
+  edildi. Akış: ch0 -> şiir mini-oyunu -> ch1.
 
 ### Henüz yok
 
-- **Şiir mini-oyunu** (kelime seçimi) ve şiir paylaşımı
 - **ch1'in geri kalanı** (menü, dallı sahneler) ve ch2-ch4 hikâyesi
+- Şiir paylaşımında kelime bazlı tepkiler (itibar puanları hesaplanıyor ama
+  henüz kullanılmıyor)
 - **Hızlı menü işlevleri:** History/Skip/Auto/Save/Load/Settings yalnızca
   çiziliyor, tıklamaları işlenmiyor
 - **Kaydetme/yükleme sistemi**
