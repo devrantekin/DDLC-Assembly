@@ -123,6 +123,7 @@ section .rodata
     line20 db "We cross the street together and make our way to school.", 0
     line21 db "And thus, today marks the day I sold my soul for a cupcake.", 0
     line22 db "I dejectedly follow Sayori across the school and upstairs - a section of the school I rarely visit, being generally used for third-year classes and activities.", 0
+    line22a db "Sayori, full of energy, swings open the classroom door.", 0
     line23 db "Everyone! The new member is here~!", 0
     line24 db "I told you, don't call me a 'new member--'", 0
     line25 db "Eh? I glance around the room.", 0
@@ -197,6 +198,7 @@ section .rodata
     line94 db "Well, maybe!", 0
     line95 db "But not for, y-you know, {i}you!{/i} Dummy...", 0
     line96 db "Alright, alright...", 0
+    line96a db "I give up on Natsuki's weird logic and dismiss the conversation.", 0
     line97 db "Yuri returns to the table, carrying a tea set.", 0
     line98 db "She carefully places a teacup in front of each of us before setting down the teapot next to the cupcake tray.", 0
     line99 db "You keep a whole tea set in this classroom?", 0
@@ -579,6 +581,7 @@ section .rodata
         dq ENTRY_SCENE, 1,         3,      -1, -1       ; scene bg corridor with wipeleft_scene
         dq ENTRY_SAY, 0,           line21, -1, -1
         dq ENTRY_SAY, 0,           line22, -1, -1
+        dq ENTRY_SAY, 0,           line22a, -1, -1
         dq ENTRY_SCENE, 2,         2,      -1, -1       ; scene bg club_day with wipeleft
         dq ENTRY_MUSIC, 2,         0,      -1, -1       ; play music t3
         dq ENTRY_SHOW, CHAR_SAYORI, 0, 10, 7            ; show sayori 4 at l41
@@ -709,6 +712,8 @@ section .rodata
         dq ENTRY_SAY, name_natsuki, line94, 35, -1      ; 12c
         dq ENTRY_SAY, name_natsuki, line95, -1, -1
         dq ENTRY_SAY, name_mc,     line96, -1, -1
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, 5            ; hide natsuki (thide)
+        dq ENTRY_SAY, 0,           line96a, -1, -1
 
         dq ENTRY_SAY, 0,           line97, -1, -1
         dq ENTRY_SAY, 0,           line98, -1, -1
