@@ -418,7 +418,14 @@ name_input_render:
     mov eax, [rel ni_content_w]
     sub eax, [rel ni_full_w]
     sub eax, 2
+    ; Isim icerik genisliginden buyukse fark negatiftir; isaretsiz
+    ; kaydirma dev bir deger uretmesin diye sifira kelepcele.
+    jns .center_shift
+    xor eax, eax
+    jmp .center_ready
+.center_shift:
     shr eax, 1
+.center_ready:
     add eax, [rel ni_content_x]
     ; Orijinalde bos input'ta zero-width space nedeniyle caret 1px sola
     ; dusuyor (referans: x=638..639).

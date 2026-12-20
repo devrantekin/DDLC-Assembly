@@ -2083,8 +2083,11 @@ game_start_transform:
     jmp .done
 
 .leftin:
+    ; leftin: ekran disindan (hedefin 500 px solundan) girer. Slot yeniden
+    ; kullanildiginda SLOT_XC merkeze sifirlandigi icin baslangici burada zorla.
     subss xmm0, [rel f_500_g]
     movss [rcx + SLOT_XC], xmm0
+    movss [rcx + SLOT_FROM_XC], xmm0
     jmp .done
 
 .hide:
