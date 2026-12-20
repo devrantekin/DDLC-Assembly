@@ -385,6 +385,24 @@ section .rodata
     line292 db "[player], I look forward to seeing how you express yourself.", 0
     line293 db "Ehehe~", 0
     line294 db "Y-Yeah...", 0
+    line295 db "Can I really impress the class star Monika with my mediocre writing skills?", 0
+    line296 db "I already feel the anxiety welling up inside me.", 0
+    line297 db "Meanwhile, the girls continue to chit-chat as Yuri and Natsuki clean up their food.", 0
+    line298 db "Hey, [player], since we're already here, do you want to walk home together?", 0
+    line299 db "That's right - Sayori and I never walk home together anymore because she always stayed after school for clubs.", 0
+    line300 db "Sure, might as well.", 0
+    line301 db "Yaay~", 0
+    line302 db "With that, the two of us depart the clubroom and make our way home.", 0
+    line303 db "The whole way, my mind wanders back and forth between the four girls:", 0
+    line304 db "Sayori,", 0
+    line305 db "Natsuki,", 0
+    line306 db "Yuri,", 0
+    line307 db "and, of course, Monika.", 0
+    line308 db "Will I really be happy spending every day after school in a literature club?", 0
+    line309 db "Perhaps I'll have the chance to grow closer to one of these girls...", 0
+    line310 db "Alright!", 0
+    line311 db "I'll just need to make the most of my circumstances, and I'm sure good fortune will find me.", 0
+    line312 db "And I guess that starts with writing a poem tonight...", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -870,6 +888,35 @@ section .rodata
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 2            ; show monika 5 at hop
         dq ENTRY_SAY, name_monika, line293, -1, -1
         dq ENTRY_SAY, name_mc,     line294, -1, -1
+
+        dq ENTRY_SAY, 0,           line295, -1, -1
+        dq ENTRY_SAY, 0,           line296, -1, -1
+        dq ENTRY_SAY, 0,           line297, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 2, 0             ; show sayori 1a at t11
+        dq ENTRY_SAY, name_sayori, line298, -1, -1
+        dq ENTRY_SAY, 0,           line299, -1, -1
+        dq ENTRY_SAY, name_mc,     line300, -1, -1
+        dq ENTRY_SAY, name_sayori, line301, 32, -1      ; 4q
+        dq ENTRY_SCENE, 0,         3,      -1, -1       ; scene bg residential_day with wipeleft_scene
+        dq ENTRY_SAY, 0,           line302, -1, -1
+        dq ENTRY_SAY, 0,           line303, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 2, 23            ; show sayori 1 at t41
+        dq ENTRY_SAY, 0,           line304, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 80, 22          ; show natsuki 4 at t42
+        dq ENTRY_SAY, 0,           line305, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI,  0, 11, 21            ; show yuri 1 at t43
+        dq ENTRY_SAY, 0,           line306, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, 20           ; show monika 1 at t44
+        dq ENTRY_SAY, 0,           line307, -1, -1
+        dq ENTRY_SAY, 0,           line308, -1, -1
+        dq ENTRY_SAY, 0,           line309, -1, -1
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, -1
+        dq ENTRY_HIDE, CHAR_YURI,  0, 0, -1
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, -1
+        dq ENTRY_SAY, 0,           line310, -1, -1
+        dq ENTRY_SAY, 0,           line311, -1, -1
+        dq ENTRY_SAY, 0,           line312, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Katman dosyalari (index ile).
@@ -939,6 +986,7 @@ section .rodata
     sk_f  db "assets/images/sayori/k.png", 0
     sb_f  db "assets/images/sayori/b.png", 0
     ng_f  db "assets/images/natsuki/g.png", 0
+    na_f  db "assets/images/natsuki/a.png", 0
     nf_q  db "assets/images/natsuki/q.png", 0
     nf_o  db "assets/images/natsuki/o.png", 0
     nf_r  db "assets/images/natsuki/r.png", 0
@@ -954,7 +1002,7 @@ section .rodata
         dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
         dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j, yf_j, mf_e
         dq yf_f, yf_m, nf_q, nf_o, nf_r, nf_v
-        dq yf_k, yf_o, yf_e, nf_k, yf_v, mg_f, mp_f, sk_f, sb_f, ng_f
+        dq yf_k, yf_o, yf_e, nf_k, yf_v, mg_f, mp_f, sk_f, sb_f, ng_f, na_f
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -1043,6 +1091,7 @@ section .rodata
         dq 18, 32, 60, 3
         dq 2, 3, 65, 1
         dq 13, 14, 52, 2
+        dq 19, 20, 67, 3
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -1104,6 +1153,7 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
