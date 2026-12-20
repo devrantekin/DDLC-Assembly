@@ -79,9 +79,11 @@ section .bss
     dlg_total_chars resd 1
 
     dlg_reveal_start resq 1
+    dlg_ctc_start    resq 1
     dlg_skip         resd 1
     dlg_prefix_tex   resq 1
     dlg_prefix_len   resd 1
+    dlg_prefix_line  resd 1
 
     dlg_text_buffer  resb DLG_TEXT_BUF_SIZE
     dlg_prefix_buf   resb DLG_TEXT_BUF_SIZE
@@ -158,7 +160,9 @@ dialogue_init:
     mov dword [rel dlg_total_chars], 0
     mov dword [rel dlg_skip], 0
     mov dword [rel dlg_prefix_len], 0
+    mov dword [rel dlg_prefix_line], -1
     mov qword [rel dlg_reveal_start], 0
+    mov qword [rel dlg_ctc_start], 0
     mov dword [rel dlg_line_step], 0
     mov dword [rel dlg_quick_menu], 1
     mov qword [rel dlg_quick_font], 0
@@ -532,7 +536,7 @@ dialogue_show:
     test esi, esi
     jz .line_style_done
     mov rdi, [rel dlg_text_font]
-    mov esi, 1                       ; TTF_STYLE_ITALIC
+    mov esi, 2                       ; TTF_STYLE_ITALIC (SDL_ttf: 0x02)
     call TTF_SetFontStyle wrt ..plt
 .line_style_done:
     mov eax, [rbp-56]
@@ -584,10 +588,12 @@ dialogue_show:
     ; Daktilo baslangici.
     mov dword [rel dlg_skip], 0
     mov dword [rel dlg_prefix_len], 0
+    mov dword [rel dlg_prefix_line], -1
     mov qword [rel dlg_prefix_tex], 0
 
     call SDL_GetTicks wrt ..plt
     mov [rel dlg_reveal_start], rax
+    mov qword [rel dlg_ctc_start], 0
 
     mov eax, 1
     leave
@@ -881,8 +887,14 @@ dialogue_render:
     ; Kismi satir: prefix texture'i olustur/ciz.
     mov [rbp-52], eax                 ; gorunen karakter
 
+    ; Onbellek hem karakter sayisina hem satira baglidir; aksi halde
+    ; onceki satirin glifleri yeni satirda bir kare gorunebilir.
     cmp eax, [rel dlg_prefix_len]
+    jne .prefix_rebuild
+    mov ecx, [rbp-48]
+    cmp ecx, [rel dlg_prefix_line]
     je .prefix_ready
+.prefix_rebuild:
 
     ; Eski prefix'i sil.
     mov rdi, [rel dlg_prefix_tex]
@@ -914,7 +926,7 @@ dialogue_render:
     test eax, eax
     jz .prefix_style_done
     mov rdi, [rel dlg_text_font]
-    mov esi, 1
+    mov esi, 2                       ; TTF_STYLE_ITALIC (SDL_ttf: 0x02)
     call TTF_SetFontStyle wrt ..plt
 .prefix_style_done:
     mov rdi, [rel dlg_renderer]
@@ -930,6 +942,8 @@ dialogue_render:
 
     mov eax, [rbp-52]
     mov [rel dlg_prefix_len], eax
+    mov ecx, [rbp-48]
+    mov [rel dlg_prefix_line], ecx
 
 .prefix_ready:
     mov rdi, [rbp-8]
@@ -941,7 +955,9 @@ dialogue_render:
 
     mov edx, DLG_TEXT_X
     call text_draw_texture
-    jmp .done
+    ; Kismi satirda da hizli menuyu ciz; CTC kontrolu zaten
+    ; "metin tamamlanmadi" durumunda kendini atlar.
+    jmp .lines_end
 
 .lines_end:
 
@@ -973,21 +989,46 @@ dialogue_render:
     cmp eax, [rel dlg_total_chars]
     jb .done
 
+    ; CTC fazi metin tamamlaninca baslar; ilk yarim tur 0 -> 1,
+    ; sonra ATL gibi 0.5 <-> 1 arasinda surekli tekrar eder.
     call SDL_GetTicks wrt ..plt
-    sub rax, [rel dlg_reveal_start]
+    mov rcx, [rel dlg_ctc_start]
+    test rcx, rcx
+    jnz .ctc_have_start
+    mov [rel dlg_ctc_start], rax
+    mov rcx, rax
+.ctc_have_start:
+    sub rax, rcx
+
+    cmp rax, 750
+    jae .ctc_cycle
+
+    ; Ilk yarim tur: alpha 0 -> 1, xoffset -5 -> 0 (easeout)
+    cvtsi2ss xmm0, eax
+    divss xmm0, [rel f_q_750]
+    call dlg_warp_easeout
+    movss [rbp-20], xmm0              ; p
+    mulss xmm0, [rel f_q_255]
+    cvttss2si eax, xmm0
+    jmp .ctc_alpha
+
+.ctc_cycle:
+    sub rax, 750
     xor edx, edx
     mov ecx, 1500
-    div ecx
+    div rcx
 
     cmp edx, 750
-    ja .ctc_second
+    jae .ctc_second
 
-    ; Ilk yari: alpha 0 -> 1, xoffset -5 -> 0 (easeout)
+    ; Dongu ilk yari: alpha .5 -> 1, xoffset -5 -> 0 (easeout)
     cvtsi2ss xmm0, edx
     divss xmm0, [rel f_q_750]
     call dlg_warp_easeout
     movss [rbp-20], xmm0              ; p
     mulss xmm0, [rel f_q_255]
+    addss xmm0, [rel f_q_255]
+    mulss xmm0, [rel f_q_half]        ; (1 + p) * 127.5
     cvttss2si eax, xmm0
     jmp .ctc_alpha
 
@@ -1095,6 +1136,7 @@ dialogue_hide:
     call text_destroy_texture
     mov qword [rel dlg_prefix_tex], 0
     mov dword [rel dlg_prefix_len], 0
+    mov dword [rel dlg_prefix_line], -1
 
     mov dword [rbp-4], 0
 .loop:
@@ -1122,6 +1164,7 @@ dialogue_hide:
     mov dword [rel dlg_skip], 0
     mov dword [rel dlg_line_step], 0
     mov qword [rel dlg_reveal_start], 0
+    mov qword [rel dlg_ctc_start], 0
 
     leave
     ret

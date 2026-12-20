@@ -32,20 +32,11 @@ section .rodata
     splash_image_path    db "assets/images/bg/splash.png", 0
     warning_image_path   db "assets/images/bg/warning.png", 0
     warning2_image_path  db "assets/images/bg/warning2.png", 0
-    textbox_image_path   db "assets/images/gui/textbox.png", 0
     choice_bg_image_path db "assets/images/gui/choice_idle_background.png", 0
     splash_font_path     db "assets/fonts/Aller_Rg.ttf", 0
     firstrun_path        db "firstrun", 0
     mode_read            db "rb", 0
     mode_write           db "wb", 0
-
-    ; gui.rpy'den: textbox 816x146, ortalanmis; metin xpos 268, ypos 62.
-    ; Pencere 1280x720, textbox yalign 0.99, textbox_height 182.
-    TEXTBOX_X       equ 232
-    TEXTBOX_Y       equ 569
-    SAY_TEXT_X      equ 268
-    SAY_TEXT_Y      equ 595
-    SAY_WRAP_WIDTH  equ 744
 
     ; choice_vbox: xalign 0.5, ypos 270, yanchor 0.5
     CHOICE_WIDTH    equ 420
@@ -77,10 +68,8 @@ section .bss
     splash_texture   resq 1
     warning_texture  resq 1
     warning2_texture resq 1
-    textbox_texture  resq 1
     choice_bg_tex    resq 1
 
-    say_texture      resq 1
     choice_texture   resq 1
     choice_w         resd 1
     choice_h         resd 1
@@ -168,9 +157,7 @@ splash_init:
     mov qword [rel splash_texture], 0
     mov qword [rel warning_texture], 0
     mov qword [rel warning2_texture], 0
-    mov qword [rel textbox_texture], 0
     mov qword [rel choice_bg_tex], 0
-    mov qword [rel say_texture], 0
     mov qword [rel choice_texture], 0
     mov dword [rel warn_count], 0
     mov qword [rel audio_stream], 0
@@ -216,13 +203,6 @@ splash_init:
     test rax, rax
     jz .failed
     mov [rel warning2_texture], rax
-
-    mov rdi, [rbp-8]
-    lea rsi, [rel textbox_image_path]
-    call image_load
-    test rax, rax
-    jz .failed
-    mov [rel textbox_texture], rax
 
     mov rdi, [rbp-8]
     lea rsi, [rel choice_bg_image_path]
@@ -603,10 +583,6 @@ splash_advance_phase:
 splash_clear_text_textures:
     push rbp
     mov rbp, rsp
-
-    mov rdi, [rel say_texture]
-    call text_destroy_texture
-    mov qword [rel say_texture], 0
 
     mov rdi, [rel choice_texture]
     call text_destroy_texture
@@ -1379,10 +1355,6 @@ splash_destroy:
     mov rdi, [rel warning2_texture]
     call image_destroy
     mov qword [rel warning2_texture], 0
-
-    mov rdi, [rel textbox_texture]
-    call image_destroy
-    mov qword [rel textbox_texture], 0
 
     mov rdi, [rel choice_bg_tex]
     call image_destroy

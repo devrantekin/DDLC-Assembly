@@ -331,7 +331,7 @@ menu_init:
     mov rdi, [rbp-8]
     mov rsi, [rel menu_font]
     mov ecx, 0xFFFFFFFF
-    mov r8d, 0xFFCCAAFA
+    mov r8d, 0xFFCCAAFF
     call text_create_texture_outline2
 
     test rax, rax
