@@ -39,5 +39,4 @@ kullanılır.
 - Oyun sahnesi: çok karakterli sprite slotları, ifade tablosu, orijinal ATL
   transformları (`t11`, `s11`, `h11`, `dip`, `panic`, `thide`, `l41`, `lhide`,
   `f31/f32/f33` focus), sahne geçişleri (`wipeleft`, `wipeleft_scene`).
-- Hikâye: ch0'ın bir bölümü port edildi; ch0'ın geri kalanı, şiir mini-oyunu
-  ve ch1-ch4 henüz yok.
+- Hikâye: ch0 port edildi; şiir mini-oyunu ve ch1-ch4 henüz yok.

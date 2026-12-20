@@ -19,10 +19,10 @@ int main(void){
             if (e[1] < 1 || e[1] > 4) { printf("girdi %d: gecersiz karakter %ld\n", i, e[1]); fails++; }
         }
         if (type == 5) {                     /* MUSIC */
-            if (e[1] < 0 || e[1] > 2) { printf("girdi %d: gecersiz parca %ld\n", i, e[1]); fails++; }
+            if (e[1] < -1 || e[1] > 2) { printf("girdi %d: gecersiz parca %ld\n", i, e[1]); fails++; }
         }
         if (type == 4) {                     /* SCENE */
-            if (e[1] < 0 || e[1] > 2) { printf("girdi %d: gecersiz bg %ld\n", i, e[1]); fails++; }
+            if (e[1] < 0 || e[1] > 3) { printf("girdi %d: gecersiz bg %ld\n", i, e[1]); fails++; }
             if (e[2] < 0 || e[2] > 3) { printf("girdi %d: gecersiz gecis %ld\n", i, e[2]); fails++; }
         }
         if (type == 0 || type == 2) {

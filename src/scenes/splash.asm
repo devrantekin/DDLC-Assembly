@@ -95,6 +95,7 @@ section .text
     global splash_render
     global splash_handle_event
     global music_play_track
+    global music_stop
     global splash_get_phase
     global splash_is_done
     global splash_destroy
@@ -726,6 +727,37 @@ music_play_track:
     call SDL_ClearAudioStream wrt ..plt
     mov rdi, [rel audio_stream]
     call SDL_ResumeAudioStreamDevice wrt ..plt
+
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; music_stop
+; Calan parcayi durdurur ve wav verisini bosaltir.
+; -----------------------------------------
+
+music_stop:
+    push rbp
+    mov rbp, rsp
+
+    mov rdi, [rel audio_stream]
+    test rdi, rdi
+    jz .done
+    call SDL_PauseAudioStreamDevice wrt ..plt
+
+    mov rdi, [rel wav_data]
+    test rdi, rdi
+    jz .no_data
+    call SDL_free wrt ..plt
+.no_data:
+    mov qword [rel wav_data], 0
+    mov dword [rel wav_len], 0
+    mov dword [rel music_pos], 0
+
+    mov rdi, [rel audio_stream]
+    call SDL_ClearAudioStream wrt ..plt
 
 .done:
     leave

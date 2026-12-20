@@ -81,9 +81,10 @@ section .rodata
     bg_residential db "assets/images/bg/residential.png", 0
     bg_corridor    db "assets/images/bg/corridor.png", 0
     bg_club        db "assets/images/bg/club.png", 0
+    bg_class       db "assets/images/bg/class_day.png", 0
 
     bg_paths:
-        dq bg_residential, bg_corridor, bg_club
+        dq bg_residential, bg_corridor, bg_club, bg_class
 
     music_1 db "assets/bgm/1.wav", 0
     music_2 db "assets/bgm/2.wav", 0
@@ -413,6 +414,70 @@ section .rodata
     line311 db "I'll just need to make the most of my circumstances, and I'm sure good fortune will find me.", 0
     line312 db "And I guess that starts with writing a poem tonight...", 0
 
+    ; ch0 basinda atlanmis konusma (orijinal script-ch0.rpy L69-208).
+    pline01 db "As we draw near, the streets become increasingly speckled with other students making their daily commute.", 0
+    pline02 db "By the way, [player]...", 0
+    pline03 db "Have you decided on a club to join yet?", 0
+    pline04 db "A club?", 0
+    pline05 db "I told you already, I'm really not interested in joining any clubs.", 0
+    pline06 db "I haven't been looking, either.", 0
+    pline07 db "Eh? That's not true!", 0
+    pline08 db "You told me you would join a club this year!", 0
+    pline09 db "Did I...?", 0
+    pline10 db "I'm sure it's possible that I did, in one of our many conversations where I dismissively go along with whatever she's going on about.", 0
+    pline11 db "Sayori likes to worry a little too much about me, when I'm perfectly content just getting by on the average while spending my free time on games and anime.", 0
+    pline12 db "Uh-huh!", 0
+    pline13 db "I was talking about how I'm worried that you won't learn how to socialize or have any skills before college.", 0
+    pline14 db "Your happiness is really important to me, you know!", 0
+    pline15 db "And I know you're happy now, but I'd die at the thought of you becoming a NEET in a few years because you're not used to the real world!", 0
+    pline16 db "You trust me, right?", 0
+    pline17 db "Don't make me keep worrying about you...", 0
+    pline18 db "Alright, alright...", 0
+    pline19 db "I'll look at a few clubs if it makes you happy.", 0
+    pline20 db "No promises, though.", 0
+    pline21 db "Will you at least promise me you'll try a little?", 0
+    pline22 db "Yeah, I guess I'll promise you that.", 0
+    pline23 db "Yaay~!", 0
+    pline24 db "Why do I let myself get lectured by such a carefree girl?", 0
+    pline25 db "More than that, I'm surprised I even let myself relent to her.", 0
+    pline26 db "I guess seeing her worry so much about me makes me want to ease her mind at least a little bit - even if she does exaggerate everything inside of her head.", 0
+    pline27 db "The school day is as ordinary as ever, and it's over before I know it.", 0
+    pline28 db "After I pack up my things, I stare blankly at the wall, looking for an ounce of motivation.", 0
+    pline29 db "Clubs...", 0
+    pline30 db "Sayori wants me to check out some clubs.", 0
+    pline31 db "I guess I have no choice but to start with the anime club...", 0
+    pline32 db "Hellooo?", 0
+    pline33 db "Sayori...?", 0
+    pline34 db "Sayori must have come into the classroom while I was spacing out.", 0
+    pline35 db "I look around and realize that I'm the only one left in the classroom.", 0
+    pline36 db "I thought I'd catch you coming out of the classroom, but I saw you just sitting here and spacing out, so I came in.", 0
+    pline37 db "Honestly, you're even worse than me sometimes... I'm impressed!", 0
+    pline38 db "You don't need to wait up for me if it's going to make you late to your own club.", 0
+    pline39 db "Well, I thought you might need some encouragement, so I thought, you know...", 0
+    pline40 db "Know what?", 0
+    pline41 db "Well, that you could come to my club!", 0
+    pline42 db "Sayori...", 0
+    pline43 db "Yeah??", 0
+    pline44 db "...There is no way I'm going to your club.", 0
+    pline45 db "Eeeehhhhh?! Meanie!", 0
+    pline46 db "Sayori is vice president of the Literature Club.", 0
+    pline47 db "Not that I was ever aware that she had any interest in literature.", 0
+    pline48 db "In fact, I'm 99% sure she only did it because she thought it would be fun to help start a new club.", 0
+    pline49 db `Since she was the first one to show interest after the one who proposed the club, she inherited the title "Vice President".`, 0
+    pline50 db "That said, my interest in literature is guaranteed to be even less.", 0
+    pline51 db "Yeah. I'm going to the anime club.", 0
+    pline52 db "C'mon, please?", 0
+    pline53 db "Why do you care so much, anyway?", 0
+    pline54 db "Well...", 0
+    pline55 db "I kind of told the club yesterday I would bring in a new member...", 0
+    pline56 db "And Natsuki made cupcakes and everything...", 0
+    pline57 db "Ehehe...", 0
+    pline58 db "Don't make promises you can't keep!", 0
+    pline59 db "I can't tell if Sayori is really that much of an airhead, or if she's so cunning as to have planned all of this out.", 0
+    pline60 db "I let out a long sigh.", 0
+    pline61 db "Fine... I'll stop by for a cupcake, okay?", 0
+    pline62 db "Yes! Let's go~!", 0
+
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
         dq ENTRY_MUSIC, 1,         0,      -1, -1       ; play music t2
@@ -440,6 +505,77 @@ section .rodata
         dq ENTRY_SAY, name_sayori, line19, 3,  -1       ; 1q
         dq ENTRY_HIDE, CHAR_SAYORI, 0, 0,  5            ; hide sayori (thide)
         dq ENTRY_SAY, 0,           line20, -1, -1
+        dq ENTRY_SAY, 0, pline01, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  4,  0       ; show sayori 3a zorder 2 at t11
+        dq ENTRY_SAY, name_sayori, pline02, -1, -1
+        dq ENTRY_SAY, name_sayori, pline03, -1, -1
+        dq ENTRY_SAY, name_mc, pline04, -1, -1
+        dq ENTRY_SAY, name_mc, pline05, -1, -1
+        dq ENTRY_SAY, name_mc, pline06, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  1       ; show sayori at s11
+        dq ENTRY_SAY, name_sayori, pline07,  5, -1
+        dq ENTRY_SAY, name_sayori, pline08, -1, -1
+        dq ENTRY_SAY, name_mc, pline09, -1, -1
+        dq ENTRY_SAY, 0, pline10, -1, -1
+        dq ENTRY_SAY, 0, pline11, -1, -1
+        dq ENTRY_SAY, name_sayori, pline12,  6, -1
+        dq ENTRY_SAY, name_sayori, pline13, -1, -1
+        dq ENTRY_SAY, name_sayori, pline14, -1, -1
+        dq ENTRY_SAY, name_sayori, pline15, -1, -1
+        dq ENTRY_SAY, name_sayori, pline16,  7, -1
+        dq ENTRY_SAY, name_sayori, pline17, -1, -1
+        dq ENTRY_SAY, name_mc, pline18, -1, -1
+        dq ENTRY_SAY, name_mc, pline19, -1, -1
+        dq ENTRY_SAY, name_mc, pline20, -1, -1
+        dq ENTRY_SAY, name_sayori, pline21,  8, -1
+        dq ENTRY_SAY, name_mc, pline22, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 2 at t11
+        dq ENTRY_SAY, name_sayori, pline23,  9, -1
+        dq ENTRY_SAY, 0, pline24, -1, -1
+        dq ENTRY_SAY, 0, pline25, -1, -1
+        dq ENTRY_SAY, 0, pline26, -1, -1
+        dq ENTRY_SCENE, 3, 3, -1, -1       ; scene bg + with wipeleft_scene
+        dq ENTRY_SAY, 0, pline27, -1, -1
+        dq ENTRY_SAY, 0, pline28, -1, -1
+        dq ENTRY_SAY, name_mc, pline29, -1, -1
+        dq ENTRY_SAY, 0, pline30, -1, -1
+        dq ENTRY_SAY, 0, pline31, -1, -1
+        dq ENTRY_SAY, name_sayori, pline32, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 81,  0       ; show sayori 1b zorder 2 at t11
+        dq ENTRY_SAY, name_mc, pline33, -1, -1
+        dq ENTRY_SAY, 0, pline34, -1, -1
+        dq ENTRY_SAY, 0, pline35, -1, -1
+        dq ENTRY_SAY, name_sayori, pline36,  2, -1
+        dq ENTRY_SAY, name_sayori, pline37, -1, -1
+        dq ENTRY_SAY, name_mc, pline38, -1, -1
+        dq ENTRY_SAY, name_sayori, pline39, 82, -1
+        dq ENTRY_SAY, name_mc, pline40, -1, -1
+        dq ENTRY_SAY, name_sayori, pline41,  2, -1
+        dq ENTRY_SAY, name_mc, pline42, -1, -1
+        dq ENTRY_SAY, name_sayori, pline43,  9, -1
+        dq ENTRY_SAY, name_mc, pline44, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  1       ; show sayori at s11
+        dq ENTRY_SAY, name_sayori, pline45, 84, -1
+        dq ENTRY_SAY, 0, pline46, -1, -1
+        dq ENTRY_SAY, 0, pline47, -1, -1
+        dq ENTRY_SAY, 0, pline48, -1, -1
+        dq ENTRY_SAY, 0, pline49, -1, -1
+        dq ENTRY_SAY, 0, pline50, -1, -1
+        dq ENTRY_SAY, name_mc, pline51, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 2 at t11
+        dq ENTRY_SAY, name_sayori, pline52, 72, -1
+        dq ENTRY_SAY, name_mc, pline53, -1, -1
+        dq ENTRY_SAY, name_sayori, pline54, 83, -1
+        dq ENTRY_SAY, name_sayori, pline55, -1, -1
+        dq ENTRY_SAY, name_sayori, pline56, -1, -1
+        dq ENTRY_SAY, name_sayori, pline57, -1, -1
+        dq ENTRY_SAY, name_mc, pline58, -1, -1
+        dq ENTRY_SAY, 0, pline59, -1, -1
+        dq ENTRY_SAY, 0, pline60, -1, -1
+        dq ENTRY_SAY, name_mc, pline61, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  2       ; show sayori at h11
+        dq ENTRY_SAY, name_sayori, pline62,  9, -1
+        dq ENTRY_MUSIC, -1,        0,      -1, -1       ; stop music
         dq ENTRY_SCENE, 1,         3,      -1, -1       ; scene bg corridor with wipeleft_scene
         dq ENTRY_SAY, 0,           line21, -1, -1
         dq ENTRY_SAY, 0,           line22, -1, -1
@@ -998,6 +1134,10 @@ section .rodata
     sb_f  db "assets/images/sayori/b.png", 0
     ng_f  db "assets/images/natsuki/g.png", 0
     na_f  db "assets/images/natsuki/a.png", 0
+    sf_b  db "assets/images/sayori/b.png", 0
+    sf_y  db "assets/images/sayori/y.png", 0
+    sf_3b db "assets/images/sayori/3b.png", 0
+    sf_3d db "assets/images/sayori/3d.png", 0
     nf_q  db "assets/images/natsuki/q.png", 0
     nf_o  db "assets/images/natsuki/o.png", 0
     nf_r  db "assets/images/natsuki/r.png", 0
@@ -1014,6 +1154,7 @@ section .rodata
         dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j, yf_j, mf_e
         dq yf_f, yf_m, nf_q, nf_o, nf_r, nf_v
         dq yf_k, yf_o, yf_e, nf_k, yf_v, mg_f, mp_f, sk_f, sb_f, ng_f, na_f
+        dq sf_b, sf_y, sf_3b, sf_3d
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -1103,6 +1244,10 @@ section .rodata
         dq 2, 3, 65, 1
         dq 13, 14, 52, 2
         dq 19, 20, 67, 3
+        dq 0, 1, 68, CHAR_SAYORI     ; 81 sayori 1b
+        dq 0, 1, 69, CHAR_SAYORI     ; 82 sayori 1y
+        dq 70, -1, -1, CHAR_SAYORI   ; 83 sayori 5b
+        dq 71, -1, -1, CHAR_SAYORI   ; 84 sayori 5d
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -1164,6 +1309,10 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
@@ -1326,6 +1475,7 @@ section .text
 
     extern name_input_get_name
     extern music_play_track
+    extern music_stop
 
     extern SDL_GetTicks
     extern SDL_SetTextureAlphaMod
@@ -1626,11 +1776,17 @@ game_next_line:
 .music:
     mov [rbp-8], rax
     mov eax, [rax+8]                  ; parca index
+    test eax, eax
+    js .music_stop
     lea rcx, [rel music_paths]
     mov rdi, [rcx + rax*8]
     lea rcx, [rel music_loops]
     mov esi, [rcx + rax*4]
     call music_play_track
+    jmp .music_advance
+.music_stop:
+    call music_stop
+.music_advance:
     mov rax, [rbp-8]
     add rax, ENTRY_SIZE
     mov [rel game_script_pos], rax
