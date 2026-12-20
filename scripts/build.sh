@@ -19,12 +19,14 @@ done
 
 mkdir -p build
 
-# Ses: SDL3 dogrudan ogg calamiyor; 1.ogg degisince wav'a cevir.
-if [ ! -f assets/bgm/1.wav ] || [ assets/bgm/1.ogg -nt assets/bgm/1.wav ]; then
-    [ -f assets/bgm/1.ogg ] || die "assets/bgm/1.ogg bulunamadi."
-    command -v ffmpeg >/dev/null 2>&1 || die "assets/bgm/1.wav guncel degil ve ffmpeg bulunamadi."
-    ffmpeg -loglevel error -y -i assets/bgm/1.ogg -ar 44100 -ac 2 -sample_fmt s16 assets/bgm/1.wav
-fi
+# Ses: SDL3 dogrudan ogg calamiyor; her ogg icin guncel wav uret.
+for ogg in assets/bgm/*.ogg; do
+    wav="${ogg%.ogg}.wav"
+    if [ ! -f "$wav" ] || [ "$ogg" -nt "$wav" ]; then
+        command -v ffmpeg >/dev/null 2>&1 || die "$wav guncel degil ve ffmpeg bulunamadi."
+        ffmpeg -loglevel error -y -i "$ogg" -ar 44100 -ac 2 -sample_fmt s16 "$wav"
+    fi
+done
 
 SOURCES=(
     src/main.asm

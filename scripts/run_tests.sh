@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 
 CFLAGS=$(pkg-config --cflags sdl3 sdl3-ttf sdl3-image)
 LIBS=$(pkg-config --libs sdl3 sdl3-ttf sdl3-image)
-OBJS="build/game.o build/dialogue.o build/name_input.o build/text.o build/image.o"
+OBJS="build/game.o build/dialogue.o build/name_input.o build/text.o build/image.o build/splash.o"
 OUT=build/tests
 mkdir -p "$OUT"
 

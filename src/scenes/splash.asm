@@ -105,6 +105,7 @@ section .text
     global splash_init
     global splash_render
     global splash_handle_event
+    global music_play_track
     global splash_get_phase
     global splash_is_done
     global splash_destroy
@@ -136,6 +137,8 @@ section .text
     extern SDL_LoadWAV
     extern SDL_OpenAudioDeviceStream
     extern SDL_ResumeAudioStreamDevice
+    extern SDL_PauseAudioStreamDevice
+    extern SDL_ClearAudioStream
     extern SDL_DestroyAudioStream
     extern SDL_PutAudioStreamData
     extern SDL_free
@@ -687,6 +690,65 @@ splash_start_music:
     test rdi, rdi
     jz .done
 
+    call SDL_ResumeAudioStreamDevice wrt ..plt
+
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; music_play_track
+; RDI = wav yolu, ESI = dongu (ms)
+; Calan parcayi degistirir; ses yoksa sessiz kalir.
+; -----------------------------------------
+
+music_play_track:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    mov [rbp-8], rdi
+    mov [rbp-12], esi
+
+    mov rdi, [rel audio_stream]
+    test rdi, rdi
+    jz .done
+
+    ; Ses iplerini durdur (veri degisirken yaris olmasin).
+    call SDL_PauseAudioStreamDevice wrt ..plt
+
+    mov rdi, [rel wav_data]
+    test rdi, rdi
+    jz .no_old
+    call SDL_free wrt ..plt
+.no_old:
+    mov qword [rel wav_data], 0
+    mov dword [rel wav_len], 0
+
+    mov rdi, [rbp-8]
+    lea rsi, [rel wav_spec]
+    lea rdx, [rel wav_data]
+    lea rcx, [rel wav_len]
+    call SDL_LoadWAV wrt ..plt
+    test al, al
+    jz .resume
+
+    ; Dongu noktasi (bayt): ms * freq / 1000 * kanal * 2
+    mov eax, [rbp-12]
+    imul eax, [rel wav_spec+8]
+    xor edx, edx
+    mov ecx, 1000
+    div ecx
+    imul eax, [rel wav_spec+4]
+    shl eax, 1
+    mov [rel music_loop_pos], eax
+    mov dword [rel music_pos], 0
+
+.resume:
+    mov rdi, [rel audio_stream]
+    call SDL_ClearAudioStream wrt ..plt
+    mov rdi, [rel audio_stream]
     call SDL_ResumeAudioStreamDevice wrt ..plt
 
 .done:

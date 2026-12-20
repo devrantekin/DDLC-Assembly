@@ -28,6 +28,7 @@ default rel
 %define ENTRY_SHOW 2
 %define ENTRY_HIDE 3
 %define ENTRY_SCENE 4
+%define ENTRY_MUSIC 5
 
 %define ANIM_NONE    0
 %define ANIM_SHOW    1
@@ -83,6 +84,14 @@ section .rodata
 
     bg_paths:
         dq bg_residential, bg_corridor, bg_club
+
+    music_1 db "assets/bgm/1.wav", 0
+    music_2 db "assets/bgm/2.wav", 0
+    music_3 db "assets/bgm/3.wav", 0
+    music_paths:
+        dq music_1, music_2, music_3
+    music_loops:
+        dd 22073, 4499, 4618
 
     name_sayori  db "Sayori", 0
     name_mc      db "MC", 0
@@ -406,6 +415,7 @@ section .rodata
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
+        dq ENTRY_MUSIC, 1,         0,      -1, -1       ; play music t2
         dq ENTRY_SAY, name_sayori, line01, -1, -1
         dq ENTRY_SAY, 0,           line02, -1, -1
         dq ENTRY_SAY, 0,           line03, -1, -1
@@ -434,6 +444,7 @@ section .rodata
         dq ENTRY_SAY, 0,           line21, -1, -1
         dq ENTRY_SAY, 0,           line22, -1, -1
         dq ENTRY_SCENE, 2,         2,      -1, -1       ; scene bg club_day with wipeleft
+        dq ENTRY_MUSIC, 2,         0,      -1, -1       ; play music t3
         dq ENTRY_SHOW, CHAR_SAYORI, 0, 10, 7            ; show sayori 4 at l41
         dq ENTRY_SAY, name_sayori, line23, -1, -1
         dq ENTRY_SAY, name_mc,     line24, -1, -1
@@ -1314,6 +1325,7 @@ section .text
     extern image_destroy
 
     extern name_input_get_name
+    extern music_play_track
 
     extern SDL_GetTicks
     extern SDL_SetTextureAlphaMod
@@ -1495,6 +1507,8 @@ game_next_line:
     je .hide
     cmp rcx, ENTRY_SCENE
     je .scene
+    cmp rcx, ENTRY_MUSIC
+    je .music
 
     ; SAY
     mov [rbp-8], rax                  ; entry
@@ -1604,6 +1618,19 @@ game_next_line:
     lea rcx, [rel sprite_slots]
     mov dword [rcx + rax + SLOT_VISIBLE], 0
 .hide_advance:
+    mov rax, [rbp-8]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    jmp .next
+
+.music:
+    mov [rbp-8], rax
+    mov eax, [rax+8]                  ; parca index
+    lea rcx, [rel music_paths]
+    mov rdi, [rcx + rax*8]
+    lea rcx, [rel music_loops]
+    mov esi, [rcx + rax*4]
+    call music_play_track
     mov rax, [rbp-8]
     add rax, ENTRY_SIZE
     mov [rel game_script_pos], rax

@@ -14,9 +14,12 @@ int main(void){
         long *e = ch0_script + i*5;
         long type = e[0];
         if (type == 1) break;                 /* END */
-        if (type < 0 || type > 4) { printf("girdi %d: gecersiz tip %ld\n", i, type); fails++; break; }
+        if (type < 0 || type > 5) { printf("girdi %d: gecersiz tip %ld\n", i, type); fails++; break; }
         if (type == 2 || type == 3) {         /* SHOW/HIDE */
             if (e[1] < 1 || e[1] > 4) { printf("girdi %d: gecersiz karakter %ld\n", i, e[1]); fails++; }
+        }
+        if (type == 5) {                     /* MUSIC */
+            if (e[1] < 0 || e[1] > 2) { printf("girdi %d: gecersiz parca %ld\n", i, e[1]); fails++; }
         }
         if (type == 4) {                     /* SCENE */
             if (e[1] < 0 || e[1] > 2) { printf("girdi %d: gecersiz bg %ld\n", i, e[1]); fails++; }
