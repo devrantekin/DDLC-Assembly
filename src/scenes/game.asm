@@ -938,6 +938,7 @@ section .rodata
     mp_f  db "assets/images/monika/p.png", 0
     sk_f  db "assets/images/sayori/k.png", 0
     sb_f  db "assets/images/sayori/b.png", 0
+    ng_f  db "assets/images/natsuki/g.png", 0
     nf_q  db "assets/images/natsuki/q.png", 0
     nf_o  db "assets/images/natsuki/o.png", 0
     nf_r  db "assets/images/natsuki/r.png", 0
@@ -953,7 +954,7 @@ section .rodata
         dq nf_1r, nf_e, sf_3a, nf_z, sf_m, mf_d, mf_b, nf_d
         dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j, yf_j, mf_e
         dq yf_f, yf_m, nf_q, nf_o, nf_r, nf_v
-        dq yf_k, yf_o, yf_e, nf_k, yf_v, mg_f, mp_f, sk_f, sb_f
+        dq yf_k, yf_o, yf_e, nf_k, yf_v, mg_f, mp_f, sk_f, sb_f, ng_f
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -981,7 +982,7 @@ section .rodata
         dq 22, 23, 24, CHAR_MONIKA
         dq 0, 3, 11, CHAR_SAYORI
         dq 0, 1, 26, CHAR_SAYORI
-        dq 2, 3, 27, CHAR_YURI
+        dq 45, 46, -1, CHAR_YURI
         dq 28, 29, -1, CHAR_NATSUKI
         dq 22, 30, 24, CHAR_MONIKA
         dq 31, -1, -1, CHAR_MONIKA
@@ -1035,7 +1036,7 @@ section .rodata
         dq 13, 16, 61, 2
         dq 0, 1, 64, 1
         dq 0, 1, 7, 1
-        dq 19, 20, 7, 3
+        dq 19, 20, 66, 3
         dq 13, 16, 59, 2
         dq 22, 23, 50, 4
         dq 43, 16, 51, 2
