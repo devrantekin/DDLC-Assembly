@@ -116,14 +116,16 @@ Proje şu an **ch0'ın tamamını oynatabilecek** seviyede.
   görselinden 85 ifade, 35 transform (`t/s/h/f/l`, `dip`, `panic`, `thide`,
   `lhide`), `dissolve`/`wipeleft`/`wipeleft_scene` geçişleri ve sahne bazlı
   müzik (orijinal döngü noktalarıyla).
-- **Hikâye:** ch0 port edildi. Resmî DDLC 1.1.1 senaryosundaki 345 konuşma
-  satırının tamamı sırası ve konuşanlarıyla eşleşiyor; senaryo 523 girdiden
-  oluşuyor ve sonuna kadar çökmeden çalışıyor.
+- **Hikâye:** ch0 tamamen port edildi. Resmî DDLC 1.1.1 senaryosundaki 345
+  konuşma satırının tamamı sırası ve konuşanlarıyla eşleşiyor. ch1'in giriş
+  bölümü (`ch1_main`: kulüp günü, karakter atışmaları, şiir değişimi) de port
+  edildi. Şiir mini-oyunu henüz olmadığı için ch0 bitince doğrudan ch1'e
+  geçiliyor.
 
 ### Henüz yok
 
 - **Şiir mini-oyunu** (kelime seçimi) ve şiir paylaşımı
-- **ch1-ch4** hikâyesi
+- **ch1'in geri kalanı** (menü, dallı sahneler) ve ch2-ch4 hikâyesi
 - **Hızlı menü işlevleri:** History/Skip/Auto/Save/Load/Settings yalnızca
   çiziliyor, tıklamaları işlenmiyor
 - **Kaydetme/yükleme sistemi**

@@ -449,6 +449,96 @@ section .rodata
     pline61 db "Fine... I'll stop by for a cupcake, okay?", 0
     pline62 db "Yes! Let's go~!", 0
 
+    ; ch1 main (club gunu) - script-ch1.rpy ch1_main.
+    c1line01 db "Hi again, [player]!", 0
+    c1line02 db "Glad to see you didn't run away on us. Hahaha!", 0
+    c1line03 db "Nah, don't worry.", 0
+    c1line04 db "This might be a little strange for me, but I at least keep my word.", 0
+    c1line05 db "Well, I'm back at the Literature Club.", 0
+    c1line06 db "I was the last to come in, so everyone else is already hanging out.", 0
+    c1line07 db "Thanks for keeping your promise, [player].", 0
+    c1line08 db "I hope this isn't too overwhelming of a commitment for you.", 0
+    c1line09 db "Making you dive headfirst into literature when you're not accustomed to it...", 0
+    c1line10 db "Oh, come on! Like he deserves any slack.", 0
+    c1line11 db "Sayori told me you didn't even want to join any clubs this year.", 0
+    c1line12 db "And last year, too!", 0
+    c1line13 db "I don't know if you plan to just come here and hang out, or what...", 0
+    c1line14 db "But if you don't take us seriously, then you won't see the end of it.", 0
+    c1line15 db "Natsuki, you certainly have a big mouth for someone who keeps her manga collection in the clubroom.", 0
+    c1line16 db "M-M-M...!!", 0
+    c1line17 db `Natsuki finds herself stuck between saying "Monika" and "Manga".`, 0
+    c1line18 db "Manga is literature!!", 0
+    c1line19 db "Swiftly defeated, Natsuki plops back into her seat.", 0
+    c1line20 db "Don't worry, guys~", 0
+    c1line21 db "[player] always gives it his best as long as he's having fun.", 0
+    c1line22 db "He helps me with busywork without me even asking.", 0
+    c1line23 db "Like cooking, cleaning my room...", 0
+    c1line24 db "How dependable...", 0
+    c1line25 db "Sayori, that's because your room is so messy it's distracting.", 0
+    c1line26 db "And you almost set your house on fire once.", 0
+    c1line27 db "Is that so... Ehehe...", 0
+    c1line28 db "You two are really good friends, aren't you?", 0
+    c1line29 db "I might be a little jealous...", 0
+    c1line30 db "How come? You and [player] can become good friends too!", 0
+    c1line31 db "U-Um...", 0
+    c1line32 db "S-Sayori--", 0
+    c1line33 db "Hmm?", 0
+    c1line34 db "...", 0
+    c1line35 db "As usual, Sayori seems oblivious to the weird situation she just put me into.", 0
+    c1line36 db "Oh, oh! Yuri even brought you something today, you know~", 0
+    c1line37 db "W-Wait! Sayori...", 0
+    c1line38 db "Eh? Me?", 0
+    c1line39 db "Um... Not really...", 0
+    c1line40 db "Don't be shy~", 0
+    c1line41 db "It's really nothing...", 0
+    c1line42 db "What is it?", 0
+    c1line43 db "N-Never mind!", 0
+    c1line44 db "Sayori made it sound like a big deal when it's really not...", 0
+    c1line45 db "Uuuuh, what do I do...", 0
+    c1line46 db "Eh? I'm sorry, Yuri, I wasn't thinking...", 0
+    c1line47 db "I guess that means it's up to me to rescue this situation...", 0
+    c1line48 db "Hey, don't worry about it.", 0
+    c1line49 db "First of all, I wasn't expecting anything in the first place.", 0
+    c1line50 db "So any nice gesture from you is a pleasant surprise.", 0
+    c1line51 db "It'll make me happy no matter what.", 0
+    c1line52 db "I-Is that so...", 0
+    c1line53 db "Yeah. I won't make it a big deal if you don't want it to be.", 0
+    c1line54 db "Alright...", 0
+    c1line55 db "Well, here.", 0
+    c1line56 db "Yuri reaches into her bag and pulls out a book.", 0
+    c1line57 db "I didn't want you to feel left out...", 0
+    c1line58 db "So I picked out a book that I thought you might enjoy.", 0
+    c1line59 db "It's a short read, so it should keep your attention, even if you don't usually read.", 0
+    c1line60 db "And we could, you know...", 0
+    c1line61 db "Discuss it...if you wanted...", 0
+    c1line62 db "Th-This is...", 0
+    c1line63 db "How is this girl accidentally being so cute?", 0
+    c1line64 db "She even picked out a book she thinks I'll like, despite me not reading much...", 0
+    c1line65 db "Yuri, thank you! I'll definitely read this!", 0
+    c1line66 db "I enthusiastically take the book.", 0
+    c1line67 db "Phew...", 0
+    c1line68 db "Well, you can read it at your own pace.", 0
+    c1line69 db "I look forward to hearing what you think.", 0
+    c1line70 db "Now that everyone's settled in, I expected Monika to kick off some scheduled activities for the club.", 0
+    c1line71 db "But that doesn't seem to be the case.", 0
+    c1line72 db "Sayori and Monika are having a cheery conversation in the corner.", 0
+    c1line73 db "Yuri's face is already buried in a book.", 0
+    c1line74 db "I can't help but notice her intense expression, like she was waiting for this chance.", 0
+    c1line75 db "Meanwhile, Natsuki is rummaging around in the closet.", 0
+    c1line76 db "By the way, did you remember to write a poem last night?", 0
+    c1line77 db "Y-Yeah...", 0
+    c1line78 db "My relaxation ends.", 0
+    c1line79 db "I can't believe I agreed to do something so embarrassing.", 0
+    c1line80 db "I couldn't really find much inspiration, since I've never really done this before.", 0
+    c1line81 db "Well, now that everyone's ready, why don't you find someone to share with?", 0
+    c1line82 db "I can't wait~!", 0
+    c1line83 db "Sayori and Monika enthusiastically pull out their poems.", 0
+    c1line84 db "Sayori's is on a wrinkled sheet of loose leaf torn from a spiral notebook.", 0
+    c1line85 db "On the other hand, Monika wrote hers in a composition notebook.", 0
+    c1line86 db "I can already see Monika's pristine handwriting from where I sit.", 0
+    c1line87 db "Natsuki and Yuri reluctantly comply as well, reaching into their bags.", 0
+    c1line88 db "I do the same, myself.", 0
+
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
         dq ENTRY_MUSIC, 1,         0,      -1, -1       ; play music t2
@@ -997,6 +1087,147 @@ section .rodata
         dq ENTRY_SAY, 0,           line312, -1, -1
         dq ENTRY_END, 0,           0,      0,  -1
 
+    ; ch1_main
+    ch1_script:
+        dq ENTRY_SCENE, 2, 1, -1, -1       ; scene bg + with dissolve_scene_half
+        dq ENTRY_MUSIC, 1, 0, -1, -1       ; play t2
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 22,  0       ; show monika 5 zorder 2 at t11
+        dq ENTRY_SAY, name_monika, c1line01, -1, -1
+        dq ENTRY_SAY, name_monika, c1line02, -1, -1
+        dq ENTRY_SAY, name_mc, c1line03, -1, -1
+        dq ENTRY_SAY, name_mc, c1line04, -1, -1
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0,  5       ; show monika at thide; hide monika
+        dq ENTRY_SAY, 0, c1line05, -1, -1
+        dq ENTRY_SAY, 0, c1line06, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 11, 12       ; show yuri 1a zorder 2 at t32
+        dq ENTRY_SAY, name_yuri, c1line07, -1, -1
+        dq ENTRY_SAY, name_yuri, c1line08, -1, -1
+        dq ENTRY_SAY, name_yuri, c1line09, 90, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 87, 13       ; show natsuki 4e zorder 2 at t33
+        dq ENTRY_SAY, name_natsuki, c1line10, -1, -1
+        dq ENTRY_SAY, name_natsuki, c1line11, -1, -1
+        dq ENTRY_SAY, name_natsuki, c1line12, -1, -1
+        dq ENTRY_SAY, name_natsuki, c1line13, 13, -1
+        dq ENTRY_SAY, name_natsuki, c1line14, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 30,  7       ; show monika 2b at l41
+        dq ENTRY_SAY, name_monika, c1line15, -1, -1
+        dq ENTRY_SAY, name_natsuki, c1line16, 88, -1
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0,  8       ; show monika at lhide; hide monika
+        dq ENTRY_SAY, 0, c1line17, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 37       ; show natsuki at h33
+        dq ENTRY_SAY, name_natsuki, c1line18, 60, -1
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0,  5       ; show natsuki at thide; hide natsuki
+        dq ENTRY_SAY, 0, c1line19, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  9       ; show yuri zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 86, 35       ; show sayori 2x zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, c1line20, -1, -1
+        dq ENTRY_SAY, name_sayori, c1line21, -1, -1
+        dq ENTRY_SAY, name_sayori, c1line22, -1, -1
+        dq ENTRY_SAY, name_sayori, c1line23, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 85, 10       ; show sayori 2a zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 36       ; show yuri zorder 3 at f22
+        dq ENTRY_SAY, name_yuri, c1line24, 52, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  9       ; show yuri zorder 2 at t22
+        dq ENTRY_SAY, name_mc, c1line25, -1, -1
+        dq ENTRY_SAY, name_mc, c1line26, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 38       ; show sayori at s21
+        dq ENTRY_SAY, name_sayori, c1line27, 25, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 36       ; show yuri zorder 3 at f22
+        dq ENTRY_SAY, name_yuri, c1line28, 89, -1
+        dq ENTRY_SAY, name_yuri, c1line29, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  9       ; show yuri zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 35       ; show sayori zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, c1line30,  2, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 10       ; show sayori zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 36       ; show yuri zorder 3 at f22
+        dq ENTRY_SAY, name_yuri, c1line31, 19, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  9       ; show yuri zorder 2 at t22
+        dq ENTRY_SAY, name_mc, c1line32, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 35       ; show sayori zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, c1line33, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 10       ; show sayori zorder 2 at t21
+        dq ENTRY_SAY, name_mc, c1line34, -1, -1
+        dq ENTRY_SAY, 0, c1line35, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 35       ; show sayori zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, c1line36, 23, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 10       ; show sayori zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 36       ; show yuri zorder 3 at f22
+        dq ENTRY_SAY, name_yuri, c1line37, 37, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  9       ; show yuri zorder 2 at t22
+        dq ENTRY_SAY, name_mc, c1line38, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 36       ; show yuri zorder 3 at f22
+        dq ENTRY_SAY, name_yuri, c1line39, 63, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  9       ; show yuri zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 35       ; show sayori zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, c1line40,  9, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 10       ; show sayori zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 36       ; show yuri zorder 3 at f22
+        dq ENTRY_SAY, name_yuri, c1line41, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  9       ; show yuri zorder 2 at t22
+        dq ENTRY_SAY, name_mc, c1line42, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 36       ; show yuri zorder 3 at f22
+        dq ENTRY_SAY, name_yuri, c1line43, 91, -1
+        dq ENTRY_SAY, name_yuri, c1line44, -1, -1
+        dq ENTRY_SAY, name_yuri, c1line45, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  9       ; show yuri zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 35       ; show sayori zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, c1line46, 72, -1
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0,  5       ; show sayori at thide; hide sayori
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  6       ; show yuri zorder 2 at t11
+        dq ENTRY_SAY, 0, c1line47, -1, -1
+        dq ENTRY_SAY, name_mc, c1line48, -1, -1
+        dq ENTRY_SAY, name_mc, c1line49, -1, -1
+        dq ENTRY_SAY, name_mc, c1line50, -1, -1
+        dq ENTRY_SAY, name_mc, c1line51, -1, -1
+        dq ENTRY_SAY, name_yuri, c1line52, 67, -1
+        dq ENTRY_SAY, name_mc, c1line53, -1, -1
+        dq ENTRY_SAY, name_yuri, c1line54, -1, -1
+        dq ENTRY_SAY, name_yuri, c1line55, 11, -1
+        dq ENTRY_SAY, 0, c1line56, -1, -1
+        dq ENTRY_SAY, name_yuri, c1line57, -1, -1
+        dq ENTRY_SAY, name_yuri, c1line58, -1, -1
+        dq ENTRY_SAY, name_yuri, c1line59, -1, -1
+        dq ENTRY_SAY, name_yuri, c1line60, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  1       ; show yuri at sink
+        dq ENTRY_SAY, name_yuri, c1line61, 19, -1
+        dq ENTRY_SAY, 0, c1line62, -1, -1
+        dq ENTRY_SAY, 0, c1line63, -1, -1
+        dq ENTRY_SAY, 0, c1line64, -1, -1
+        dq ENTRY_SAY, name_mc, c1line65, -1, -1
+        dq ENTRY_SAY, 0, c1line66, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 52,  6       ; show yuri 2m zorder 2 at t11
+        dq ENTRY_SAY, name_yuri, c1line67, -1, -1
+        dq ENTRY_SAY, name_yuri, c1line68, 53, -1
+        dq ENTRY_SAY, name_yuri, c1line69, -1, -1
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0,  5       ; show yuri at thide; hide yuri
+        dq ENTRY_SAY, 0, c1line70, -1, -1
+        dq ENTRY_SAY, 0, c1line71, -1, -1
+        dq ENTRY_SAY, 0, c1line72, -1, -1
+        dq ENTRY_SAY, 0, c1line73, -1, -1
+        dq ENTRY_SAY, 0, c1line74, -1, -1
+        dq ENTRY_SAY, 0, c1line75, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, 10       ; show monika 1 zorder 2 at t21
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1       ; hide sayori
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, -1       ; hide natsuki
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0, -1       ; hide yuri
+        dq ENTRY_SAY, name_monika, c1line76, -1, -1
+        dq ENTRY_SAY, name_mc, c1line77, -1, -1
+        dq ENTRY_SAY, 0, c1line78, -1, -1
+        dq ENTRY_SAY, 0, c1line79, -1, -1
+        dq ENTRY_SAY, 0, c1line80, -1, -1
+        dq ENTRY_SAY, name_monika, c1line81, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 32,  9       ; show sayori 4q zorder 2 at t22
+        dq ENTRY_SAY, name_sayori, c1line82, -1, -1
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1       ; hide sayori
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0,  5       ; show monika at thide; hide monika
+        dq ENTRY_SAY, 0, c1line83, -1, -1
+        dq ENTRY_SAY, 0, c1line84, -1, -1
+        dq ENTRY_SAY, 0, c1line85, -1, -1
+        dq ENTRY_SAY, 0, c1line86, -1, -1
+        dq ENTRY_SAY, 0, c1line87, -1, -1
+        dq ENTRY_SAY, 0, c1line88, -1, -1
+        dq ENTRY_END, 0,           0,      0,  -1
+
     ; Katman dosyalari (index ile).
     sf_1l db "assets/images/sayori/1l.png", 0
     sf_1r db "assets/images/sayori/1r.png", 0
@@ -1069,6 +1300,8 @@ section .rodata
     sf_y  db "assets/images/sayori/y.png", 0
     sf_3b db "assets/images/sayori/3b.png", 0
     sf_3d db "assets/images/sayori/3d.png", 0
+    yf_s  db "assets/images/yuri/s.png", 0
+    yf_c2 db "assets/images/yuri/c2.png", 0
     nf_q  db "assets/images/natsuki/q.png", 0
     nf_o  db "assets/images/natsuki/o.png", 0
     nf_r  db "assets/images/natsuki/r.png", 0
@@ -1085,7 +1318,7 @@ section .rodata
         dq nf_h, nf_2tc, mf_2l, yf_2l, yf_n, yf_3, yf_b2, yf_u, mf_j, yf_j, mf_e
         dq yf_f, yf_m, nf_q, nf_o, nf_r, nf_v
         dq yf_k, yf_o, yf_e, nf_k, yf_v, mg_f, mp_f, sk_f, sb_f, ng_f, na_f
-        dq sf_b, sf_y, sf_3b, sf_3d
+        dq sf_b, sf_y, sf_3b, sf_3d, yf_s, yf_c2
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -1179,6 +1412,13 @@ section .rodata
         dq 0, 1, 69, CHAR_SAYORI     ; 82 sayori 1y
         dq 70, -1, -1, CHAR_SAYORI   ; 83 sayori 5b
         dq 71, -1, -1, CHAR_SAYORI   ; 84 sayori 5d
+        dq 0, 3, 5, CHAR_SAYORI      ; 85 sayori 2a
+        dq 0, 3, 26, CHAR_SAYORI     ; 86 sayori 2x
+        dq 19, 20, 33, CHAR_NATSUKI  ; 87 natsuki 4e
+        dq 19, 20, 54, CHAR_NATSUKI  ; 88 natsuki 4o
+        dq 13, 14, 72, CHAR_YURI     ; 89 yuri 1s
+        dq 13, 14, 47, CHAR_YURI     ; 90 yuri 1u
+        dq 45, 73, -1, CHAR_YURI     ; 91 yuri 4c
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -1267,6 +1507,13 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:
@@ -1305,6 +1552,10 @@ section .rodata
         dd ANIM_HOP, 200.0, 0.80
         dd ANIM_REPLACE, 493.0, 0.84
         dd ANIM_REPLACE, 1080.0, 0.84
+        dd ANIM_REPLACE, 400.0, 0.84
+        dd ANIM_REPLACE, 880.0, 0.84
+        dd ANIM_HOP, 1040.0, 0.80
+        dd ANIM_SINK, 400.0, 0.80
 
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
@@ -1342,6 +1593,7 @@ section .rodata
 section .bss
     game_renderer   resq 1
     game_script_pos resq 1
+    game_script_next resq 1
     game_bg_tex     resq 1
     game_start_ms   resq 1
     game_active     resd 1
@@ -1390,6 +1642,7 @@ section .text
     global sprite_files
     global expr_offsets
     global ch0_script
+    global ch1_script
     global sprite_transforms
 
     extern dialogue_show
@@ -1545,6 +1798,9 @@ game_init:
     ; Senaryo baslangici.
     lea rax, [rel ch0_script]
     mov [rel game_script_pos], rax
+    ; Gecici: siir mini-oyunu eklenene kadar ch0 bitince ch1 baslar.
+    lea rax, [rel ch1_script]
+    mov [rel game_script_next], rax
 
     call SDL_GetTicks wrt ..plt
     mov [rel game_start_ms], rax
@@ -1757,6 +2013,14 @@ game_next_line:
     ret
 
 .end:
+    ; Zincirde sonraki senaryo varsa ona gec.
+    mov rax, [rel game_script_next]
+    test rax, rax
+    jz .stop
+    mov qword [rel game_script_next], 0
+    mov [rel game_script_pos], rax
+    jmp .next
+.stop:
     mov dword [rel game_active], 0
     leave
     ret
