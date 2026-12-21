@@ -38,6 +38,38 @@ section .rodata
     dlg_empty_string db 0
     tok_player db "[player]", 0
 
+    ; Onay penceresi (screen dialog).
+    dlg_confirm_overlay_path db "assets/images/gui/overlay/confirm.png", 0
+    dlg_confirm_frame_path   db "assets/images/gui/frame.png", 0
+    dlg_ok_string            db "OK", 0
+
+    ; styles: confirm_button_text = navigation_button_text
+    ;   outlines       [(4, "#ffccee", 0, 0), (2, "#ffccee", 2, 2)]
+    ;   hover_outlines [(4, "#fac",    0, 0), (2, "#fac",    2, 2)]
+    dlg_ok_outlines:
+        dd 4, 0xFFEECCFF, 0, 0
+        dd 2, 0xFFEECCFF, 2, 2
+        dd -1
+    dlg_ok_outlines_hover:
+        dd 4, 0xFFCCAAFF, 0, 0
+        dd 2, 0xFFCCAAFF, 2, 2
+        dd -1
+
+    CONFIRM_FRAME_X  equ 339
+    CONFIRM_FRAME_Y  equ 214
+    CONFIRM_FRAME_W  equ 602
+    CONFIRM_FRAME_H  equ 291
+    CONFIRM_BORDER   equ 40
+    CONFIRM_PROMPT_Y equ 254
+    CONFIRM_LINE_STEP equ 29
+    CONFIRM_OK_X     equ 613
+    CONFIRM_OK_Y     equ 429
+    CONFIRM_OK_W     equ 53
+    CONFIRM_OK_H     equ 36
+
+    QUICK_TOP_Y  equ 680
+    QUICK_TEXT_Y equ 688
+
     DLG_TEXTBOX_X  equ 232
     DLG_TEXTBOX_Y  equ 569
     DLG_NAMEBOX_X  equ 266
@@ -62,6 +94,7 @@ section .rodata
     f_q_127    dd 127.0
     f_q_5      dd 5.0
     f_q_halfpi dd 1.57079633
+    f_q_05     dd 0.5
 
 section .bss
     dlg_renderer    resq 1
@@ -92,12 +125,30 @@ section .bss
 
     dlg_quick_font   resq 1
     quick_tex        resq QUICK_COUNT
+    quick_tex_hover  resq QUICK_COUNT
+    quick_tex_insens resq QUICK_COUNT
     quick_w          resd QUICK_COUNT
     quick_h          resd 1
     quick_x          resd QUICK_COUNT
     quick_y          resd 1
+    quick_top_y      resd 1
+    quick_hover      resd 1
+    quick_skip_ok    resd 1
     dlg_ctc_tex      resq 1
     dlg_quick_menu   resd 1
+
+    ; Onay penceresi durumu.
+    dlg_confirm_active   resd 1
+    dlg_confirm_overlay  resq 1
+    dlg_confirm_frame    resq 1
+    dlg_confirm_lines    resq 8
+    dlg_confirm_count    resd 1
+    dlg_ok_tex           resq 1
+    dlg_ok_hover_tex     resq 1
+    dlg_ok_w             resd 1
+    dlg_ok_h             resd 1
+    dlg_ok_hover         resd 1
+    dlg_confirm_buf      resb 256
 
 section .text
 
@@ -111,21 +162,33 @@ section .text
     global dialogue_expand_text
     global dlg_style_flags
     global dlg_line_italic
+    global quick_menu_render
+    global quick_menu_handle_event
+    global quick_menu_set_skip
+    global dialog_show
+    global dialog_render
+    global dialog_handle_event
 
     extern image_load
     extern image_draw
+    extern image_draw_9grid
     extern image_destroy
 
     extern text_load_font
     extern text_create_texture_outlined
     extern text_create_texture_wrapped
     extern text_create_texture_outline2
+    extern text_create_texture_outlines
     extern text_draw_texture
     extern text_destroy_font
     extern text_destroy_texture
 
+    extern sfx_play_select
+    extern sfx_play_hover
+
     extern SDL_GetTicks
     extern SDL_GetTextureSize
+    extern SDL_GetMouseState
     extern SDL_SetTextureAlphaMod
 
     extern TTF_MeasureString
@@ -167,6 +230,17 @@ dialogue_init:
     mov dword [rel dlg_quick_menu], 1
     mov qword [rel dlg_quick_font], 0
     mov qword [rel dlg_ctc_tex], 0
+    mov dword [rel quick_hover], -1
+    mov dword [rel quick_skip_ok], 1
+    mov dword [rel quick_top_y], QUICK_TOP_Y
+    mov dword [rel quick_y], QUICK_TEXT_Y
+    mov dword [rel dlg_confirm_active], 0
+    mov qword [rel dlg_confirm_overlay], 0
+    mov qword [rel dlg_confirm_frame], 0
+    mov qword [rel dlg_ok_tex], 0
+    mov qword [rel dlg_ok_hover_tex], 0
+    mov dword [rel dlg_confirm_count], 0
+    mov dword [rel dlg_ok_hover], 0
 
     ; Satir texture isaretcilerini sifirla (kismi init temizligi icin).
     xor eax, eax
@@ -187,9 +261,23 @@ dialogue_init:
     jae .qzdone
     lea rcx, [rel quick_tex]
     mov qword [rcx + rax*8], 0
+    lea rcx, [rel quick_tex_hover]
+    mov qword [rcx + rax*8], 0
+    lea rcx, [rel quick_tex_insens]
+    mov qword [rcx + rax*8], 0
     inc eax
     jmp .qz
 .qzdone:
+
+    xor eax, eax
+.zc_lines:
+    cmp eax, 8
+    jae .zc_lines_done
+    lea rcx, [rel dlg_confirm_lines]
+    mov qword [rcx + rax*8], 0
+    inc eax
+    jmp .zc_lines
+.zc_lines_done:
 
     ; Textbox ve namebox.
     mov rdi, [rbp-8]
@@ -237,7 +325,49 @@ dialogue_init:
     jz .failed
     mov [rel dlg_ctc_tex], rax
 
-    ; Hizli menu etiketleri.
+    ; Onay penceresi gorselleri.
+    mov rdi, [rbp-8]
+    lea rsi, [rel dlg_confirm_overlay_path]
+    call image_load
+    test rax, rax
+    jz .failed
+    mov [rel dlg_confirm_overlay], rax
+
+    mov rdi, [rbp-8]
+    lea rsi, [rel dlg_confirm_frame_path]
+    call image_load
+    test rax, rax
+    jz .failed
+    mov [rel dlg_confirm_frame], rax
+
+    ; OK yazisi (normal + hover).
+    mov rdi, [rbp-8]
+    mov rsi, [rel dlg_name_font]
+    lea rdx, [rel dlg_ok_string]
+    mov ecx, 0xFFFFFFFF
+    xor r8d, r8d
+    lea r9, [rel dlg_ok_outlines]
+    call text_create_texture_outlines
+    test rax, rax
+    jz .failed
+    mov [rel dlg_ok_tex], rax
+    mov rdi, rax
+    lea rsi, [rel dlg_ok_w]
+    lea rdx, [rel dlg_ok_h]
+    call SDL_GetTextureSize wrt ..plt
+
+    mov rdi, [rbp-8]
+    mov rsi, [rel dlg_name_font]
+    lea rdx, [rel dlg_ok_string]
+    mov ecx, 0xFFFFFFFF
+    xor r8d, r8d
+    lea r9, [rel dlg_ok_outlines_hover]
+    call text_create_texture_outlines
+    test rax, rax
+    jz .failed
+    mov [rel dlg_ok_hover_tex], rax
+
+    ; Hizli menu etiketleri (idle / hover / insensitive).
     mov dword [rbp-12], 0
 .q_loop:
     mov eax, [rbp-12]
@@ -265,6 +395,36 @@ dialogue_init:
     lea rsi, [rdx + rcx*4]
     lea rdx, [rel quick_h]
     call SDL_GetTextureSize wrt ..plt
+
+    ; hover (#fcc)
+    mov eax, [rbp-12]
+    lea rcx, [rel quick_labels]
+    mov rdx, [rcx + rax*8]
+    mov rdi, [rbp-8]
+    mov rsi, [rel dlg_quick_font]
+    mov ecx, 0xFFCCCCFF
+    xor r8d, r8d
+    call text_create_texture_wrapped
+    test rax, rax
+    jz .failed
+    mov ecx, [rbp-12]
+    lea rdx, [rel quick_tex_hover]
+    mov [rdx + rcx*8], rax
+
+    ; insensitive (#a66)
+    mov eax, [rbp-12]
+    lea rcx, [rel quick_labels]
+    mov rdx, [rcx + rax*8]
+    mov rdi, [rbp-8]
+    mov rsi, [rel dlg_quick_font]
+    mov ecx, 0xFF6666AA
+    xor r8d, r8d
+    call text_create_texture_wrapped
+    test rax, rax
+    jz .failed
+    mov ecx, [rbp-12]
+    lea rdx, [rel quick_tex_insens]
+    mov [rdx + rcx*8], rax
 
     inc dword [rbp-12]
     jmp .q_loop
@@ -299,13 +459,9 @@ dialogue_init:
     jmp .qpos
 .qpos_done:
 
-    ; y = 716.4 - h - 4
-    movss xmm0, [rel f_q_716]
-    movss xmm1, [rel quick_h]
-    subss xmm0, xmm1
-    subss xmm0, [rel f_q_4]
-    cvttss2si eax, xmm0
-    mov [rel quick_y], eax
+    ; Metin tabani: buton ustu 680, metin 688 (yakalanan ekran goruntusuyle ayni).
+    mov dword [rel quick_y], QUICK_TEXT_Y
+    mov dword [rel quick_top_y], QUICK_TOP_Y
 
     mov eax, 1
     leave
@@ -962,25 +1118,8 @@ dialogue_render:
 .lines_end:
 
     ; Hizli menu.
-    cmp dword [rel dlg_quick_menu], 0
-    je .quick_done
-
-    mov dword [rbp-52], 0
-.quick_loop:
-    cmp dword [rbp-52], QUICK_COUNT
-    jae .quick_done
-
-    mov ecx, [rbp-52]
-    lea rax, [rel quick_x]
-    cvttss2si edx, dword [rax + rcx*4]
-    lea rax, [rel quick_tex]
-    mov rsi, [rax + rcx*8]
-    mov ecx, [rel quick_y]
     mov rdi, [rbp-8]
-    call text_draw_texture
-
-    inc dword [rbp-52]
-    jmp .quick_loop
+    call quick_menu_render
 .quick_done:
 
     ; ctc oku (yalnizca satir tamamen yazildiysa).
@@ -1096,6 +1235,11 @@ dialogue_handle_event:
     cmp byte [rdi+24], 1
     jne .no
 
+    ; Tik hizli menude ise diyalogu ilerletme.
+    call quick_menu_handle_event
+    test eax, eax
+    jnz .no
+
 .advance:
     ; Metin hala yaziliyor mu? Once tamamla.
     call dialogue_shown_chars
@@ -1181,6 +1325,514 @@ dialogue_set_quick_menu:
 
 
 ; -----------------------------------------
+; quick_menu_set_skip
+; EDI = 1 ise Skip basilabilir, 0 ise gri.
+; -----------------------------------------
+
+quick_menu_set_skip:
+    mov [rel quick_skip_ok], edi
+    ret
+
+
+; -----------------------------------------
+; quick_hit
+; EDI = fare x, ESI = fare y
+; EAX = buton index (-1 = yok)
+; -----------------------------------------
+
+quick_hit:
+    xor eax, eax
+.loop:
+    cmp eax, QUICK_COUNT
+    jae .none
+
+    mov ecx, [rel quick_top_y]
+    cmp esi, ecx
+    jl .next
+    add ecx, 36
+    cmp esi, ecx
+    jge .next
+
+    lea r11, [rel quick_x]
+    cvttss2si ecx, dword [r11 + rax*4]
+    cmp edi, ecx
+    jl .next
+
+    lea r11, [rel quick_w]
+    add ecx, [r11 + rax*4]
+    add ecx, 8
+    cmp edi, ecx
+    jge .next
+
+    ret
+.next:
+    inc eax
+    jmp .loop
+.none:
+    mov eax, -1
+    ret
+
+
+; -----------------------------------------
+; quick_menu_render
+; RDI = renderer
+; -----------------------------------------
+
+quick_menu_render:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 48
+
+    mov [rbp-8], rdi
+
+    cmp dword [rel dlg_quick_menu], 0
+    je .done
+
+    ; Fare konumu -> hover.
+    lea rdi, [rbp-24]
+    lea rsi, [rbp-28]
+    call SDL_GetMouseState wrt ..plt
+    cvttss2si edi, dword [rbp-24]
+    cvttss2si esi, dword [rbp-28]
+    call quick_hit
+
+    ; Basilamayan Skip hover almaz.
+    cmp eax, 1
+    jne .hover_ok
+    cmp dword [rel quick_skip_ok], 0
+    jne .hover_ok
+    mov eax, -1
+.hover_ok:
+    cmp eax, [rel quick_hover]
+    je .draw
+    mov [rel quick_hover], eax
+    cmp eax, -1
+    je .draw
+    call sfx_play_hover
+
+.draw:
+    mov dword [rbp-32], 0
+.loop:
+    mov ecx, [rbp-32]
+    cmp ecx, QUICK_COUNT
+    jae .done
+
+    ; Texture secimi.
+    cmp ecx, 1
+    jne .not_insens
+    cmp dword [rel quick_skip_ok], 0
+    jne .not_insens
+    lea rax, [rel quick_tex_insens]
+    mov rsi, [rax + rcx*8]
+    jmp .have_tex
+.not_insens:
+    cmp ecx, [rel quick_hover]
+    jne .idle_tex
+    lea rax, [rel quick_tex_hover]
+    mov rsi, [rax + rcx*8]
+    jmp .have_tex
+.idle_tex:
+    lea rax, [rel quick_tex]
+    mov rsi, [rax + rcx*8]
+.have_tex:
+
+    ; x = round(quick_x + 4)
+    lea rax, [rel quick_x]
+    movss xmm0, [rax + rcx*4]
+    addss xmm0, [rel f_q_4]
+    addss xmm0, [rel f_q_05]
+    cvttss2si edx, xmm0
+    mov ecx, [rel quick_y]
+
+    mov rdi, [rbp-8]
+    call text_draw_texture
+
+    inc dword [rbp-32]
+    jmp .loop
+
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; quick_menu_handle_event
+; RDI = SDL_Event*
+; EAX = 1 ise olay hizli menude tuketildi
+; -----------------------------------------
+
+quick_menu_handle_event:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    cmp dword [rel dlg_quick_menu], 0
+    je .no
+
+    test rdi, rdi
+    jz .no
+    mov [rbp-8], rdi
+
+    cmp dword [rdi], 0x401            ; fare basimi
+    jne .no
+    cmp byte [rdi+24], 1             ; sol tus
+    jne .no
+
+    mov rax, [rbp-8]
+    cvttss2si edi, dword [rax+28]
+    cvttss2si esi, dword [rax+32]
+    call quick_hit
+    cmp eax, -1
+    je .no
+
+    cmp eax, 1
+    jne .click
+    cmp dword [rel quick_skip_ok], 0
+    je .no
+.click:
+    call sfx_play_select
+    mov eax, 1
+    leave
+    ret
+
+.no:
+    xor eax, eax
+    leave
+    ret
+
+
+; -----------------------------------------
+; dialog_clear_lines
+; Onay penceresi satir texture'larini siler.
+; -----------------------------------------
+
+dialog_clear_lines:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov dword [rbp-4], 0
+.loop:
+    mov eax, [rbp-4]
+    cmp eax, 8
+    jae .done
+    lea rcx, [rel dlg_confirm_lines]
+    mov rdi, [rcx + rax*8]
+    test rdi, rdi
+    jz .next
+    call text_destroy_texture
+    lea rcx, [rel dlg_confirm_lines]
+    mov eax, [rbp-4]
+    mov qword [rcx + rax*8], 0
+.next:
+    inc dword [rbp-4]
+    jmp .loop
+.done:
+    mov dword [rel dlg_confirm_count], 0
+    leave
+    ret
+
+
+; -----------------------------------------
+; dialog_show
+; RDI = mesaj (satirlar '\n' ile ayrilmis)
+; -----------------------------------------
+
+dialog_show:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    mov [rbp-8], rdi
+
+    call dialog_clear_lines
+    mov dword [rel dlg_ok_hover], 0
+
+    cmp qword [rbp-8], 0
+    je .done
+
+    ; Mesaji tampona kopyala.
+    lea rdi, [rel dlg_confirm_buf]
+    mov rsi, [rbp-8]
+    mov edx, 255
+    call splash_copy_string_into
+
+    ; Satirlara bol, bos olmayanlar icin texture olustur.
+    lea rax, [rel dlg_confirm_buf]
+    mov [rbp-16], rax                 ; cur
+    mov dword [rbp-20], 0             ; index
+    mov dword [rbp-24], 0             ; sayac (yukseklik icin)
+.line_loop:
+    mov eax, [rbp-20]
+    cmp eax, 8
+    jae .lines_done
+    mov rax, [rbp-16]
+    cmp byte [rax], 0
+    je .lines_done
+
+    ; Satir sonu bul.
+    mov rdx, rax
+.find_end:
+    mov cl, [rdx]
+    test cl, cl
+    jz .end_found
+    cmp cl, 10
+    je .end_found
+    inc rdx
+    jmp .find_end
+
+.end_found:
+    mov [rbp-32], rdx                 ; satir sonu
+    cmp byte [rdx], 10
+    jne .no_next
+    mov byte [rdx], 0
+    lea rcx, [rdx+1]
+    mov [rbp-40], rcx                 ; sonraki satir
+    jmp .make_line
+.no_next:
+    mov qword [rbp-40], 0
+
+.make_line:
+    mov rax, [rbp-16]
+    cmp byte [rax], 0
+    je .line_next                   ; bos satir: texture yok
+
+    mov rdi, [rel dlg_renderer]
+    mov rsi, [rel dlg_text_font]
+    mov rdx, rax
+    mov ecx, 0xFF000000
+    xor r8d, r8d
+    call text_create_texture_wrapped
+    test rax, rax
+    jz .line_next
+
+    mov ecx, [rbp-20]
+    lea rdx, [rel dlg_confirm_lines]
+    mov [rdx + rcx*8], rax
+
+.line_next:
+    inc dword [rbp-20]
+    mov rax, [rbp-40]
+    mov [rbp-16], rax
+    test rax, rax
+    jnz .line_loop
+
+.lines_done:
+    mov eax, [rbp-20]
+    mov [rel dlg_confirm_count], eax
+    mov dword [rel dlg_confirm_active], 1
+
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; dialog_ok_hit
+; EDI = fare x, ESI = fare y
+; EAX = 1 ise OK butonunun uzerinde
+; -----------------------------------------
+
+dialog_ok_hit:
+    xor eax, eax
+    cmp edi, CONFIRM_OK_X
+    jl .no
+    cmp edi, CONFIRM_OK_X + CONFIRM_OK_W
+    jge .no
+    cmp esi, CONFIRM_OK_Y
+    jl .no
+    cmp esi, CONFIRM_OK_Y + CONFIRM_OK_H
+    jge .no
+    mov eax, 1
+.no:
+    ret
+
+
+; -----------------------------------------
+; dialog_render
+; RDI = renderer
+; -----------------------------------------
+
+dialog_render:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    mov [rbp-8], rdi
+
+    cmp dword [rel dlg_confirm_active], 0
+    je .done
+
+    ; Karartma katmani.
+    mov rdi, [rbp-8]
+    mov rsi, [rel dlg_confirm_overlay]
+    xor edx, edx
+    xor ecx, ecx
+    mov r8d, 1280
+    mov r9d, 720
+    call image_draw
+
+    ; Cerceve (40px 9 dilim).
+    mov rdi, [rbp-8]
+    mov rsi, [rel dlg_confirm_frame]
+    mov edx, CONFIRM_FRAME_X
+    mov ecx, CONFIRM_FRAME_Y
+    mov r8d, CONFIRM_FRAME_W
+    mov r9d, CONFIRM_FRAME_H
+    sub rsp, 16
+    mov dword [rsp], CONFIRM_BORDER
+    call image_draw_9grid
+    add rsp, 16
+
+    ; Mesaj satirlari, ortalanmis.
+    mov dword [rbp-20], 0            ; index
+    mov dword [rbp-24], CONFIRM_PROMPT_Y
+.line_loop:
+    mov eax, [rbp-20]
+    cmp eax, [rel dlg_confirm_count]
+    jae .ok
+
+    lea rcx, [rel dlg_confirm_lines]
+    mov rsi, [rcx + rax*8]
+    test rsi, rsi
+    jz .line_next
+
+    lea rdx, [rbp-40]
+    lea rcx, [rbp-44]
+    mov rdi, rsi
+    mov rsi, rdx
+    mov rdx, rcx
+    call SDL_GetTextureSize wrt ..plt
+
+    cvttss2si eax, dword [rbp-40]
+    mov ecx, eax
+    sar ecx, 1
+    mov edx, 640
+    sub edx, ecx
+
+    mov rdi, [rbp-8]
+    lea rcx, [rel dlg_confirm_lines]
+    mov eax, [rbp-20]
+    mov rsi, [rcx + rax*8]
+    mov ecx, [rbp-24]
+    call text_draw_texture
+
+.line_next:
+    add dword [rbp-24], CONFIRM_LINE_STEP
+    inc dword [rbp-20]
+    jmp .line_loop
+
+.ok:
+    ; OK butonu hover.
+    lea rdi, [rbp-32]
+    lea rsi, [rbp-36]
+    call SDL_GetMouseState wrt ..plt
+    cvttss2si edi, dword [rbp-32]
+    cvttss2si esi, dword [rbp-36]
+    call dialog_ok_hit
+    cmp eax, [rel dlg_ok_hover]
+    je .ok_draw
+    mov [rel dlg_ok_hover], eax
+    test eax, eax
+    jz .ok_draw
+    call sfx_play_hover
+
+.ok_draw:
+    lea rax, [rel dlg_ok_tex]
+    cmp dword [rel dlg_ok_hover], 0
+    je .ok_tex
+    lea rax, [rel dlg_ok_hover_tex]
+.ok_tex:
+    mov rsi, [rax]
+
+    ; Metni butonda ortala.
+    movss xmm0, [rel dlg_ok_w]
+    cvttss2si ecx, xmm0
+    mov eax, CONFIRM_OK_W
+    sub eax, ecx
+    sar eax, 1
+    add eax, CONFIRM_OK_X
+    mov edx, eax
+
+    movss xmm0, [rel dlg_ok_h]
+    cvttss2si ecx, xmm0
+    mov eax, CONFIRM_OK_H
+    sub eax, ecx
+    sar eax, 1
+    add eax, CONFIRM_OK_Y
+    mov ecx, eax
+
+    mov rdi, [rbp-8]
+    call text_draw_texture
+
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; dialog_handle_event
+; RDI = SDL_Event*
+; EAX = 0 (etkin degil), 1 (tuketildi), 2 (kapandi)
+; -----------------------------------------
+
+dialog_handle_event:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    cmp dword [rel dlg_confirm_active], 0
+    je .inactive
+
+    test rdi, rdi
+    jz .consumed
+    mov [rbp-8], rdi
+
+    mov eax, [rdi]
+    cmp eax, 0x300                    ; tus basimi
+    je .key
+    cmp eax, 0x401                    ; fare basimi
+    je .click
+    jmp .consumed
+
+.key:
+    mov eax, [rdi+28]
+    cmp eax, 0x0D                     ; Return
+    je .dismiss
+    cmp eax, 0x20                     ; Space
+    je .dismiss
+    jmp .consumed
+
+.click:
+    cmp byte [rdi+24], 1
+    jne .consumed
+    mov rax, [rbp-8]
+    cvttss2si edi, dword [rax+28]
+    cvttss2si esi, dword [rax+32]
+    call dialog_ok_hit
+    test eax, eax
+    jz .consumed
+
+.dismiss:
+    mov dword [rel dlg_confirm_active], 0
+    call dialog_clear_lines
+    call sfx_play_select
+    mov eax, 2
+    leave
+    ret
+
+.consumed:
+    mov eax, 1
+    leave
+    ret
+
+.inactive:
+    xor eax, eax
+    leave
+    ret
+
+
+; -----------------------------------------
 ; dialogue_destroy
 ; -----------------------------------------
 
@@ -1224,6 +1876,26 @@ dialogue_destroy:
     call image_destroy
     mov qword [rel dlg_ctc_tex], 0
 
+    ; Onay penceresi.
+    call dialog_clear_lines
+    mov dword [rel dlg_confirm_active], 0
+
+    mov rdi, [rel dlg_confirm_overlay]
+    call image_destroy
+    mov qword [rel dlg_confirm_overlay], 0
+
+    mov rdi, [rel dlg_confirm_frame]
+    call image_destroy
+    mov qword [rel dlg_confirm_frame], 0
+
+    mov rdi, [rel dlg_ok_tex]
+    call text_destroy_texture
+    mov qword [rel dlg_ok_tex], 0
+
+    mov rdi, [rel dlg_ok_hover_tex]
+    call text_destroy_texture
+    mov qword [rel dlg_ok_hover_tex], 0
+
     mov dword [rbp-4], 0
 .quick_loop:
     mov eax, [rbp-4]
@@ -1233,10 +1905,31 @@ dialogue_destroy:
     lea rcx, [rel quick_tex]
     mov rdi, [rcx + rax*8]
     test rdi, rdi
-    jz .quick_next
-
+    jz .quick_hover
     call text_destroy_texture
     lea rcx, [rel quick_tex]
+    mov eax, [rbp-4]
+    mov qword [rcx + rax*8], 0
+
+.quick_hover:
+    mov eax, [rbp-4]
+    lea rcx, [rel quick_tex_hover]
+    mov rdi, [rcx + rax*8]
+    test rdi, rdi
+    jz .quick_insens
+    call text_destroy_texture
+    lea rcx, [rel quick_tex_hover]
+    mov eax, [rbp-4]
+    mov qword [rcx + rax*8], 0
+
+.quick_insens:
+    mov eax, [rbp-4]
+    lea rcx, [rel quick_tex_insens]
+    mov rdi, [rcx + rax*8]
+    test rdi, rdi
+    jz .quick_next
+    call text_destroy_texture
+    lea rcx, [rel quick_tex_insens]
     mov eax, [rbp-4]
     mov qword [rcx + rax*8], 0
 
@@ -1245,6 +1938,7 @@ dialogue_destroy:
     jmp .quick_loop
 
 .done:
+    mov dword [rel quick_hover], -1
     mov qword [rel dlg_renderer], 0
     leave
     ret

@@ -10,6 +10,7 @@ section .text
     global text_create_texture_wrapped
     global text_create_texture_outlined
     global text_create_texture_outline2
+    global text_create_texture_outlines
     global text_draw_texture
     global text_destroy_font
     global text_destroy_texture
@@ -473,6 +474,197 @@ text_create_texture_outline2:
     call TTF_SetFontOutline wrt ..plt
 
 .failed_no_surface:
+    xor eax, eax
+    leave
+    ret
+
+
+; -----------------------------------------
+; text_create_texture_outlines
+; Ren'Py'nin katmanli outline davranisi.
+; RDI = renderer
+; RSI = font
+; RDX = UTF-8 text
+; ECX = dolgu rengi (SDL_Color)
+; R8D = sarma genisligi (0 = sarma yok)
+; R9  = outline listesi; her girdi:
+;       dd size, dd color, dd xoff, dd yoff
+;       size < 0 ise liste sonu.
+; RAX = SDL_Texture pointer
+; -----------------------------------------
+
+text_create_texture_outlines:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 160
+
+    mov [rbp-8], rdi
+    mov [rbp-16], rsi
+    mov [rbp-24], rdx
+    mov [rbp-28], ecx
+    mov [rbp-32], r8d
+    mov [rbp-40], r9
+    mov qword [rbp-48], 0             ; tuval
+    mov qword [rbp-56], 0             ; dolgu yuzeyi
+    mov qword [rbp-64], 0             ; texture
+
+    test rdi, rdi
+    jz .failed_nofont
+    test rsi, rsi
+    jz .failed_nofont
+    test rdx, rdx
+    jz .failed_nofont
+
+    ; En buyuk outline boyutu.
+    mov dword [rbp-72], 0
+    mov rax, [rbp-40]
+    test rax, rax
+    jz .max_done
+.max_loop:
+    mov ecx, [rax]
+    cmp ecx, 0
+    jl .max_done
+    cmp ecx, [rbp-72]
+    jle .max_next
+    mov [rbp-72], ecx
+.max_next:
+    add rax, 16
+    jmp .max_loop
+.max_done:
+
+    ; Dolgu katmani (outline 0).
+    mov rdi, [rbp-16]
+    xor esi, esi
+    call TTF_SetFontOutline wrt ..plt
+    mov rdi, [rbp-16]
+    mov rsi, [rbp-24]
+    xor edx, edx
+    mov ecx, [rbp-28]
+    mov r8d, [rbp-32]
+    call TTF_RenderText_Blended_Wrapped wrt ..plt
+    test rax, rax
+    jz .failed
+    mov [rbp-56], rax
+
+    ; Tuval: dolgu boyutu + 2*max.
+    mov ecx, [rbp-72]
+    mov eax, [rax+8]                  ; w
+    add eax, ecx
+    add eax, ecx
+    mov [rbp-76], eax
+    mov rax, [rbp-56]
+    mov eax, [rax+12]                 ; h
+    add eax, ecx
+    add eax, ecx
+    mov [rbp-80], eax
+
+    mov edi, [rbp-76]
+    mov esi, [rbp-80]
+    mov rax, [rbp-56]
+    mov edx, [rax+4]                  ; format
+    call SDL_CreateSurface wrt ..plt
+    test rax, rax
+    jz .failed
+    mov [rbp-48], rax
+
+    ; Outline katmanlari, liste sirasiyla.
+    mov rax, [rbp-40]
+    mov [rbp-88], rax
+.entry_loop:
+    mov rax, [rbp-88]
+    mov ecx, [rax]
+    cmp ecx, 0
+    jl .entries_done
+
+    mov rdi, [rbp-16]
+    mov esi, ecx
+    call TTF_SetFontOutline wrt ..plt
+
+    mov rax, [rbp-88]
+    mov rdi, [rbp-16]
+    mov rsi, [rbp-24]
+    xor edx, edx
+    mov ecx, [rax+4]
+    mov r8d, [rbp-32]
+    call TTF_RenderText_Blended_Wrapped wrt ..plt
+    test rax, rax
+    jz .failed
+    mov [rbp-96], rax
+
+    ; Konum: (max - size + xoff, max - size + yoff)
+    mov rcx, [rbp-88]
+    mov eax, [rbp-72]
+    sub eax, [rcx]
+    add eax, [rcx+8]
+    mov [rbp-128], eax
+    mov eax, [rbp-72]
+    sub eax, [rcx]
+    add eax, [rcx+12]
+    mov [rbp-124], eax
+    mov dword [rbp-120], 0
+    mov dword [rbp-116], 0
+
+    mov rdi, [rbp-96]
+    xor esi, esi
+    mov rdx, [rbp-48]
+    lea rcx, [rbp-128]
+    call SDL_BlitSurface wrt ..plt
+    mov [rbp-100], eax
+
+    mov rdi, [rbp-96]
+    call SDL_DestroySurface wrt ..plt
+
+    cmp dword [rbp-100], 0
+    je .failed
+
+    add qword [rbp-88], 16
+    jmp .entry_loop
+.entries_done:
+
+    ; Dolgu en son, (max, max) konumuna.
+    mov eax, [rbp-72]
+    mov [rbp-128], eax
+    mov [rbp-124], eax
+    mov dword [rbp-120], 0
+    mov dword [rbp-116], 0
+
+    mov rdi, [rbp-56]
+    xor esi, esi
+    mov rdx, [rbp-48]
+    lea rcx, [rbp-128]
+    call SDL_BlitSurface wrt ..plt
+    test al, al
+    jz .failed
+
+    mov rdi, [rbp-8]
+    mov rsi, [rbp-48]
+    call SDL_CreateTextureFromSurface wrt ..plt
+    mov [rbp-64], rax
+
+.failed:
+    ; Font outline'ini her durumda sifirla.
+    mov rdi, [rbp-16]
+    test rdi, rdi
+    jz .no_reset
+    xor esi, esi
+    call TTF_SetFontOutline wrt ..plt
+.no_reset:
+
+    mov rdi, [rbp-48]
+    test rdi, rdi
+    jz .no_canvas
+    call SDL_DestroySurface wrt ..plt
+.no_canvas:
+    mov rdi, [rbp-56]
+    test rdi, rdi
+    jz .no_fill
+    call SDL_DestroySurface wrt ..plt
+.no_fill:
+    mov rax, [rbp-64]
+    leave
+    ret
+
+.failed_nofont:
     xor eax, eax
     leave
     ret

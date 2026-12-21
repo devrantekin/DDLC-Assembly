@@ -20,7 +20,7 @@ static int check(const char *name, long *script, int expr_count, int trans_count
         }
         if (type == 4) {                     /* SCENE */
             if (e[1] < 0 || e[1] > 3) { printf("%s girdi %d: gecersiz bg %ld\n", name, i, e[1]); fails++; }
-            if (e[2] < 0 || e[2] > 3) { printf("%s girdi %d: gecersiz gecis %ld\n", name, i, e[2]); fails++; }
+            if (e[2] < 0 || e[2] > 4) { printf("%s girdi %d: gecersiz gecis %ld\n", name, i, e[2]); fails++; }
         }
         if (type == 0 || type == 2) {
             if (e[3] != -1 && (e[3] < 0 || e[3] >= expr_count)) { printf("%s girdi %d: gecersiz ifade %ld\n", name, i, e[3]); fails++; }

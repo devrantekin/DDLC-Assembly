@@ -45,6 +45,7 @@ default rel
 %define TRANS_DISSOLVE       1
 %define TRANS_WIPELEFT       2
 %define TRANS_WIPELEFT_SCENE 3
+%define TRANS_DISSOLVE_HALF  4
 
 ; Sprite slotlari (ayni anda birden fazla karakter).
 %define MAX_SLOTS    5
@@ -1090,7 +1091,7 @@ section .rodata
 
     ; ch1_main
     ch1_script:
-        dq ENTRY_SCENE, 2, 1, -1, -1       ; scene bg + with dissolve_scene_half
+        dq ENTRY_SCENE, 2, 4, -1, -1       ; scene bg + with dissolve_scene_half
         dq ENTRY_MUSIC, 1, 0, -1, -1       ; play t2
         dq ENTRY_SHOW, CHAR_MONIKA, 0, 22,  0       ; show monika 5 zorder 2 at t11
         dq ENTRY_SAY, name_monika, c1line01, -1, -1
@@ -1589,6 +1590,9 @@ section .rodata
     f_1280_g    dd 1280.0
     f_1250_g    dd 1250.0
     f_750_g     dd 750.0
+    f_3000_g    dd 3000.0
+    f_2000_g    dd 2000.0
+    f_1000_g    dd 1000.0
     f_neg300_g  dd -300.0
 
 section .bss
@@ -2029,12 +2033,9 @@ game_next_line:
     cmp dword [rel game_poem_done], 0
     jne .chain
 
-    ; Siir oyunu (bir kez). Muzik t4.
-    lea rdi, [rel music_4]
-    mov esi, 19451                   ; loop 19.451 sn
-    call music_play_track
-
+    ; Siir sahnesi: defter + sticker + gecis + diyalog + oyun.
     mov rdi, [rel game_renderer]
+    mov rsi, [rel game_bg_tex]
     call poem_init
     test eax, eax
     jz .chain
@@ -2050,6 +2051,37 @@ game_next_line:
 
 .stop:
     mov dword [rel game_active], 0
+    leave
+    ret
+
+
+; =========================================
+; game_poem_complete
+; Siir bitti: ch1 senaryosuna gec.
+; =========================================
+
+game_poem_complete:
+    push rbp
+    mov rbp, rsp
+
+    cmp dword [rel game_poem_active], 0
+    je .done
+
+    mov dword [rel game_poem_active], 0
+    mov dword [rel game_poem_done], 1
+
+    call poem_destroy
+    mov edi, 1
+    call dialogue_set_quick_menu
+
+    mov rax, [rel game_script_next]
+    mov qword [rel game_script_next], 0
+    test rax, rax
+    jz .done
+    mov [rel game_script_pos], rax
+    call game_next_line
+
+.done:
     leave
     ret
 
@@ -2633,8 +2665,13 @@ game_transition_update:
 
     mov ecx, 500
     cmp dword [rel game_trans_kind], TRANS_WIPELEFT_SCENE
-    jne .dur
+    jne .dur_check_half
     mov ecx, 1250
+    jmp .dur
+.dur_check_half:
+    cmp dword [rel game_trans_kind], TRANS_DISSOLVE_HALF
+    jne .dur
+    mov ecx, 3000
 .dur:
     cmp rax, rcx
     jb .done                          ; devam ediyor
@@ -2778,6 +2815,40 @@ game_draw_transition:
     call warp_clamp
     movss [rbp-4], xmm0               ; p
 
+    ; dissolve_scene_half: 2sn siyah bekle, 1sn yeni sahneye gecis.
+    cmp dword [rel game_trans_kind], TRANS_DISSOLVE_HALF
+    jne .normal
+
+    movss xmm0, [rbp-4]
+    mulss xmm0, [rel f_3000_g]
+    comiss xmm0, [rel f_2000_g]
+    jae .half_fade
+
+    call game_fill_black_full
+    jmp .done
+
+.half_fade:
+    call game_fill_black_full
+
+    movss xmm0, [rbp-4]
+    mulss xmm0, [rel f_3000_g]
+    subss xmm0, [rel f_2000_g]
+    divss xmm0, [rel f_1000_g]
+    mulss xmm0, [rel f_255_g]
+    cvttss2si esi, xmm0
+    mov rdi, [rel game_bg_tex]
+    call SDL_SetTextureAlphaMod wrt ..plt
+
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel game_bg_tex]
+    xor edx, edx
+    xor ecx, ecx
+    mov r8d, 1280
+    mov r9d, 720
+    call image_draw
+    jmp .done
+
+.normal:
     ; Eski sahne tam.
     mov rdi, [rel game_bg_prev]
     mov esi, 255
@@ -3335,6 +3406,10 @@ game_render:
     je .normal
     mov rdi, [rbp-8]
     call poem_render
+    test eax, eax
+    jz .poem_drawn
+    call game_poem_complete
+.poem_drawn:
     leave
     ret
 .normal:
@@ -3506,13 +3581,7 @@ game_handle_event:
     call poem_handle_event
     test eax, eax
     jz .no
-    ; Siir bitti: ch1'e gec.
-    mov dword [rel game_poem_active], 0
-    mov dword [rel game_poem_done], 1
-    mov rax, [rel game_script_next]
-    mov qword [rel game_script_next], 0
-    mov [rel game_script_pos], rax
-    call game_next_line
+    call game_poem_complete
     jmp .no
 
 .dialogue_normal:

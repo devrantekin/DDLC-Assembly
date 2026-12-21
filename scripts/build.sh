@@ -20,7 +20,8 @@ done
 mkdir -p build
 
 # Ses: SDL3 dogrudan ogg calamiyor; her ogg icin guncel wav uret.
-for ogg in assets/bgm/*.ogg; do
+for ogg in assets/bgm/*.ogg assets/gui/sfx/*.ogg; do
+    [ -e "$ogg" ] || continue
     wav="${ogg%.ogg}.wav"
     if [ ! -f "$wav" ] || [ "$ogg" -nt "$wav" ]; then
         command -v ffmpeg >/dev/null 2>&1 || die "$wav guncel degil ve ffmpeg bulunamadi."

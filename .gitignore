@@ -7,3 +7,4 @@ playername
 
 # Uretilen ses (build.sh ogg'lardan uretir)
 assets/bgm/*.wav
+assets/gui/sfx/*.wav

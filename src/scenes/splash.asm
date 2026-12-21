@@ -51,6 +51,11 @@ section .rodata
     music_path      db "assets/bgm/1.wav", 0
     MUSIC_LOOP_MS   equ 22073
 
+    sfx_select_path db "assets/gui/sfx/select.wav", 0
+    sfx_hover_path  db "assets/gui/sfx/hover.wav", 0
+
+    f_sp_one        dd 1.0
+
     splash_message_default db "This game is not suitable for children", 10, "or those who are easily disturbed.", 0
 
     tos_say_line1 db "This game is not suitable for children or those who are easily disturbed.", 0
@@ -89,6 +94,21 @@ section .bss
     music_pos        resd 1
     music_loop_pos   resd 1
 
+    ; Kisa efektler (select/hover) icin ayri akislar.
+    sfx_select_stream resq 1
+    sfx_select_data   resq 1
+    sfx_select_len    resd 1
+    sfx_select_spec   resd 3
+    sfx_hover_stream  resq 1
+    sfx_hover_data    resq 1
+    sfx_hover_len     resd 1
+    sfx_hover_spec    resd 3
+
+    ; Muzik fade durumu.
+    music_fade_t0    resq 1
+    music_fade_dur    resd 1
+    music_fading      resd 1
+
 section .text
 
     global splash_init
@@ -97,6 +117,11 @@ section .text
     global music_play_track
     global music_stop
     global music_callback
+    global music_fade_start
+    global music_update
+    global sfx_init
+    global sfx_play_select
+    global sfx_play_hover
     global splash_get_phase
     global splash_is_done
     global splash_destroy
@@ -132,6 +157,7 @@ section .text
     extern SDL_ClearAudioStream
     extern SDL_DestroyAudioStream
     extern SDL_PutAudioStreamData
+    extern SDL_SetAudioStreamGain
     extern SDL_free
 
     extern fopen
@@ -605,6 +631,9 @@ splash_init_music:
     mov rbp, rsp
     sub rsp, 32
 
+    ; Kisa UI efektlerini hazirla (ses altsistemini de garanti eder).
+    call sfx_init
+
     ; Ses altsistemini baslat. Basarisizsa sessiz devam et.
     mov edi, 0x10                      ; SDL_INIT_AUDIO
     call SDL_InitSubSystem wrt ..plt
@@ -693,7 +722,14 @@ music_play_track:
     test rdi, rdi
     jz .done
 
+    ; Devam eden fade'i iptal et ve sesi tam ac.
+    mov dword [rel music_fading], 0
+    mov rdi, [rel audio_stream]
+    movss xmm0, [rel f_sp_one]
+    call SDL_SetAudioStreamGain wrt ..plt
+
     ; Ses iplerini durdur (veri degisirken yaris olmasin).
+    mov rdi, [rel audio_stream]
     call SDL_PauseAudioStreamDevice wrt ..plt
 
     mov rdi, [rel wav_data]
@@ -743,6 +779,7 @@ music_stop:
     push rbp
     mov rbp, rsp
 
+    mov dword [rel music_fading], 0
     mov rdi, [rel audio_stream]
     test rdi, rdi
     jz .done
@@ -759,6 +796,182 @@ music_stop:
 
     mov rdi, [rel audio_stream]
     call SDL_ClearAudioStream wrt ..plt
+
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; music_fade_start
+; EDI = fade suresi (ms). Calan muzigi kisar.
+; -----------------------------------------
+
+music_fade_start:
+    push rbp
+    mov rbp, rsp
+
+    cmp qword [rel wav_data], 0
+    je .done
+
+    mov [rel music_fade_dur], edi
+    mov dword [rel music_fading], 1
+
+    call SDL_GetTicks wrt ..plt
+    mov [rel music_fade_t0], rax
+
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; music_update
+; Her karede cagrilir; fade'i ilerletir.
+; -----------------------------------------
+
+music_update:
+    push rbp
+    mov rbp, rsp
+
+    cmp dword [rel music_fading], 0
+    je .done
+
+    call SDL_GetTicks wrt ..plt
+    sub rax, [rel music_fade_t0]
+
+    mov ecx, [rel music_fade_dur]
+    test ecx, ecx
+    jle .stop
+
+    cmp rax, rcx
+    jae .stop
+
+    ; gain = 1 - gecen/sure
+    cvtsi2ss xmm0, rax
+    cvtsi2ss xmm1, ecx
+    divss xmm0, xmm1
+    movss xmm1, [rel f_sp_one]
+    subss xmm1, xmm0
+
+    mov rdi, [rel audio_stream]
+    test rdi, rdi
+    jz .done
+    movaps xmm0, xmm1
+    call SDL_SetAudioStreamGain wrt ..plt
+    jmp .done
+
+.stop:
+    mov dword [rel music_fading], 0
+    call music_stop
+
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; sfx_init
+; select/hover wav dosyalarini yukler ve
+; ayri itme akislari acar.
+; -----------------------------------------
+
+sfx_init:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov qword [rel sfx_select_stream], 0
+    mov qword [rel sfx_hover_stream], 0
+    mov qword [rel sfx_select_data], 0
+    mov qword [rel sfx_hover_data], 0
+    mov dword [rel sfx_select_len], 0
+    mov dword [rel sfx_hover_len], 0
+
+    mov edi, 0x10                      ; SDL_INIT_AUDIO
+    call SDL_InitSubSystem wrt ..plt
+    test al, al
+    jz .done
+
+    ; select.ogg -> select.wav
+    lea rdi, [rel sfx_select_path]
+    lea rsi, [rel sfx_select_spec]
+    lea rdx, [rel sfx_select_data]
+    lea rcx, [rel sfx_select_len]
+    call SDL_LoadWAV wrt ..plt
+    test al, al
+    jz .hover
+
+    mov edi, 0xFFFFFFFF               ; varsayilan cihaz
+    lea rsi, [rel sfx_select_spec]
+    xor edx, edx                     ; callback yok: itme akisi
+    xor ecx, ecx
+    call SDL_OpenAudioDeviceStream wrt ..plt
+    mov [rel sfx_select_stream], rax
+
+.hover:
+    lea rdi, [rel sfx_hover_path]
+    lea rsi, [rel sfx_hover_spec]
+    lea rdx, [rel sfx_hover_data]
+    lea rcx, [rel sfx_hover_len]
+    call SDL_LoadWAV wrt ..plt
+    test al, al
+    jz .done
+
+    mov edi, 0xFFFFFFFF
+    lea rsi, [rel sfx_hover_spec]
+    xor edx, edx
+    xor ecx, ecx
+    call SDL_OpenAudioDeviceStream wrt ..plt
+    mov [rel sfx_hover_stream], rax
+
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; sfx_play_select / sfx_play_hover
+; Kisa efekti calar.
+; -----------------------------------------
+
+sfx_play_select:
+    push rbp
+    mov rbp, rsp
+
+    mov rdi, [rel sfx_select_stream]
+    test rdi, rdi
+    jz .done
+    call SDL_ClearAudioStream wrt ..plt
+
+    mov rdi, [rel sfx_select_stream]
+    mov rsi, [rel sfx_select_data]
+    mov edx, [rel sfx_select_len]
+    call SDL_PutAudioStreamData wrt ..plt
+
+    mov rdi, [rel sfx_select_stream]
+    call SDL_ResumeAudioStreamDevice wrt ..plt
+
+.done:
+    leave
+    ret
+
+sfx_play_hover:
+    push rbp
+    mov rbp, rsp
+
+    mov rdi, [rel sfx_hover_stream]
+    test rdi, rdi
+    jz .done
+    call SDL_ClearAudioStream wrt ..plt
+
+    mov rdi, [rel sfx_hover_stream]
+    mov rsi, [rel sfx_hover_data]
+    mov edx, [rel sfx_hover_len]
+    call SDL_PutAudioStreamData wrt ..plt
+
+    mov rdi, [rel sfx_hover_stream]
+    call SDL_ResumeAudioStreamDevice wrt ..plt
 
 .done:
     leave
@@ -1423,6 +1636,39 @@ splash_destroy:
     mov dword [rel music_pos], 0
     mov dword [rel music_loop_pos], 0
     mov dword [rel warn_count], 0
+
+    ; Efekt akislari ve verileri.
+    mov rdi, [rel sfx_select_stream]
+    test rdi, rdi
+    jz .no_sfx_select_stream
+    call SDL_DestroyAudioStream wrt ..plt
+.no_sfx_select_stream:
+    mov qword [rel sfx_select_stream], 0
+
+    mov rdi, [rel sfx_hover_stream]
+    test rdi, rdi
+    jz .no_sfx_hover_stream
+    call SDL_DestroyAudioStream wrt ..plt
+.no_sfx_hover_stream:
+    mov qword [rel sfx_hover_stream], 0
+
+    mov rdi, [rel sfx_select_data]
+    test rdi, rdi
+    jz .no_sfx_select_data
+    call SDL_free wrt ..plt
+.no_sfx_select_data:
+    mov qword [rel sfx_select_data], 0
+    mov dword [rel sfx_select_len], 0
+
+    mov rdi, [rel sfx_hover_data]
+    test rdi, rdi
+    jz .no_sfx_hover_data
+    call SDL_free wrt ..plt
+.no_sfx_hover_data:
+    mov qword [rel sfx_hover_data], 0
+    mov dword [rel sfx_hover_len], 0
+
+    mov dword [rel music_fading], 0
     leave
     ret
 

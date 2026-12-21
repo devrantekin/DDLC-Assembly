@@ -20,8 +20,9 @@ Hedef platform: Linux x86-64 (ELF, System V ABI).
 ```
 
 `build.sh` her `.asm` dosyasını ayrı ayrı derler (`nasm -f elf64`), ardından
-SDL3 kütüphaneleriyle bağlar. `assets/bgm/*.ogg` dosyaları SDL3 tarafından
-doğrudan çalınamadığı için gerekirse ffmpeg ile `.wav`'a dönüştürülür.
+SDL3 kütüphaneleriyle bağlar. `assets/bgm/*.ogg` ve `assets/gui/sfx/*.ogg`
+dosyaları SDL3 tarafından doğrudan çalınamadığı için gerekirse ffmpeg ile
+`.wav`'a dönüştürülür.
 
 Oyun varlıkları (`assets/`) çalışma dizinine göre çözülür; ikili başka bir
 dizinden başlatılsa bile proje kökü otomatik bulunur. `firstrun` ve
