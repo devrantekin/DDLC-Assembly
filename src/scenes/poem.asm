@@ -1433,16 +1433,16 @@ poem_init:
     call SDL_CreateSurface
     test rax, rax
     jz .fail
-    mov [rbp-20], rax
+    mov [rbp-40], rax
     mov rdi, rax
     xor esi, esi
     mov edx, 0xFF000000
     call SDL_FillSurfaceRect
     mov rdi, [rel pw_renderer]
-    mov rsi, [rbp-20]
+    mov rsi, [rbp-40]
     call SDL_CreateTextureFromSurface
     mov [rel pw_black], rax
-    mov rdi, [rbp-20]
+    mov rdi, [rbp-40]
     call SDL_DestroySurface
     cmp qword [rel pw_black], 0
     jz .fail
@@ -1941,11 +1941,11 @@ poem_transition_render:
     divss xmm0, [rel f_pw_1000]
     mulss xmm0, [rel f_pw_255]
     cvttss2si eax, xmm0
-    mov [rbp-20], eax
+    mov [rbp-32], eax
     mov [rel pw_draw_alpha], eax
 
     mov rdi, [rel pw_bg]
-    mov esi, [rbp-20]
+    mov esi, [rbp-32]
     call SDL_SetTextureAlphaMod
     mov rdi, [rbp-8]
     mov rsi, [rel pw_bg]

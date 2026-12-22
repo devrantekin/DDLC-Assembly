@@ -2336,7 +2336,7 @@ game_get_expr_texture:
 
 .blit:
     ; Katman ofseti (x, y).
-    mov rdi, [rbp-4]
+    mov edi, [rbp-4]
     imul edi, edi, 24
     mov eax, [rbp-8]
     lea ecx, [rdi + rax*8]

@@ -723,11 +723,11 @@ dialogue_show:
     jz .default_line_step
     mov rdi, rax
     lea rsi, [rbp-64]
-    lea rdx, [rbp-68]
+    lea rdx, [rbp-84]
     call SDL_GetTextureSize wrt ..plt
     test eax, eax
     jz .default_line_step
-    cvttss2si eax, dword [rbp-68]
+    cvttss2si eax, dword [rbp-84]
     test eax, eax
     jle .default_line_step
     mov [rel dlg_line_step], eax
