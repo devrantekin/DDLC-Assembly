@@ -29,6 +29,10 @@ default rel
 %define ENTRY_HIDE 3
 %define ENTRY_SCENE 4
 %define ENTRY_MUSIC 5
+%define ENTRY_MENU   6
+%define ENTRY_OPTION 7
+%define ENTRY_CALL   8
+%define ENTRY_RETURN 9
 
 %define ANIM_NONE    0
 %define ANIM_SHOW    1
@@ -91,10 +95,11 @@ section .rodata
     music_2 db "assets/bgm/2.wav", 0
     music_3 db "assets/bgm/3.wav", 0
     music_4 db "assets/bgm/4.wav", 0
+    music_7 db "assets/bgm/7.wav", 0
     music_paths:
-        dq music_1, music_2, music_3
+        dq music_1, music_2, music_3, music_7
     music_loops:
-        dd 22073, 4499, 4618
+        dd 22073, 4499, 4618, 2291
 
     name_sayori  db "Sayori", 0
     name_mc      db "MC", 0
@@ -540,6 +545,160 @@ section .rodata
     c1line86 db "I can already see Monika's pristine handwriting from where I sit.", 0
     c1line87 db "Natsuki and Yuri reluctantly comply as well, reaching into their bags.", 0
     c1line88 db "I do the same, myself.", 0
+    ch1eb_000 db "So, of course that's going to be...!", 0
+    ch1eb_001 db "Natsuki.", 0
+    ch1eb_002 db "Yuri.", 0
+    ch1eb_003 db "Help me, Sayori!!", 0
+    ch1eb_004 db "Okay, everyone!", 0
+    ch1eb_005 db "It's just about time for us to leave.", 0
+    ch1eb_006 db "How did you all feel about sharing poems?", 0
+    ch1eb_007 db "It was a lot of fun!", 0
+    ch1eb_008 db "Well, I'd say it was worth it.", 0
+    ch1eb_009 db "It was alright. Well, mostly.", 0
+    ch1eb_010 db "[player], how about you?", 0
+    ch1eb_011 db "...Yeah, I'd say the same.", 0
+    ch1eb_012 db "It was a neat thing to talk about with everyone.", 0
+    ch1eb_013 db "Awesome!", 0
+    ch1eb_014 db "In that case, we'll do the same thing tomorrow.", 0
+    ch1eb_015 db "And maybe you learned something from your friends, too.", 0
+    ch1eb_016 db "So your poems will turn out even better!", 0
+    ch1eb_017 db "...", 0
+    ch1eb_018 db "I think to myself.", 0
+    ch1eb_019 db "I did learn a little more about the kinds of poems everyone likes.", 0
+    ch1eb_020 db "With any luck, that means I can at least do a better job impressing those I want to impress.", 0
+    ch1eb_021 db "I nod to myself with newfound determination.", 0
+    ch1eb_022 db "[player]!", 0
+    ch1eb_023 db "Ready to walk home?", 0
+    ch1eb_024 db "Sure, let's go.", 0
+    ch1eb_025 db "Ehehe~", 0
+    ch1eb_026 db "Sayori beams at me.", 0
+    ch1eb_027 db "It truly has been a while since Sayori and I have spent this much time together.", 0
+    ch1eb_028 db "I can't really say I'm not enjoying it, either.", 0
+    ch1eb_029 db "Sayori...", 0
+    ch1eb_030 db "About what happened earlier...", 0
+    ch1eb_031 db "Eh? What do you mean?", 0
+    ch1eb_032 db "You know, between Yuri and Natsuki.", 0
+    ch1eb_033 db "Does that kind of thing happen often?", 0
+    ch1eb_034 db "No, no, no!", 0
+    ch1eb_035 db "That's really the first time I've seen them fight like that...", 0
+    ch1eb_036 db "I promise they're both wonderful people.", 0
+    ch1eb_037 db "You don't... You don't hate them, do you??", 0
+    ch1eb_038 db "No, I don't hate them!", 0
+    ch1eb_039 db "I just wanted your opinion, that's all.", 0
+    ch1eb_040 db "I can see why they'd make good friends with you.", 0
+    ch1eb_041 db "Phew...", 0
+    ch1eb_042 db "You know, [player]...", 0
+    ch1eb_043 db "It's nice that I get to spend time with you in the club.", 0
+    ch1eb_044 db "But I think seeing you get along with everyone is what makes me the happiest.", 0
+    ch1eb_045 db "And I think everyone really likes you, too!", 0
+    ch1eb_046 db "That's--!", 0
+    ch1eb_047 db "Ehehe~", 0
+    ch1eb_048 db "Every day is going to be so much fun~", 0
+    ch1eb_049 db "Sigh...", 0
+    ch1eb_050 db "It looks like Sayori still hasn't caught onto the kind of situation I'm in.", 0
+    ch1eb_051 db "Sure, being friends with everyone is nice, but...", 0
+    ch1eb_052 db "...Does it really need to stop there?", 0
+    ch1eb_053 db "We'll just have to see what the future holds, Sayori.", 0
+    ch1eb_054 db "I pat Sayori on the shoulder.", 0
+    ch1eb_055 db "I said that more to myself than to her, but it's easy to use Sayori as an internal monologue sometimes.", 0
+    ch1eb_056 db "Okay~!", 0
+    ch1eb_057 db "Yeah...", 0
+    ch1eb_058 db "Let's do this!", 0
+    ch1e_000 db "Phew...", 0
+    ch1e_001 db "I guess that's everyone.", 0
+    ch1e_002 db "I glance around the room.", 0
+    ch1e_003 db "That was a little more stressful than I anticipated.", 0
+    ch1e_004 db "It's as if everyone is judging me for my mediocre writing abilities...", 0
+    ch1e_005 db "Even if they're just being nice, there's no way my poems can stand up to theirs.", 0
+    ch1e_006 db "This is a literature club, after all.", 0
+    ch1e_007 db "I sigh.", 0
+    ch1e_008 db "I guess that's what I ended up getting myself into.", 0
+    ch1e_009 db "Across the room, Sayori and Monika are happily chatting.", 0
+    ch1e_010 db "My eyes land on Yuri and Natsuki.", 0
+    ch1e_011 db "They gingerly exchange sheets of paper, sharing their respective poems.", 0
+    ch1e_012 db "As they read in tandem, I watch each of their expressions change.", 0
+    ch1e_013 db "Natsuki's eyebrows furrow in frustration.", 0
+    ch1e_014 db "Meanwhile, Yuri smiles sadly.", 0
+    ch1e_015 db "{i}(What's with this language...?){/i}", 0
+    ch1e_016 db "Eh?", 0
+    ch1e_017 db "Um...did you say something?", 0
+    ch1e_018 db "Oh, it's nothing.", 0
+    ch1e_019 db "Natsuki dismissively returns the poem to the desk with one hand.", 0
+    ch1e_020 db "I guess you could say it's fancy.", 0
+    ch1e_021 db "Ah-- Thanks...", 0
+    ch1e_022 db "Yours is...cute...", 0
+    ch1e_023 db "Cute?", 0
+    ch1e_024 db "Did you completely miss the symbolism or something?", 0
+    ch1e_025 db "It's clearly about the feeling of giving up.", 0
+    ch1e_026 db "How can that be cute?", 0
+    ch1e_027 db "I-I know that!", 0
+    ch1e_028 db "I just meant...", 0
+    ch1e_029 db "The language, I guess...", 0
+    ch1e_030 db "I was trying to say something nice...", 0
+    ch1e_031 db "Eh?", 0
+    ch1e_032 db "You mean you have to try that hard to come up with something nice to say?", 0
+    ch1e_033 db "Thanks, but it really didn't come out nice at all!", 0
+    ch1e_034 db "Um...", 0
+    ch1e_035 db "Well, I do have a couple suggestions...", 0
+    ch1e_036 db "Hmph.", 0
+    ch1e_037 db "If I was looking for suggestions, I would have asked someone who actually liked it.", 0
+    ch1e_038 db "Which people {i}did{/i}, by the way.", 0
+    ch1e_039 db "Sayori liked it.", 0
+    ch1e_040 db "And [player] did, too!", 0
+    ch1e_041 db "So based on that, I'll gladly give you some suggestions of my own.", 0
+    ch1e_042 db "First of all--", 0
+    ch1e_043 db "Excuse me...", 0
+    ch1e_044 db "I appreciate the offer, but I've spent a long time establishing my writing style.", 0
+    ch1e_045 db "I don't expect it to change anytime soon, unless of course I come across something particularly inspiring.", 0
+    ch1e_046 db "Which I haven't yet.", 0
+    ch1e_047 db "Nn...!", 0
+    ch1e_048 db "And [player] liked my poem too, you know.", 0
+    ch1e_049 db "He even told me he was impressed by it.", 0
+    ch1e_050 db "Natsuki suddenly stands up.", 0
+    ch1e_051 db "Oh?", 0
+    ch1e_052 db "I didn't realize you were so invested in trying to impress our new member, Yuri.", 0
+    ch1e_053 db "E-Eh?!", 0
+    ch1e_054 db "That's not what I...!", 0
+    ch1e_055 db "Uu...", 0
+    ch1e_056 db "You...You're just...", 0
+    ch1e_057 db "Yuri stands up as well.", 0
+    ch1e_058 db "Maybe you're just jealous that [player] appreciates my advice more than he appreciated yours!", 0
+    ch1e_059 db "Huh! And how do you know he didn't appreciate {i}my{/i} advice more?", 0
+    ch1e_060 db "Are you that full of yourself?", 0
+    ch1e_061 db "I...!", 0
+    ch1e_062 db "No...", 0
+    ch1e_063 db "If I was full of myself...", 0
+    ch1e_064 db "...I would deliberately go out of my way to make everything I do overly cutesy!", 0
+    ch1e_065 db "Uuuuuu...!", 0
+    ch1e_066 db "U-Um!!", 0
+    ch1e_067 db "Is everyone okay...?", 0
+    ch1e_068 db "Well, you know what?!", 0
+    ch1e_069 db "I wasn't the one whose boobs magically grew a size bigger as soon as [player] started showing up!!", 0
+    ch1e_070 db "N-Natsuki!!", 0
+    ch1e_071 db "Um, Natsuki, that's a little--", 0
+    ch1e_072 db "This doesn't involve you!", 0
+    ch1e_073 db "I-I don't like fighting, guys...!", 0
+    ch1e_074 db "Suddenly, both girls turn towards me, as if they just noticed I was standing there.", 0
+    ch1e_075 db "[player]...!", 0
+    ch1e_076 db "She-- She's just trying to make me look bad...!", 0
+    ch1e_077 db "That's not true!", 0
+    ch1e_078 db "She started it!", 0
+    ch1e_079 db "If she could get over herself and learn to appreciate that {i}simple{/i} writing is more effective...", 0
+    ch1e_080 db "Then this wouldn't have happened in the first place!", 0
+    ch1e_081 db "What's the point in making your poems all convoluted for no reason?", 0
+    ch1e_082 db "The meaning should jump out at the reader, not force them to have to figure it out.", 0
+    ch1e_083 db "Help me explain that to her, [player]!", 0
+    ch1e_084 db "W-Wait!", 0
+    ch1e_085 db "There's a reason we have so many deep and expressive words in our language!", 0
+    ch1e_086 db "It's the only way to convey complex feelings and meaning the most effectively.", 0
+    ch1e_087 db "Avoiding them is not only unnecessarily limiting yourself...it's also a waste!", 0
+    ch1e_088 db "You understand that, right, [player]?", 0
+    ch1e_089 db "Um...!", 0
+    ch1e_090 db "Well??", 0
+    ch1e_091 db "...", 0
+    ch1e_092 db "How did I get dragged into this in the first place?!", 0
+    ch1e_093 db "It's not like I know anything about writing...", 0
+    ch1e_094 db "But whomever I agree with, they'll probably think more highly of me!", 0
 
     ; dq tip, isim (SAY: konusan; SHOW/HIDE: karakter), metin, ifade, transform
     ch0_script:
@@ -1228,7 +1387,255 @@ section .rodata
         dq ENTRY_SAY, 0, c1line86, -1, -1
         dq ENTRY_SAY, 0, c1line87, -1, -1
         dq ENTRY_SAY, 0, c1line88, -1, -1
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
+        dq ENTRY_SCENE, 2, 3, -1, -1       ; scene bg club_day with wipeleft_scene
+        dq ENTRY_MUSIC, 2, 0, -1, -1       ; play music t3
+        dq ENTRY_SAY, name_mc, ch1e_000, -1, -1
+        dq ENTRY_SAY, 0, ch1e_001, -1, -1
+        dq ENTRY_SAY, 0, ch1e_002, -1, -1
+        dq ENTRY_SAY, 0, ch1e_003, -1, -1
+        dq ENTRY_SAY, 0, ch1e_004, -1, -1
+        dq ENTRY_SAY, 0, ch1e_005, -1, -1
+        dq ENTRY_SAY, 0, ch1e_006, -1, -1
+        dq ENTRY_SAY, 0, ch1e_007, -1, -1
+        dq ENTRY_SAY, 0, ch1e_008, -1, -1
+        dq ENTRY_SAY, 0, ch1e_009, -1, -1
+        dq ENTRY_SAY, 0, ch1e_010, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri 2g zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki 1g zorder 2 at t22
+        dq ENTRY_SAY, 0, ch1e_011, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri 2i at t21
+        dq ENTRY_SAY, 0, ch1e_012, -1, -1
+        dq ENTRY_SAY, 0, ch1e_013, -1, -1
+        dq ENTRY_SAY, 0, ch1e_014, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1e_015, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1e_016, 61, -1
+        dq ENTRY_SAY, name_yuri, ch1e_017, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1e_018, 14, -1
+        dq ENTRY_SAY, 0, ch1e_019, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_020, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1e_021, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_022, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1e_023, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_024, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_025, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_026, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1e_027, 76, -1
+        dq ENTRY_SAY, name_yuri, ch1e_028, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_029, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_030, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1e_031, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_032, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_033, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1e_034, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_035, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1e_036, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_037, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_038, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_039, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_040, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_041, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_042, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1e_043, 12, -1
+        dq ENTRY_SAY, name_yuri, ch1e_044, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_045, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_046, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1e_047, 58, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1e_048, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_049, -1, -1
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
+        dq ENTRY_SAY, 0, ch1e_050, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1e_051, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_052, -1, -1
+        dq ENTRY_MUSIC, 3, 0, -1, -1       ; play music t7
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1e_053, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_054, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_055, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_056, -1, -1
+        dq ENTRY_SAY, 0, ch1e_057, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_058, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1e_059, 24, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_060, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1e_061, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_062, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_063, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_064, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1e_065, 58, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  7       ; show sayori 2l behind yuri, natsuki at l41
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 12       ; show yuri zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 13       ; show natsuki zorder 2 at t33
+        dq ENTRY_SAY, name_sayori, ch1e_066, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1e_067, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 85,  8       ; show sayori 2 at lhide
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1       ; hide sayori
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 16       ; show natsuki zorder 3 at f33
+        dq ENTRY_SAY, name_natsuki, ch1e_068, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_069, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  2       ; show yuri 3p at h32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 13       ; show natsuki zorder 2 at t33
+        dq ENTRY_SAY, name_yuri, ch1e_070, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  7       ; show monika 3l behind yuri, natsuki at l41
+        dq ENTRY_SAY, name_monika, ch1e_071, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 32       ; show monika at h41
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  6       ; show yuri 3p zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 24, 16       ; show natsuki 1e zorder 3 at f33
+        dq ENTRY_SAY, name_ny, ch1e_072, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  8       ; show monika at lhide
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, -1       ; hide monika
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 12       ; show yuri zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 13       ; show natsuki zorder 2 at t33
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  0,  7       ; show sayori 4p behind yuri, natsuki at l41
+        dq ENTRY_SAY, name_sayori, ch1e_073, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  8       ; show sayori at lhide
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1       ; hide sayori
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki 1g zorder 2 at t22
+        dq ENTRY_SAY, 0, ch1e_074, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1e_075, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_076, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1e_077, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_078, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_079, 87, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_080, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_081, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_082, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1e_083, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1e_084, 63, -1
+        dq ENTRY_SAY, name_yuri, ch1e_085, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_086, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_087, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1e_088, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SAY, name_mc, ch1e_089, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri 1t zorder 3 at f21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 24, 36       ; show natsuki 1e zorder 3 at f22
+        dq ENTRY_SAY, name_ny, ch1e_090, -1, -1
+        dq ENTRY_SAY, name_mc, ch1e_091, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki 1g zorder 2 at t22
+        dq ENTRY_SAY, 0, ch1e_092, -1, -1
+        dq ENTRY_SAY, 0, ch1e_093, -1, -1
+        dq ENTRY_SAY, 0, ch1e_094, -1, -1
+        dq ENTRY_MENU, 3, ch1eb_000, -1, -1
+        dq ENTRY_OPTION, ch1e_natsuki_script, ch1eb_001, -1, -1
+        dq ENTRY_OPTION, ch1e_yuri_script, ch1eb_002, -1, -1
+        dq ENTRY_OPTION, ch1e_sayori_script, ch1eb_003, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  0       ; show monika 4b zorder 2 at t11
+        dq ENTRY_SCENE, 2, 3, -1, -1       ; scene bg club_day with wipeleft_scene
+        dq ENTRY_SAY, name_monika, ch1eb_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch1eb_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch1eb_006, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 36, -1       ; show monika 4a
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 23, 11       ; show sayori 4x zorder 2 at t31
+        dq ENTRY_SAY, name_sayori, ch1eb_007, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  5       ; show sayori behind yuri at thide
+        dq ENTRY_SHOW, CHAR_YURI, 0, 102, 11       ; show yuri 1i zorder 2 at t31
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1       ; hide sayori
+        dq ENTRY_SAY, name_yuri, ch1eb_008, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  5       ; show yuri behind natsuki at thide
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki 4q zorder 2 at t31
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0, -1       ; hide yuri
+        dq ENTRY_SAY, name_natsuki, ch1eb_009, -1, -1
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0,  5       ; show natsuki at thide; hide natsuki
+        dq ENTRY_SAY, name_monika, ch1eb_010, 16, -1
+        dq ENTRY_SAY, name_mc, ch1eb_011, -1, -1
+        dq ENTRY_SAY, name_mc, ch1eb_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch1eb_013, 40, -1
+        dq ENTRY_SAY, name_monika, ch1eb_014, 16, -1
+        dq ENTRY_SAY, name_monika, ch1eb_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch1eb_016, 48, -1
+        dq ENTRY_SAY, name_mc, ch1eb_017, -1, -1
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0,  5       ; show monika at thide; hide monika
+        dq ENTRY_SAY, 0, ch1eb_018, -1, -1
+        dq ENTRY_SAY, 0, ch1eb_019, -1, -1
+        dq ENTRY_SAY, 0, ch1eb_020, -1, -1
+        dq ENTRY_SAY, 0, ch1eb_021, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 18,  0       ; show sayori 1x zorder 2 at t11
+        dq ENTRY_SAY, name_sayori, ch1eb_022, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1eb_023, -1, -1
+        dq ENTRY_SAY, name_mc, ch1eb_024, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1eb_025, 32, -1
+        dq ENTRY_SAY, 0, ch1eb_026, -1, -1
+        dq ENTRY_SAY, 0, ch1eb_027, -1, -1
+        dq ENTRY_SAY, 0, ch1eb_028, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  2,  0       ; show sayori 1a zorder 2 at t11
+        dq ENTRY_SCENE, 0, 3, -1, -1       ; scene bg residential_day with wipeleft_scene
+        dq ENTRY_SAY, name_mc, ch1eb_029, -1, -1
+        dq ENTRY_SAY, name_mc, ch1eb_030, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1eb_031, 81, -1
+        dq ENTRY_SAY, name_mc, ch1eb_032, -1, -1
+        dq ENTRY_SAY, name_mc, ch1eb_033, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1eb_034,  6, -1
+        dq ENTRY_SAY, name_sayori, ch1eb_035, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1eb_036, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  1       ; show sayori at s11
+        dq ENTRY_SAY, name_sayori, ch1eb_037, 72, -1
+        dq ENTRY_SAY, name_mc, ch1eb_038, -1, -1
+        dq ENTRY_SAY, name_mc, ch1eb_039, -1, -1
+        dq ENTRY_SAY, name_mc, ch1eb_040, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  0       ; show sayori zorder 2 at t11
+        dq ENTRY_SAY, name_sayori, ch1eb_041, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1eb_042, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1eb_043, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1eb_044, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1eb_045, 18, -1
+        dq ENTRY_SAY, name_mc, ch1eb_046, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1eb_047, 32, -1
+        dq ENTRY_SAY, name_sayori, ch1eb_048, -1, -1
+        dq ENTRY_SAY, name_mc, ch1eb_049, -1, -1
+        dq ENTRY_SAY, 0, ch1eb_050, -1, -1
+        dq ENTRY_SAY, 0, ch1eb_051, -1, -1
+        dq ENTRY_SAY, 0, ch1eb_052, -1, -1
+        dq ENTRY_SAY, name_mc, ch1eb_053, -1, -1
+        dq ENTRY_SAY, 0, ch1eb_054, -1, -1
+        dq ENTRY_SAY, 0, ch1eb_055, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  2       ; show sayori at h11
+        dq ENTRY_SAY, name_sayori, ch1eb_056, 18, -1
+        dq ENTRY_SAY, 0, ch1eb_057, -1, -1
+        dq ENTRY_SAY, 0, ch1eb_058, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0,           0,      0,  -1
+
+    ; Karaktere ozel ch1_end dallari (uretilmis).
+    %include "src/data/ch1_branches.inc"
 
     ; Katman dosyalari (index ile).
     sf_1l db "assets/images/sayori/1l.png", 0
@@ -1309,6 +1716,32 @@ section .rodata
     nf_r  db "assets/images/natsuki/r.png", 0
     nf_v  db "assets/images/natsuki/v.png", 0
 
+    mf_l db "assets/images/monika/l.png", 0
+    nf_f db "assets/images/natsuki/f.png", 0
+    nf_w db "assets/images/natsuki/w.png", 0
+    nf_y db "assets/images/natsuki/y.png", 0
+    nf_x db "assets/images/natsuki/x.png", 0
+    sf_l db "assets/images/sayori/l.png", 0
+    yf_i db "assets/images/yuri/i.png", 0
+    yf_r db "assets/images/yuri/r.png", 0
+    yf_t db "assets/images/yuri/t.png", 0
+    yf_g db "assets/images/yuri/g.png", 0
+    yf_h db "assets/images/yuri/h.png", 0
+    yf_p db "assets/images/yuri/p.png", 0
+    yf_w db "assets/images/yuri/w.png", 0
+
+    sf_d db "assets/images/sayori/d.png", 0
+
+    mf_i db "assets/images/monika/i.png", 0
+    mf_m db "assets/images/monika/m.png", 0
+    mf_r db "assets/images/monika/r.png", 0
+    nf_i db "assets/images/natsuki/i.png", 0
+    nf_m db "assets/images/natsuki/m.png", 0
+    sf_i db "assets/images/sayori/i.png", 0
+    sf_v db "assets/images/sayori/v.png", 0
+    yf_q db "assets/images/yuri/q.png", 0
+    yf_a2 db "assets/images/yuri/a2.png", 0
+
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
         dq sf_a, sf_c, sf_g, sf_h, sf_j, sf_p, sf_q, sf_r
@@ -1321,6 +1754,29 @@ section .rodata
         dq yf_f, yf_m, nf_q, nf_o, nf_r, nf_v
         dq yf_k, yf_o, yf_e, nf_k, yf_v, mg_f, mp_f, sk_f, sb_f, ng_f, na_f
         dq sf_b, sf_y, sf_3b, sf_3d, yf_s, yf_c2
+        dq mf_l
+        dq nf_f
+        dq nf_w
+        dq nf_y
+        dq nf_x
+        dq sf_l
+        dq yf_i
+        dq yf_r
+        dq yf_t
+        dq yf_g
+        dq yf_h
+        dq yf_p
+        dq yf_w
+        dq sf_d
+        dq mf_i
+        dq mf_m
+        dq mf_r
+        dq nf_i
+        dq nf_m
+        dq sf_i
+        dq sf_v
+        dq yf_q
+        dq yf_a2
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -1421,6 +1877,64 @@ section .rodata
         dq 13, 14, 72, CHAR_YURI     ; 89 yuri 1s
         dq 13, 14, 47, CHAR_YURI     ; 90 yuri 1u
         dq 45, 73, -1, CHAR_YURI     ; 91 yuri 4c
+        dq 42, 23, 74, CHAR_MONIKA
+        dq 18, 32, 75, CHAR_NATSUKI
+        dq 18, 32, 66, CHAR_NATSUKI
+        dq 18, 32, 40, CHAR_NATSUKI
+        dq 18, 32, 53, CHAR_NATSUKI
+        dq 18, 20, 40, CHAR_NATSUKI
+        dq 19, 20, 76, CHAR_NATSUKI
+        dq 19, 20, 77, CHAR_NATSUKI
+        dq 33, 29, -1, CHAR_NATSUKI
+        dq 78, 29, -1, CHAR_NATSUKI
+        dq 0, 3, 79, CHAR_SAYORI
+        dq 13, 14, 80, CHAR_YURI
+        dq 13, 14, 57, CHAR_YURI
+        dq 13, 14, 44, CHAR_YURI
+        dq 13, 14, 58, CHAR_YURI
+        dq 13, 14, 81, CHAR_YURI
+        dq 13, 14, 82, CHAR_YURI
+        dq 13, 16, 83, CHAR_YURI
+        dq 13, 16, 84, CHAR_YURI
+        dq 13, 16, 80, CHAR_YURI
+        dq 13, 16, 44, CHAR_YURI
+        dq 13, 16, 81, CHAR_YURI
+        dq 43, 16, 84, CHAR_YURI
+        dq 43, 16, 85, CHAR_YURI
+        dq 43, 16, 86, CHAR_YURI
+        dq 42, 30, 38, CHAR_MONIKA
+        dq 19, 20, 53, CHAR_NATSUKI
+        dq 0, 1, 87, CHAR_SAYORI
+        dq 22, 23, 88, CHAR_MONIKA
+        dq 22, 23, 74, CHAR_MONIKA
+        dq 22, 23, 89, CHAR_MONIKA
+        dq 22, 23, 90, CHAR_MONIKA
+        dq 22, 30, 88, CHAR_MONIKA
+        dq 22, 30, 74, CHAR_MONIKA
+        dq 42, 23, 50, CHAR_MONIKA
+        dq 42, 30, 89, CHAR_MONIKA
+        dq 18, 32, 91, CHAR_NATSUKI
+        dq 18, 32, 92, CHAR_NATSUKI
+        dq 18, 32, 76, CHAR_NATSUKI
+        dq 18, 32, 78, CHAR_NATSUKI
+        dq 18, 20, 53, CHAR_NATSUKI
+        dq 18, 20, 76, CHAR_NATSUKI
+        dq 75, 29, -1, CHAR_NATSUKI
+        dq 77, 29, -1, CHAR_NATSUKI
+        dq 0, 1, 93, CHAR_SAYORI
+        dq 0, 1, 9, CHAR_SAYORI
+        dq 0, 1, 94, CHAR_SAYORI
+        dq 0, 3, 8, CHAR_SAYORI
+        dq 0, 3, 93, CHAR_SAYORI
+        dq 0, 3, 9, CHAR_SAYORI
+        dq 2, 3, 87, CHAR_SAYORI
+        dq 2, 3, 64, CHAR_SAYORI
+        dq 13, 16, 72, CHAR_YURI
+        dq 13, 16, 82, CHAR_YURI
+        dq 13, 16, 86, CHAR_YURI
+        dq 43, 16, 95, CHAR_YURI
+        dq 43, 16, 81, CHAR_YURI
+        dq 45, 96, -1, CHAR_YURI
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -1516,6 +2030,64 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 18, 22, 0, 0, 0, 0
+        dd 18, 22, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 18, 22, 0, 0, 0, 0
+        dd 18, 22, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:
@@ -1559,6 +2131,11 @@ section .rodata
         dd ANIM_HOP, 1040.0, 0.80
         dd ANIM_SINK, 400.0, 0.80
 
+        dd ANIM_REPLACE, 200.0, 0.84     ; f41
+        dd ANIM_HOP,     240.0, 0.80     ; h31
+        dd ANIM_HOP,     240.0, 0.84     ; hf31
+        dd ANIM_HOP,     880.0, 0.84     ; hf22
+        dd ANIM_LEFTIN,  240.0, 0.80     ; l31
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
     f_half_g    dd 0.5
@@ -1595,12 +2172,24 @@ section .rodata
     f_1000_g    dd 1000.0
     f_neg300_g  dd -300.0
 
+
 section .bss
     game_renderer   resq 1
     game_script_pos resq 1
     game_script_next resq 1
     game_poem_active resd 1
     game_poem_done   resd 1
+
+    ; Secim menusu ve cagri yigini.
+    game_menu_active resd 1
+    game_menu_after  resq 1
+    game_menu_n      resd 1
+    game_menu_labels resq 8
+    game_menu_targets resq 8
+    game_menu_conds  resd 8
+    game_read_flags  resd 1
+    game_ret_stack   resq 8
+    game_ret_sp      resd 1
     game_bg_tex     resq 1
     game_start_ms   resq 1
     game_active     resd 1
@@ -1643,6 +2232,8 @@ section .text
     global cur_w
     global cur_alpha
     global game_trans_kind
+    global game_menu_active
+    global game_active
     global game_bg_index
     global sprite_slots
     global sprite_exprs
@@ -1654,9 +2245,16 @@ section .text
 
     extern dialogue_show
     extern dialogue_hide
+    extern choice_open
+    extern choice_close
+    extern choice_render
+    extern choice_handle_event
+    extern quick_menu_set_skip
     extern dialogue_set_quick_menu
     extern dialogue_render
     extern dialogue_handle_event
+    extern dialogue_update
+    extern dialogue_set_allow_skip
     extern dialogue_destroy
 
     extern image_load
@@ -1768,6 +2366,11 @@ game_init:
     mov dword [rel game_z_counter], 0
     mov dword [rel game_poem_active], 0
     mov dword [rel game_poem_done], 0
+    mov dword [rel game_menu_active], 0
+    mov qword [rel game_menu_after], 0
+    mov dword [rel game_menu_n], 0
+    mov dword [rel game_read_flags], 0
+    mov dword [rel game_ret_sp], 0
 
     ; Slotlari sifirla.
     xor eax, eax
@@ -1860,6 +2463,14 @@ game_next_line:
     je .scene
     cmp rcx, ENTRY_MUSIC
     je .music
+    cmp rcx, ENTRY_CALL
+    je .call
+    cmp rcx, ENTRY_RETURN
+    je .ret
+    cmp rcx, ENTRY_MENU
+    je .menu
+    cmp rcx, ENTRY_OPTION
+    je .skip_entry
 
     ; SAY
     mov [rbp-8], rax                  ; entry
@@ -1993,6 +2604,101 @@ game_next_line:
     mov [rel game_script_pos], rax
     jmp .next
 
+.skip_entry:
+    mov rax, [rel game_script_pos]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    jmp .next
+
+; CALL: donus adresini yigina at, hedef senaryoya git.
+.call:
+    mov [rbp-8], rax
+    mov ecx, [rel game_ret_sp]
+    cmp ecx, 8
+    jae .call_go
+    lea r11, [rel game_ret_stack]
+    lea rdx, [rax + ENTRY_SIZE]
+    mov [r11 + rcx*8], rdx
+    inc dword [rel game_ret_sp]
+.call_go:
+    mov rax, [rbp-8]
+    mov rax, [rax+8]
+    test rax, rax
+    jz .stop
+    mov [rel game_script_pos], rax
+    jmp .next
+
+; RETURN: yigindan don; bos ise senaryo biter.
+.ret:
+    mov ecx, [rel game_ret_sp]
+    test ecx, ecx
+    jle .stop
+    dec ecx
+    mov [rel game_ret_sp], ecx
+    lea r11, [rel game_ret_stack]
+    mov rax, [r11 + rcx*8]
+    mov [rel game_script_pos], rax
+    jmp .next
+
+; MENU: komutu goster, secenekleri kosula gore suz, secim bekle.
+.menu:
+    mov [rbp-8], rax
+
+    xor edi, edi
+    mov rsi, [rax+16]                ; menutext
+    call dialogue_show
+    mov dword [rel game_active], 1
+
+    mov rax, [rbp-8]
+    mov ecx, [rax+8]
+    mov [rbp-24], ecx               ; toplam secenek
+    lea rdx, [rax+ENTRY_SIZE]
+    mov [rbp-16], rdx              ; simdiki OPTION
+    mov dword [rbp-20], 0          ; i
+    mov dword [rbp-28], 0          ; gorunen sayisi
+
+.menu_filter:
+    mov eax, [rbp-20]
+    cmp eax, [rbp-24]
+    jae .menu_filtered
+
+    mov rdx, [rbp-16]
+    mov ecx, [rdx+24]               ; kosul (karakter indexi veya -1)
+    cmp ecx, -1
+    je .menu_visible
+    bt dword [rel game_read_flags], ecx
+    jc .menu_next
+
+.menu_visible:
+    mov eax, [rbp-28]
+    lea r11, [rel game_menu_labels]
+    mov rcx, [rdx+16]
+    mov [r11 + rax*8], rcx
+    lea r11, [rel game_menu_targets]
+    mov rcx, [rdx+8]
+    mov [r11 + rax*8], rcx
+    lea r11, [rel game_menu_conds]
+    mov ecx, [rdx+24]
+    mov [r11 + rax*4], ecx
+    inc dword [rbp-28]
+
+.menu_next:
+    add qword [rbp-16], ENTRY_SIZE
+    inc dword [rbp-20]
+    jmp .menu_filter
+
+.menu_filtered:
+    mov rax, [rbp-16]
+    mov [rel game_menu_after], rax
+    mov eax, [rbp-28]
+    mov [rel game_menu_n], eax
+    lea rdi, [rel game_menu_labels]
+    mov esi, eax
+    call choice_open
+    mov dword [rel game_menu_active], 1
+    leave
+    ret
+
 .scene:
     mov [rbp-8], rax
     ; Ren'Py "scene" master katmanini temizler: sprite ve diyalog kapanir.
@@ -2073,6 +2779,10 @@ game_poem_complete:
     call poem_destroy
     mov edi, 1
     call dialogue_set_quick_menu
+    mov edi, 1
+    call quick_menu_set_skip
+    mov edi, 1
+    call dialogue_set_allow_skip
 
     mov rax, [rel game_script_next]
     mov qword [rel game_script_next], 0
@@ -2602,8 +3312,12 @@ game_start_scene:
     mov [rbp-8], esi
 
     cmp edi, [rel game_bg_index]
-    je .done                          ; ayni arka plan
-
+    jne .load
+    ; Ayni arka plan: gecis istenmiyorsa bir sey yapma. Gecis varsa
+    ; (orijinalde scene + with her zaman oynar) taze bir kopya yukle.
+    test esi, esi
+    jz .done
+.load:
     ; Yeni arka plani yukle.
     mov eax, [rbp-4]
     lea rcx, [rel bg_paths]
@@ -3531,6 +4245,26 @@ game_render:
     mov rdi, [rbp-8]
     call dialogue_render
 
+    ; Secim menusu diyalogun uzerinde.
+    cmp dword [rel game_menu_active], 0
+    je .no_choice
+    mov rdi, [rbp-8]
+    call choice_render
+.no_choice:
+
+    ; Auto / Skip ilerletmesi.
+    cmp dword [rel game_active], 0
+    je .no_auto
+    cmp dword [rel game_menu_active], 0
+    jne .no_auto
+    cmp dword [rel game_trans_kind], TRANS_NONE
+    jne .no_auto
+    call dialogue_update
+    test eax, eax
+    jz .no_auto
+    call game_next_line
+.no_auto:
+
     mov eax, 1
     leave
     ret
@@ -3585,6 +4319,40 @@ game_handle_event:
     jmp .no
 
 .dialogue_normal:
+    ; Secim menusu aciksa olaylar oraya gider.
+    cmp dword [rel game_menu_active], 0
+    je .dialogue_plain
+    call choice_handle_event
+    cmp eax, -1
+    je .no
+    mov [rbp-12], eax
+
+    call choice_close
+    mov dword [rel game_menu_active], 0
+
+    mov ecx, [rbp-12]
+    lea r11, [rel game_menu_conds]
+    mov edx, [r11 + rcx*4]
+    cmp edx, -1
+    je .menu_no_flag
+    bts dword [rel game_read_flags], edx
+.menu_no_flag:
+    ; Menuden sonraki girdiye donus.
+    mov eax, [rel game_ret_sp]
+    cmp eax, 8
+    jae .menu_no_push
+    lea r11, [rel game_ret_stack]
+    mov rdx, [rel game_menu_after]
+    mov [r11 + rax*8], rdx
+    inc dword [rel game_ret_sp]
+.menu_no_push:
+    lea r11, [rel game_menu_targets]
+    mov rax, [r11 + rcx*8]
+    mov [rel game_script_pos], rax
+    call game_next_line
+    jmp .no
+
+.dialogue_plain:
     cmp dword [rel game_active], 0
     je .no
 
@@ -3657,6 +4425,11 @@ game_destroy:
     call poem_destroy
     mov dword [rel game_poem_active], 0
     mov dword [rel game_poem_done], 0
+    mov dword [rel game_menu_active], 0
+    mov qword [rel game_menu_after], 0
+    mov dword [rel game_menu_n], 0
+    mov dword [rel game_read_flags], 0
+    mov dword [rel game_ret_sp], 0
 
     leave
     ret

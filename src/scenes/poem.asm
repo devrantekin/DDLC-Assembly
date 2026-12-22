@@ -194,6 +194,7 @@ section .text
     extern sfx_play_select
 
     extern dialogue_set_quick_menu
+    extern dialogue_set_allow_skip
     extern quick_menu_render
     extern quick_menu_handle_event
     extern quick_menu_set_skip
@@ -1552,6 +1553,8 @@ poem_init:
     call dialogue_set_quick_menu
     xor edi, edi
     call quick_menu_set_skip
+    xor edi, edi
+    call dialogue_set_allow_skip
 
     ; Muzik 2sn'de kisilir (stop music fadeout 2.0).
     mov edi, 2000

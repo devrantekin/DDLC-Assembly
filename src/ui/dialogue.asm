@@ -38,6 +38,10 @@ section .rodata
     dlg_empty_string db 0
     tok_player db "[player]", 0
 
+    ; Secim menusu (screen choice).
+    dlg_choice_idle_path  db "assets/images/gui/choice_idle_background.png", 0
+    dlg_choice_hover_path db "assets/images/gui/choice_hover_background.png", 0
+
     ; Onay penceresi (screen dialog).
     dlg_confirm_overlay_path db "assets/images/gui/overlay/confirm.png", 0
     dlg_confirm_frame_path   db "assets/images/gui/frame.png", 0
@@ -137,6 +141,24 @@ section .bss
     dlg_ctc_tex      resq 1
     dlg_quick_menu   resd 1
 
+    ; Auto / Skip durumu.
+    dlg_auto         resd 1
+    dlg_auto_since   resq 1
+    dlg_skip_toggle  resd 1
+    dlg_skip_hold    resd 1
+    dlg_allow_skip   resd 1
+    quick_tex_sel    resq QUICK_COUNT
+
+    ; Secim menusu durumu.
+    ch_idle_tex   resq 1
+    ch_hover_tex  resq 1
+    ch_active     resd 1
+    ch_count      resd 1
+    ch_hover      resd 1
+    ch_labels     resq 8
+    ch_tex_idle   resq 8
+    ch_tex_hover  resq 8
+
     ; Onay penceresi durumu.
     dlg_confirm_active   resd 1
     dlg_confirm_overlay  resq 1
@@ -165,9 +187,20 @@ section .text
     global quick_menu_render
     global quick_menu_handle_event
     global quick_menu_set_skip
+    global dialogue_set_auto
+    global dialogue_toggle_auto
+    global dialogue_set_skip
+    global dialogue_set_allow_skip
+    global dialogue_update
+    global dlg_auto
+    global dlg_skip_toggle
     global dialog_show
     global dialog_render
     global dialog_handle_event
+    global choice_open
+    global choice_close
+    global choice_render
+    global choice_handle_event
 
     extern image_load
     extern image_draw
@@ -232,8 +265,18 @@ dialogue_init:
     mov qword [rel dlg_ctc_tex], 0
     mov dword [rel quick_hover], -1
     mov dword [rel quick_skip_ok], 1
+    mov dword [rel dlg_auto], 0
+    mov qword [rel dlg_auto_since], 0
+    mov dword [rel dlg_skip_toggle], 0
+    mov dword [rel dlg_skip_hold], 0
+    mov dword [rel dlg_allow_skip], 1
     mov dword [rel quick_top_y], QUICK_TOP_Y
     mov dword [rel quick_y], QUICK_TEXT_Y
+    mov dword [rel ch_active], 0
+    mov dword [rel ch_count], 0
+    mov dword [rel ch_hover], -1
+    mov qword [rel ch_idle_tex], 0
+    mov qword [rel ch_hover_tex], 0
     mov dword [rel dlg_confirm_active], 0
     mov qword [rel dlg_confirm_overlay], 0
     mov qword [rel dlg_confirm_frame], 0
@@ -264,6 +307,8 @@ dialogue_init:
     lea rcx, [rel quick_tex_hover]
     mov qword [rcx + rax*8], 0
     lea rcx, [rel quick_tex_insens]
+    mov qword [rcx + rax*8], 0
+    lea rcx, [rel quick_tex_sel]
     mov qword [rcx + rax*8], 0
     inc eax
     jmp .qz
@@ -324,6 +369,21 @@ dialogue_init:
     test rax, rax
     jz .failed
     mov [rel dlg_ctc_tex], rax
+
+    ; Secim menusu arka planlari.
+    mov rdi, [rbp-8]
+    lea rsi, [rel dlg_choice_idle_path]
+    call image_load
+    test rax, rax
+    jz .failed
+    mov [rel ch_idle_tex], rax
+
+    mov rdi, [rbp-8]
+    lea rsi, [rel dlg_choice_hover_path]
+    call image_load
+    test rax, rax
+    jz .failed
+    mov [rel ch_hover_tex], rax
 
     ; Onay penceresi gorselleri.
     mov rdi, [rbp-8]
@@ -424,6 +484,21 @@ dialogue_init:
     jz .failed
     mov ecx, [rbp-12]
     lea rdx, [rel quick_tex_insens]
+    mov [rdx + rcx*8], rax
+
+    ; selected (#fff)
+    mov eax, [rbp-12]
+    lea rcx, [rel quick_labels]
+    mov rdx, [rcx + rax*8]
+    mov rdi, [rbp-8]
+    mov rsi, [rel dlg_quick_font]
+    mov ecx, 0xFFFFFFFF
+    xor r8d, r8d
+    call text_create_texture_wrapped
+    test rax, rax
+    jz .failed
+    mov ecx, [rbp-12]
+    lea rdx, [rel quick_tex_sel]
     mov [rdx + rcx*8], rax
 
     inc dword [rbp-12]
@@ -1225,9 +1300,11 @@ dialogue_handle_event:
 
     mov eax, [rdi]
 
-    ; Tus basimi.
+    ; Tus basimi / birakma.
     cmp eax, 0x300
-    je .advance
+    je .keydown
+    cmp eax, 0x301
+    je .keyup
 
     ; Sol tik.
     cmp eax, 0x401
@@ -1238,7 +1315,48 @@ dialogue_handle_event:
     ; Tik hizli menude ise diyalogu ilerletme.
     call quick_menu_handle_event
     test eax, eax
-    jnz .no
+    jnz .quick_action
+
+    jmp .advance
+
+.keydown:
+    mov eax, [rdi+28]
+    cmp eax, 0x400000E0               ; sol Ctrl
+    je .ctrl_down
+    cmp eax, 0x400000E4               ; sag Ctrl
+    je .ctrl_down
+    jmp .advance
+
+.keyup:
+    mov eax, [rdi+28]
+    cmp eax, 0x400000E0
+    je .ctrl_up
+    cmp eax, 0x400000E4
+    je .ctrl_up
+    jmp .no
+
+.ctrl_down:
+    mov dword [rel dlg_skip_hold], 1
+    jmp .no
+
+.ctrl_up:
+    mov dword [rel dlg_skip_hold], 0
+    jmp .no
+
+.quick_action:
+    ; EAX = buton index + 1
+    cmp eax, 2                       ; Skip
+    jne .qa_auto
+    cmp dword [rel dlg_allow_skip], 0
+    je .no
+    xor dword [rel dlg_skip_toggle], 1
+    jmp .no
+
+.qa_auto:
+    cmp eax, 3                       ; Auto
+    jne .no
+    call dialogue_toggle_auto
+    jmp .no
 
 .advance:
     ; Metin hala yaziliyor mu? Once tamamla.
@@ -1309,6 +1427,7 @@ dialogue_hide:
     mov dword [rel dlg_line_step], 0
     mov qword [rel dlg_reveal_start], 0
     mov qword [rel dlg_ctc_start], 0
+    mov qword [rel dlg_auto_since], 0
 
     leave
     ret
@@ -1331,6 +1450,121 @@ dialogue_set_quick_menu:
 
 quick_menu_set_skip:
     mov [rel quick_skip_ok], edi
+    ret
+
+
+; -----------------------------------------
+; dialogue_set_auto / dialogue_toggle_auto
+; Otomatik ilerleme.
+; -----------------------------------------
+
+dialogue_set_auto:
+    mov [rel dlg_auto], edi
+    mov qword [rel dlg_auto_since], 0
+    ret
+
+dialogue_toggle_auto:
+    xor dword [rel dlg_auto], 1
+    mov qword [rel dlg_auto_since], 0
+    ret
+
+
+; -----------------------------------------
+; dialogue_set_skip
+; EDI = 1 ise atlama acik.
+; -----------------------------------------
+
+dialogue_set_skip:
+    mov [rel dlg_skip_toggle], edi
+    ret
+
+
+; -----------------------------------------
+; dialogue_set_allow_skip
+; EDI = 0 ise atlama kapali (siir sahnesi).
+; -----------------------------------------
+
+dialogue_set_allow_skip:
+    mov [rel dlg_allow_skip], edi
+    cmp edi, 0
+    jne .done
+    mov dword [rel dlg_skip_toggle], 0
+    mov dword [rel dlg_skip_hold], 0
+.done:
+    ret
+
+
+; -----------------------------------------
+; dialogue_update
+; Her karede cagrilir; Auto/Skip ilerletir.
+; EAX = 1 ise sonraki satira gecilecek.
+; -----------------------------------------
+
+dialogue_update:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    ; Onay penceresi acikken ilerletme.
+    cmp dword [rel dlg_confirm_active], 0
+    jne .no
+
+    ; Metin tamamlandi mi?
+    call dialogue_shown_chars
+    cmp eax, [rel dlg_total_chars]
+    jae .complete
+
+    ; Skip aciksa yaziyi hemen tamamla.
+    mov eax, [rel dlg_skip_toggle]
+    or eax, [rel dlg_skip_hold]
+    test eax, eax
+    jz .no
+    cmp dword [rel dlg_allow_skip], 0
+    je .no
+    mov dword [rel dlg_skip], 1
+    jmp .no
+
+.complete:
+    ; Skip: satiri hemen gec.
+    mov eax, [rel dlg_skip_toggle]
+    or eax, [rel dlg_skip_hold]
+    test eax, eax
+    jz .auto
+    cmp dword [rel dlg_allow_skip], 0
+    je .auto
+    mov eax, 1
+    leave
+    ret
+
+.auto:
+    cmp dword [rel dlg_auto], 0
+    je .no
+
+    ; Ren'Py afm: gecikme = ((afm_bonus + uzunluk) / afm_characters) * afm_time
+    ; varsayilanlar: 10, 250, 15 -> ms = (10 + karakter) * 60
+    mov eax, [rel dlg_total_chars]
+    add eax, 10
+    imul eax, eax, 60
+    mov [rbp-4], eax
+
+    call SDL_GetTicks wrt ..plt
+    mov rcx, [rel dlg_auto_since]
+    test rcx, rcx
+    jnz .have_since
+    mov [rel dlg_auto_since], rax
+    mov rcx, rax
+.have_since:
+    sub rax, rcx
+    cmp eax, [rbp-4]
+    jb .no
+    mov qword [rel dlg_auto_since], 0
+    mov eax, 1
+    leave
+    ret
+
+.no:
+    xor eax, eax
+    leave
     ret
 
 
@@ -1359,7 +1593,8 @@ quick_hit:
     jl .next
 
     lea r11, [rel quick_w]
-    add ecx, [r11 + rax*4]
+    cvttss2si edx, dword [r11 + rax*4]
+    add ecx, edx
     add ecx, 8
     cmp edi, ecx
     jge .next
@@ -1426,6 +1661,15 @@ quick_menu_render:
     mov rsi, [rax + rcx*8]
     jmp .have_tex
 .not_insens:
+    ; Auto acikken secili renk.
+    cmp ecx, 2
+    jne .not_selected
+    cmp dword [rel dlg_auto], 0
+    je .not_selected
+    lea rax, [rel quick_tex_sel]
+    mov rsi, [rax + rcx*8]
+    jmp .have_tex
+.not_selected:
     cmp ecx, [rel quick_hover]
     jne .idle_tex
     lea rax, [rel quick_tex_hover]
@@ -1490,13 +1734,436 @@ quick_menu_handle_event:
     cmp dword [rel quick_skip_ok], 0
     je .no
 .click:
+    inc eax
+    mov [rbp-12], eax
     call sfx_play_select
-    mov eax, 1
+    mov eax, [rbp-12]
     leave
     ret
 
 .no:
     xor eax, eax
+    leave
+    ret
+
+
+; -----------------------------------------
+; choice_close
+; Secim menusu texture'larini siler.
+; -----------------------------------------
+
+choice_close:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov dword [rbp-4], 0
+.loop:
+    mov eax, [rbp-4]
+    cmp eax, 8
+    jae .done
+    lea rcx, [rel ch_tex_idle]
+    mov rdi, [rcx + rax*8]
+    test rdi, rdi
+    jz .hover
+    call text_destroy_texture
+    lea rcx, [rel ch_tex_idle]
+    mov eax, [rbp-4]
+    mov qword [rcx + rax*8], 0
+.hover:
+    mov eax, [rbp-4]
+    lea rcx, [rel ch_tex_hover]
+    mov rdi, [rcx + rax*8]
+    test rdi, rdi
+    jz .next
+    call text_destroy_texture
+    lea rcx, [rel ch_tex_hover]
+    mov eax, [rbp-4]
+    mov qword [rcx + rax*8], 0
+.next:
+    inc dword [rbp-4]
+    jmp .loop
+.done:
+    mov dword [rel ch_active], 0
+    mov dword [rel ch_count], 0
+    mov dword [rel ch_hover], -1
+    leave
+    ret
+
+
+; -----------------------------------------
+; choice_open
+; RDI = etiket isaretcileri dizisi, ESI = adet
+; EAX = 1 basarili
+; -----------------------------------------
+
+choice_open:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 48
+
+    mov [rbp-8], rdi
+    mov [rbp-12], esi
+
+    call choice_close
+
+    cmp dword [rbp-12], 8
+    jle .count_ok
+    mov dword [rbp-12], 8
+.count_ok:
+    mov eax, [rbp-12]
+    mov [rel ch_count], eax
+
+    mov dword [rbp-16], 0
+.loop:
+    mov eax, [rbp-16]
+    cmp eax, [rbp-12]
+    jae .done
+
+    ; Etiket isaretcisi.
+    mov rcx, [rbp-8]
+    mov rdx, [rcx + rax*8]
+    lea r11, [rel ch_labels]
+    mov [r11 + rax*8], rdx
+
+    ; idle (#000)
+    mov rdi, [rel dlg_renderer]
+    mov rsi, [rel dlg_text_font]
+    mov ecx, 0xFF000000
+    xor r8d, r8d
+    call text_create_texture_wrapped
+    test rax, rax
+    jz .fail
+    mov ecx, [rbp-16]
+    lea r11, [rel ch_tex_idle]
+    mov [r11 + rcx*8], rax
+
+    ; hover (#fa9)
+    mov rcx, [rbp-8]
+    mov eax, [rbp-16]
+    mov rdx, [rcx + rax*8]
+    mov rdi, [rel dlg_renderer]
+    mov rsi, [rel dlg_text_font]
+    mov ecx, 0xFF99AAFF
+    xor r8d, r8d
+    call text_create_texture_wrapped
+    test rax, rax
+    jz .fail
+    mov ecx, [rbp-16]
+    lea r11, [rel ch_tex_hover]
+    mov [r11 + rcx*8], rax
+
+    inc dword [rbp-16]
+    jmp .loop
+
+.done:
+    mov dword [rel ch_active], 1
+    mov eax, 1
+    leave
+    ret
+
+.fail:
+    call choice_close
+    xor eax, eax
+    leave
+    ret
+
+
+; -----------------------------------------
+; choice_hit
+; EDI = fare x, ESI = fare y
+; EAX = buton index (-1 yok)
+; -----------------------------------------
+
+choice_hit:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov [rbp-4], edi
+    mov [rbp-8], esi
+
+    ; Ust konum.
+    mov eax, [rel ch_count]
+    imul eax, eax, 61
+    sub eax, 22
+    sar eax, 1
+    mov ecx, 270
+    sub ecx, eax
+    mov [rbp-12], ecx
+
+    xor edx, edx
+.loop:
+    cmp edx, [rel ch_count]
+    jae .none
+
+    mov eax, edx
+    imul eax, eax, 61
+    add eax, [rbp-12]
+
+    cmp dword [rbp-4], 430
+    jl .next
+    cmp dword [rbp-4], 850
+    jge .next
+    cmp [rbp-8], eax
+    jl .next
+    add eax, 39
+    cmp [rbp-8], eax
+    jge .next
+
+    mov eax, edx
+    leave
+    ret
+.next:
+    inc edx
+    jmp .loop
+.none:
+    mov eax, -1
+    leave
+    ret
+
+
+; -----------------------------------------
+; choice_focus_move
+; EDI = yon (-1 yukari, +1 asagi)
+; -----------------------------------------
+
+choice_focus_move:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov [rbp-4], edi
+    mov ecx, [rel ch_count]
+    test ecx, ecx
+    jz .done
+    mov eax, [rel ch_hover]
+
+    cmp eax, -1
+    jne .have
+    cmp dword [rbp-4], 0
+    jl .first_last
+    xor eax, eax
+    jmp .set
+.first_last:
+    mov eax, ecx
+    dec eax
+    jmp .set
+
+.have:
+    add eax, [rbp-4]
+    cmp eax, 0
+    jge .no_lo
+    add eax, ecx
+.no_lo:
+    cmp eax, ecx
+    jl .set
+    sub eax, ecx
+.set:
+    mov [rel ch_hover], eax
+    call sfx_play_hover
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; choice_hover_update
+; EDI = fare x, ESI = fare y
+; -----------------------------------------
+
+choice_hover_update:
+    push rbp
+    mov rbp, rsp
+
+    call choice_hit
+    cmp eax, [rel ch_hover]
+    je .done
+    mov [rel ch_hover], eax
+    cmp eax, -1
+    je .done
+    call sfx_play_hover
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; choice_render
+; RDI = renderer
+; -----------------------------------------
+
+choice_render:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    mov [rbp-8], rdi
+
+    cmp dword [rel ch_active], 0
+    je .done
+
+    ; Fareye gore hover.
+    lea rdi, [rbp-20]
+    lea rsi, [rbp-24]
+    call SDL_GetMouseState wrt ..plt
+    cvttss2si edi, dword [rbp-20]
+    cvttss2si esi, dword [rbp-24]
+    call choice_hover_update
+
+    ; Ust konum.
+    mov eax, [rel ch_count]
+    imul eax, eax, 61
+    sub eax, 22
+    sar eax, 1
+    mov ecx, 270
+    sub ecx, eax
+    mov [rbp-12], ecx
+
+    mov dword [rbp-16], 0
+.loop:
+    mov eax, [rbp-16]
+    cmp eax, [rel ch_count]
+    jae .done
+    imul eax, eax, 61
+    add eax, [rbp-12]
+    mov [rbp-28], eax                ; buton y
+
+    ; Arka plan.
+    lea rax, [rel ch_idle_tex]
+    mov ecx, [rbp-16]
+    cmp ecx, [rel ch_hover]
+    jne .bg
+    lea rax, [rel ch_hover_tex]
+.bg:
+    mov rdi, [rbp-8]
+    mov rsi, [rax]
+    mov edx, 430
+    mov ecx, [rbp-28]
+    mov r8d, 420
+    mov r9d, 39
+    sub rsp, 32
+    mov dword [rsp], 100
+    mov dword [rsp+8], 100
+    mov dword [rsp+16], 5
+    mov dword [rsp+24], 5
+    call image_draw_9grid
+    add rsp, 32
+
+    ; Metin.
+    lea r11, [rel ch_tex_idle]
+    mov eax, [rbp-16]
+    mov rsi, [r11 + rax*8]
+    cmp eax, [rel ch_hover]
+    jne .txt
+    lea r11, [rel ch_tex_hover]
+    mov rsi, [r11 + rax*8]
+.txt:
+    lea rdx, [rbp-36]
+    lea rcx, [rbp-32]
+    mov rdi, rsi
+    mov rsi, rdx
+    mov rdx, rcx
+    call SDL_GetTextureSize wrt ..plt
+    cvttss2si eax, dword [rbp-36]
+    mov ecx, 420
+    sub ecx, eax
+    sar ecx, 1
+    add ecx, 430
+    mov edx, ecx
+    cvttss2si ecx, dword [rbp-32]
+    mov eax, 39
+    sub eax, ecx
+    sar eax, 1
+    add eax, [rbp-28]
+    mov ecx, eax
+    mov rdi, [rbp-8]
+    call text_draw_texture
+
+    inc dword [rbp-16]
+    jmp .loop
+
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; choice_handle_event
+; RDI = SDL_Event*
+; EAX = secilen index (-1 = secim yok)
+; -----------------------------------------
+
+choice_handle_event:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    cmp dword [rel ch_active], 0
+    je .none
+
+    test rdi, rdi
+    jz .none
+    mov [rbp-8], rdi
+
+    mov eax, [rdi]
+    cmp eax, 0x400                    ; fare hareketi
+    je .motion
+    cmp eax, 0x300                    ; tus basimi
+    je .key
+    cmp eax, 0x401                    ; fare basimi
+    jne .none
+    cmp byte [rdi+24], 1
+    jne .none
+    mov rax, [rbp-8]
+    cvttss2si edi, dword [rax+28]
+    cvttss2si esi, dword [rax+32]
+    call choice_hit
+    cmp eax, -1
+    je .none
+    mov [rbp-12], eax
+    call sfx_play_select
+    mov eax, [rbp-12]
+    leave
+    ret
+
+.key:
+    mov eax, [rdi+28]
+    cmp eax, 0x40000051               ; asagi
+    je .key_next
+    cmp eax, 0x40000052               ; yukari
+    je .key_prev
+    cmp eax, 0x0D                    ; Return
+    je .key_enter
+    cmp eax, 0x20                    ; Space
+    je .key_enter
+    jmp .none
+.key_next:
+    mov edi, 1
+    call choice_focus_move
+    jmp .none
+.key_prev:
+    mov edi, -1
+    call choice_focus_move
+    jmp .none
+.key_enter:
+    mov eax, [rel ch_hover]
+    cmp eax, -1
+    je .none
+    mov [rbp-12], eax
+    call sfx_play_select
+    mov eax, [rbp-12]
+    leave
+    ret
+
+.motion:
+    mov rax, [rbp-8]
+    cvttss2si edi, dword [rax+28]
+    cvttss2si esi, dword [rax+32]
+    call choice_hover_update
+
+.none:
+    mov eax, -1
     leave
     ret
 
@@ -1679,10 +2346,13 @@ dialog_render:
     mov ecx, CONFIRM_FRAME_Y
     mov r8d, CONFIRM_FRAME_W
     mov r9d, CONFIRM_FRAME_H
-    sub rsp, 16
+    sub rsp, 32
     mov dword [rsp], CONFIRM_BORDER
+    mov dword [rsp+8], CONFIRM_BORDER
+    mov dword [rsp+16], CONFIRM_BORDER
+    mov dword [rsp+24], CONFIRM_BORDER
     call image_draw_9grid
-    add rsp, 16
+    add rsp, 32
 
     ; Mesaj satirlari, ortalanmis.
     mov dword [rbp-20], 0            ; index
@@ -1876,6 +2546,15 @@ dialogue_destroy:
     call image_destroy
     mov qword [rel dlg_ctc_tex], 0
 
+    ; Secim menusu.
+    call choice_close
+    mov rdi, [rel ch_idle_tex]
+    call image_destroy
+    mov qword [rel ch_idle_tex], 0
+    mov rdi, [rel ch_hover_tex]
+    call image_destroy
+    mov qword [rel ch_hover_tex], 0
+
     ; Onay penceresi.
     call dialog_clear_lines
     mov dword [rel dlg_confirm_active], 0
@@ -1927,9 +2606,20 @@ dialogue_destroy:
     lea rcx, [rel quick_tex_insens]
     mov rdi, [rcx + rax*8]
     test rdi, rdi
-    jz .quick_next
+    jz .quick_sel
     call text_destroy_texture
     lea rcx, [rel quick_tex_insens]
+    mov eax, [rbp-4]
+    mov qword [rcx + rax*8], 0
+
+.quick_sel:
+    mov eax, [rbp-4]
+    lea rcx, [rel quick_tex_sel]
+    mov rdi, [rcx + rax*8]
+    test rdi, rdi
+    jz .quick_next
+    call text_destroy_texture
+    lea rcx, [rel quick_tex_sel]
     mov eax, [rbp-4]
     mov qword [rcx + rax*8], 0
 

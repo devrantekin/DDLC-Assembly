@@ -1,0 +1,632 @@
+    ; ch1_end dallari (script-ch1.rpy). Uretilmis dosya; elle duzenlemeyin.
+    ch1en_000 db "Um...", 0
+    ch1en_001 db "Yuri!", 0
+    ch1en_002 db "You're really talented.", 0
+    ch1en_003 db "Eh? W-Well...", 0
+    ch1en_004 db "But Natsuki has a point!", 0
+    ch1en_005 db "I think that...", 0
+    ch1en_006 db "I wrack my brain in an attempt to back myself up.", 0
+    ch1en_007 db "I think that conveying feelings with few words...", 0
+    ch1en_008 db "Can be just as impressive as well!", 0
+    ch1en_009 db "It lets the reader's imagination take over.", 0
+    ch1en_010 db "And Natsuki's poem did a really good job at that!", 0
+    ch1en_011 db "...Yeah!!", 0
+    ch1en_012 db "It did, didn't it?!", 0
+    ch1en_013 db "Ahah!", 0
+    ch1en_014 db "Shows how much {i}you{/i} know!", 0
+    ch1en_015 db "T-That's not...", 0
+    ch1en_016 db "Natsuki...", 0
+    ch1en_017 db "I think that's enough.", 0
+    ch1en_018 db "Huh?", 0
+    ch1en_019 db "Me?", 0
+    ch1en_020 db "But she was so mean to me...!", 0
+    ch1en_021 db "Natsuki's voice whines.", 0
+    ch1en_022 db "Look...", 0
+    ch1en_023 db "What we talked about yesterday was right.", 0
+    ch1en_024 db "Writing is a really personal thing.", 0
+    ch1en_025 db "And sharing it can definitely be hard.", 0
+    ch1en_026 db "It looks like we learned that today.", 0
+    ch1en_027 db "Even small criticism can lead to something pretty heated.", 0
+    ch1en_028 db "I glance over my shoulder.", 0
+    ch1en_029 db "Sayori is nodding vigorously.", 0
+    ch1en_030 db "Yeah, so...", 0
+    ch1en_031 db "You don't need to feel threatened.", 0
+    ch1en_032 db "You're a great writer, Natsuki.", 0
+    ch1en_033 db "Ah--", 0
+    ch1en_034 db "Natsuki's voice gets caught in surprise.", 0
+    ch1en_035 db "...Thanks for noticing.", 0
+    ch1en_036 db "She finally mutters that, barely audible.", 0
+    ch1en_037 db "Yuri...", 0
+    ch1en_038 db "...?", 0
+    ch1en_039 db "Yuri looks at me dejectedly.", 0
+    ch1en_040 db "With a face like that, I can't help but feel bad for her as well.", 0
+    ch1en_041 db "I'm sure that Natsuki didn't mean everything she said.", 0
+    ch1en_042 db "So you don't need to feel threatened, either.", 0
+    ch1en_043 db "Well...", 0
+    ch1en_044 db "If you say so...", 0
+    ch1en_045 db "Hey...!", 0
+    ch1en_046 db "It's not like you need to apologize {i}for{/i} me, [player].", 0
+    ch1en_047 db "Sheesh.", 0
+    ch1en_048 db "Natsuki takes a breath.", 0
+    ch1en_049 db "I...", 0
+    ch1en_050 db "The thing about...", 0
+    ch1en_051 db "Uu...", 0
+    ch1en_052 db "Natsuki glances around the room.", 0
+    ch1en_053 db "{i}Would everyone stop staring at me??{/i}", 0
+    ch1en_054 db "Unsurprisingly, Natsuki has a harder time with it than she boasted.", 0
+    ch1en_055 db "Sayori and Monika look away.", 0
+    ch1en_056 db "Hmph.", 0
+    ch1en_057 db "Anyway...!", 0
+    ch1en_058 db "The thing about your boobs. I didn't mean it, okay?", 0
+    ch1en_059 db "That's all.", 0
+    ch1en_060 db "Natsuki looks away, avoiding eye contact with anyone.", 0
+    ch1en_061 db "Yeah! You're naturally beautiful, Yuri!!", 0
+    ch1en_062 db "Sayori?!", 0
+    ch1en_063 db "...", 0
+    ch1en_064 db "I-I'll go make some tea...", 0
+    ch1en_065 db "Ehh?", 0
+    ch1en_066 db "I was just trying to help!", 0
+    ch1en_067 db "I'm sure she appreciated it, Sayori.", 0
+    ch1en_068 db "I pat Sayori on the shoulder.", 0
+    ch1en_069 db "Well, now that we're past that...", 0
+    ch1en_070 db "Everyone's read each other's poems, right?", 0
+    ch1en_071 db "I hope that it was worthwhile for everyone!", 0
+    ch1en_072 db "Especially you, [player]!", 0
+    ch1en_073 db "And to be honest...", 0
+    ch1en_074 db "It's a nice change of pace from the lazing around we got a little too used to.", 0
+    ch1en_075 db "Ahahaha!", 0
+    ch1en_076 db "Ah, so my joining the club was responsible for ruining the atmosphere...", 0
+    ch1en_077 db "No, not at all, not at all!", 0
+    ch1en_078 db "There's still time before we go home.", 0
+    ch1en_079 db "So we'll all relax for a bit.", 0
+    ch1en_080 db "Of course, besides chatting, we do literature-related things in the clubroom...", 0
+    ch1en_081 db "So maybe you can take the chance to pick up a book, or do some writing.", 0
+    ch1en_082 db "After all, that's what the club is for!", 0
+    ch1en_083 db "I disagree, Monika!", 0
+    ch1en_084 db "Eh? About what?", 0
+    ch1en_085 db "That's not the most important thing about the literature club!", 0
+    ch1en_086 db "The most important thing...", 0
+    ch1en_087 db "Is having fun!", 0
+    ch1en_088 db "Ahaha, of course...", 0
+    ch1en_089 db "Well, I guess that's why you're the Vice President, Sayori.", 0
+    ch1en_090 db "Ehehe...", 0
+    ch1en_091 db "In the end, though, Monika's right.", 0
+    ch1en_092 db "Being in the Literature Club probably means I can't spend all my time doing nothing.", 0
+    ch1en_093 db "But in the end...", 0
+    ch1en_094 db "...I guess it's been worth it so far.", 0
+
+    ch1e_natsuki_script:
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
+        dq ENTRY_SAY, name_mc, ch1en_000, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_001, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_002, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 149, 38       ; show yuri 4a at s21
+        dq ENTRY_SAY, name_yuri, ch1en_003, -1, -1
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; play music t8
+        dq ENTRY_SAY, name_mc, ch1en_004, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_005, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SAY, 0, ch1en_006, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_007, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_008, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_009, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_010, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1en_011, 135, -1
+        dq ENTRY_SAY, name_natsuki, ch1en_012, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1en_013, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1en_014, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1en_015, 38, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SAY, name_mc, ch1en_016, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_017, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1en_018, 129, -1
+        dq ENTRY_SAY, name_natsuki, ch1en_019, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1en_020, -1, -1
+        dq ENTRY_SAY, 0, ch1en_021, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SAY, name_mc, ch1en_022, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_023, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_024, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_025, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_026, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_027, -1, -1
+        dq ENTRY_SAY, 0, ch1en_028, -1, -1
+        dq ENTRY_SAY, 0, ch1en_029, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_030, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_031, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_032, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1en_033, 95, -1
+        dq ENTRY_SAY, 0, ch1en_034, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1en_035, 96, -1
+        dq ENTRY_SAY, 0, ch1en_036, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SAY, name_mc, ch1en_037, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1en_038, 149, -1
+        dq ENTRY_SAY, 0, ch1en_039, -1, -1
+        dq ENTRY_SAY, 0, ch1en_040, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SAY, name_mc, ch1en_041, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_042, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1en_043, 70, -1
+        dq ENTRY_SAY, name_yuri, ch1en_044, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1en_045, 94, -1
+        dq ENTRY_SAY, name_natsuki, ch1en_046, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1en_047, 130, -1
+        dq ENTRY_SAY, 0, ch1en_048, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1en_049, 96, -1
+        dq ENTRY_SAY, name_natsuki, ch1en_050, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1en_051, -1, -1
+        dq ENTRY_SAY, 0, ch1en_052, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 42       ; show natsuki zorder 3 at hf22
+        dq ENTRY_SAY, name_natsuki, ch1en_053, 131, -1
+        dq ENTRY_SAY, 0, ch1en_054, -1, -1
+        dq ENTRY_SAY, 0, ch1en_055, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1en_056, 128, -1
+        dq ENTRY_SAY, name_natsuki, ch1en_057, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1en_058, 96, -1
+        dq ENTRY_SAY, name_natsuki, ch1en_059, -1, -1
+        dq ENTRY_SAY, 0, ch1en_060, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 23,  7       ; show sayori 4x behind yuri at l41
+        dq ENTRY_SAY, name_sayori, ch1en_061, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_062, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 91, 35       ; show yuri 4c zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1en_063, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1en_064, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  8       ; show yuri at lhide
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0, -1       ; hide yuri
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 39       ; show sayori zorder 3 at f41
+        dq ENTRY_SAY, name_sayori, ch1en_065,  5, -1
+        dq ENTRY_SAY, name_sayori, ch1en_066, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 23       ; show sayori zorder 2 at t41
+        dq ENTRY_SAY, name_mc, ch1en_067, -1, -1
+        dq ENTRY_SAY, 0, ch1en_068, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  5       ; show sayori zorder 1 at thide
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  5       ; show natsuki zorder 1 at thide
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 127,  0       ; show monika 4m zorder 2 at t11
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1       ; hide sayori
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, -1       ; hide natsuki
+        dq ENTRY_SAY, name_monika, ch1en_069, -1, -1
+        dq ENTRY_SAY, name_monika, ch1en_070, 117, -1
+        dq ENTRY_SAY, name_monika, ch1en_071, -1, -1
+        dq ENTRY_SAY, name_monika, ch1en_072, 42, -1
+        dq ENTRY_SAY, name_monika, ch1en_073, -1, -1
+        dq ENTRY_SAY, name_monika, ch1en_074, -1, -1
+        dq ENTRY_SAY, name_monika, ch1en_075, -1, -1
+        dq ENTRY_SAY, name_mc, ch1en_076, -1, -1
+        dq ENTRY_SAY, name_monika, ch1en_077, 46, -1
+        dq ENTRY_SAY, name_monika, ch1en_078, -1, -1
+        dq ENTRY_SAY, name_monika, ch1en_079, 16, -1
+        dq ENTRY_SAY, name_monika, ch1en_080, -1, -1
+        dq ENTRY_SAY, name_monika, ch1en_081, -1, -1
+        dq ENTRY_SAY, name_monika, ch1en_082, 41, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 141, 14       ; show sayori 2j zorder 3 at f31
+        dq ENTRY_SAY, name_sayori, ch1en_083, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 11       ; show sayori zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SAY, name_monika, ch1en_084, 46, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 14       ; show sayori zorder 3 at f31
+        dq ENTRY_SAY, name_sayori, ch1en_085, 140, -1
+        dq ENTRY_SAY, name_sayori, ch1en_086, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 29, 41       ; show sayori 4r zorder 3 at hf31
+        dq ENTRY_SAY, name_sayori, ch1en_087, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 11       ; show sayori zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SAY, name_monika, ch1en_088, 125, -1
+        dq ENTRY_SAY, name_monika, ch1en_089, 21, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 14       ; show sayori zorder 3 at f31
+        dq ENTRY_SAY, name_sayori, ch1en_090, 32, -1
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1       ; hide sayori
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, -1       ; hide monika
+        dq ENTRY_SAY, 0, ch1en_091, -1, -1
+        dq ENTRY_SAY, 0, ch1en_092, -1, -1
+        dq ENTRY_SAY, 0, ch1en_093, -1, -1
+        dq ENTRY_SAY, 0, ch1en_094, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch1ey_000 db "Natsuki.", 0
+    ch1ey_001 db "You're right that I liked your poem.", 0
+    ch1ey_002 db "See??", 0
+    ch1ey_003 db "Wait!", 0
+    ch1ey_004 db "That's not an excuse for you to be so mean!", 0
+    ch1ey_005 db "You shouldn't pick a fight just because someone's opinion is different.", 0
+    ch1ey_006 db "That's not what happened at all!", 0
+    ch1ey_007 db "Yuri wouldn't even take my poem seriously!", 0
+    ch1ey_008 db "Mm...", 0
+    ch1ey_009 db "I understand.", 0
+    ch1ey_010 db "Yuri.", 0
+    ch1ey_011 db "Eh?", 0
+    ch1ey_012 db "You're a seriously talented writer.", 0
+    ch1ey_013 db "It's no secret that I was impressed.", 0
+    ch1ey_014 db "W-Well, that's...", 0
+    ch1ey_015 db "But here's the thing.", 0
+    ch1ey_016 db "No matter how simple or refined someone's writing style is...", 0
+    ch1ey_017 db "They're still putting feelings into it, and it becomes something really personal.", 0
+    ch1ey_018 db "That's why Natsuki felt threatened when you said her poem was cute.", 0
+    ch1ey_019 db "I...see...", 0
+    ch1ey_020 db "I didn't notice that I...", 0
+    ch1ey_021 db "I-I'm sorry...", 0
+    ch1ey_022 db "Uuu...", 0
+    ch1ey_023 db "But Natsuki, you took it way too far!", 0
+    ch1ey_024 db "Yuri means well, and if you just told her how you felt...", 0
+    ch1ey_025 db "Then this wouldn't have happened in the first place.", 0
+    ch1ey_026 db "Are you kidding?", 0
+    ch1ey_027 db "That's exactly what I did!", 0
+    ch1ey_028 db "It was {i}her{/i} that--", 0
+    ch1ey_029 db "Natsuki, I think that's enough.", 0
+    ch1ey_030 db "You both said some things that you didn't mean.", 0
+    ch1ey_031 db "Yuri apologized. Don't you think you should, too?", 0
+    ch1ey_032 db "Nnn...!", 0
+    ch1ey_033 db "Natsuki clenches her fists.", 0
+    ch1ey_034 db "In the end, nobody has taken her side.", 0
+    ch1ey_035 db "She's trapped, at this point being defiant only because she can't handle the pressure.", 0
+    ch1ey_036 db "I end up even feeling bad for her.", 0
+    ch1ey_037 db "U-Um!", 0
+    ch1ey_038 db "Sometimes when I'm hurt...", 0
+    ch1ey_039 db "It helps to take a walk and clear my head!", 0
+    ch1ey_040 db "Sayori, she doesn't need to--", 0
+    ch1ey_041 db "You know what?", 0
+    ch1ey_042 db "I'm going to do that.", 0
+    ch1ey_043 db "It'll spare me from having to look at all your faces right now.", 0
+    ch1ey_044 db "Without warning, Natsuki snatches her own poem up from the desk and storms out.", 0
+    ch1ey_045 db "On her way out, she crumples up the poem with her hands and throws it in the trash.", 0
+    ch1ey_046 db "Natsuki...", 0
+    ch1ey_047 db "She really didn't need to do that...", 0
+    ch1ey_048 db "I look across the room.", 0
+    ch1ey_049 db "Yuri has her chin buried in her hands while she stares down at her desk.", 0
+    ch1ey_050 db "I gingerly approach her and sit in an adjacent chair.", 0
+    ch1ey_051 db "Sigh...", 0
+    ch1ey_052 db "Everything alright?", 0
+    ch1ey_053 db "I'm so embarrassed...", 0
+    ch1ey_054 db "I can't believe I acted like that.", 0
+    ch1ey_055 db "You probably hate me now...", 0
+    ch1ey_056 db "No--Yuri!", 0
+    ch1ey_057 db "How could anyone not have gotten frustrated after being treated like that?", 0
+    ch1ey_058 db "You handled it as well as anyone could.", 0
+    ch1ey_059 db "I don't think any less of you.", 0
+    ch1ey_060 db "Well...", 0
+    ch1ey_061 db "...Alright, I believe you.", 0
+    ch1ey_062 db "Thanks, [player]. You're too kind.", 0
+    ch1ey_063 db "I'm thankful to have you a part of this club now.", 0
+    ch1ey_064 db "Er-- It's nothing.", 0
+    ch1ey_065 db "One more thing...", 0
+    ch1ey_066 db "Um, that one thing that Natsuki said...", 0
+    ch1ey_067 db "About...you know...", 0
+    ch1ey_068 db "I would never do anything...so shameful...", 0
+    ch1ey_069 db "So...", 0
+    ch1ey_070 db "...Eh?", 0
+    ch1ey_071 db "What thing did Natsuki say?", 0
+    ch1ey_072 db "--!", 0
+    ch1ey_073 db "U-Um!", 0
+    ch1ey_074 db "Well, never mind that...", 0
+    ch1ey_075 db "I-I'm going to go make some tea...", 0
+    ch1ey_076 db "Ah, good idea.", 0
+    ch1ey_077 db "Make enough for more than one person, okay?", 0
+    ch1ey_078 db "Y-Yeah.", 0
+
+    ch1e_yuri_script:
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
+        dq ENTRY_SAY, name_mc, ch1ey_000, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_001, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1ey_002, 24, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 94,  9       ; show natsuki 1g zorder 2 at t22
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; play music t8
+        dq ENTRY_SAY, name_mc, ch1ey_003, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_004, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_005, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1ey_006, 129, -1
+        dq ENTRY_SAY, name_natsuki, ch1ey_007, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SAY, name_mc, ch1ey_008, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_009, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_010, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1ey_011, 145, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SAY, name_mc, ch1ey_012, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_013, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1ey_014, 39, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SAY, name_mc, ch1ey_015, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_016, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_017, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_018, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 35       ; show yuri zorder 3 at f21
+        dq ENTRY_SAY, name_yuri, ch1ey_019, 70, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_020, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 10       ; show yuri zorder 2 at t21
+        dq ENTRY_SAY, name_yuri, ch1ey_021, 146, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 38       ; show yuri at s21
+        dq ENTRY_SAY, name_yuri, ch1ey_022, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  0       ; show natsuki zorder 2 at t11
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0,  5       ; show yuri at thide; hide yuri
+        dq ENTRY_SAY, name_mc, ch1ey_023, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_024, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_025, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1ey_026, 24, -1
+        dq ENTRY_SAY, name_natsuki, ch1ey_027, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1ey_028, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 124, 35       ; show monika 2i zorder 3 at f21
+        dq ENTRY_SAY, name_monika, ch1ey_029, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ey_030, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ey_031, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 10       ; show monika zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1ey_032, 131, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SAY, 0, ch1ey_033, -1, -1
+        dq ENTRY_SAY, 0, ch1ey_034, -1, -1
+        dq ENTRY_SAY, 0, ch1ey_035, -1, -1
+        dq ENTRY_SAY, 0, ch1ey_036, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 13       ; show natsuki zorder 2 at t33
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 139,  7       ; show sayori 2h at l41
+        dq ENTRY_SAY, name_sayori, ch1ey_037, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1ey_038, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1ey_039, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 23       ; show sayori zorder 2 at t41
+        dq ENTRY_SAY, name_mc, ch1ey_040, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 16       ; show natsuki zorder 3 at f33
+        dq ENTRY_SAY, name_natsuki, ch1ey_041, 132, -1
+        dq ENTRY_SAY, name_natsuki, ch1ey_042, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1ey_043, 133, -1
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0,  5       ; show natsuki at thide; hide natsuki
+        dq ENTRY_SAY, 0, ch1ey_044, -1, -1
+        dq ENTRY_SAY, 0, ch1ey_045, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 39       ; show sayori zorder 3 at f41
+        dq ENTRY_SAY, name_sayori, ch1ey_046, 71, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 23       ; show sayori zorder 2 at t41
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SAY, name_monika, ch1ey_047, 123, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  5       ; show sayori zorder 1 at thide
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  5       ; show monika zorder 1 at thide
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1       ; hide sayori
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, -1       ; hide monika
+        dq ENTRY_SAY, 0, ch1ey_048, -1, -1
+        dq ENTRY_SAY, 0, ch1ey_049, -1, -1
+        dq ENTRY_SAY, 0, ch1ey_050, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 38,  0       ; show yuri 4b zorder 2 at t11
+        dq ENTRY_SAY, name_yuri, ch1ey_051, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_052, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_053, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_054, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_055, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_056, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_057, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_058, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_059, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_060, 70, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_061, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_062, 144, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_063, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_064, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_065, 70, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_066, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_067, 91, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_068, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_069, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_070, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_071, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_072, 37, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_073, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_074, 147, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_075, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_076, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ey_077, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1ey_078, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch1es_000 db "N-Natsuki...", 0
+    ch1es_001 db "Natsuki glares at me, drying up any words I had in my mouth.", 0
+    ch1es_002 db "So instead, I turn to Yuri.", 0
+    ch1es_003 db "Yuri...", 0
+    ch1es_004 db "...", 0
+    ch1es_005 db "But Yuri's expression is so defenseless that I can't bring myself to say anything to her.", 0
+    ch1es_006 db "...", 0
+    ch1es_007 db "...Sayori!", 0
+    ch1es_008 db "Eh?!", 0
+    ch1es_009 db "...Yeah!", 0
+    ch1es_010 db "Everyone's fighting is making Sayori uncomfortable.", 0
+    ch1es_011 db "How can the two of you keep fighting when you know you're making your friend feel like this?", 0
+    ch1es_012 db "[player]...", 0
+    ch1es_013 db "Well... That's her problem! This isn't about her.", 0
+    ch1es_014 db "I-I agree...", 0
+    ch1es_015 db "It's unfair for others to interject their own feelings into our conflict.", 0
+    ch1es_016 db "Yeah, unless Sayori wants to tell Yuri what a stuck-up jerk she's being.", 0
+    ch1es_017 db "She would never...!", 0
+    ch1es_018 db "It's your immaturity that's made her upset in the first place!", 0
+    ch1es_019 db "{i}Excuse{/i} me?", 0
+    ch1es_020 db "Are you listening to yourself?", 0
+    ch1es_021 db "This is exactly why...", 0
+    ch1es_022 db "Exactly why nobody likes--", 0
+    ch1es_023 db "{i}Stop!!{/i}", 0
+    ch1es_024 db "--", 0
+    ch1es_025 db "Natsuki! Yuri!", 0
+    ch1es_026 db "You guys are my friends!", 0
+    ch1es_027 db "I-I just want everyone to get along and be happy!", 0
+    ch1es_028 db "My friends are wonderful people...", 0
+    ch1es_029 db "And I love them because of their differences!", 0
+    ch1es_030 db "Natsuki's poems...", 0
+    ch1es_031 db "They're amazing because they give you so many feelings with just a few words!", 0
+    ch1es_032 db "And Yuri's poems are amazing because they paint beautiful pictures in your head!", 0
+    ch1es_033 db "Everyone's so talented...", 0
+    ch1es_034 db "...So why are we fighting...?", 0
+    ch1es_035 db "Be-Because...", 0
+    ch1es_036 db "Well...", 0
+    ch1es_037 db "Also!", 0
+    ch1es_038 db "Natsuki's cute and there's nothing wrong with that!", 0
+    ch1es_039 db "And Yuri's boobs are the same as they always were!", 0
+    ch1es_040 db "Big and beautiful!!", 0
+    ch1es_041 db "...", 0
+    ch1es_042 db "...", 0
+    ch1es_043 db "Sayori...", 0
+    ch1es_044 db "Sayori stands triumphantly.", 0
+    ch1es_045 db "Monika stands behind her with a bewildered expression.", 0
+    ch1es_046 db "I'll...make some tea...", 0
+    ch1es_047 db "Yuri rushes off.", 0
+    ch1es_048 db "Natsuki sits down with a blank expression on her face, staring at nothing.", 0
+    ch1es_049 db "So, this is why Sayori is Vice President...", 0
+    ch1es_050 db "I whisper to Monika.", 0
+    ch1es_051 db "She nods in return.", 0
+    ch1es_052 db "To be honest...", 0
+    ch1es_053 db "I might come off as a good leader, and I can organize things...", 0
+    ch1es_054 db "But I'm not very good with people...", 0
+    ch1es_055 db "I couldn't even bring myself to interject.", 0
+    ch1es_056 db "As President, that's kind of embarrassing of me.", 0
+    ch1es_057 db "Ahaha...", 0
+    ch1es_058 db "Nah...", 0
+    ch1es_059 db "It's not like I can blame you.", 0
+    ch1es_060 db "I wasn't able to say anything, either.", 0
+    ch1es_061 db "Well...", 0
+    ch1es_062 db "I guess that just means Sayori is amazing in her own ways, isn't she?", 0
+    ch1es_063 db "You could say that.", 0
+    ch1es_064 db "She might be an airhead, but sometimes it's weirdly suspicious that she knows exactly what she's doing.", 0
+    ch1es_065 db "I see~", 0
+    ch1es_066 db "Take good care of her, okay?", 0
+    ch1es_067 db "I would hate to see her get herself hurt.", 0
+    ch1es_068 db "That makes two of us...", 0
+    ch1es_069 db "You can count on me.", 0
+    ch1es_070 db "Monika smiles sweetly at me, causing my stomach to knot.", 0
+    ch1es_071 db "Such a genuine person really does make a good President, regardless of what she says.", 0
+    ch1es_072 db "If only I could get the chance to talk to her a little more...", 0
+
+    ch1e_sayori_script:
+        dq ENTRY_SAY, name_mc, ch1es_000, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 134, -1       ; show natsuki 5f
+        dq ENTRY_SAY, 0, ch1es_001, -1, -1
+        dq ENTRY_SAY, 0, ch1es_002, -1, -1
+        dq ENTRY_SAY, name_mc, ch1es_003, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1es_004, 149, -1
+        dq ENTRY_SAY, 0, ch1es_005, -1, -1
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
+        dq ENTRY_SAY, name_mc, ch1es_006, -1, -1
+        dq ENTRY_SAY, name_mc, ch1es_007, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 27, 43       ; show sayori 4m behind yuri at l31
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 12       ; show yuri zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 13       ; show natsuki zorder 2 at t33
+        dq ENTRY_SAY, name_sayori, ch1es_008, -1, -1
+        dq ENTRY_SAY, name_mc, ch1es_009, -1, -1
+        dq ENTRY_SAY, name_mc, ch1es_010, -1, -1
+        dq ENTRY_SAY, name_mc, ch1es_011, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 14       ; show sayori zorder 3 at f31
+        dq ENTRY_SAY, name_sayori, ch1es_012, 142, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 11       ; show sayori zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 98, 16       ; show natsuki 4w zorder 3 at f33
+        dq ENTRY_SAY, name_natsuki, ch1es_013, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 13       ; show natsuki zorder 2 at t33
+        dq ENTRY_SHOW, CHAR_YURI, 0, 109,  6       ; show yuri 2g zorder 3 at f32
+        dq ENTRY_SAY, name_yuri, ch1es_014, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1es_015, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 12       ; show yuri zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 16       ; show natsuki zorder 3 at f33
+        dq ENTRY_SAY, name_natsuki, ch1es_016, 13, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 13       ; show natsuki zorder 2 at t33
+        dq ENTRY_SHOW, CHAR_YURI, 0, 148,  6       ; show yuri 3r zorder 3 at f32
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; play music t7
+        dq ENTRY_SAY, name_yuri, ch1es_017, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1es_018, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 12       ; show yuri zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 24, 16       ; show natsuki 1e zorder 3 at f33
+        dq ENTRY_SAY, name_natsuki, ch1es_019, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1es_020, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1es_021, 131, -1
+        dq ENTRY_SAY, name_natsuki, ch1es_022, 130, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 13       ; show natsuki zorder 2 at t33
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  0, 40       ; show sayori 4p at h31
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
+        dq ENTRY_SAY, name_sayori, ch1es_023, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 76,  6       ; show yuri 3f zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 58, 16       ; show natsuki 1o zorder 3 at f33
+        dq ENTRY_SAY, name_ny, ch1es_024, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 12       ; show yuri zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 13       ; show natsuki zorder 2 at t33
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 14       ; show sayori zorder 3 at f31
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; play music t8
+        dq ENTRY_SAY, name_sayori, ch1es_025,  8, -1
+        dq ENTRY_SAY, name_sayori, ch1es_026, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1es_027, 138, -1
+        dq ENTRY_SAY, name_sayori, ch1es_028, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1es_029, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1es_030, 72, -1
+        dq ENTRY_SAY, name_sayori, ch1es_031, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1es_032, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1es_033, 143, -1
+        dq ENTRY_SAY, name_sayori, ch1es_034, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 11       ; show sayori zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 16       ; show natsuki zorder 3 at f33
+        dq ENTRY_SAY, name_natsuki, ch1es_035, 59, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 13       ; show natsuki zorder 2 at t33
+        dq ENTRY_SHOW, CHAR_YURI, 0, 67,  6       ; show yuri 3v zorder 3 at f32
+        dq ENTRY_SAY, name_yuri, ch1es_036, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 12       ; show yuri zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 14       ; show sayori zorder 3 at f31
+        dq ENTRY_SAY, name_sayori, ch1es_037, 137, -1
+        dq ENTRY_SAY, name_sayori, ch1es_038, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1es_039, 136, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 41       ; show sayori at hf31
+        dq ENTRY_SAY, name_sayori, ch1es_040, 137, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 136, 11       ; show sayori 1i zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 16       ; show natsuki zorder 3 at f33
+        dq ENTRY_SAY, name_natsuki, ch1es_041, 58, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 13       ; show natsuki zorder 2 at t33
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  6       ; show yuri zorder 3 at f32
+        dq ENTRY_SAY, name_yuri, ch1es_042, 37, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 12       ; show yuri zorder 2 at t32
+        dq ENTRY_SAY, name_mc, ch1es_043, -1, -1
+        dq ENTRY_SAY, 0, ch1es_044, -1, -1
+        dq ENTRY_SAY, 0, ch1es_045, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  1       ; show yuri at s32
+        dq ENTRY_SAY, name_yuri, ch1es_046, 147, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  8       ; show yuri behind sayori at lhide
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0, -1       ; hide yuri
+        dq ENTRY_SAY, 0, ch1es_047, -1, -1
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0,  5       ; show natsuki at thide; hide natsuki
+        dq ENTRY_SAY, 0, ch1es_048, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  5       ; show sayori zorder 1 at thide
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 120,  0       ; show monika 1i zorder 2 at t11
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1       ; hide sayori
+        dq ENTRY_SAY, name_mc, ch1es_049, -1, -1
+        dq ENTRY_SAY, 0, ch1es_050, -1, -1
+        dq ENTRY_SAY, 0, ch1es_051, -1, -1
+        dq ENTRY_SAY, name_monika, ch1es_052, 46, -1
+        dq ENTRY_SAY, name_monika, ch1es_053, -1, -1
+        dq ENTRY_SAY, name_monika, ch1es_054, 126, -1
+        dq ENTRY_SAY, name_monika, ch1es_055, -1, -1
+        dq ENTRY_SAY, name_monika, ch1es_056, 122, -1
+        dq ENTRY_SAY, name_monika, ch1es_057, 121, -1
+        dq ENTRY_SAY, name_mc, ch1es_058, -1, -1
+        dq ENTRY_SAY, name_mc, ch1es_059, -1, -1
+        dq ENTRY_SAY, name_mc, ch1es_060, -1, -1
+        dq ENTRY_SAY, name_monika, ch1es_061, -1, -1
+        dq ENTRY_SAY, name_monika, ch1es_062, 21, -1
+        dq ENTRY_SAY, name_mc, ch1es_063, -1, -1
+        dq ENTRY_SAY, name_mc, ch1es_064, -1, -1
+        dq ENTRY_SAY, name_monika, ch1es_065, 42, -1
+        dq ENTRY_SAY, name_monika, ch1es_066, -1, -1
+        dq ENTRY_SAY, name_monika, ch1es_067, -1, -1
+        dq ENTRY_SAY, name_mc, ch1es_068, -1, -1
+        dq ENTRY_SAY, name_mc, ch1es_069, -1, -1
+        dq ENTRY_SAY, 0, ch1es_070, -1, -1
+        dq ENTRY_SAY, 0, ch1es_071, -1, -1
+        dq ENTRY_SAY, 0, ch1es_072, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1

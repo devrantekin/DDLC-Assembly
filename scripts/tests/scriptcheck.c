@@ -11,12 +11,12 @@ static int check(const char *name, long *script, int expr_count, int trans_count
         long *e = script + i*5;
         long type = e[0];
         if (type == 1) break;                 /* END */
-        if (type < 0 || type > 5) { printf("%s girdi %d: gecersiz tip %ld\n", name, i, type); fails++; break; }
+        if (type < 0 || type > 9) { printf("%s girdi %d: gecersiz tip %ld\n", name, i, type); fails++; break; }
         if (type == 2 || type == 3) {         /* SHOW/HIDE */
             if (e[1] < 1 || e[1] > 4) { printf("%s girdi %d: gecersiz karakter %ld\n", name, i, e[1]); fails++; }
         }
         if (type == 5) {                     /* MUSIC */
-            if (e[1] < -1 || e[1] > 2) { printf("%s girdi %d: gecersiz parca %ld\n", name, i, e[1]); fails++; }
+            if (e[1] < -1 || e[1] > 3) { printf("%s girdi %d: gecersiz parca %ld\n", name, i, e[1]); fails++; }
         }
         if (type == 4) {                     /* SCENE */
             if (e[1] < 0 || e[1] > 3) { printf("%s girdi %d: gecersiz bg %ld\n", name, i, e[1]); fails++; }
@@ -25,7 +25,17 @@ static int check(const char *name, long *script, int expr_count, int trans_count
         if (type == 0 || type == 2) {
             if (e[3] != -1 && (e[3] < 0 || e[3] >= expr_count)) { printf("%s girdi %d: gecersiz ifade %ld\n", name, i, e[3]); fails++; }
         }
-        if (e[4] != -1 && (e[4] < 0 || e[4] >= trans_count)) { printf("%s girdi %d: gecersiz transform %ld\n", name, i, e[4]); fails++; }
+        if ((type == 2 || type == 3) && e[4] != -1 && (e[4] < 0 || e[4] >= trans_count)) { printf("%s girdi %d: gecersiz transform %ld\n", name, i, e[4]); fails++; }
+        if (type == 6) {                     /* MENU */
+            if (e[1] < 1 || e[1] > 8) { printf("%s girdi %d: gecersiz secenek sayisi %ld\n", name, i, e[1]); fails++; }
+            if (e[2] == 0) { printf("%s girdi %d: menu metni yok\n", name, i); fails++; }
+        }
+        if (type == 7) {                     /* OPTION */
+            if (e[1] == 0) { printf("%s girdi %d: hedef yok\n", name, i); fails++; }
+            if (e[2] == 0) { printf("%s girdi %d: secenek metni yok\n", name, i); fails++; }
+            if (e[3] < -1 || e[3] > 3) { printf("%s girdi %d: gecersiz kosul %ld\n", name, i, e[3]); fails++; }
+        }
+        if (type == 8 && e[1] == 0) { printf("%s girdi %d: call hedefi yok\n", name, i); fails++; }
         i++;
     }
     printf(fails ? "%s: %d SENARYO HATASI (%d girdi)\n" : "%s: SENARYO TUTARLI (%d girdi)\n",

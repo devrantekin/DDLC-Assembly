@@ -208,7 +208,7 @@ image_load_flipped:
 ; RDI = renderer
 ; RSI = texture
 ; EDX = X, ECX = Y, R8D = genislik, R9D = yukseklik
-; [rbp+16] = kenar kalinligi
+; [rbp+16] = sol, [rbp+24] = sag, [rbp+32] = ust, [rbp+40] = alt
 ; -----------------------------------------
 
 image_draw_9grid:
@@ -237,9 +237,9 @@ image_draw_9grid:
 
     ; Kenar degerleri.
     cvtsi2ss xmm0, dword [rbp+16]    ; sol
-    cvtsi2ss xmm1, dword [rbp+16]    ; sag
-    cvtsi2ss xmm2, dword [rbp+16]    ; ust
-    cvtsi2ss xmm3, dword [rbp+16]    ; alt
+    cvtsi2ss xmm1, dword [rbp+24]    ; sag
+    cvtsi2ss xmm2, dword [rbp+32]    ; ust
+    cvtsi2ss xmm3, dword [rbp+40]    ; alt
     movss xmm4, [rel f_imgg_one]     ; olcek
 
     mov rdi, [rbp-8]
