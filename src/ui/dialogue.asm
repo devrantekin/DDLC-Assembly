@@ -79,6 +79,13 @@ section .rodata
         dd 4, 0xFFCCAAFF, 0, 0
         dd 2, 0xFFCCAAFF, 2, 2
         dd -1
+    ; Gecmis metinleri: okunabilirlik icin DDLC renkleriyle outline.
+    hist_name_outlines:
+        dd 2, 0xFF9955BB, 0, 0
+        dd -1
+    hist_text_outlines:
+        dd 2, 0xFF000000, 0, 0
+        dd -1
     ; game_menu_label_text outlines.
     hist_title_outlines:
         dd 6, 0xFF9955BB, 0, 0
@@ -2150,7 +2157,8 @@ history_build:
     mov rsi, [rel dlg_hist_font]
     mov ecx, 0xFFFFFFFF
     xor r8d, r8d
-    call text_create_texture_wrapped
+    lea r9, [rel hist_name_outlines]
+    call text_create_texture_outlines
     mov ecx, [rbp-4]
     lea r11, [rel hist_name_tex]
     mov [r11 + rcx*8], rax
@@ -2175,7 +2183,8 @@ history_build:
     mov rsi, [rel dlg_text_font]
     mov ecx, 0xFFFFFFFF
     mov r8d, HIST_TEXT_W
-    call text_create_texture_wrapped
+    lea r9, [rel hist_text_outlines]
+    call text_create_texture_outlines
     mov ecx, [rbp-4]
     lea r11, [rel hist_text_tex]
     mov [r11 + rcx*8], rax
