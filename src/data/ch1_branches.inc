@@ -96,7 +96,7 @@
     ch1en_094 db "...I guess it's been worth it so far.", 0
 
     ch1e_natsuki_script:
-        dq ENTRY_SET, 0, 1, -1, -1       ; $ ch1_choice = "natsuki"
+        dq ENTRY_SET, 3, 1, -1, -1       ; $ ch1_choice = "natsuki"
         dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
         dq ENTRY_SAY, name_mc, ch1en_000, -1, -1
         dq ENTRY_SAY, name_mc, ch1en_001, -1, -1
@@ -319,7 +319,7 @@
     ch1ey_078 db "Y-Yeah.", 0
 
     ch1e_yuri_script:
-        dq ENTRY_SET, 0, 2, -1, -1       ; $ ch1_choice = "yuri"
+        dq ENTRY_SET, 3, 2, -1, -1       ; $ ch1_choice = "yuri"
         dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
         dq ENTRY_SAY, name_mc, ch1ey_000, -1, -1
         dq ENTRY_SAY, name_mc, ch1ey_001, -1, -1
@@ -511,7 +511,7 @@
     ch1es_072 db "If only I could get the chance to talk to her a little more...", 0
 
     ch1e_sayori_script:
-        dq ENTRY_SET, 0, 3, -1, -1       ; $ ch1_choice = "sayori"
+        dq ENTRY_SET, 3, 3, -1, -1       ; $ ch1_choice = "sayori"
         dq ENTRY_SAY, name_mc, ch1es_000, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 134, -1       ; show natsuki 5f
         dq ENTRY_SAY, 0, ch1es_001, -1, -1
@@ -631,5 +631,235 @@
         dq ENTRY_SAY, 0, ch1es_071, -1, -1
         dq ENTRY_SAY, 0, ch1es_072, -1, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch1sb_000 db "...", 0
+    ch1sb_001 db "...Wow!", 0
+    ch1sb_002 db "[player]...", 0
+    ch1sb_003 db "Your poem is really bad!", 0
+    ch1sb_004 db "Ahahaha!", 0
+    ch1sb_005 db "Eh?!", 0
+    ch1sb_006 db "It's fine, it's fine~", 0
+    ch1sb_007 db "It's your first time.", 0
+    ch1sb_008 db "Besides...", 0
+
+    ch1pr_s_bad_script:
+        dq ENTRY_SAY, name_sayori, ch1sb_000, 81, -1
+        dq ENTRY_SAY, name_sayori, ch1sb_001, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1sb_002, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1sb_003, 29, -1
+        dq ENTRY_SAY, name_sayori, ch1sb_004, -1, -1
+        dq ENTRY_SAY, name_mc, ch1sb_005, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1sb_006, 10, -1
+        dq ENTRY_SAY, name_sayori, ch1sb_007, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1sb_008, -1, -1
+        dq ENTRY_CALL, ch1pr_s_shared_script, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch1ssh_000 db "I'm really happy just that you wrote one.", 0
+    ch1ssh_001 db "It just reminds me of how you're really a part of the club now~", 0
+    ch1ssh_002 db "(Not to mention the fact that I'm standing in front of you in the clubroom...?)", 0
+    ch1ssh_003 db "Er...well, of course.", 0
+    ch1ssh_004 db "I'm not really into it yet, but that doesn't mean I'll break my promise.", 0
+    ch1ssh_005 db "See?", 0
+    ch1ssh_006 db "It's like I said before, [player]...", 0
+    ch1ssh_007 db "Deep down, you're not selfish at all, you know?", 0
+    ch1ssh_008 db "Trying new things like this for other people...", 0
+    ch1ssh_009 db "That's something that only really good people do!", 0
+    ch1ssh_010 db "Thanks...Sayori.", 0
+    ch1ssh_011 db "...I'm not sure if Sayori sees the full picture of my motive here.", 0
+    ch1ssh_012 db "Then again...", 0
+    ch1ssh_013 db "I can't deny that she's part of the reason I joined.", 0
+    ch1ssh_014 db "Knowing how much this means to her and all...", 0
+    ch1ssh_015 db "Yeah.", 0
+    ch1ssh_016 db "And I'm gonna make sure you have lots of fun here, okay?", 0
+    ch1ssh_017 db "That will be my way of thanking you~", 0
+    ch1ssh_018 db "Alright, I'm going to hold you to that, then.", 0
+    ch1ssh_019 db "Yay~!", 0
+    ch1ssh_020 db "Now, you'll read my poem too, right?", 0
+    ch1ssh_021 db "Don't worry, I'm really bad at this.", 0
+    ch1ssh_022 db "Ehehe...", 0
+    ch1ssh_023 db "We'll see about that.", 0
+
+    ch1pr_s_shared_script:
+        dq ENTRY_SAY, name_sayori, ch1ssh_000,  2, -1
+        dq ENTRY_SAY, name_sayori, ch1ssh_001, -1, -1
+        dq ENTRY_SAY, 0, ch1ssh_002, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ssh_003, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ssh_004, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1ssh_005, 119, -1
+        dq ENTRY_SAY, name_sayori, ch1ssh_006, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1ssh_007, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1ssh_008, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1ssh_009, 17, -1
+        dq ENTRY_SAY, name_mc, ch1ssh_010, -1, -1
+        dq ENTRY_SAY, 0, ch1ssh_011, -1, -1
+        dq ENTRY_SAY, 0, ch1ssh_012, -1, -1
+        dq ENTRY_SAY, 0, ch1ssh_013, -1, -1
+        dq ENTRY_SAY, 0, ch1ssh_014, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1ssh_015, 18, -1
+        dq ENTRY_SAY, name_sayori, ch1ssh_016, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1ssh_017, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ssh_018, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1ssh_019, 29, -1
+        dq ENTRY_SAY, name_sayori, ch1ssh_020, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1ssh_021, 82, -1
+        dq ENTRY_SAY, name_sayori, ch1ssh_022, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ssh_023, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch1sm_000 db "...", 0
+    ch1sm_001 db "This is a good poem, [player]!", 0
+    ch1sm_002 db "Are you sure it's your first time?", 0
+    ch1sm_003 db "Of course...", 0
+    ch1sm_004 db "It's not that good.", 0
+    ch1sm_005 db "Am I the kind of guy who would be writing poems in his spare time?", 0
+    ch1sm_006 db "Ehehe, I guess you're right~", 0
+    ch1sm_007 db "But that's why it impressed me!", 0
+    ch1sm_008 db "Well, to be honest...", 0
+    ch1sm_009 db "I was afraid that you wouldn't do it seriously...", 0
+    ch1sm_010 db "Or that you wouldn't write one at all.", 0
+
+    ch1pr_s_med_script:
+        dq ENTRY_SAY, name_sayori, ch1sm_000, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1sm_001, 86, -1
+        dq ENTRY_SAY, name_sayori, ch1sm_002, -1, -1
+        dq ENTRY_SAY, name_mc, ch1sm_003, -1, -1
+        dq ENTRY_SAY, name_mc, ch1sm_004, -1, -1
+        dq ENTRY_SAY, name_mc, ch1sm_005, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1sm_006, 17, -1
+        dq ENTRY_SAY, name_sayori, ch1sm_007,  3, -1
+        dq ENTRY_SAY, name_sayori, ch1sm_008, 119, -1
+        dq ENTRY_SAY, name_sayori, ch1sm_009, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1sm_010, -1, -1
+        dq ENTRY_CALL, ch1pr_s_shared_script, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch1sg_000 db "...", 0
+    ch1sg_001 db "...Oh my goodness!", 0
+    ch1sg_002 db "This is sooooo good, [player]!", 0
+    ch1sg_003 db "Eh?", 0
+    ch1sg_004 db "I love it~!", 0
+    ch1sg_005 db "I had no idea you were such a good writer!", 0
+    ch1sg_006 db "Sayori...", 0
+    ch1sg_007 db "You must be seriously overreacting.", 0
+    ch1sg_008 db "I'm not a good writer at all.", 0
+    ch1sg_009 db "I honestly have no idea what I'm doing.", 0
+    ch1sg_010 db "Well...", 0
+    ch1sg_011 db "Maybe that's why!", 0
+    ch1sg_012 db "Because I have no idea what I like, either!", 0
+    ch1sg_013 db "Ahahaha!", 0
+    ch1sg_014 db "Jeez...", 0
+
+    ch1pr_s_good_script:
+        dq ENTRY_SAY, name_sayori, ch1sg_000, 150, -1
+        dq ENTRY_SAY, name_sayori, ch1sg_001, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1sg_002, 78, -1
+        dq ENTRY_SAY, name_mc, ch1sg_003, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1sg_004, 29, -1
+        dq ENTRY_SAY, name_sayori, ch1sg_005, -1, -1
+        dq ENTRY_SAY, name_mc, ch1sg_006, -1, -1
+        dq ENTRY_SAY, name_mc, ch1sg_007, -1, -1
+        dq ENTRY_SAY, name_mc, ch1sg_008, -1, -1
+        dq ENTRY_SAY, name_mc, ch1sg_009, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1sg_010, 18, -1
+        dq ENTRY_SAY, name_sayori, ch1sg_011, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1sg_012, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1sg_013, 44, -1
+        dq ENTRY_SAY, name_mc, ch1sg_014, -1, -1
+        dq ENTRY_CALL, ch1pr_s_shared_script, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch1se_000 db "Sayori...", 0
+    ch1se_001 db "This is just a guess, but...", 0
+    ch1se_002 db "Did you wait until this morning to write this?", 0
+    ch1se_003 db "No!", 0
+    ch1se_004 db "J-Just a little bit!", 0
+    ch1se_005 db "You can't answer 'just a little bit' to a yes or no question...", 0
+    ch1se_006 db "I forgot to do it last night...", 0
+    ch1se_007 db "Well, at least that makes me feel a little better about myself...", 0
+    ch1se_008 db "Don't be mean!", 0
+    ch1se_009 db "I still tried my best...", 0
+    ch1se_010 db "Ah, yeah...", 0
+    ch1se_011 db "I didn't mean to say that it was a bad poem.", 0
+    ch1se_012 db "It came out nice...or, how should I put it...", 0
+    ch1se_013 db "It sounds just like you.", 0
+    ch1se_014 db "Really?", 0
+    ch1se_015 db "Yeah.", 0
+    ch1se_016 db "Especially that last line...", 0
+    ch1se_017 db "I made eggs and toast!", 0
+    ch1se_018 db "Even though you were late to school...?", 0
+    ch1se_019 db "It's bad to skip breakfast!", 0
+    ch1se_020 db "I get all cranky...", 0
+    ch1se_021 db "Well, I guess there's no point in arguing...", 0
+    ch1se_022 db "Anyway, thanks for showing me.", 0
+    ch1se_023 db "Ehehe~", 0
+    ch1se_024 db "This was so much fun.", 0
+    ch1se_025 db "Monika's the best!", 0
+    ch1se_026 db "Ah...yeah.", 0
+    ch1se_027 db "But next time, I won't forget.", 0
+    ch1se_028 db "And I'm gonna write the best poem ever!", 0
+    ch1se_029 db "Well, I guess I look forward to it.", 0
+
+    ch1pr_s_end_script:
+        dq ENTRY_SAY, name_mc, ch1se_000, -1, -1
+        dq ENTRY_SAY, name_mc, ch1se_001, -1, -1
+        dq ENTRY_SAY, name_mc, ch1se_002, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1se_003,  5, -1
+        dq ENTRY_SAY, name_sayori, ch1se_004, 151, -1
+        dq ENTRY_SAY, name_mc, ch1se_005, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1se_006, 83, -1
+        dq ENTRY_SAY, name_mc, ch1se_007, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1se_008,  8, -1
+        dq ENTRY_SAY, name_sayori, ch1se_009, -1, -1
+        dq ENTRY_SAY, name_mc, ch1se_010, -1, -1
+        dq ENTRY_SAY, name_mc, ch1se_011, -1, -1
+        dq ENTRY_SAY, name_mc, ch1se_012, -1, -1
+        dq ENTRY_SAY, name_mc, ch1se_013, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1se_014, 119, -1
+        dq ENTRY_SAY, name_mc, ch1se_015, -1, -1
+        dq ENTRY_SAY, name_mc, ch1se_016, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1se_017, 29, -1
+        dq ENTRY_SAY, name_mc, ch1se_018, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1se_019, 84, -1
+        dq ENTRY_SAY, name_sayori, ch1se_020, -1, -1
+        dq ENTRY_SAY, name_mc, ch1se_021, -1, -1
+        dq ENTRY_SAY, name_mc, ch1se_022, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1se_023,  3, -1
+        dq ENTRY_SAY, name_sayori, ch1se_024, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1se_025, -1, -1
+        dq ENTRY_SAY, name_mc, ch1se_026, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1se_027, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1se_028, 23, -1
+        dq ENTRY_SAY, name_mc, ch1se_029, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ; poemresponse akisi (bolum 1, su an yalniz Sayori).
+    ch1pr_caption1 db "Who should I show my poem to first?", 0
+    ch1pr_sayori db "Sayori", 0
+
+    ; bad / med / good; good henuz aktarilmadi -> med.
+    ch1pr_s_table:
+        dq ch1pr_s_bad_script, ch1pr_s_med_script, ch1pr_s_med_script
+
+    ch1_pr_script:
+    ch1_pr_menu:
+        dq ENTRY_MENU, 1, ch1pr_caption1, -1, -1
+        dq ENTRY_OPTION, ch1pr_sayori_dispatch, ch1pr_sayori, 0, -1
+        dq ENTRY_ADD, 4, 1, -1, -1
+        dq ENTRY_IF, ch1_pr_ret, 4, 4, 1
+        dq ENTRY_JUMP, ch1_pr_menu, 0, 0, -1
+    ch1_pr_ret:
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch1pr_sayori_dispatch:
+        dq ENTRY_SCENE, 2, 3, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 2, 6
+        dq ENTRY_CALL_INDEX, ch1pr_s_table, 0, -1, -1
+        dq ENTRY_CALL, ch1pr_s_end_script, 0, 0, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1

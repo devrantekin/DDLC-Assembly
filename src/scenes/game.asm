@@ -34,6 +34,10 @@ default rel
 %define ENTRY_CALL   8
 %define ENTRY_RETURN 9
 %define ENTRY_SET    10
+%define ENTRY_JUMP   11
+%define ENTRY_IF     12
+%define ENTRY_CALL_INDEX 13
+%define ENTRY_ADD    14
 
 %define ANIM_NONE    0
 %define ANIM_SHOW    1
@@ -1388,6 +1392,7 @@ section .rodata
         dq ENTRY_SAY, 0, c1line86, -1, -1
         dq ENTRY_SAY, 0, c1line87, -1, -1
         dq ENTRY_SAY, 0, c1line88, -1, -1
+        dq ENTRY_CALL, ch1_pr_script, 0, 0, -1
         dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
         dq ENTRY_SCENE, 2, 3, -1, -1       ; scene bg club_day with wipeleft_scene
         dq ENTRY_MUSIC, 2, 0, -1, -1       ; play music t3
@@ -1743,6 +1748,8 @@ section .rodata
     yf_q db "assets/images/yuri/q.png", 0
     yf_a2 db "assets/images/yuri/a2.png", 0
 
+    sf_n db "assets/images/sayori/n.png", 0
+
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
         dq sf_a, sf_c, sf_g, sf_h, sf_j, sf_p, sf_q, sf_r
@@ -1778,6 +1785,7 @@ section .rodata
         dq sf_v
         dq yf_q
         dq yf_a2
+        dq sf_n
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -1936,6 +1944,8 @@ section .rodata
         dq 43, 16, 95, CHAR_YURI
         dq 43, 16, 81, CHAR_YURI
         dq 45, 96, -1, CHAR_YURI
+        dq 0, 1, 97, CHAR_SAYORI
+        dq 2, 3, 79, CHAR_SAYORI
 
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -2089,6 +2099,8 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:
@@ -2190,6 +2202,7 @@ section .bss
     game_menu_conds  resd 8
     game_read_flags  resd 1
     game_ch1_choice  resd 1
+    game_vars        resd 12
     game_ret_stack   resq 8
     game_ret_sp      resd 1
     game_bg_tex     resq 1
@@ -2273,6 +2286,9 @@ section .text
     extern music_stop
 
     extern poem_init
+    extern poem_s_appeal
+    extern poem_n_appeal
+    extern poem_y_appeal
     extern poem_render
     extern poem_handle_event
     extern poem_destroy
@@ -2377,6 +2393,10 @@ game_init:
     mov dword [rel game_menu_n], 0
     mov dword [rel game_read_flags], 0
     mov dword [rel game_ch1_choice], 0
+    lea rdi, [rel game_vars]
+    xor eax, eax
+    mov ecx, 12
+    rep stosd
     mov dword [rel game_ret_sp], 0
 
     ; Slotlari sifirla.
@@ -2445,6 +2465,68 @@ game_init:
 
 
 ; =========================================
+; game_var_get
+; EDI = degisken id -> EAX = deger
+;   0..2: siir itibarlari (s,n,y)
+;   3   : ch1_choice
+;   4.. : game_vars
+; =========================================
+
+game_var_get:
+    cmp edi, 0
+    jne .v1
+    mov eax, [rel poem_s_appeal]
+    ret
+.v1:
+    cmp edi, 1
+    jne .v2
+    mov eax, [rel poem_n_appeal]
+    ret
+.v2:
+    cmp edi, 2
+    jne .v3
+    mov eax, [rel poem_y_appeal]
+    ret
+.v3:
+    cmp edi, 3
+    jne .other
+    mov eax, [rel game_ch1_choice]
+    ret
+.other:
+    sub edi, 4
+    cmp edi, 12
+    jae .zero
+    lea r11, [rel game_vars]
+    mov eax, [r11 + rdi*4]
+    ret
+.zero:
+    xor eax, eax
+    ret
+
+
+; =========================================
+; game_var_set
+; EDI = degisken id, ESI = deger
+; =========================================
+
+game_var_set:
+    cmp edi, 3
+    jne .other
+    mov [rel game_ch1_choice], esi
+    ret
+.other:
+    cmp edi, 4
+    jl .done
+    sub edi, 4
+    cmp edi, 12
+    jae .done
+    lea r11, [rel game_vars]
+    mov [r11 + rdi*4], esi
+.done:
+    ret
+
+
+; =========================================
 ; game_next_line
 ; SHOW/HIDE girdilerini isler, sonraki SAY
 ; satirini gosterir.
@@ -2480,6 +2562,14 @@ game_next_line:
     je .skip_entry
     cmp rcx, ENTRY_SET
     je .setvar
+    cmp rcx, ENTRY_JUMP
+    je .jump
+    cmp rcx, ENTRY_IF
+    je .if
+    cmp rcx, ENTRY_CALL_INDEX
+    je .call_index
+    cmp rcx, ENTRY_ADD
+    je .addvar
 
     ; SAY
     mov [rbp-8], rax                  ; entry
@@ -2619,18 +2709,124 @@ game_next_line:
     mov [rel game_script_pos], rax
     jmp .next
 
-; SET: basit degisken atamasi (0 = ch1_choice).
+; SET: degisken atamasi.
 .setvar:
     mov [rbp-8], rax
-    mov ecx, [rax+8]
-    test ecx, ecx
-    jnz .setvar_done
-    mov eax, [rbp-8]
-    mov eax, [rax+16]
-    mov [rel game_ch1_choice], eax
-.setvar_done:
+    mov edi, [rax+8]
+    mov esi, [rax+16]
+    call game_var_set
     mov rax, [rbp-8]
     add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    jmp .next
+
+; ADD: degiskene ekle.
+.addvar:
+    mov [rbp-8], rax
+    mov edi, [rax+8]
+    call game_var_get
+    mov rdx, [rbp-8]
+    add eax, [rdx+16]
+    mov esi, eax
+    mov edi, [rdx+8]
+    call game_var_set
+    mov rax, [rbp-8]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    jmp .next
+
+; JUMP: kosulsuz atlama.
+.jump:
+    mov rax, [rax+8]
+    test rax, rax
+    jz .stop
+    mov [rel game_script_pos], rax
+    jmp .next
+
+; IF: isim = hedef, metin = degisken, ifade = islem, anim = deger.
+; Kosul dogruysa hedefe atlar.
+.if:
+    mov [rbp-8], rax
+    mov edi, [rax+16]
+    call game_var_get
+    mov rdx, [rbp-8]
+    mov ecx, [rdx+32]                 ; karsilastirilacak deger
+    mov esi, [rdx+24]                 ; islem
+
+    cmp eax, ecx
+    je .if_eq
+    jl .if_lt
+    jmp .if_gt
+
+.if_lt:
+    cmp esi, 0                      ; <
+    je .if_true
+    cmp esi, 1                      ; <=
+    je .if_true
+    jmp .if_false
+.if_eq:
+    cmp esi, 1                      ; <=
+    je .if_true
+    cmp esi, 2                      ; ==
+    je .if_true
+    cmp esi, 4                      ; >=
+    je .if_true
+    jmp .if_false
+.if_gt:
+    cmp esi, 3                      ; !=
+    je .if_true
+    cmp esi, 4                      ; >=
+    je .if_true
+    cmp esi, 5                      ; >
+    je .if_true
+    jmp .if_false
+
+.if_true:
+    mov rdx, [rbp-8]
+    mov rax, [rdx+8]
+    test rax, rax
+    jz .stop
+    mov [rel game_script_pos], rax
+    jmp .next
+
+.if_false:
+    mov rax, [rbp-8]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    jmp .next
+
+; CALL_INDEX: isim = 3 elemanli script tablosu, metin = degisken.
+; Deger -1..1 araligina kirpilip tablodan secilir.
+.call_index:
+    mov [rbp-8], rax
+    mov edi, [rax+16]
+    call game_var_get
+    add eax, 1
+    cmp eax, 0
+    jge .ci_lo
+    xor eax, eax
+.ci_lo:
+    cmp eax, 2
+    jle .ci_ok
+    mov eax, 2
+.ci_ok:
+    mov rdx, [rbp-8]
+    mov rdx, [rdx+8]
+    mov rax, [rdx + rax*8]
+    mov [rbp-16], rax
+
+    mov ecx, [rel game_ret_sp]
+    cmp ecx, 8
+    jae .ci_go
+    lea r11, [rel game_ret_stack]
+    mov rdx, [rbp-8]
+    add rdx, ENTRY_SIZE
+    mov [r11 + rcx*8], rdx
+    inc dword [rel game_ret_sp]
+.ci_go:
+    mov rax, [rbp-16]
+    test rax, rax
+    jz .stop
     mov [rel game_script_pos], rax
     jmp .next
 
@@ -2716,6 +2912,14 @@ game_next_line:
     mov [rel game_menu_after], rax
     mov eax, [rbp-28]
     mov [rel game_menu_n], eax
+
+    ; Gorunen secenek yoksa menuyu atla.
+    test eax, eax
+    jnz .menu_show
+    mov rax, [rel game_menu_after]
+    mov [rel game_script_pos], rax
+    jmp .next
+.menu_show:
     lea rdi, [rel game_menu_labels]
     mov esi, eax
     call choice_open
@@ -4477,6 +4681,10 @@ game_destroy:
     mov dword [rel game_menu_n], 0
     mov dword [rel game_read_flags], 0
     mov dword [rel game_ch1_choice], 0
+    lea rdi, [rel game_vars]
+    xor eax, eax
+    mov ecx, 12
+    rep stosd
     mov dword [rel game_ret_sp], 0
 
     leave
