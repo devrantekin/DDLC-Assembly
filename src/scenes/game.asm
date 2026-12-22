@@ -33,6 +33,7 @@ default rel
 %define ENTRY_OPTION 7
 %define ENTRY_CALL   8
 %define ENTRY_RETURN 9
+%define ENTRY_SET    10
 
 %define ANIM_NONE    0
 %define ANIM_SHOW    1
@@ -2188,6 +2189,7 @@ section .bss
     game_menu_targets resq 8
     game_menu_conds  resd 8
     game_read_flags  resd 1
+    game_ch1_choice  resd 1
     game_ret_stack   resq 8
     game_ret_sp      resd 1
     game_bg_tex     resq 1
@@ -2234,6 +2236,7 @@ section .text
     global game_trans_kind
     global game_menu_active
     global game_active
+    global game_ch1_choice
     global game_bg_index
     global sprite_slots
     global sprite_exprs
@@ -2373,6 +2376,7 @@ game_init:
     mov qword [rel game_menu_after], 0
     mov dword [rel game_menu_n], 0
     mov dword [rel game_read_flags], 0
+    mov dword [rel game_ch1_choice], 0
     mov dword [rel game_ret_sp], 0
 
     ; Slotlari sifirla.
@@ -2474,6 +2478,8 @@ game_next_line:
     je .menu
     cmp rcx, ENTRY_OPTION
     je .skip_entry
+    cmp rcx, ENTRY_SET
+    je .setvar
 
     ; SAY
     mov [rbp-8], rax                  ; entry
@@ -2609,6 +2615,21 @@ game_next_line:
 
 .skip_entry:
     mov rax, [rel game_script_pos]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    jmp .next
+
+; SET: basit degisken atamasi (0 = ch1_choice).
+.setvar:
+    mov [rbp-8], rax
+    mov ecx, [rax+8]
+    test ecx, ecx
+    jnz .setvar_done
+    mov eax, [rbp-8]
+    mov eax, [rax+16]
+    mov [rel game_ch1_choice], eax
+.setvar_done:
+    mov rax, [rbp-8]
     add rax, ENTRY_SIZE
     mov [rel game_script_pos], rax
     jmp .next
@@ -4455,6 +4476,7 @@ game_destroy:
     mov qword [rel game_menu_after], 0
     mov dword [rel game_menu_n], 0
     mov dword [rel game_read_flags], 0
+    mov dword [rel game_ch1_choice], 0
     mov dword [rel game_ret_sp], 0
 
     leave

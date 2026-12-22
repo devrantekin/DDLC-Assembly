@@ -96,6 +96,7 @@
     ch1en_094 db "...I guess it's been worth it so far.", 0
 
     ch1e_natsuki_script:
+        dq ENTRY_SET, 0, 1, -1, -1       ; $ ch1_choice = "natsuki"
         dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
         dq ENTRY_SAY, name_mc, ch1en_000, -1, -1
         dq ENTRY_SAY, name_mc, ch1en_001, -1, -1
@@ -318,6 +319,7 @@
     ch1ey_078 db "Y-Yeah.", 0
 
     ch1e_yuri_script:
+        dq ENTRY_SET, 0, 2, -1, -1       ; $ ch1_choice = "yuri"
         dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
         dq ENTRY_SAY, name_mc, ch1ey_000, -1, -1
         dq ENTRY_SAY, name_mc, ch1ey_001, -1, -1
@@ -509,6 +511,7 @@
     ch1es_072 db "If only I could get the chance to talk to her a little more...", 0
 
     ch1e_sayori_script:
+        dq ENTRY_SET, 0, 3, -1, -1       ; $ ch1_choice = "sayori"
         dq ENTRY_SAY, name_mc, ch1es_000, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 134, -1       ; show natsuki 5f
         dq ENTRY_SAY, 0, ch1es_001, -1, -1
