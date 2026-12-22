@@ -1750,6 +1750,10 @@ section .rodata
 
     sf_n db "assets/images/sayori/n.png", 0
 
+    nf_t db "assets/images/natsuki/t.png", 0
+    nf_b db "assets/images/natsuki/b.png", 0
+    nf_2tb db "assets/images/natsuki/2tb.png", 0
+
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
         dq sf_a, sf_c, sf_g, sf_h, sf_j, sf_p, sf_q, sf_r
@@ -1786,6 +1790,9 @@ section .rodata
         dq yf_q
         dq yf_a2
         dq sf_n
+        dq nf_t
+        dq nf_b
+        dq nf_2tb
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -1947,6 +1954,15 @@ section .rodata
         dq 0, 1, 97, CHAR_SAYORI
         dq 2, 3, 79, CHAR_SAYORI
 
+        dq 18, 32, 98, CHAR_NATSUKI
+        dq 18, 20, 67, CHAR_NATSUKI
+        dq 18, 20, 99, CHAR_NATSUKI
+        dq 19, 20, 100, CHAR_NATSUKI
+        dq 19, 20, 41, CHAR_NATSUKI
+        dq 19, 20, 75, CHAR_NATSUKI
+        dq 19, 20, 55, CHAR_NATSUKI
+        dq 19, 20, 78, CHAR_NATSUKI
+        dq 76, 29, -1, CHAR_NATSUKI
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
         dd 0, 0, 0, 0, 0, 0
@@ -2101,6 +2117,15 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0
+        dd 18, 22, 0, 0, 0, 0
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:
