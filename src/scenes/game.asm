@@ -2255,6 +2255,9 @@ section .text
     extern dialogue_handle_event
     extern dialogue_update
     extern dialogue_set_allow_skip
+    extern history_is_open
+    extern history_handle_event
+    extern history_render
     extern dialogue_destroy
 
     extern image_load
@@ -4124,6 +4127,8 @@ game_render:
     jz .poem_drawn
     call game_poem_complete
 .poem_drawn:
+    mov rdi, [rbp-8]
+    call history_render
     leave
     ret
 .normal:
@@ -4241,6 +4246,11 @@ game_render:
     jmp .slot_pass
 .no_sprite:
 
+    ; Gecmis ekrani acikken diyalog ve hizli menu cizilmez.
+    call history_is_open
+    test eax, eax
+    jnz .ui_done
+
     ; Diyalog.
     mov rdi, [rbp-8]
     call dialogue_render
@@ -4263,7 +4273,13 @@ game_render:
     test eax, eax
     jz .no_auto
     call game_next_line
+    jmp .no_auto
 .no_auto:
+
+.ui_done:
+    ; Gecmis ekrani en ustte.
+    mov rdi, [rbp-8]
+    call history_render
 
     mov eax, 1
     leave
@@ -4280,6 +4296,16 @@ game_handle_event:
     push rbp
     mov rbp, rsp
     sub rsp, 16
+
+    ; Gecmis ekrani acikken tum olaylar oraya gider.
+    call history_is_open
+    test eax, eax
+    jz .history_closed
+    call history_handle_event
+    xor eax, eax
+    leave
+    ret
+.history_closed:
 
     mov eax, [rdi]
     cmp eax, 0x300

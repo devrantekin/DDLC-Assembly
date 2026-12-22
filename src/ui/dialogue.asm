@@ -38,6 +38,10 @@ section .rodata
     dlg_empty_string db 0
     tok_player db "[player]", 0
 
+    ; Gecmis ekrani (screen history).
+    dlg_history_overlay_path db "assets/images/gui/overlay/game_menu.png", 0
+    dlg_history_title db "History", 0
+
     ; Secim menusu (screen choice).
     dlg_choice_idle_path  db "assets/images/gui/choice_idle_background.png", 0
     dlg_choice_hover_path db "assets/images/gui/choice_hover_background.png", 0
@@ -141,6 +145,23 @@ section .bss
     dlg_ctc_tex      resq 1
     dlg_quick_menu   resd 1
 
+    ; Gecmis (history) durumu.
+    hist_count       resd 1
+    hist_next        resd 1
+    hist_names       resb 50*40
+    hist_texts       resb 50*384
+    hist_open        resd 1
+    hist_scroll      resd 1
+    hist_content_h   resd 1
+    hist_entry_y     resd 50
+    hist_name_tex    resq 50
+    hist_text_tex    resq 50
+    hist_name_h      resd 50
+    hist_text_h      resd 50
+    hist_overlay_tex resq 1
+    hist_title_tex   resq 1
+    dlg_hist_font    resq 1
+
     ; Auto / Skip durumu.
     dlg_auto         resd 1
     dlg_auto_since   resq 1
@@ -194,6 +215,11 @@ section .text
     global dialogue_update
     global dlg_auto
     global dlg_skip_toggle
+    global history_open
+    global history_close
+    global history_is_open
+    global history_render
+    global history_handle_event
     global dialog_show
     global dialog_render
     global dialog_handle_event
@@ -222,6 +248,7 @@ section .text
     extern SDL_GetTicks
     extern SDL_GetTextureSize
     extern SDL_GetMouseState
+    extern SDL_SetRenderClipRect
     extern SDL_SetTextureAlphaMod
 
     extern TTF_MeasureString
@@ -265,6 +292,14 @@ dialogue_init:
     mov qword [rel dlg_ctc_tex], 0
     mov dword [rel quick_hover], -1
     mov dword [rel quick_skip_ok], 1
+    mov dword [rel hist_count], 0
+    mov dword [rel hist_next], 0
+    mov dword [rel hist_open], 0
+    mov dword [rel hist_scroll], 0
+    mov dword [rel hist_content_h], 0
+    mov qword [rel hist_overlay_tex], 0
+    mov qword [rel hist_title_tex], 0
+    mov qword [rel dlg_hist_font], 0
     mov dword [rel dlg_auto], 0
     mov qword [rel dlg_auto_since], 0
     mov dword [rel dlg_skip_toggle], 0
@@ -384,6 +419,21 @@ dialogue_init:
     test rax, rax
     jz .failed
     mov [rel ch_hover_tex], rax
+
+    ; Gecmis ekrani fontu (Aller 28) ve arka plani.
+    lea rdi, [rel dlg_text_font_path]
+    mov esi, 28
+    call text_load_font
+    test rax, rax
+    jz .failed
+    mov [rel dlg_hist_font], rax
+
+    mov rdi, [rbp-8]
+    lea rsi, [rel dlg_history_overlay_path]
+    call image_load
+    test rax, rax
+    jz .failed
+    mov [rel hist_overlay_tex], rax
 
     ; Onay penceresi gorselleri.
     mov rdi, [rbp-8]
@@ -594,6 +644,11 @@ dialogue_show:
     mov rsi, [rbp-16]
     mov edx, DLG_TEXT_COPY_MAX
     call dialogue_expand_text
+
+    ; Gecmis kaydina ekle.
+    mov rdi, [rbp-8]
+    lea rsi, [rel dlg_text_buffer]
+    call dialogue_history_add
 
     ; Satirlara bol (kelime bazli sarma).
     lea rax, [rel dlg_text_buffer]
@@ -1737,11 +1792,496 @@ quick_menu_handle_event:
     inc eax
     mov [rbp-12], eax
     call sfx_play_select
+    cmp dword [rbp-12], 1             ; History
+    jne .click_ret
+    call history_open
+.click_ret:
     mov eax, [rbp-12]
     leave
     ret
 
 .no:
+    xor eax, eax
+    leave
+    ret
+
+
+; -----------------------------------------
+; dialogue_history_add
+; RDI = isim (0 olabilir), RSI = metin
+; -----------------------------------------
+
+dialogue_history_add:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    mov [rbp-8], rdi
+    mov [rbp-16], rsi
+    test rsi, rsi
+    jz .done
+
+    mov eax, [rel hist_next]
+    mov [rbp-20], eax
+
+    ; Isim (en fazla 39 karakter).
+    imul ecx, eax, 40
+    lea rdi, [rel hist_names]
+    add rdi, rcx
+    mov rsi, [rbp-8]
+    test rsi, rsi
+    jnz .copy_name
+    mov byte [rdi], 0
+    jmp .text
+.copy_name:
+    mov edx, 39
+    call splash_copy_string_into
+
+.text:
+    mov eax, [rbp-20]
+    imul ecx, eax, 384
+    lea rdi, [rel hist_texts]
+    add rdi, rcx
+    mov rsi, [rbp-16]
+    mov edx, 383
+    call splash_copy_string_into
+
+    ; Ring ilerlet.
+    mov eax, [rbp-20]
+    inc eax
+    cmp eax, 50
+    jb .no_wrap
+    xor eax, eax
+.no_wrap:
+    mov [rel hist_next], eax
+    mov eax, [rel hist_count]
+    cmp eax, 50
+    jae .done
+    inc eax
+    mov [rel hist_count], eax
+
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; history_clear_textures
+; -----------------------------------------
+
+history_clear_textures:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov dword [rbp-4], 0
+.loop:
+    mov eax, [rbp-4]
+    cmp eax, 50
+    jae .done
+
+    lea r11, [rel hist_name_tex]
+    mov rdi, [r11 + rax*8]
+    test rdi, rdi
+    jz .text
+    call text_destroy_texture
+    lea r11, [rel hist_name_tex]
+    mov eax, [rbp-4]
+    mov qword [r11 + rax*8], 0
+.text:
+    mov eax, [rbp-4]
+    lea r11, [rel hist_text_tex]
+    mov rdi, [r11 + rax*8]
+    test rdi, rdi
+    jz .next
+    call text_destroy_texture
+    lea r11, [rel hist_text_tex]
+    mov eax, [rbp-4]
+    mov qword [r11 + rax*8], 0
+.next:
+    inc dword [rbp-4]
+    jmp .loop
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; history_build
+; Gorunur kayitlar icin texture ve yerlesim.
+; -----------------------------------------
+
+history_build:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    call history_clear_textures
+
+    mov dword [rbp-4], 0              ; i
+    mov dword [rbp-8], 0              ; icerik y
+.loop:
+    mov eax, [rbp-4]
+    cmp eax, [rel hist_count]
+    jae .done
+
+    ; Ring index = (hist_next - hist_count + i + 50) % 50
+    mov ecx, [rel hist_next]
+    sub ecx, [rel hist_count]
+    add ecx, eax
+    add ecx, 50
+.mod:
+    cmp ecx, 50
+    jl .idx
+    sub ecx, 50
+    jmp .mod
+.idx:
+    mov [rbp-12], ecx
+
+    ; entry_y
+    mov eax, [rbp-8]
+    lea r11, [rel hist_entry_y]
+    mov ecx, [rbp-4]
+    mov [r11 + rcx*4], eax
+
+    ; Isim texture
+    mov ecx, [rbp-12]
+    imul ecx, ecx, 40
+    lea rdi, [rel hist_names]
+    add rdi, rcx
+    cmp byte [rdi], 0
+    je .no_name
+    mov rdx, rdi
+    mov rdi, [rel dlg_renderer]
+    mov rsi, [rel dlg_hist_font]
+    mov ecx, 0xFFFFFFFF
+    xor r8d, r8d
+    call text_create_texture_wrapped
+    mov ecx, [rbp-4]
+    lea r11, [rel hist_name_tex]
+    mov [r11 + rcx*8], rax
+    test rax, rax
+    jz .no_name
+    mov rdi, rax
+    lea rsi, [rbp-40]
+    lea rdx, [rbp-36]
+    call SDL_GetTextureSize wrt ..plt
+    mov ecx, [rbp-4]
+    cvttss2si eax, dword [rbp-36]
+    lea r11, [rel hist_name_h]
+    mov [r11 + rcx*4], eax
+.no_name:
+
+    ; Metin texture (740 genislik)
+    mov ecx, [rbp-12]
+    imul ecx, ecx, 384
+    lea rdx, [rel hist_texts]
+    add rdx, rcx
+    mov rdi, [rel dlg_renderer]
+    mov rsi, [rel dlg_text_font]
+    mov ecx, 0xFFFFFFFF
+    mov r8d, 740
+    call text_create_texture_wrapped
+    mov ecx, [rbp-4]
+    lea r11, [rel hist_text_tex]
+    mov [r11 + rcx*8], rax
+    test rax, rax
+    jz .advance
+    mov rdi, rax
+    lea rsi, [rbp-40]
+    lea rdx, [rbp-36]
+    call SDL_GetTextureSize wrt ..plt
+    mov ecx, [rbp-4]
+    cvttss2si eax, dword [rbp-36]
+    lea r11, [rel hist_text_h]
+    mov [r11 + rcx*4], eax
+
+.advance:
+    ; y += max(isim_h, metin_h + 5) + 12
+    mov ecx, [rbp-4]
+    lea r11, [rel hist_text_h]
+    mov eax, [r11 + rcx*4]
+    add eax, 5
+    lea r11, [rel hist_name_h]
+    mov edx, [r11 + rcx*4]
+    cmp edx, eax
+    jle .have_h
+    mov eax, edx
+.have_h:
+    add eax, 12
+    add [rbp-8], eax
+
+    inc dword [rbp-4]
+    jmp .loop
+
+.done:
+    mov eax, [rbp-8]
+    mov [rel hist_content_h], eax
+    leave
+    ret
+
+
+; -----------------------------------------
+; history_open / history_close
+; -----------------------------------------
+
+history_open:
+    push rbp
+    mov rbp, rsp
+
+    cmp dword [rel hist_open], 0
+    jne .done
+    mov dword [rel hist_open], 1
+
+    call history_build
+
+    ; En yeni kayit gorunsun.
+    mov eax, [rel hist_content_h]
+    sub eax, 550
+    cmp eax, 0
+    jge .ok
+    xor eax, eax
+.ok:
+    mov [rel hist_scroll], eax
+
+.done:
+    leave
+    ret
+
+history_close:
+    push rbp
+    mov rbp, rsp
+
+    cmp dword [rel hist_open], 0
+    je .done
+    call history_clear_textures
+    mov dword [rel hist_open], 0
+    mov dword [rel hist_scroll], 0
+
+.done:
+    leave
+    ret
+
+history_is_open:
+    mov eax, [rel hist_open]
+    ret
+
+
+; -----------------------------------------
+; history_scroll_by
+; EDI = piksel (pozitif asagi)
+; -----------------------------------------
+
+history_scroll_by:
+    push rbp
+    mov rbp, rsp
+
+    mov eax, [rel hist_scroll]
+    add eax, edi
+    cmp eax, 0
+    jge .lo_ok
+    xor eax, eax
+.lo_ok:
+    mov ecx, [rel hist_content_h]
+    sub ecx, 550
+    cmp ecx, 0
+    jge .hi_ok
+    xor ecx, ecx
+.hi_ok:
+    cmp eax, ecx
+    jle .store
+    mov eax, ecx
+.store:
+    mov [rel hist_scroll], eax
+    leave
+    ret
+
+
+; -----------------------------------------
+; history_render
+; RDI = renderer
+; -----------------------------------------
+
+history_render:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    mov [rbp-8], rdi
+
+    cmp dword [rel hist_open], 0
+    je .done
+
+    ; Arka plan.
+    mov rdi, [rbp-8]
+    mov rsi, [rel hist_overlay_tex]
+    xor edx, edx
+    xor ecx, ecx
+    mov r8d, 1280
+    mov r9d, 720
+    call image_draw
+
+    ; Baslik.
+    cmp qword [rel hist_title_tex], 0
+    jne .have_title
+    mov rdi, [rel dlg_renderer]
+    mov rsi, [rel dlg_hist_font]
+    lea rdx, [rel dlg_history_title]
+    mov ecx, 0xFFFFFFFF
+    xor r8d, r8d
+    call text_create_texture_wrapped
+    mov [rel hist_title_tex], rax
+.have_title:
+    mov rdi, [rel hist_title_tex]
+    test rdi, rdi
+    jz .list
+    lea rsi, [rbp-24]
+    lea rdx, [rbp-20]
+    call SDL_GetTextureSize wrt ..plt
+    cvttss2si eax, dword [rbp-24]
+    mov ecx, 1280
+    sub ecx, eax
+    sar ecx, 1
+    mov edx, ecx
+    mov rdi, [rbp-8]
+    mov rsi, [rel hist_title_tex]
+    mov ecx, 40
+    call text_draw_texture
+
+.list:
+    ; Icerik alanini kirp: (120, 110, 1040, 550)
+    mov dword [rbp-48], 120
+    mov dword [rbp-44], 110
+    mov dword [rbp-40], 1040
+    mov dword [rbp-36], 550
+    mov rdi, [rbp-8]
+    lea rsi, [rbp-48]
+    call SDL_SetRenderClipRect wrt ..plt
+
+    mov dword [rbp-16], 0
+.loop:
+    mov eax, [rbp-16]
+    cmp eax, [rel hist_count]
+    jae .list_done
+
+    lea r11, [rel hist_entry_y]
+    mov ecx, [r11 + rax*4]
+    sub ecx, [rel hist_scroll]
+    add ecx, 110                      ; ekran y
+    mov [rbp-28], ecx
+
+    ; Isim: saga yasli (sag kenar 250).
+    lea r11, [rel hist_name_tex]
+    mov rsi, [r11 + rax*8]
+    test rsi, rsi
+    jz .text
+    mov rdi, rsi
+    lea rsi, [rbp-24]
+    lea rdx, [rbp-20]
+    call SDL_GetTextureSize wrt ..plt
+    cvttss2si eax, dword [rbp-24]
+    mov ecx, 250
+    sub ecx, eax
+    mov edx, ecx
+    mov ecx, [rbp-28]
+    mov rdi, [rbp-8]
+    lea r11, [rel hist_name_tex]
+    mov eax, [rbp-16]
+    mov rsi, [r11 + rax*8]
+    call text_draw_texture
+
+.text:
+    lea r11, [rel hist_text_tex]
+    mov eax, [rbp-16]
+    mov rsi, [r11 + rax*8]
+    test rsi, rsi
+    jz .next
+    mov rdi, [rbp-8]
+    mov edx, 270
+    mov ecx, [rbp-28]
+    add ecx, 5
+    call text_draw_texture
+
+.next:
+    inc dword [rbp-16]
+    jmp .loop
+.list_done:
+
+    ; Kirpmayi kaldir.
+    mov rdi, [rbp-8]
+    xor esi, esi
+    call SDL_SetRenderClipRect wrt ..plt
+
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; history_handle_event
+; RDI = SDL_Event*
+; EAX = 1 (acikken her olay tuketilir)
+; -----------------------------------------
+
+history_handle_event:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    cmp dword [rel hist_open], 0
+    je .not_open
+
+    test rdi, rdi
+    jz .handled
+    mov [rbp-8], rdi
+
+    mov eax, [rdi]
+    cmp eax, 0x300                    ; tus basimi
+    je .key
+    cmp eax, 0x403                    ; tekerlek
+    je .wheel
+    cmp eax, 0x401                    ; fare basimi
+    je .click
+    jmp .handled
+
+.key:
+    mov eax, [rdi+28]
+    cmp eax, 0x1B                     ; ESC
+    je .close
+    cmp eax, 0x40000052               ; yukari
+    je .up
+    cmp eax, 0x40000051               ; asagi
+    je .down
+    jmp .handled
+.up:
+    mov edi, -40
+    call history_scroll_by
+    jmp .handled
+.down:
+    mov edi, 40
+    call history_scroll_by
+    jmp .handled
+
+.wheel:
+    cvttss2si edi, dword [rdi+28]
+    imul edi, edi, -60
+    call history_scroll_by
+    jmp .handled
+
+.click:
+    cmp byte [rdi+24], 3              ; sag tus
+    je .close
+    jmp .handled
+
+.close:
+    call history_close
+
+.handled:
+    mov eax, 1
+    leave
+    ret
+
+.not_open:
     xor eax, eax
     leave
     ret
@@ -2545,6 +3085,21 @@ dialogue_destroy:
     mov rdi, [rel dlg_ctc_tex]
     call image_destroy
     mov qword [rel dlg_ctc_tex], 0
+
+    ; Gecmis ekrani.
+    call history_close
+    mov rdi, [rel hist_overlay_tex]
+    call image_destroy
+    mov qword [rel hist_overlay_tex], 0
+    mov rdi, [rel hist_title_tex]
+    call text_destroy_texture
+    mov qword [rel hist_title_tex], 0
+    mov rdi, [rel dlg_hist_font]
+    test rdi, rdi
+    jz .no_hist_font
+    call text_destroy_font
+    mov qword [rel dlg_hist_font], 0
+.no_hist_font:
 
     ; Secim menusu.
     call choice_close
