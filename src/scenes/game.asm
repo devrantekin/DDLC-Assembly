@@ -42,6 +42,7 @@ default rel
 %define ENTRY_SHOWPOEM 16
 %define ENTRY_CG_SHOW 17
 %define ENTRY_CG_HIDE 18
+%define ENTRY_POEM 19
 
 %define ANIM_NONE    0
 %define ANIM_SHOW    1
@@ -1646,6 +1647,7 @@ section .rodata
         dq ENTRY_SAY, 0, ch1eb_057, -1, -1
         dq ENTRY_SAY, 0, ch1eb_058, -1, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_POEM, 0, 0, 0, -1       ; ikinci siir
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Karaktere ozel ch1_end dallari (uretilmis).
@@ -2351,6 +2353,7 @@ section .bss
     game_last_dispatch resd 1
     game_ret_stack   resq 8
     game_ret_sp      resd 1
+    game_chapter     resd 1
     game_bg_tex     resq 1
     game_start_ms   resq 1
     game_active     resd 1
@@ -2438,6 +2441,7 @@ section .text
     extern poem_init
     extern poem_win_appeal
     extern poem_winner
+    extern poem_chapter
     extern poem_s_appeal
     extern poem_n_appeal
     extern poem_y_appeal
@@ -2556,6 +2560,7 @@ game_init:
     mov qword [rel game_menu_after], 0
     mov dword [rel game_menu_n], 0
     mov dword [rel game_read_flags], 0
+    mov dword [rel game_chapter], 0
     mov dword [rel game_ch1_choice], 0
     lea rdi, [rel game_vars]
     xor eax, eax
@@ -3037,6 +3042,8 @@ game_next_line:
     je .cg_show_entry
     cmp rcx, ENTRY_CG_HIDE
     je .cg_hide_entry
+    cmp rcx, ENTRY_POEM
+    je .poem_entry
 
     ; SAY
     mov [rbp-8], rax                  ; entry
@@ -3210,6 +3217,33 @@ game_next_line:
     mov dword [rel game_poemview_active], 1
     leave
     ret
+
+; POEM: siir sahnesini baslatir; bitince sonraki girdiden devam eder.
+.poem_entry:
+    mov [rbp-8], rax
+    mov ecx, [rel game_ret_sp]
+    cmp ecx, 8
+    jae .pe_go
+    lea r11, [rel game_ret_stack]
+    lea rdx, [rax + ENTRY_SIZE]
+    mov [r11 + rcx*8], rdx
+    inc dword [rel game_ret_sp]
+.pe_go:
+    mov eax, [rel game_chapter]
+    mov [rel poem_chapter], eax
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel game_bg_tex]
+    call poem_init
+    test eax, eax
+    jz .pe_fail
+    mov dword [rel game_poem_active], 1
+    leave
+    ret
+.pe_fail:
+    mov rax, [rbp-8]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    jmp .next
 
 ; CG_SHOW: isim = CG id, ifade = 1 ise once hepsini temizle.
 .cg_show_entry:
@@ -3573,6 +3607,23 @@ game_poem_complete:
     call quick_menu_set_skip
     mov edi, 1
     call dialogue_set_allow_skip
+
+    inc dword [rel game_chapter]
+
+    ; ENTRY_POEM ile cagrildiysa donus adresine devam et.
+    mov ecx, [rel game_ret_sp]
+    test ecx, ecx
+    jle .no_return
+    dec ecx
+    mov [rel game_ret_sp], ecx
+    lea r11, [rel game_ret_stack]
+    mov rax, [r11 + rcx*8]
+    test rax, rax
+    jz .no_return
+    mov [rel game_script_pos], rax
+    call game_next_line
+    jmp .done
+.no_return:
 
     mov rax, [rel game_script_next]
     mov qword [rel game_script_next], 0
@@ -5291,21 +5342,12 @@ game_destroy:
     mov dword [rel game_poem_active], 0
     mov dword [rel game_poem_done], 0
     mov dword [rel game_poemview_active], 0
-    xor eax, eax
-.cg_init:
-    cmp eax, 4
-    jae .cg_init_done
-    lea r11, [rel cg_active]
-    mov dword [r11 + rax*4], 0
-    lea r11, [rel cg_tex]
-    mov qword [r11 + rax*8], 0
-    inc eax
-    jmp .cg_init
-.cg_init_done:
+
     mov dword [rel game_menu_active], 0
     mov qword [rel game_menu_after], 0
     mov dword [rel game_menu_n], 0
     mov dword [rel game_read_flags], 0
+    mov dword [rel game_chapter], 0
     mov dword [rel game_ch1_choice], 0
     lea rdi, [rel game_vars]
     xor eax, eax

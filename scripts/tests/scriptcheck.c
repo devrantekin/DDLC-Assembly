@@ -11,7 +11,7 @@ static int check(const char *name, long *script, int expr_count, int trans_count
         long *e = script + i*5;
         long type = e[0];
         if (type == 1) break;                 /* END */
-        if (type < 0 || type > 16) { printf("%s girdi %d: gecersiz tip %ld\n", name, i, type); fails++; break; }
+        if (type < 0 || type > 19) { printf("%s girdi %d: gecersiz tip %ld\n", name, i, type); fails++; break; }
         if (type == 2 || type == 3) {         /* SHOW/HIDE */
             if (e[1] < 1 || e[1] > 4) { printf("%s girdi %d: gecersiz karakter %ld\n", name, i, e[1]); fails++; }
         }

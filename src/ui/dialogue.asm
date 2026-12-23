@@ -331,6 +331,7 @@ section .text
     global poemview_handle_event
     global poemview_is_active
     global poemview_update
+    global ch_count
     global choice_open
     global choice_close
     global choice_render
