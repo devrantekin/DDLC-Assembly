@@ -26,10 +26,11 @@ CHAR_SYM = {'sayori': 'CHAR_SAYORI', 'yuri': 'CHAR_YURI', 'natsuki': 'CHAR_NATSU
 NAME_SYM = {'sayori': 'name_sayori', 'yuri': 'name_yuri', 'natsuki': 'name_natsuki',
             'monika': 'name_monika', 'mc': 'name_mc', 'ny': 'name_ny'}
 SPEAKER = {'s': 'sayori', 'n': 'natsuki', 'y': 'yuri', 'm': 'monika', 'mc': 'mc', 'ny': 'ny'}
-BG = {'residential_day': 0, 'corridor': 1, 'club_day': 2, 'class_day': 3}
-TRANS = {'wipeleft_scene': 3, 'wipeleft': 2, 'dissolve': 1, 'dissolve_scene_half': 4}
+BG = {'residential_day': 0, 'corridor': 1, 'club_day': 2, 'class_day': 3, 'black': 4}
+TRANS = {'wipeleft_scene': 3, 'wipeleft': 2, 'dissolve': 1, 'dissolve_scene_half': 4, 'open_eyes': 1, 'close_eyes': 1}
 MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3}
 COND_CHAR = {'s': 0, 'n': 1, 'y': 2, 'm': 3}
+TRANS_ALIAS = {'h32': 'h11', 'face': 't11'}
 
 
 def parse_game_asm(src):
@@ -172,6 +173,12 @@ def main():
     defs = parse_definitions()
     names = build_expr_map(exprs, files, pathmap, defs)
 
+    for alias, target in TRANS_ALIAS.items():
+        if isinstance(target, int):
+            trans[alias] = target
+        elif target in trans:
+            trans[alias] = trans[target]
+
     rng = open(os.path.join(DDLC, args.file), encoding='utf-8').read().splitlines()[args.range[0] - 1:args.range[1]]
 
     # 1) eksik ifadeler
@@ -253,6 +260,14 @@ def main():
                 close_block(ifstack.pop())
 
         m = re.match(r'^if (.+):$', s)
+        if m and 'renpy.music.get_playing' in m.group(1):
+            # Muzik durumuna bagli blok: mevcut akista atlanir.
+            while i < len(rng):
+                r2 = rng[i]
+                if r2.strip() and (len(r2) - len(r2.lstrip())) <= ind:
+                    break
+                i += 1
+            continue
         if m:
             cond = translate_cond(m.group(1))
             if cond == ('const', 0):
@@ -302,7 +317,7 @@ def main():
                 top['else'] = None
             continue
 
-        m = re.match(r'^scene bg (\w+)$', s)
+        m = re.match(r'^scene (?:bg )?(\w+)$', s)
         if m:
             pending_scene = m.group(1)
             continue

@@ -11,7 +11,7 @@ static int check(const char *name, long *script, int expr_count, int trans_count
         long *e = script + i*5;
         long type = e[0];
         if (type == 1) break;                 /* END */
-        if (type < 0 || type > 10) { printf("%s girdi %d: gecersiz tip %ld\n", name, i, type); fails++; break; }
+        if (type < 0 || type > 16) { printf("%s girdi %d: gecersiz tip %ld\n", name, i, type); fails++; break; }
         if (type == 2 || type == 3) {         /* SHOW/HIDE */
             if (e[1] < 1 || e[1] > 4) { printf("%s girdi %d: gecersiz karakter %ld\n", name, i, e[1]); fails++; }
         }
@@ -19,7 +19,7 @@ static int check(const char *name, long *script, int expr_count, int trans_count
             if (e[1] < -1 || e[1] > 3) { printf("%s girdi %d: gecersiz parca %ld\n", name, i, e[1]); fails++; }
         }
         if (type == 4) {                     /* SCENE */
-            if (e[1] < 0 || e[1] > 3) { printf("%s girdi %d: gecersiz bg %ld\n", name, i, e[1]); fails++; }
+            if (e[1] < 0 || e[1] > 4) { printf("%s girdi %d: gecersiz bg %ld\n", name, i, e[1]); fails++; }
             if (e[2] < 0 || e[2] > 4) { printf("%s girdi %d: gecersiz gecis %ld\n", name, i, e[2]); fails++; }
         }
         if (type == 0 || type == 2) {
@@ -35,7 +35,8 @@ static int check(const char *name, long *script, int expr_count, int trans_count
             if (e[2] == 0) { printf("%s girdi %d: secenek metni yok\n", name, i); fails++; }
             if (e[3] < -1 || e[3] > 3) { printf("%s girdi %d: gecersiz kosul %ld\n", name, i, e[3]); fails++; }
         }
-        if (type == 8 && e[1] == 0) { printf("%s girdi %d: call hedefi yok\n", name, i); fails++; }
+        if ((type == 8 || type == 13 || type == 15) && e[1] == 0) { printf("%s girdi %d: call hedefi yok\n", name, i); fails++; }
+        if (type == 16 && (e[1] < 0 || e[1] > 3)) { printf("%s girdi %d: gecersiz siir %ld\n", name, i, e[1]); fails++; }
         i++;
     }
     printf(fails ? "%s: %d SENARYO HATASI (%d girdi)\n" : "%s: SENARYO TUTARLI (%d girdi)\n",

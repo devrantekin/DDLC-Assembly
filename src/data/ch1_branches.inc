@@ -1761,3 +1761,417 @@ ch1x_end_002:
         dq ch1pr_m_sayori_1_script, ch1pr_m_sayori_1_script, ch1pr_m_sayori_1_script
         dq ch1pr_m_natsuki_1_script, ch1pr_m_natsuki_1_script, ch1pr_m_natsuki_1_script
         dq ch1pr_m_yuri_1_script, ch1pr_m_yuri_1_script, ch1pr_m_yuri_1_script
+    ch1xs1_000 db "Man...", 0
+    ch1xs1_001 db "It looks like no one wants to be bothered today.", 0
+    ch1xs1_002 db "I slump down into the nearest desk.", 0
+    ch1xs1_003 db "How am I supposed to occupy myself with something literature-related by myself like this?", 0
+    ch1xs1_004 db "I guess I could always read some of the book Yuri gave me...", 0
+    ch1xs1_005 db "...But I'm feeling a little too tired to read.", 0
+    ch1xs1_006 db "I could probably fall asleep right now.", 0
+    ch1xs1_007 db "I close my eyes and end up listening in on Sayori's conversation with Monika.", 0
+    ch1xs1_008 db "We're probably gonna seem really lame compared to all the other clubs, though...", 0
+    ch1xs1_009 db "Hmm...", 0
+    ch1xs1_010 db "Well, we can't give up.", 0
+    ch1xs1_011 db "The festival is our chance to show everyone what literature is all about!", 0
+    ch1xs1_012 db "The problem is that the idea of a literature club sounds too dense and intellectual...", 0
+    ch1xs1_013 db "But it's not like that at all, you know?", 0
+    ch1xs1_014 db "We just need a way of showing that to everyone...", 0
+    ch1xs1_015 db "Something that speaks to their creative minds.", 0
+    ch1xs1_016 db "Mmmmmmmmmmm.....", 0
+    ch1xs1_017 db "That doesn't solve the problem, though!", 0
+    ch1xs1_018 db "Eh? What do you mean?", 0
+    ch1xs1_019 db "Even if we come up with the most fun thing ever...", 0
+    ch1xs1_020 db "Nobody will come in the first place if it's a literature event.", 0
+    ch1xs1_021 db "So it's more important to figure out how to get people to show up in the first place, you know?", 0
+    ch1xs1_022 db "And after they come, we can do the thing to speak to their creative minds.", 0
+    ch1xs1_023 db "...What's this?", 0
+    ch1xs1_024 db "Sayori is taking this really seriously.", 0
+    ch1xs1_025 db "It's rare to hear her deliberating like this.", 0
+    ch1xs1_026 db "Huh, that's a good point...", 0
+    ch1xs1_027 db "In that case, do you think food will do the trick?", 0
+    ch1xs1_028 db "W-What kind?!", 0
+    ch1xs1_029 db "Ah... Well, I guess we could--", 0
+    ch1xs1_030 db "Cupcakes!", 0
+    ch1xs1_031 db "Ahaha. Good thinking.", 0
+    ch1xs1_032 db "Natsuki would love to do that.", 0
+    ch1xs1_033 db "Ah! You're right!", 0
+    ch1xs1_034 db "Natsuki makes the best cupcakes!", 0
+    ch1xs1_035 db "That works out perfectly~", 0
+    ch1xs1_036 db "That wasn't why you suggested it...?", 0
+    ch1xs1_037 db "Cupcakes speak to my creative tummy~", 0
+    ch1xs1_038 db "...", 0
+    ch1xs1_039 db "Cupcakes it is, then.", 0
+    ch1xs1_040 db "I'm hungry...", 0
+    ch1xs1_041 db "Anyway, we still need to work out the details of the event itself...", 0
+    ch1xs1_042 db "I find myself smiling.", 0
+    ch1xs1_043 db "In the end, Sayori is still her usual self.", 0
+    ch1xs1_044 db "But therein lies the unexpected reason I admire her.", 0
+    ch1xs1_045 db "Unlike me, who has trouble finding any motivation at all...", 0
+    ch1xs1_046 db "Sayori can put her mind to things and make them come to life.", 0
+    ch1xs1_047 db "I suppose that's why I end up letting her get on my case about things.", 0
+    ch1xs1_048 db "I can't help but wonder what it would be like to see the world through her eyes...", 0
+    ch1xs1_049 db "Uwaa--!", 0
+    ch1xs1_050 db "I open my eyes to find Sayori's face filling my vision.", 0
+    ch1xs1_051 db "I nearly fall out of my chair.", 0
+    ch1xs1_052 db "Ehehe, sorry~", 0
+    ch1xs1_053 db "Wait!", 0
+    ch1xs1_054 db "Actually, I'm not sorry at all!", 0
+    ch1xs1_055 db "It's your fault for sleeping like that!", 0
+    ch1xs1_056 db "This isn't the napping club!", 0
+    ch1xs1_057 db "Does our school have a napping club...?", 0
+    ch1xs1_058 db "You're staying up late again, aren't you?", 0
+    ch1xs1_059 db "Now that you're in a club, you're gonna have less time for anime, you know!", 0
+    ch1xs1_060 db "You'll need to get used to it!", 0
+    ch1xs1_061 db "Don't say that so loud...!", 0
+    ch1xs1_062 db "I glance over my shoulder to see if Monika overheard.", 0
+    ch1xs1_063 db "It's true, though...", 0
+    ch1xs1_064 db "Yeah...", 0
+    ch1xs1_065 db "I know, I know.", 0
+    ch1xs1_066 db "You're always looking out for me, Sayori.", 0
+    ch1xs1_067 db "Ehehe~", 0
+    ch1xs1_068 db "It's what I do best!", 0
+    ch1xs1_069 db "...That's a problem!", 0
+    ch1xs1_070 db "What about you?", 0
+    ch1xs1_071 db "You look out for me better than you look out for yourself.", 0
+    ch1xs1_072 db "You're still oversleeping every day, aren't you?", 0
+    ch1xs1_073 db "Eh?", 0
+    ch1xs1_074 db "N-Not every day!", 0
+    ch1xs1_075 db "That's not very convincing...", 0
+    ch1xs1_076 db "How many days this past week have you gotten up on time?", 0
+    ch1xs1_077 db "That's...", 0
+    ch1xs1_078 db "...It's a secret!", 0
+    ch1xs1_079 db "I knew it...", 0
+    ch1xs1_080 db "C'monnnn!", 0
+    ch1xs1_081 db "At least give me the benefit of the doubt...", 0
+    ch1xs1_082 db "I can't even do that.", 0
+    ch1xs1_083 db "Look, Sayori, it's written all over you.", 0
+    ch1xs1_084 db "Eh...?", 0
+    ch1xs1_085 db "Sayori glances around at herself.", 0
+    ch1xs1_086 db "How is it written all over me?", 0
+    ch1xs1_087 db "You were clearly in a rush this morning...", 0
+    ch1xs1_088 db "Look, your hair is sticking out all around here.", 0
+    ch1xs1_089 db "Ah--", 0
+    ch1xs1_090 db "I run my fingertips down the side of Sayori's hair, trying to straighten it out.", 0
+    ch1xs1_091 db "Man, you really need a brush for this...", 0
+    ch1xs1_092 db "My hair is just really hard to get right...", 0
+    ch1xs1_093 db "I won't fall for that.", 0
+    ch1xs1_094 db "There's more than just your hair.", 0
+    ch1xs1_095 db "Look, your bow isn't straight, either.", 0
+    ch1xs1_096 db "And there's a toothpaste stain on your collar right here.", 0
+    ch1xs1_097 db "I try to wipe off the stain with my finger.", 0
+    ch1xs1_098 db "B-But nobody would ever notice that...", 0
+    ch1xs1_099 db "Of course they would.", 0
+    ch1xs1_100 db "Nobody's gonna tell you about it because they don't want to embarrass you.", 0
+    ch1xs1_101 db "Fortunately, I really don't care about that.", 0
+    ch1xs1_102 db "Hey, you meanie...", 0
+    ch1xs1_103 db "And you don't even keep your blazer buttoned up.", 0
+    ch1xs1_104 db "Seriously, Sayori...", 0
+    ch1xs1_105 db "Why do you think you don't have a boyfriend yet?", 0
+    ch1xs1_106 db "Eh??", 0
+    ch1xs1_107 db "That's {i}super{/i} mean!", 0
+    ch1xs1_108 db "Sorry, but you'll thank me later...", 0
+    ch1xs1_109 db "I start to button her blazer from the bottom.", 0
+    ch1xs1_110 db "Once you see how much better it looks, you'll change your mind.", 0
+    ch1xs1_111 db "Ehehe~", 0
+    ch1xs1_112 db "This is so funny.", 0
+    ch1xs1_113 db "What is?", 0
+    ch1xs1_114 db "Well...", 0
+    ch1xs1_115 db "I was just thinking how weird it is to have a friend who does these kinds of things.", 0
+    ch1xs1_116 db "Eh?", 0
+    ch1xs1_117 db "D-Don't say that!", 0
+    ch1xs1_118 db "You'll make {i}me{/i} feel weird about it, stupid...", 0
+    ch1xs1_119 db "It's okay, though.", 0
+    ch1xs1_120 db "I'm happy we're like this.", 0
+    ch1xs1_121 db "Aren't you?", 0
+    ch1xs1_122 db "Ah--", 0
+    ch1xs1_123 db "I-I guess...", 0
+    ch1xs1_124 db "Hey, be careful...", 0
+    ch1xs1_125 db "The button might come off!", 0
+    ch1xs1_126 db "Why is this one so hard to close...?", 0
+    ch1xs1_127 db "I struggle to fully close the button near her chest.", 0
+    ch1xs1_128 db "Does this thing even fit you properly?", 0
+    ch1xs1_129 db "Ehehe~", 0
+    ch1xs1_130 db "It did when I bought it.", 0
+    ch1xs1_131 db "Sigh...", 0
+    ch1xs1_132 db "If you ever buttoned it, you would have noticed sooner that it doesn't fit you anymore.", 0
+    ch1xs1_133 db "What are you smiling about?", 0
+    ch1xs1_134 db "It means my boobs got bigger again!", 0
+    ch1xs1_135 db "D-Don't say that out loud!!", 0
+    ch1xs1_136 db "Ehehe~", 0
+    ch1xs1_137 db "Anyway...", 0
+    ch1xs1_138 db "You look much better now, so...", 0
+    ch1xs1_139 db "Ah...", 0
+    ch1xs1_140 db "...Why does it feel strange to see Sayori's blazer buttoned up like that?", 0
+    ch1xs1_141 db "But it's so stuffy...", 0
+    ch1xs1_142 db "Uuu...", 0
+    ch1xs1_143 db "It's not worth it at all!", 0
+    ch1xs1_144 db "Sayori hastily unbuttons her blazer once more.", 0
+    ch1xs1_145 db "Phew!", 0
+    ch1xs1_146 db "That's so much better~", 0
+    ch1xs1_147 db "Sayori puts her arms out and twirls around.", 0
+    ch1xs1_148 db "So if I keep it unbuttoned then I won't get a boyfriend, right?", 0
+    ch1xs1_149 db "What kind of logic is that?", 0
+    ch1xs1_150 db "And why are you saying that like it's a good thing?", 0
+    ch1xs1_151 db "Because...", 0
+    ch1xs1_152 db "...If I had a boyfriend, then he wouldn't even let you do things like this!", 0
+    ch1xs1_153 db "And you take care of me better than anyone else would, anyway...", 0
+    ch1xs1_154 db "So that's why I'm keeping it unbuttoned!", 0
+    ch1xs1_155 db "Stop saying all these embarrassing things!", 0
+    ch1xs1_156 db "Eh?", 0
+    ch1xs1_157 db "I didn't say anything embarrassing...", 0
+    ch1xs1_158 db "Jeez...", 0
+    ch1xs1_159 db "Well anyway, just focus on trying to wake up a little earlier...", 0
+    ch1xs1_160 db "Only if you focus on going to bed earlier!", 0
+    ch1xs1_161 db "Fine, fine...", 0
+    ch1xs1_162 db "It's a deal.", 0
+    ch1xs1_163 db "Ehehe~", 0
+    ch1xs1_164 db "I guess we really are better at taking care of each other than we are at taking care of ourselves.", 0
+    ch1xs1_165 db "Yeah, I guess so, huh...", 0
+    ch1xs1_166 db "So maybe you should come wake me up in the morning!", 0
+    ch1xs1_167 db "You're doing it again, Sayori...", 0
+    ch1xs1_168 db "Aw, but I was joking that time!", 0
+    ch1xs1_169 db "Man, it's impossible to tell with you sometimes.", 0
+    ch1xs1_170 db "Okay, everyone!", 0
+    ch1xs1_171 db "Eh?", 0
+    ch1xs1_172 db "Monika suddenly calls out.", 0
+    ch1xs1_173 db "Why don't we share the poems we wrote now?", 0
+    ch1xs1_174 db "Yay~!", 0
+    ch1xs1_175 db "[player], I can't wait to read yours!", 0
+    ch1xs1_176 db "Yeah, same...", 0
+    ch1xs1_177 db "I fail to sound enthusiastic, but Sayori still trots away to retrieve her poem.", 0
+
+    ch1ex_sayori_1_script:
+        dq ENTRY_SCENE, 2, 3, -1, -1       ; scene bg club_day with wipeleft_scene
+        dq ENTRY_SAY, 0, ch1xs1_000, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_001, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_002, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_003, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_004, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_005, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_006, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_007, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 72, 10       ; show sayori 1g zorder 2 at t21
+        dq ENTRY_SAY, name_sayori, ch1xs1_008, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 36       ; show monika 2r zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch1xs1_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch1xs1_010, 30, -1
+        dq ENTRY_SAY, name_monika, ch1xs1_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch1xs1_012, 28, -1
+        dq ENTRY_SAY, name_monika, ch1xs1_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch1xs1_014, 21, -1
+        dq ENTRY_SAY, name_monika, ch1xs1_015, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 35       ; show sayori zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, ch1xs1_016, 136, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_017, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 10       ; show sayori zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 36       ; show monika zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch1xs1_018, 28, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 35       ; show sayori zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, ch1xs1_019, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_020, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_021, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_022,  2, -1
+        dq ENTRY_SAY, 0, ch1xs1_023, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_024, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_025, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 10       ; show sayori zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 36       ; show monika zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch1xs1_026, 21, -1
+        dq ENTRY_SAY, name_monika, ch1xs1_027, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 35       ; show sayori zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, ch1xs1_028, 150, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 10       ; show sayori zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 36       ; show monika zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch1xs1_029, 30, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 29, 35       ; show sayori 4r zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, ch1xs1_030, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 10       ; show sayori zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 15, 36       ; show monika 1k zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch1xs1_031, -1, -1
+        dq ENTRY_SAY, name_monika, ch1xs1_032, 16, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 35       ; show sayori zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, ch1xs1_033, 23, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_034, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_035, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 10       ; show sayori zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 36       ; show monika zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch1xs1_036, 46, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 35       ; show sayori zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, ch1xs1_037, 32, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 10       ; show sayori zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 36       ; show monika zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch1xs1_038, 121, -1
+        dq ENTRY_SAY, name_monika, ch1xs1_039, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 35       ; show sayori zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, ch1xs1_040, 72, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 10       ; show sayori zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 36       ; show monika zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch1xs1_041, 16, -1
+        dq ENTRY_SCENE, 4, 1, -1, -1       ; scene bg black with close_eyes
+        dq ENTRY_SAY, 0, ch1xs1_042, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_043, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_044, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_045, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_046, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_047, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_048, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 81,  0       ; show sayori 1b at face
+        dq ENTRY_SCENE, 2, 1, -1, -1       ; scene bg club_day with open_eyes
+        dq ENTRY_SAY, name_mc, ch1xs1_049, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_050, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_051, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  0       ; show sayori zorder 2 at t11
+        dq ENTRY_SAY, name_sayori, ch1xs1_052, 32, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_053, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_054, 137, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_055, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_056, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_057, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_058,  8, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_059, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_060, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_061, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_062, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_063, 72, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_064, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_065, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_066, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_067, 32, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_068, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_069, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_070, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_071, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_072, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_073, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_074, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_075, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_076, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_077, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_078, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_079, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_080, 25, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_081, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_082, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_083, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_084, 81, -1
+        dq ENTRY_SAY, 0, ch1xs1_085, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_086, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_087, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_088, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  2       ; show sayori at h11
+        dq ENTRY_SAY, name_sayori, ch1xs1_089, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_090, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_091, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_092, 82, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_093, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_094, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_095, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_096, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_097, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  1       ; show sayori at s11
+        dq ENTRY_SAY, name_sayori, ch1xs1_098, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_099, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_100, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_101, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_102,  1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_103, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_104, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_105, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  8,  0       ; show sayori 1h zorder 2 at t11
+        dq ENTRY_SAY, name_sayori, ch1xs1_106, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_107, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_108, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_109, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_110, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_111, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_112, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_113, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_114, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_115, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_116, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_117, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_118, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_119, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_120, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_121, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_122, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_123, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_124, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_125, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_126, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_127, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_128, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_129, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_130, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_131, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_132, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_133, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_134, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_135, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_136, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_137, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_138, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_139, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_140, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_141, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_142, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_143, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_144, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  3, -1       ; show sayori 1q zorder 2 at i11
+        dq ENTRY_SAY, name_sayori, ch1xs1_145, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_146, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_147, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_148,  2, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_149, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_150, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_151, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_152,  5, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_153, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_154, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_155, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_156, 81, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_157, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_158, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_159, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_160, 137, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_161, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_162, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_163, 32, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_164, 23, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_165, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_166, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_167, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_168,  8, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_169, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 48, -1       ; show monika 3b behind sayori at l31
+        dq ENTRY_SAY, name_monika, ch1xs1_170, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_171, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_172, -1, -1
+        dq ENTRY_SAY, name_monika, ch1xs1_173, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 29,  2       ; show sayori 4r at h11
+        dq ENTRY_SAY, name_sayori, ch1xs1_174, -1, -1
+        dq ENTRY_SAY, name_sayori, ch1xs1_175, 23, -1
+        dq ENTRY_SAY, name_mc, ch1xs1_176, -1, -1
+        dq ENTRY_SAY, 0, ch1xs1_177, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  5       ; show sayori behind monika at thide
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ; ch1_main icindeki karaktere ozel sahne cagrisi.
+    ; Satir: siir kazanani (sayori/natsuki/yuri); sutun: kazanma sayisi.
+    ; Natsuki/Yuri sahneleri henuz aktarilmadi.
+    ch1ex_table:
+        dq ch1ex_sayori_1_script, ch1ex_sayori_1_script, ch1ex_sayori_1_script
+        dq ch1ex_stub_script, ch1ex_stub_script, ch1ex_stub_script
+        dq ch1ex_stub_script, ch1ex_stub_script, ch1ex_stub_script
+    ch1ex_stub_script:
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1

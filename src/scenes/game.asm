@@ -94,9 +94,10 @@ section .rodata
     bg_corridor    db "assets/images/bg/corridor.png", 0
     bg_club        db "assets/images/bg/club.png", 0
     bg_class       db "assets/images/bg/class_day.png", 0
+    bg_black       db "assets/images/bg/black.png", 0
 
     bg_paths:
-        dq bg_residential, bg_corridor, bg_club, bg_class
+        dq bg_residential, bg_corridor, bg_club, bg_class, bg_black
 
     music_1 db "assets/bgm/1.wav", 0
     music_2 db "assets/bgm/2.wav", 0
@@ -1374,6 +1375,7 @@ section .rodata
         dq ENTRY_SAY, 0, c1line73, -1, -1
         dq ENTRY_SAY, 0, c1line74, -1, -1
         dq ENTRY_SAY, 0, c1line75, -1, -1
+        dq ENTRY_CALL_WIN, ch1ex_table, 0, 0, -1       ; call expression nextscene (exclusive)
         dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, 10       ; show monika 1 zorder 2 at t21
         dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1       ; hide sayori
         dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, -1       ; hide natsuki
@@ -1758,6 +1760,9 @@ section .rodata
 
     yf_c db "assets/images/yuri/c.png", 0
 
+    sf_e db "assets/images/sayori/e.png", 0
+    sf_o db "assets/images/sayori/o.png", 0
+
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
         dq sf_a, sf_c, sf_g, sf_h, sf_j, sf_p, sf_q, sf_r
@@ -1798,6 +1803,8 @@ section .rodata
         dq nf_b
         dq nf_2tb
         dq yf_c
+        dq sf_e
+        dq sf_o
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -1982,6 +1989,14 @@ section .rodata
         dq 42, 30, 37, CHAR_MONIKA        ; monika 4d
         dq 18, 20, 28, CHAR_NATSUKI
 
+        dq 22, 30, 90, CHAR_MONIKA        ; monika 2r
+        dq 0, 1, 6, CHAR_SAYORI        ; sayori 1c
+        dq 0, 1, 102, CHAR_SAYORI        ; sayori 1e
+        dq 0, 1, 79, CHAR_SAYORI        ; sayori 1l
+        dq 0, 1, 36, CHAR_SAYORI        ; sayori 1m
+        dq 0, 1, 103, CHAR_SAYORI        ; sayori 1o
+        dq 2, 3, 93, CHAR_SAYORI        ; sayori 4i
+        dq 2, 3, 69, CHAR_SAYORI        ; sayori 4y
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
         dd 0, 0, 0, 0, 0, 0
@@ -2158,6 +2173,14 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0        ; monika 3k
         dd 0, 0, 0, 0, 0, 0        ; monika 4d
         dd 0, 0, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0        ; monika 2r
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1c
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1e
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1l
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1m
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1o
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4i
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4y
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:
