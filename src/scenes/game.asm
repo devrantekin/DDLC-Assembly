@@ -2335,6 +2335,8 @@ section .bss
     cg_tex    resq 4
     cg_fade   resd 4
     cg_start  resq 4
+    cg_hiding resd 4
+    cg_hide_t resq 4
 
     ; Secim menusu ve cagri yigini.
     game_menu_active resd 1
@@ -2721,6 +2723,19 @@ cg_hide:
 
 .remove:
     mov [rbp-8], eax
+    lea r11, [rel cg_fade]
+    cmp dword [r11 + rax*4], 0
+    jle .hard
+    lea r11, [rel cg_hiding]
+    mov dword [r11 + rax*4], 1
+    call SDL_GetTicks wrt ..plt
+    mov ecx, [rbp-8]
+    lea r11, [rel cg_hide_t]
+    mov [r11 + rcx*8], rax
+    jmp .done
+
+.hard:
+    mov eax, [rbp-8]
     lea r11, [rel cg_tex]
     mov rdi, [r11 + rax*8]
     call image_destroy
@@ -2778,6 +2793,9 @@ cg_clear_all:
     lea r11, [rel cg_active]
     mov eax, [rbp-4]
     mov dword [r11 + rax*4], 0
+    lea r11, [rel cg_hiding]
+    mov eax, [rbp-4]
+    mov dword [r11 + rax*4], 0
 .next:
     inc dword [rbp-4]
     jmp .loop
@@ -2804,6 +2822,40 @@ cg_render:
     lea r11, [rel cg_active]
     cmp dword [r11 + rax*4], 0
     je .next
+
+    ; Kapaniyor mu?
+    lea r11, [rel cg_hiding]
+    cmp dword [r11 + rax*4], 0
+    je .no_hiding
+    lea r11, [rel cg_hide_t]
+    mov rdx, [r11 + rax*8]
+    call SDL_GetTicks wrt ..plt
+    sub rax, rdx
+    cmp rax, 500
+    jb .hiding_alpha
+    ; bitti: texture'i sil
+    mov ecx, [rbp-4]
+    lea r11, [rel cg_tex]
+    mov rdi, [r11 + rcx*8]
+    call image_destroy
+    mov ecx, [rbp-4]
+    lea r11, [rel cg_tex]
+    mov qword [r11 + rcx*8], 0
+    lea r11, [rel cg_active]
+    mov dword [r11 + rcx*4], 0
+    lea r11, [rel cg_hiding]
+    mov dword [r11 + rcx*4], 0
+    jmp .next
+.hiding_alpha:
+    cvtsi2ss xmm0, rax
+    divss xmm0, [rel f_500_g]
+    movss xmm1, [rel f_one_g]
+    subss xmm1, xmm0
+    mulss xmm1, [rel f_255_g]
+    cvttss2si esi, xmm1
+    mov [rbp-12], esi
+    jmp .have_alpha
+.no_hiding:
     lea r11, [rel cg_tex]
     mov rsi, [r11 + rax*8]
     test rsi, rsi
@@ -2827,6 +2879,9 @@ cg_render:
     divss xmm0, xmm1
     mulss xmm0, [rel f_255_g]
     cvttss2si esi, xmm0
+    mov [rbp-12], esi
+.have_alpha:
+    mov esi, [rbp-12]
 .draw:
     mov rdi, [rbp-8]
     call SDL_SetTextureAlphaMod
