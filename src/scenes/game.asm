@@ -44,6 +44,9 @@ default rel
 %define ENTRY_CG_HIDE 18
 %define ENTRY_POEM 19
 
+; Bellekte tutulan en fazla kompozit ifade dokusu (her biri 960x960).
+%define EXPR_CACHE_MAX 40
+
 %define ANIM_NONE    0
 %define ANIM_SHOW    1
 %define ANIM_SINK    2
@@ -2373,6 +2376,7 @@ section .bss
 
     sprite_slots        resb MAX_SLOTS*SLOT_SIZE
     expr_comp           resq 256
+    expr_rr             resd 1
 
     ; Sahne / gecis durumu.
     game_bg_prev     resq 1
@@ -2468,6 +2472,7 @@ section .text
 
     extern SDL_GetTicks
     extern SDL_SetTextureAlphaMod
+    extern SDL_FlushRenderer
     extern SDL_RenderTexture
     extern SDL_CreateSurface
     extern SDL_FillSurfaceRect
@@ -2612,6 +2617,7 @@ game_init:
     inc eax
     jmp .tex_loop
 .tex_done:
+    mov dword [rel expr_rr], 0
 
     ; Diyalog arayuzu (app.asm baslatir), hizli menuyu ac.
     mov edi, 1
@@ -3884,6 +3890,29 @@ game_get_expr_texture:
     mov rax, [rcx + rdi*8]
     test rax, rax
     jnz .done
+
+    ; Onbellek siniri: siradaki eski dokuyu bosalt.
+    mov eax, [rel expr_rr]
+    lea r11, [rel expr_comp]
+    mov rdi, [r11 + rax*8]
+    test rdi, rdi
+    jz .rr_advance
+    mov [rbp-32], rdi
+    mov rdi, [rel game_renderer]
+    call SDL_FlushRenderer wrt ..plt
+    mov rdi, [rbp-32]
+    call image_destroy
+    mov eax, [rel expr_rr]
+    lea r11, [rel expr_comp]
+    mov qword [r11 + rax*8], 0
+.rr_advance:
+    mov eax, [rel expr_rr]
+    inc eax
+    cmp eax, EXPR_CACHE_MAX
+    jb .rr_store
+    xor eax, eax
+.rr_store:
+    mov [rel expr_rr], eax
 
     mov qword [rbp-16], 0            ; kompozit yuzey
     mov dword [rbp-8], 0             ; katman indexi
