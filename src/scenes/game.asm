@@ -2329,6 +2329,7 @@ section .text
     extern poemview_open
     extern poemview_render
     extern poemview_handle_event
+    extern poemview_update
     extern dialogue_set_quick_menu
     extern dialogue_render
     extern dialogue_handle_event
@@ -4649,6 +4650,12 @@ game_render:
     je .no_poemview
     mov rdi, [rbp-8]
     call poemview_render
+    call poemview_update
+    test eax, eax
+    jz .no_poemview
+    mov dword [rel game_poemview_active], 0
+    call game_next_line
+    jmp .no_auto
 .no_poemview:
 
     ; Auto / Skip ilerletmesi.

@@ -178,6 +178,8 @@ section .rodata
     f_q_5      dd 5.0
     f_q_halfpi dd 1.57079633
     f_q_05     dd 0.5
+    f_q_500    dd 500.0
+    f_q_1000   dd 1000.0
 
 section .bss
     dlg_renderer    resq 1
@@ -258,6 +260,9 @@ section .bss
 
     ; Siir goruntuleme durumu.
     pv_active      resd 1
+    pv_phase       resd 1
+    pv_phase_t     resq 1
+    pv_first_poem  resd 1
     pv_tex         resq 1
     pv_h           resd 1
     pv_scroll      resd 1
@@ -324,6 +329,7 @@ section .text
     global poemview_render
     global poemview_handle_event
     global poemview_is_active
+    global poemview_update
     global choice_open
     global choice_close
     global choice_render
@@ -353,6 +359,7 @@ section .text
     extern SDL_GetMouseState
     extern SDL_SetRenderClipRect
     extern SDL_SetTextureAlphaMod
+    extern SDL_SetTextureBlendMode
 
     extern TTF_MeasureString
     extern TTF_SetFontStyle
@@ -429,6 +436,9 @@ dialogue_init:
     mov dword [rel quick_top_y], QUICK_TOP_Y
     mov dword [rel quick_y], QUICK_TEXT_Y
     mov dword [rel pv_active], 0
+    mov dword [rel pv_phase], 0
+    mov qword [rel pv_phase_t], 0
+    mov dword [rel pv_first_poem], 1
     mov dword [rel pv_scroll], 0
     mov dword [rel pv_h], 0
     mov qword [rel pv_tex], 0
@@ -539,6 +549,9 @@ dialogue_init:
     test rax, rax
     jz .failed
     mov [rel pv_paper_tex], rax
+    mov rdi, rax
+    mov esi, 1                       ; SDL_BLENDMODE_BLEND (alfa icin)
+    call SDL_SetTextureBlendMode wrt ..plt
 
     mov rdi, [rbp-8]
     lea rsi, [rel dlg_poem_dismiss_path]
@@ -2112,6 +2125,9 @@ poemview_close:
     mov qword [rel pv_tex], 0
 .none:
     mov dword [rel pv_active], 0
+    mov dword [rel pv_phase], 0
+    mov qword [rel pv_phase_t], 0
+    mov dword [rel pv_first_poem], 1
     mov dword [rel pv_scroll], 0
     mov dword [rel pv_h], 0
     mov dword [rel pv_max], 0
@@ -2231,11 +2247,54 @@ poemview_open:
     mov [rel pv_max], eax
     mov dword [rel pv_scroll], 0
     mov dword [rel pv_active], 1
+    mov dword [rel pv_phase], 1          ; 1 sn Dissolve acilis
+    call SDL_GetTicks wrt ..plt
+    mov [rel pv_phase_t], rax
     mov eax, 1
     leave
     ret
 
 .fail:
+    xor eax, eax
+    leave
+    ret
+
+
+; -----------------------------------------
+; poemview_update
+; Fazlari ilerletir.
+; EAX = 1 ise kapanis tamamlandi (senaryo devam eder).
+; -----------------------------------------
+
+poemview_update:
+    push rbp
+    mov rbp, rsp
+
+    cmp dword [rel pv_active], 0
+    je .no
+
+    call SDL_GetTicks wrt ..plt
+    sub rax, [rel pv_phase_t]
+
+    cmp dword [rel pv_phase], 1
+    jne .closing
+    cmp rax, 1000
+    jb .no
+    mov dword [rel pv_phase], 0
+    jmp .no
+
+.closing:
+    cmp dword [rel pv_phase], 2
+    jne .no
+    cmp rax, 500
+    jb .no
+    call poemview_close
+    mov dword [rel pv_first_poem], 0
+    mov eax, 1
+    leave
+    ret
+
+.no:
     xor eax, eax
     leave
     ret
@@ -2260,7 +2319,42 @@ poemview_render:
     cmp dword [rel pv_active], 0
     je .done
 
+    ; Gecis alfasi (acilis 1 sn, kapanis 0.5 sn).
+    mov dword [rbp-16], 255
+    call SDL_GetTicks wrt ..plt
+    sub rax, [rel pv_phase_t]
+    cmp dword [rel pv_phase], 1
+    jne .alpha_closing
+    cmp rax, 1000
+    jae .alpha_full
+    cvtsi2ss xmm0, rax
+    divss xmm0, [rel f_q_1000]
+    mulss xmm0, [rel f_q_255]
+    cvttss2si eax, xmm0
+    mov [rbp-16], eax
+    jmp .alpha_full
+.alpha_closing:
+    cmp dword [rel pv_phase], 2
+    jne .alpha_full
+    cmp rax, 500
+    jae .alpha_zero
+    cvtsi2ss xmm0, rax
+    divss xmm0, [rel f_q_500]
+    mulss xmm0, [rel f_q_255]
+    cvttss2si eax, xmm0
+    mov ecx, 255
+    sub ecx, eax
+    mov [rbp-16], ecx
+    jmp .alpha_full
+.alpha_zero:
+    mov dword [rbp-16], 0
+.alpha_full:
+
     ; Kagit.
+    mov rdi, [rel pv_paper_tex]
+    mov esi, [rbp-16]
+    call SDL_SetTextureAlphaMod
+
     mov rdi, [rbp-8]
     mov rsi, [rel pv_paper_tex]
     xor edx, edx
@@ -2277,6 +2371,10 @@ poemview_render:
     mov rdi, [rbp-8]
     lea rsi, [rbp-32]
     call SDL_SetRenderClipRect wrt ..plt
+
+    mov rdi, [rel pv_tex]
+    mov esi, [rbp-16]
+    call SDL_SetTextureAlphaMod
 
     mov rdi, [rbp-8]
     mov rsi, [rel pv_tex]
@@ -2342,6 +2440,8 @@ poemview_render:
     call image_draw
 
 .dismiss:
+    cmp dword [rel pv_first_poem], 0
+    je .done
     mov rdi, [rbp-8]
     mov rsi, [rel pv_dismiss_tex]
     mov edx, 1050
@@ -2412,13 +2512,15 @@ poemview_handle_event:
     cmp byte [rdi+24], 1
     jne .no
 .close:
-    call poemview_close
+    cmp dword [rel pv_phase], 2
+    je .no
+    mov dword [rel pv_phase], 2          ; 0.5 sn Dissolve kapanis
+    call SDL_GetTicks wrt ..plt
+    mov [rel pv_phase_t], rax
     lea rdi, [rel pv_music_base]
     mov esi, 4444
     call music_play_track
-    mov eax, 1
-    leave
-    ret
+    jmp .no
 
 .no:
     xor eax, eax
