@@ -1754,6 +1754,8 @@ section .rodata
     nf_b db "assets/images/natsuki/b.png", 0
     nf_2tb db "assets/images/natsuki/2tb.png", 0
 
+    yf_c db "assets/images/yuri/c.png", 0
+
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
         dq sf_a, sf_c, sf_g, sf_h, sf_j, sf_p, sf_q, sf_r
@@ -1793,6 +1795,7 @@ section .rodata
         dq nf_t
         dq nf_b
         dq nf_2tb
+        dq yf_c
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -1963,6 +1966,13 @@ section .rodata
         dq 19, 20, 55, CHAR_NATSUKI
         dq 19, 20, 78, CHAR_NATSUKI
         dq 76, 29, -1, CHAR_NATSUKI
+        dq 13, 14, 59, CHAR_YURI        ; yuri 1e
+        dq 13, 14, 83, CHAR_YURI        ; yuri 1g
+        dq 13, 16, 58, CHAR_YURI        ; yuri 2o
+        dq 13, 16, 85, CHAR_YURI        ; yuri 2p
+        dq 13, 16, 95, CHAR_YURI        ; yuri 2q
+        dq 43, 16, 101, CHAR_YURI        ; yuri 3c
+        dq 43, 16, 82, CHAR_YURI        ; yuri 3t
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
         dd 0, 0, 0, 0, 0, 0
@@ -2126,6 +2136,13 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0
         dd 0, 0, 0, 0, 0, 0
         dd 18, 22, 0, 0, 0, 0
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1e
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1g
+        dd 0, 0, 0, 0, 0, 0        ; yuri 2o
+        dd 0, 0, 0, 0, 0, 0        ; yuri 2p
+        dd 0, 0, 0, 0, 0, 0        ; yuri 2q
+        dd 0, 0, 0, 0, 0, 0        ; yuri 3c
+        dd 0, 0, 0, 0, 0, 0        ; yuri 3t
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:
@@ -2228,6 +2245,7 @@ section .bss
     game_read_flags  resd 1
     game_ch1_choice  resd 1
     game_vars        resd 12
+    game_last_dispatch resd 1
     game_ret_stack   resq 8
     game_ret_sp      resd 1
     game_bg_tex     resq 1
@@ -2422,6 +2440,7 @@ game_init:
     xor eax, eax
     mov ecx, 12
     rep stosd
+    mov dword [rel game_last_dispatch], 0
     mov dword [rel game_ret_sp], 0
 
     ; Slotlari sifirla.
@@ -2518,6 +2537,29 @@ game_var_get:
     mov eax, [rel game_ch1_choice]
     ret
 .other:
+    cmp edi, 6
+    jne .c7
+    mov eax, 1                      ; chapter
+    ret
+.c7:
+    cmp edi, 7
+    jne .cread
+    mov eax, [rel game_last_dispatch]
+    dec eax                         ; poemopinion (-1/0/1)
+    ret
+.cread:
+    cmp edi, 8
+    jl .vars
+    cmp edi, 11
+    jg .vars
+    sub edi, 8
+    xor eax, eax
+    bt dword [rel game_read_flags], edi
+    jnc .cret
+    mov eax, 1
+.cret:
+    ret
+.vars:
     sub edi, 4
     cmp edi, 12
     jae .zero
@@ -2835,6 +2877,7 @@ game_next_line:
     jle .ci_ok
     mov eax, 2
 .ci_ok:
+    mov [rel game_last_dispatch], eax
     mov rdx, [rbp-8]
     mov rdx, [rdx+8]
     mov rax, [rdx + rax*8]
@@ -4710,6 +4753,7 @@ game_destroy:
     xor eax, eax
     mov ecx, 12
     rep stosd
+    mov dword [rel game_last_dispatch], 0
     mov dword [rel game_ret_sp], 0
 
     leave

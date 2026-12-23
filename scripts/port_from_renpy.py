@@ -1,0 +1,424 @@
+#!/usr/bin/env python3
+"""Ren'Py senaryosundan NASM ENTRY dizileri uretir.
+
+Kullanim:
+    port_from_renpy.py --file script-poemresponses.rpy --range 3244 3363 \
+        --label ch1pr_y_bad_script --prefix ch1yb [--out /tmp/x.inc] [--print-tables]
+
+- Orijinal oyun klasorundeki .rpy dosyasini okur.
+- src/scenes/game.asm icindeki sprite_exprs/sprite_files tablolariyla ifade
+  isimlerini eslestirir.
+- show/hide/scene/music/say/if-elif-else/return satirlarini ENTRY girdilerine
+  cevirir; desteklenmeyen bir satirda durur ve uyarir.
+- --print-tables: eksik ifade/dosya eklerini stdout'a basar (game.asm'e elle eklenir).
+"""
+import argparse
+import os
+import re
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GAME_ASM = os.path.join(REPO, 'src/scenes/game.asm')
+DDLC = '/home/devran/Downloads/DokiDoki-RenPy-your-reality/ddlc-renpy-project/game'
+
+CHAR_NUM = {'sayori': 1, 'yuri': 2, 'natsuki': 3, 'monika': 4}
+CHAR_SYM = {'sayori': 'CHAR_SAYORI', 'yuri': 'CHAR_YURI', 'natsuki': 'CHAR_NATSUKI', 'monika': 'CHAR_MONIKA'}
+NAME_SYM = {'sayori': 'name_sayori', 'yuri': 'name_yuri', 'natsuki': 'name_natsuki',
+            'monika': 'name_monika', 'mc': 'name_mc', 'ny': 'name_ny'}
+SPEAKER = {'s': 'sayori', 'n': 'natsuki', 'y': 'yuri', 'm': 'monika', 'mc': 'mc', 'ny': 'ny'}
+BG = {'residential_day': 0, 'corridor': 1, 'club_day': 2, 'class_day': 3}
+TRANS = {'wipeleft_scene': 3, 'wipeleft': 2, 'dissolve': 1, 'dissolve_scene_half': 4}
+MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3}
+COND_CHAR = {'s': 0, 'n': 1, 'y': 2, 'm': 3}
+
+
+def parse_game_asm(src):
+    files = []
+    m = re.search(r'sprite_files:\n(.*?)\n\n', src, re.S)
+    for line in m.group(1).splitlines():
+        for tok in re.findall(r'(\w+)', line.split(';')[0]):
+            if tok not in ('dq', '0'):
+                files.append(tok)
+    pathmap = {mm.group(1): (mm.group(2), mm.group(3))
+               for mm in re.finditer(r'(\w+)\s+db\s+"assets/images/(\w+)/([^"]+)"', src)}
+    m = re.search(r'sprite_exprs:(.*?)expr_offsets:', src, re.S)
+    exprs = []
+    for line in m.group(1).splitlines():
+        line = line.split(';')[0].strip()
+        if not line.startswith('dq'):
+            continue
+        vals = [v.strip() for v in line[2:].split(',')]
+        vals = [{'CHAR_SAYORI': '1', 'CHAR_YURI': '2', 'CHAR_NATSUKI': '3', 'CHAR_MONIKA': '4'}.get(v, v) for v in vals]
+        exprs.append(tuple(int(v) for v in vals))
+    trans = {}
+    for line in src.splitlines():
+        mm = re.search(r'dq ENTRY_\w+, CHAR_\w+,[^;]*,\s*(-?\d+)\s*;.*\bat (\w+)', line)
+        if mm and mm.group(1) != '-1':
+            trans.setdefault(mm.group(2), int(mm.group(1)))
+    return files, pathmap, exprs, trans
+
+
+def parse_definitions():
+    defs = {}
+    for line in open(DDLC + '/definitions.rpy', encoding='utf-8'):
+        mm = re.match(r'image (\w+) (\S+) = Composite\(\(960, ?960\),(.*)\)', line.strip())
+        if not mm:
+            continue
+        defs[(mm.group(1), mm.group(2))] = [
+            (int(x), int(y), p) for x, y, p in
+            re.findall(r'\((-?\d+), ?(-?\d+)\), "([^"]+)"', mm.group(3))]
+    return defs
+
+
+def build_expr_map(exprs, files, pathmap, defs):
+    chars = {1: 'sayori', 2: 'yuri', 3: 'natsuki', 4: 'monika'}
+    names = {}
+    for i, e in enumerate(exprs):
+        l1, l2, l3, ch = e
+        layers = [pathmap[files[l]] for l in (l1, l2, l3) if l != -1]
+        for (c, n), lay in defs.items():
+            if c == chars.get(ch) and [p for x, y, p in lay] == [c2 + '/' + p for c2, p in layers]:
+                names[(chars[ch], n)] = i
+    return names
+
+
+def cond_term(t):
+    t = t.strip()
+    m = re.match(r'^not (\w)_readpoem$', t)
+    if m:
+        return (8 + COND_CHAR[m.group(1)], 3, 1)
+    m = re.match(r'^(\w)_readpoem$', t)
+    if m:
+        return (8 + COND_CHAR[m.group(1)], 2, 1)
+    m = re.match(r'^(\w)_poemappeal\[\d+\]\s*(<=|>=|==|<|>)\s*(-?\d+)$', t)
+    if m:
+        ops = {'<': 0, '<=': 1, '==': 2, '>=': 4, '>': 5}
+        return (COND_CHAR[m.group(1)], ops[m.group(2)], int(m.group(3)))
+    m = re.match(r'^poemopinion == "(\w+)"$', t)
+    if m:
+        return (7, 2, {'bad': -1, 'med': 0, 'good': 1}[m.group(1)])
+    m = re.match(r'^chapter == (\d+)$', t)
+    if m:
+        return (6, 2, int(m.group(1)))
+    if re.match(r'^persistent\.playthrough == 2$', t):
+        return ('const', 0)
+    if re.match(r'^persistent\.playthrough != 2$', t):
+        return ('const', 1)
+    return None
+
+
+def translate_cond(c):
+    terms = [cond_term(x) for x in re.split(r' and ', c)]
+    if any(t == ('const', 0) for t in terms):
+        return ('const', 0)
+    terms = [t for t in terms if t != ('const', 1)]
+    if not terms:
+        return ('const', 1)
+    if len(terms) == 1 and terms[0] and len(terms[0]) == 3:
+        return terms[0]
+    return None
+
+
+def unescape(s):
+    out, i = [], 0
+    while i < len(s):
+        c = s[i]
+        if c == '\\' and i + 1 < len(s):
+            n = s[i + 1]
+            if n in '"n\\':
+                out.append({'n': '\n', '"': '"', '\\': '\\'}[n])
+                i += 2
+                continue
+        out.append(c)
+        i += 1
+    return ''.join(out)
+
+
+def nasm_string(s):
+    parts, cur = [], []
+    for ch in s:
+        if ch in '"\n':
+            parts.append(''.join(cur))
+            cur = []
+            parts.append(str(ord(ch)))
+        else:
+            cur.append(ch)
+    parts.append(''.join(cur))
+    out = []
+    for p in parts:
+        if p.isdigit() and p in ('34', '10'):
+            out.append(p)
+        elif p:
+            out.append('"' + p + '"')
+    return ', '.join(out) if out else '""'
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--file', default='script-poemresponses.rpy')
+    ap.add_argument('--range', nargs=2, type=int, required=True)
+    ap.add_argument('--label', required=True)
+    ap.add_argument('--prefix', required=True)
+    ap.add_argument('--out', default=None)
+    ap.add_argument('--print-tables', action='store_true')
+    ap.add_argument('--head', default='')
+    ap.add_argument('--tail', default='')
+    args = ap.parse_args()
+
+    src = open(GAME_ASM, encoding='utf-8').read()
+    files, pathmap, exprs, trans = parse_game_asm(src)
+    defs = parse_definitions()
+    names = build_expr_map(exprs, files, pathmap, defs)
+
+    rng = open(os.path.join(DDLC, args.file), encoding='utf-8').read().splitlines()[args.range[0] - 1:args.range[1]]
+
+    # 1) eksik ifadeler
+    used = set()
+    for line in rng:
+        t = line.strip()
+        m = re.match(r'^show (\w+)(?: ([0-9]\w*))?', t)
+        if m and m.group(2):
+            used.add((m.group(1), m.group(2)))
+        m = re.match(r'^([a-z]{1,2})(?: ([0-9]\w*))? "', t)
+        if m and m.group(1) in SPEAKER and m.group(2):
+            used.add((SPEAKER[m.group(1)], m.group(2)))
+    missing = sorted(n for n in used if n not in names)
+
+    rev = {}
+    for tok, (c, f) in pathmap.items():
+        rev.setdefault((c, f), tok)
+    new_files, new_paths = [], []
+    for n in missing:
+        for x, y, p in defs[n]:
+            c, f = p.split('/', 1)
+            tok = rev.get((c, f))
+            if tok is None:
+                tok = {'sayori': 'sf', 'yuri': 'yf', 'natsuki': 'nf', 'monika': 'mf'}[c] + '_' + re.sub(r'\W', '', f.rsplit('.', 1)[0])
+                base, k = tok, 0
+                while tok in pathmap or tok in new_files:
+                    k += 1
+                    tok = base + '_%d' % k
+                rev[(c, f)] = tok
+                pathmap[tok] = (c, f)
+                new_paths.append('    %s db "assets/images/%s/%s", 0' % (tok, c, f))
+            if tok not in files and tok not in new_files:
+                new_files.append(tok)
+                files.append(tok)
+
+    # 2) donusum
+    entries = [args.head] if args.head else []
+    strings = []
+    warnings = []
+    strno = 0
+    pending_scene = None
+    ifstack = []
+    label_no = [0]
+
+    def new_label(prefix):
+        label_no[0] += 1
+        return '%s_%03d' % (prefix, label_no[0])
+
+    def close_block(b):
+        if b.get('else'):
+            entries.append('%s:' % b['else'])
+        if b.get('end'):
+            entries.append('%s:' % b['end'])
+
+    def add_say(spk, expr, text):
+        nonlocal strno
+        label = '%s_%03d' % (args.prefix, strno)
+        strno += 1
+        strings.append('    %s db %s, 0' % (label, nasm_string(unescape(text))))
+        ei = names.get((spk, expr), -1) if expr and spk else -1
+        if expr and ei == -1:
+            warnings.append('bilinmeyen ifade (say): %s %s' % (spk, expr))
+        entries.append('        dq ENTRY_SAY, %s, %s, %2d, -1' % (NAME_SYM.get(spk, '0') if spk else '0', label, ei))
+
+    i = 0
+    while i < len(rng):
+        raw = rng[i]
+        s = raw.strip()
+        i += 1
+        if not s or s.startswith('#'):
+            continue
+        ind = len(raw) - len(raw.lstrip())
+        if not re.match(r'^(elif|else)\b', s):
+            while ifstack and ind <= ifstack[-1]['indent']:
+                close_block(ifstack.pop())
+
+        m = re.match(r'^if (.+):$', s)
+        if m:
+            cond = translate_cond(m.group(1))
+            if cond == ('const', 0):
+                while i < len(rng):
+                    r2 = rng[i]
+                    if r2.strip() and (len(r2) - len(r2.lstrip())) <= ind:
+                        break
+                    i += 1
+                continue
+            if cond is None:
+                warnings.append('DESTEKLENMEYEN kosul, durdu: ' + s)
+                break
+            if cond == ('const', 1):
+                ifstack.append({'indent': ind, 'else': None, 'end': None})
+                continue
+            lelse = new_label('ch1x_else')
+            entries.append('        dq ENTRY_IF, %s, %d, %d, %d' % (lelse, cond[0], cond[1], cond[2]))
+            ifstack.append({'indent': ind, 'else': lelse, 'end': None})
+            continue
+        m = re.match(r'^elif (.+):$', s)
+        if m:
+            if not ifstack:
+                warnings.append('elif blok yok, durdu')
+                break
+            top = ifstack[-1]
+            if top['end'] is None:
+                top['end'] = new_label('ch1x_end')
+            entries.append('        dq ENTRY_JUMP, %s, 0, 0, -1' % top['end'])
+            if top['else']:
+                entries.append('%s:' % top['else'])
+            cond = translate_cond(m.group(1))
+            if cond is None or cond[0] == 'const':
+                top['else'] = None
+                continue
+            lelse = new_label('ch1x_else')
+            entries.append('        dq ENTRY_IF, %s, %d, %d, %d' % (lelse, cond[0], cond[1], cond[2]))
+            top['else'] = lelse
+            continue
+        if s == 'else:':
+            if ifstack:
+                top = ifstack[-1]
+                if top['end'] is None:
+                    top['end'] = new_label('ch1x_end')
+                entries.append('        dq ENTRY_JUMP, %s, 0, 0, -1' % top['end'])
+                if top['else']:
+                    entries.append('%s:' % top['else'])
+                top['else'] = None
+            continue
+
+        m = re.match(r'^scene bg (\w+)$', s)
+        if m:
+            pending_scene = m.group(1)
+            continue
+        m = re.match(r'^with (\w+)$', s)
+        if m:
+            if pending_scene:
+                bg, tr = BG.get(pending_scene), TRANS.get(m.group(1))
+                if bg is None or tr is None:
+                    warnings.append('sahne/gecis: %s with %s' % (pending_scene, m.group(1)))
+                else:
+                    entries.append('        dq ENTRY_SCENE, %d, %d, -1, -1       ; scene bg %s with %s' % (bg, tr, pending_scene, m.group(1)))
+            pending_scene = None
+            continue
+        m = re.match(r'^play music (\w+)$', s)
+        if m:
+            entries.append('        dq ENTRY_MUSIC, %d, 0, -1, -1       ; play music %s' % (MUSIC.get(m.group(1), -1), m.group(1)))
+            continue
+        if re.match(r'^stop music', s):
+            entries.append('        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music')
+            continue
+        m = re.match(r'^show (\w+)((?: [^ ]+)*)$', s)
+        if m:
+            char, toks = m.group(1), (m.group(2).strip().split() if m.group(2).strip() else [])
+            expr = anim = None
+            j = 0
+            while j < len(toks):
+                if toks[j] == 'zorder':
+                    j += 2
+                    continue
+                if toks[j] == 'at':
+                    anim = toks[j + 1] if j + 1 < len(toks) else None
+                    j += 2
+                    continue
+                if expr is None and re.match(r'^[0-9]', toks[j]):
+                    expr = toks[j]
+                j += 1
+            nxt = rng[i].strip() if i < len(rng) else ''
+            if anim == 'thide' and re.match(r'^hide %s$' % re.escape(char), nxt):
+                i += 1
+                entries.append('        dq ENTRY_HIDE, %s, 0, 0, %2d       ; show %s at thide; hide %s' % (CHAR_SYM[char], trans.get('thide', -1), char, char))
+                continue
+            ei = names.get((char, expr), -1) if expr else -1
+            ti = trans.get(anim, -1) if anim else -1
+            if expr and ei == -1:
+                warnings.append('bilinmeyen ifade: %s %s' % (char, expr))
+            if anim and ti == -1:
+                warnings.append('bilinmeyen transform: %s' % anim)
+            entries.append('        dq ENTRY_SHOW, %s, 0, %2d, %2d       ; %s' % (CHAR_SYM[char], ei, ti, s))
+            continue
+        m = re.match(r'^hide (\w+)', s)
+        if m:
+            entries.append('        dq ENTRY_HIDE, %s, 0, 0, -1       ; %s' % (CHAR_SYM.get(m.group(1), '0'), s))
+            continue
+        m = re.match(r'^(?:(\w+)(?: ([0-9]\w*))? )?"(.*)"$', s)
+        if m and (m.group(1) is None or m.group(1) in SPEAKER):
+            add_say(SPEAKER.get(m.group(1)) if m.group(1) else None, m.group(2), m.group(3))
+            continue
+        if re.match(r'^call showpoem', s):
+            warnings.append('showpoem atlandi: ' + s)
+            continue
+        if re.match(r'^\$ ', s):
+            warnings.append('atlandi ($): ' + s)
+            continue
+        if re.match(r'^label ', s):
+            continue
+        if re.match(r'^return\b', s):
+            entries.append('        dq ENTRY_RETURN, 0, 0, 0, -1')
+            continue
+        if re.match(r'^(menu:|if |elif |else|jump |call |pause|window)', s):
+            warnings.append('DESTEKLENMEYEN, durdu: ' + s)
+            break
+        warnings.append('atlandi: ' + s)
+
+    while ifstack:
+        close_block(ifstack.pop())
+    if args.tail:
+        entries.append(args.tail)
+    entries.append('        dq ENTRY_RETURN, 0, 0, 0, -1')
+    entries.append('        dq ENTRY_END, 0, 0, 0, -1')
+
+    out = ['    %s:' % args.label]
+    out.extend(entries)
+    text = '\n'.join(strings + [''] + out) + '\n'
+
+    print('# %s: %d girdi, %d metin, %d uyari, %d yeni ifade, %d yeni dosya' %
+          (args.label, len([e for e in entries if e.startswith('        dq')]), len(strings), len(warnings),
+           len(missing), len(new_files)), file=sys.stderr)
+    for w in warnings[:20]:
+        print('# !', w, file=sys.stderr)
+
+    if args.print_tables:
+        print('# --- sprite_exprs:')
+        for n in missing:
+            ch = CHAR_NUM[n[0]]
+            lids, offs = [], []
+            for x, y, p in defs[n][:3]:
+                c, f = p.split('/', 1)
+                tok = rev[(c, f)]
+                lids.append(files.index(tok))
+                offs.append((x, y))
+            while len(lids) < 3:
+                lids.append(-1)
+                offs.append((0, 0))
+            print('        dq %d, %d, %d, %s        ; %s %s' % (lids[0], lids[1], lids[2], CHAR_SYM[n[0]], n[0], n[1]))
+        print('# --- expr_offsets:')
+        for n in missing:
+            offs = [(x, y) for x, y, p in defs[n][:3]]
+            while len(offs) < 3:
+                offs.append((0, 0))
+            print('        dd %d, %d, %d, %d, %d, %d        ; %s %s' % (offs[0][0], offs[0][1], offs[1][0], offs[1][1], offs[2][0], offs[2][1], n[0], n[1]))
+        print('# --- yeni dosyalar:', ' '.join(new_files))
+        print('# --- yeni yollar:')
+        print('\n'.join(new_paths))
+
+    if args.out:
+        mode = 'a' if os.path.exists(args.out) else 'w'
+        with open(args.out, mode, encoding='utf-8') as f:
+            f.write(text)
+        print('yazildi: %s' % args.out, file=sys.stderr)
+    else:
+        print(text)
+
+
+if __name__ == '__main__':
+    main()
