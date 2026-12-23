@@ -364,7 +364,9 @@ def main():
             continue
         if m and m.group(1) not in CHAR_SYM:
             if m.group(1) in cgmap:
-                entries.append('        dq ENTRY_CG_SHOW, %d, 0, 0, -1       ; %s' % (cgmap[m.group(1)], s))
+                mat = re.search(r'\bat (\w+)', s)
+                fade = 500 if (mat and mat.group(1) == 'cgfade') else 0
+                entries.append('        dq ENTRY_CG_SHOW, %d, 0, %d, -1       ; %s' % (cgmap[m.group(1)], fade, s))
             else:
                 warnings.append('CG/gorsel atlandi: ' + s)
             continue

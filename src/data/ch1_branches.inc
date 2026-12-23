@@ -2177,6 +2177,10 @@ ch1x_end_002:
 
 
 
+
+
+
+
     ch1xn1_000 db "Ugh...!", 0
     ch1xn1_001 db "I hear Natsuki utter an exasperated sigh from within the closet.", 0
     ch1xn1_002 db "She seems to be annoyed by something.", 0
@@ -2554,14 +2558,14 @@ ch1x_end_002:
         dq ENTRY_SAY, name_natsuki, ch1xn1_134, -1, -1
         dq ENTRY_SAY, name_mc, ch1xn1_135, -1, -1
         dq ENTRY_SAY, name_mc, ch1xn1_136, -1, -1
-        dq ENTRY_CG_SHOW, 3, 0, 0, -1       ; show n_cg1_exp2 at cgfade
+        dq ENTRY_CG_SHOW, 3, 0, 500, -1       ; show n_cg1_exp2 at cgfade
         dq ENTRY_SAY, name_natsuki, ch1xn1_137, -1, -1
         dq ENTRY_SAY, name_natsuki, ch1xn1_138, -1, -1
         dq ENTRY_SAY, name_natsuki, ch1xn1_139, -1, -1
         dq ENTRY_SAY, name_mc, ch1xn1_140, -1, -1
         dq ENTRY_SAY, name_mc, ch1xn1_141, -1, -1
         dq ENTRY_CG_HIDE, 3, 0, 0, -1       ; hide n_cg1_exp2
-        dq ENTRY_CG_SHOW, 4, 0, 0, -1       ; show n_cg1_exp3 at cgfade
+        dq ENTRY_CG_SHOW, 4, 0, 500, -1       ; show n_cg1_exp3 at cgfade
         dq ENTRY_SAY, name_natsuki, ch1xn1_142, -1, -1
         dq ENTRY_SAY, name_natsuki, ch1xn1_143, -1, -1
         dq ENTRY_SAY, name_mc, ch1xn1_144, -1, -1
@@ -2582,7 +2586,7 @@ ch1x_end_002:
         dq ENTRY_SAY, name_natsuki, ch1xn1_158, -1, -1
         dq ENTRY_SAY, name_natsuki, ch1xn1_159, -1, -1
         dq ENTRY_SAY, name_natsuki, ch1xn1_160, -1, -1
-        dq ENTRY_CG_SHOW, 4, 0, 0, -1       ; show n_cg1_exp3 at cgfade
+        dq ENTRY_CG_SHOW, 4, 0, 500, -1       ; show n_cg1_exp3 at cgfade
         dq ENTRY_SAY, name_natsuki, ch1xn1_161, -1, -1
         dq ENTRY_SAY, name_natsuki, ch1xn1_162, -1, -1
         dq ENTRY_SAY, name_mc, ch1xn1_163, -1, -1
@@ -2591,20 +2595,20 @@ ch1x_end_002:
         dq ENTRY_SAY, name_mc, ch1xn1_166, -1, -1
         dq ENTRY_SAY, name_mc, ch1xn1_167, -1, -1
         dq ENTRY_CG_HIDE, 4, 0, 0, -1       ; hide n_cg1_exp3
-        dq ENTRY_CG_SHOW, 3, 0, 0, -1       ; show n_cg1_exp2 at cgfade
+        dq ENTRY_CG_SHOW, 3, 0, 500, -1       ; show n_cg1_exp2 at cgfade
         dq ENTRY_SAY, name_natsuki, ch1xn1_168, -1, -1
         dq ENTRY_SAY, name_natsuki, ch1xn1_169, -1, -1
         dq ENTRY_SAY, name_natsuki, ch1xn1_170, -1, -1
         dq ENTRY_SAY, name_mc, ch1xn1_171, -1, -1
         dq ENTRY_CG_HIDE, 3, 0, 0, -1       ; hide n_cg1_exp2
-        dq ENTRY_CG_SHOW, 4, 0, 0, -1       ; show n_cg1_exp3 at cgfade
+        dq ENTRY_CG_SHOW, 4, 0, 500, -1       ; show n_cg1_exp3 at cgfade
         dq ENTRY_SAY, name_natsuki, ch1xn1_172, -1, -1
         dq ENTRY_SAY, name_natsuki, ch1xn1_173, -1, -1
         dq ENTRY_SAY, name_mc, ch1xn1_174, -1, -1
         dq ENTRY_SAY, 0, ch1xn1_175, -1, -1
         dq ENTRY_SAY, 0, ch1xn1_176, -1, -1
         dq ENTRY_CG_HIDE, 4, 0, 0, -1       ; hide n_cg1_exp3
-        dq ENTRY_CG_SHOW, 2, 0, 0, -1       ; show n_cg1_exp1 at cgfade
+        dq ENTRY_CG_SHOW, 2, 0, 500, -1       ; show n_cg1_exp1 at cgfade
         dq ENTRY_SAY, name_natsuki, ch1xn1_177, -1, -1
         dq ENTRY_SAY, name_natsuki, ch1xn1_178, -1, -1
         dq ENTRY_SAY, 0, ch1xn1_179, -1, -1
@@ -3033,7 +3037,7 @@ ch1x_end_002:
         dq ENTRY_SAY, 0, ch1xy1_138, -1, -1
         dq ENTRY_SAY, 0, ch1xy1_139, -1, -1
         dq ENTRY_SAY, 0, ch1xy1_140, -1, -1
-        dq ENTRY_CG_SHOW, 6, 0, 0, -1       ; show y_cg1_exp1 at cgfade
+        dq ENTRY_CG_SHOW, 6, 0, 500, -1       ; show y_cg1_exp1 at cgfade
         dq ENTRY_SAY, name_yuri, ch1xy1_141, -1, -1
         dq ENTRY_SAY, name_mc, ch1xy1_142, -1, -1
         dq ENTRY_SAY, name_yuri, ch1xy1_143, -1, -1
@@ -3042,7 +3046,7 @@ ch1x_end_002:
         dq ENTRY_SAY, 0, ch1xy1_146, -1, -1
         dq ENTRY_SAY, 0, ch1xy1_147, -1, -1
         dq ENTRY_SAY, name_yuri, ch1xy1_148, -1, -1
-        dq ENTRY_CG_SHOW, 7, 0, 0, -1       ; show y_cg1_exp2 at cgfade
+        dq ENTRY_CG_SHOW, 7, 0, 500, -1       ; show y_cg1_exp2 at cgfade
         dq ENTRY_SAY, name_yuri, ch1xy1_149, -1, -1
         dq ENTRY_SAY, name_yuri, ch1xy1_150, -1, -1
         dq ENTRY_SAY, name_yuri, ch1xy1_151, -1, -1
@@ -3061,7 +3065,7 @@ ch1x_end_002:
         dq ENTRY_SAY, name_mc, ch1xy1_162, -1, -1
         dq ENTRY_SAY, name_mc, ch1xy1_163, -1, -1
         dq ENTRY_SAY, name_mc, ch1xy1_164, -1, -1
-        dq ENTRY_CG_SHOW, 6, 0, 0, -1       ; show y_cg1_exp1 at cgfade
+        dq ENTRY_CG_SHOW, 6, 0, 500, -1       ; show y_cg1_exp1 at cgfade
         dq ENTRY_SAY, name_yuri, ch1xy1_165, -1, -1
         dq ENTRY_SAY, name_yuri, ch1xy1_166, -1, -1
         dq ENTRY_SAY, name_mc, ch1xy1_167, -1, -1

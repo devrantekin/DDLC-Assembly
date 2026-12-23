@@ -2333,6 +2333,8 @@ section .bss
     cg_active resd 4
     cg_id     resd 4
     cg_tex    resq 4
+    cg_fade   resd 4
+    cg_start  resq 4
 
     ; Secim menusu ve cagri yigini.
     game_menu_active resd 1
@@ -2636,6 +2638,7 @@ cg_show:
     sub rsp, 32
 
     mov [rbp-4], edi
+    mov [rbp-12], esi
 
     ; Zaten aktif mi?
     xor eax, eax
@@ -2805,7 +2808,30 @@ cg_render:
     mov rsi, [r11 + rax*8]
     test rsi, rsi
     jz .next
+    mov [rbp-8], rsi
+
+    ; Fade alfasi.
+    mov esi, 255
+    lea r11, [rel cg_fade]
+    mov ecx, [r11 + rax*4]
+    test ecx, ecx
+    jle .draw
+    lea r11, [rel cg_start]
+    mov rdx, [r11 + rax*8]
+    call SDL_GetTicks wrt ..plt
+    sub rax, rdx
+    cmp rax, rcx
+    jae .draw
+    cvtsi2ss xmm0, rax
+    cvtsi2ss xmm1, ecx
+    divss xmm0, xmm1
+    mulss xmm0, [rel f_255_g]
+    cvttss2si esi, xmm0
+.draw:
+    mov rdi, [rbp-8]
+    call SDL_SetTextureAlphaMod
     mov rdi, [rel game_renderer]
+    mov rsi, [rbp-8]
     xor edx, edx
     xor ecx, ecx
     mov r8d, 1280
@@ -3139,6 +3165,7 @@ game_next_line:
 .cg_no_clear:
     mov rax, [rbp-8]
     mov edi, [rax+8]
+    mov esi, [rax+24]
     call cg_show
     mov rax, [rbp-8]
     add rax, ENTRY_SIZE

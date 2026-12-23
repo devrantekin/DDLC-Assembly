@@ -237,6 +237,7 @@ section .bss
     hist_text_h      resd 50
     hist_overlay_tex resq 1
     hist_title_tex   resq 1
+    hist_quit_event  resb 128
     hist_bg_tex      resq 1
     hist_bar_idle_tex   resq 1
     hist_thumb_idle_tex resq 1
@@ -358,6 +359,7 @@ section .text
     extern SDL_GetTextureSize
     extern SDL_GetMouseState
     extern SDL_SetRenderClipRect
+    extern SDL_PushEvent
     extern SDL_SetTextureAlphaMod
     extern SDL_SetTextureBlendMode
 
@@ -3174,6 +3176,18 @@ history_handle_event:
     je .close
     cmp eax, 3                       ; Main Menu
     je .main_menu
+    cmp eax, 6                       ; Quit
+    je .quit
+    jmp .handled
+
+.quit:
+    lea rdi, [rel hist_quit_event]
+    xor eax, eax
+    mov ecx, 32
+    rep stosd
+    mov dword [rel hist_quit_event], 0x100
+    lea rdi, [rel hist_quit_event]
+    call SDL_PushEvent wrt ..plt
     jmp .handled
 
 .main_menu:
