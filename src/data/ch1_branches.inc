@@ -2175,451 +2175,7 @@ ch1x_end_002:
 
 
 
-    ch1xy1_000 db "I'm really curious to talk to Yuri a little bit more...", 0
-    ch1xy1_001 db "But at the same time, I would feel bad for distracting her from reading.", 0
-    ch1xy1_002 db "I catch a glimpse of the cover of her book.", 0
-    ch1xy1_003 db "It looks like the same book that she lent to me...", 0
-    ch1xy1_004 db "More than that, she seems to be on the first few pages.", 0
-    ch1xy1_005 db "Ah...", 0
-    ch1xy1_006 db "Crap--", 0
-    ch1xy1_007 db "I think she noticed me looking at her...", 0
-    ch1xy1_008 db "She sneaks another glance at me, and our eyes meet for a split second.", 0
-    ch1xy1_009 db "...", 0
-    ch1xy1_010 db "But that only makes her hide her face deeper in her book.", 0
-    ch1xy1_011 db "Sorry...", 0
-    ch1xy1_012 db "I was just spacing out...", 0
-    ch1xy1_013 db "I mutter this, sensing I made her uncomfortable.", 0
-    ch1xy1_014 db "Oh...", 0
-    ch1xy1_015 db "It's fine...", 0
-    ch1xy1_016 db "If I was focused, then I probably wouldn't have noticed in the first place.", 0
-    ch1xy1_017 db "But I'm just re-reading a bit of this, so...", 0
-    ch1xy1_018 db "That's the book that you gave me, right?", 0
-    ch1xy1_019 db "Mhm.", 0
-    ch1xy1_020 db "I wanted to re-read some of it.", 0
-    ch1xy1_021 db "Not for any particular reason...!", 0
-    ch1xy1_022 db "Just curious, how come you have two copies of the same book?", 0
-    ch1xy1_023 db "Ah...", 0
-    ch1xy1_024 db "Well, when I stopped at the bookstore yesterday--", 0
-    ch1xy1_025 db "Ah, that's not what I meant...", 0
-    ch1xy1_026 db "I mean--", 0
-    ch1xy1_027 db "I...just happened to buy two of them.", 0
-    ch1xy1_028 db "Ah, I see.", 0
-    ch1xy1_029 db "There's something fairly obvious here that Yuri isn't telling me, but I decide to let it go.", 0
-    ch1xy1_030 db "I'll definitely start reading it soon!", 0
-    ch1xy1_031 db "I'm glad to hear...", 0
-    ch1xy1_032 db "Once it starts to pick up, you might have a hard time putting it down.", 0
-    ch1xy1_033 db "It's a very engaging and relatable story.", 0
-    ch1xy1_034 db "Is that so...?", 0
-    ch1xy1_035 db "What's it about, anyway?", 0
-    ch1xy1_036 db "Well...", 0
-    ch1xy1_037 db "Mmm...", 0
-    ch1xy1_038 db "Yuri closes the book and scans her eyes over the back.", 0
-    ch1xy1_039 db "The book is titled ", 34, "Portrait of Markov", 34, ".", 0
-    ch1xy1_040 db "There's an ominous-looking eye symbol on the front cover.", 0
-    ch1xy1_041 db "Alright...", 0
-    ch1xy1_042 db "I just wanted to make sure I don't accidentally give anything away.", 0
-    ch1xy1_043 db "Basically, it's about this girl in high school who moves in with her long-lost younger sister...", 0
-    ch1xy1_044 db "But as soon as she does so, her life gets really strange.", 0
-    ch1xy1_045 db "She gets targeted by these people who escaped from a human experiment prison...", 0
-    ch1xy1_046 db "And while her life is in danger, she needs to desperately choose who to trust.", 0
-    ch1xy1_047 db "No matter what she does, she ends up destroying most of her relationships and her life starts to fall apart...", 0
-    ch1xy1_048 db "That's kind of--!", 0
-    ch1xy1_049 db "That's kind of dark, isn't it?", 0
-    ch1xy1_050 db "Yuri made it sound like it was going to be a nice story, so that dark turn came from nowhere.", 0
-    ch1xy1_051 db "Ahaha.", 0
-    ch1xy1_052 db "Yuri gently giggles, all of a sudden.", 0
-    ch1xy1_053 db "Are you not a fan of that sort of thing, [player]?", 0
-    ch1xy1_054 db "No, it's not that...", 0
-    ch1xy1_055 db "I mean, I can definitely enjoy those kinds of stories, so don't worry.", 0
-    ch1xy1_056 db "I hope so...", 0
-    ch1xy1_057 db "Yeah... I totally forgot that Yuri is into those things.", 0
-    ch1xy1_058 db "She's so shy and reclusive on the outside, but her mind seems to be completely different.", 0
-    ch1xy1_059 db "It's just that those kinds of stories...", 0
-    ch1xy1_060 db "They challenge you to look at life from a strange new perspective.", 0
-    ch1xy1_061 db "When horrible things happen not just because someone wants to be evil...", 0
-    ch1xy1_062 db "But because they have their own goals, or their own philosophy that they believe in.", 0
-    ch1xy1_063 db "Then suddenly, when you thought you related to the protagonist...", 0
-    ch1xy1_064 db "They're made out to be the naive one for letting their one-sided morals interfere with the villain's plans.", 0
-    ch1xy1_065 db "I'm...I'm rambling, aren't I...?", 0
-    ch1xy1_066 db "Not again...", 0
-    ch1xy1_067 db "I'm sorry...", 0
-    ch1xy1_068 db "Hey, don't apologize...!", 0
-    ch1xy1_069 db "I haven't lost interest or anything.", 0
-    ch1xy1_070 db "Well...", 0
-    ch1xy1_071 db "I guess it's alright, then...", 0
-    ch1xy1_072 db "But I feel like I should let you know that I have this problem...", 0
-    ch1xy1_073 db "When I let things like books and writing fill my thoughts...", 0
-    ch1xy1_074 db "I kind of forget to pay attention to other people...", 0
-    ch1xy1_075 db "So I'm sorry if I end up saying something strange!", 0
-    ch1xy1_076 db "And please stop me if I start talking too much!", 0
-    ch1xy1_077 db "That's--", 0
-    ch1xy1_078 db "I really don't think you need to worry...", 0
-    ch1xy1_079 db "That just means you're passionate about reading.", 0
-    ch1xy1_080 db "The least I can do is listen.", 0
-    ch1xy1_081 db "It's a literature club, after all...", 0
-    ch1xy1_082 db "Ah--", 0
-    ch1xy1_083 db "That's...", 0
-    ch1xy1_084 db "Well, that's true...", 0
-    ch1xy1_085 db "In fact...", 0
-    ch1xy1_086 db "I might as well get started reading it, right?", 0
-    ch1xy1_087 db "Y-You don't have to!", 0
-    ch1xy1_088 db "Ahaha, what are you saying?", 0
-    ch1xy1_089 db "Just a moment ago, you said you were looking forward to it.", 0
-    ch1xy1_090 db "...", 0
-    ch1xy1_091 db "Let me just get the book...", 0
-    ch1xy1_092 db "I quickly retrieve the book that I had put into my bag.", 0
-    ch1xy1_093 db "Alright...it's fine if I sit here, right?", 0
-    ch1xy1_094 db "I slip into the seat next to Yuri's.", 0
-    ch1xy1_095 db "Ah...!", 0
-    ch1xy1_096 db "Yeah...", 0
-    ch1xy1_097 db "Are you sure?", 0
-    ch1xy1_098 db "You seem a little apprehensive...", 0
-    ch1xy1_099 db "That's...", 0
-    ch1xy1_100 db "I'm sorry...", 0
-    ch1xy1_101 db "It's not that I don't want you to!", 0
-    ch1xy1_102 db "It's just something I'm not very used to...", 0
-    ch1xy1_103 db "That is, reading in company with someone.", 0
-    ch1xy1_104 db "I see...", 0
-    ch1xy1_105 db "Well, just tell me if I end up distracting you or anything.", 0
-    ch1xy1_106 db "A-Alright...", 0
-    ch1xy1_107 db "I open the book and start the prologue.", 0
-    ch1xy1_108 db "I soon understand what Yuri means about reading in company.", 0
-    ch1xy1_109 db "It's as if I can feel her presence over my shoulder as I read.", 0
-    ch1xy1_110 db "It's not a particularly bad thing.", 0
-    ch1xy1_111 db "Maybe a little distracting, but the feeling is somewhat comforting.", 0
-    ch1xy1_112 db "Yuri is in the corner of my eye.", 0
-    ch1xy1_113 db "I realize that she's not actually looking at her own book.", 0
-    ch1xy1_114 db "I glance over.", 0
-    ch1xy1_115 db "It looks like she's reading from my book instead--", 0
-    ch1xy1_116 db "S-Sorry!", 0
-    ch1xy1_117 db "I was just--!", 0
-    ch1xy1_118 db "Yuri, you really apologize a lot, don't you?", 0
-    ch1xy1_119 db "I...I do?", 0
-    ch1xy1_120 db "I don't really mean to...", 0
-    ch1xy1_121 db "Sorry...", 0
-    ch1xy1_122 db "I mean--!", 0
-    ch1xy1_123 db "Ahaha.", 0
-    ch1xy1_124 db "Here, this should work, right?", 0
-    ch1xy1_125 db "I slide my desk until it's up against Yuri's, then hold my book more between the two of them.", 0
-    ch1xy1_126 db "Ah...", 0
-    ch1xy1_127 db "I suppose so...", 0
-    ch1xy1_128 db "Yuri timidly closes her own copy.", 0
-    ch1xy1_129 db "Once we each lean in a little bit, our shoulders are almost touching.", 0
-    ch1xy1_130 db "It feels like my left arm is in the way, so instead I use my right hand to hold the book open.", 0
-    ch1xy1_131 db "Ah, I guess that makes it kind of difficult to turn the page...", 0
-    ch1xy1_132 db "Here...", 0
-    ch1xy1_133 db "Yuri takes her left arm and holds the left side of the book between her thumb and forefinger.", 0
-    ch1xy1_134 db "Ah...", 0
-    ch1xy1_135 db "I do the same with my right arm, on the right side of the book.", 0
-    ch1xy1_136 db "That way, I turn a page, and Yuri slides it under her thumb after it flips to her side.", 0
-    ch1xy1_137 db "But in holding it like this...", 0
-    ch1xy1_138 db "We're huddled even closer together than before.", 0
-    ch1xy1_139 db "It's actually kind of distracting me...!", 0
-    ch1xy1_140 db "It's as if I can feel the warmth of Yuri's face, and she's in the corner of my vision...", 0
-    ch1xy1_141 db "...Are you ready?", 0
-    ch1xy1_142 db "Eh?", 0
-    ch1xy1_143 db "To turn the page...", 0
-    ch1xy1_144 db "Ah...sorry!", 0
-    ch1xy1_145 db "I think I got a bit distracted for a second...", 0
-    ch1xy1_146 db "I glance over at Yuri's face again, and our eyes meet.", 0
-    ch1xy1_147 db "I don't know how I'll be able to keep up with her...", 0
-    ch1xy1_148 db "Ah...", 0
-    ch1xy1_149 db "That's okay.", 0
-    ch1xy1_150 db "You're not as used to reading, right?", 0
-    ch1xy1_151 db "I don't mind being patient if it takes you a bit longer...", 0
-    ch1xy1_152 db "It's probably the least I can do...", 0
-    ch1xy1_153 db "Since you've been so patient with me...", 0
-    ch1xy1_154 db "Y-Yeah...", 0
-    ch1xy1_155 db "Thanks.", 0
-    ch1xy1_156 db "We continue reading.", 0
-    ch1xy1_157 db "Yuri no longer asks me if I'm ready to turn the page.", 0
-    ch1xy1_158 db "Instead, I just assume that she finishes the page before me, so I turn it by my own volition.", 0
-    ch1xy1_159 db "We continue the first chapter in silence.", 0
-    ch1xy1_160 db "Even so, turning each page almost feels like an intimate exchange...", 0
-    ch1xy1_161 db "My thumb gently letting go of the page, letting it flutter over to her side as she catches it under her own thumb.", 0
-    ch1xy1_162 db "Hey, Yuri...", 0
-    ch1xy1_163 db "This might be a silly thought, but...", 0
-    ch1xy1_164 db "The main character kind of reminds me of you a little bit.", 0
-    ch1xy1_165 db "You...think so?", 0
-    ch1xy1_166 db "How does she?", 0
-    ch1xy1_167 db "Well, I guess she's more blunt in a lot of ways...", 0
-    ch1xy1_168 db "But she also second-guesses all of the things that she says and does.", 0
-    ch1xy1_169 db "Like she's afraid she'll do something wrong.", 0
-    ch1xy1_170 db "It's not like I can see into your head or anything...", 0
-    ch1xy1_171 db "But they're kind of reminiscent of some of your mannerisms.", 0
-    ch1xy1_172 db "I-I see...", 0
-    ch1xy1_173 db "Yuri remains silent for a moment.", 0
-    ch1xy1_174 db "But [player]...", 0
-    ch1xy1_175 db "That's probably...", 0
-    ch1xy1_176 db "...a terrible thing to have in common with her!", 0
-    ch1xy1_177 db "Uuuh, that's so embarrassing that you think that...", 0
-    ch1xy1_178 db "W-Wait!", 0
-    ch1xy1_179 db "I didn't mean it in a bad way or anything!", 0
-    ch1xy1_180 db "Sorry, I really didn't know you were self-conscious about that sort of thing...", 0
-    ch1xy1_181 db "...", 0
-    ch1xy1_182 db "I guess I more meant that it's kind of cute...", 0
-    ch1xy1_183 db "A-Ah--", 0
-    ch1xy1_184 db "What are you saying all of a sudden...?", 0
-    ch1xy1_185 db "I...!", 0
-    ch1xy1_186 db "Okay, everyone!", 0
-    ch1xy1_187 db "...!", 0
-    ch1xy1_188 db "I think it's about time we share today's poems with each other.", 0
-    ch1xy1_189 db "We might not have enough time if we wait too long.", 0
-    ch1xy1_190 db "Ah...", 0
-    ch1xy1_191 db "Yuri exhales, spared from finishing her thought.", 0
-    ch1xy1_192 db "Is that alright, Yuri?", 0
-    ch1xy1_193 db "You look kind of down...", 0
-    ch1xy1_194 db "I'm sorry if you haven't been looking forward to this...", 0
-    ch1xy1_195 db "Ah, it's not...", 0
-    ch1xy1_196 db "...It's fine.", 0
-    ch1xy1_197 db "Yuri releases her hand from the book, causing it to close on top of my thumb.", 0
-    ch1xy1_198 db "Alright...", 0
-    ch1xy1_199 db "I guess I'll do some more reading tonight.", 0
-    ch1xy1_200 db "Or would you prefer I only read it with you?", 0
-    ch1xy1_201 db "Um...!", 0
-    ch1xy1_202 db "I...guess I don't have too much of a preference either way...", 0
-    ch1xy1_203 db "Hmm...", 0
-    ch1xy1_204 db "In that case, I'll read a little more tonight.", 0
-    ch1xy1_205 db "It'll be more fun to read with you after it picks up a bit, you know?", 0
-    ch1xy1_206 db "That's good reasoning.", 0
-    ch1xy1_207 db "In that case, feel free to finish the first two chapters in your own time.", 0
-    ch1xy1_208 db "Alright!", 0
-    ch1xy1_209 db "I stand up.", 0
-    ch1xy1_210 db "I make a mental note of where I left off in the book, then slip it back into my bag.", 0
 
-    ch1ex_yuri_1_script:
-        dq ENTRY_SCENE, 2, 3, -1, -1       ; scene bg club_day with wipeleft_scene
-        dq ENTRY_SAY, 0, ch1xy1_000, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_001, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_002, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_003, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_004, -1, -1
-        dq ENTRY_MUSIC, 4, 0, -1, -1       ; play music t6
-        dq ENTRY_SHOW, CHAR_YURI, 0, 149,  0       ; show yuri 4a zorder 2 at t11
-        dq ENTRY_SAY, name_yuri, ch1xy1_005, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_006, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_007, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_008, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_009, 38, -1
-        dq ENTRY_SAY, 0, ch1xy1_010, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_011, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_012, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_013, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_014, 103, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_015, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_016, 11, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_017, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_018, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_019, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_020, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_021, 165, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_022, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_023, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_024, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_025, 63, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_026, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_027, 196, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_028, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_029, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_030, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_031, 39, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_032, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_033, 197, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_034, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_035, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_036, 54, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_037, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_038, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_039, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_040, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_041, 11, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_042, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_043, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_044, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_045, 79, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_046, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_047, 103, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_048, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_049, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_050, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_051, 195, -1
-        dq ENTRY_SAY, 0, ch1xy1_052, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_053, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_054, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_055, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_056, 39, -1
-        dq ENTRY_SAY, 0, ch1xy1_057, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_058, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_059, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_060, 11, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_061, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_062, 79, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_063, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_064, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_065, 67, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_066, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_067, 38, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_068, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_069, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_070, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_071, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_072, 149, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_073, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_074, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_075, 167, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_076, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_077, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_078, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_079, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_080, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_081, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_082, 149, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_083, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_084, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_085, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_086, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_087, 37, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_088, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_089, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_090, 63, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_091, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_092, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_093, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_094, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_095, 37, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_096, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_097, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_098, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_099, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_100, 38, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_101, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_102, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_103, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_104, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_105, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_106, -1, -1
-        dq ENTRY_HIDE, CHAR_YURI, 0, 0,  5       ; show yuri at thide; hide yuri
-        dq ENTRY_SAY, 0, ch1xy1_107, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_108, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_109, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_110, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_111, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_112, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_113, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_114, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_115, -1, -1
-        dq ENTRY_SHOW, CHAR_YURI, 0, 37,  0       ; show yuri 3n zorder 2 at t11
-        dq ENTRY_SAY, name_yuri, ch1xy1_116, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_117, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_118, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_119, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_120, 149, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_121, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_122, 91, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_123, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_124, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_125, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_126, 70, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_127, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_128, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_129, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_130, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_131, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_132, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_133, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_134, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_135, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_136, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_137, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_138, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_139, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_140, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_141, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_142, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_143, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_144, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_145, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_146, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_147, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_148, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_149, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_150, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_151, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_152, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_153, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_154, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_155, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_156, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_157, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_158, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_159, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_160, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_161, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_162, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_163, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_164, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_165, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_166, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_167, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_168, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_169, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_170, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_171, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_172, -1, -1
-        dq ENTRY_SHOW, CHAR_YURI, 0, 145, -1       ; show yuri 2t zorder 2 at i11
-        dq ENTRY_SAY, 0, ch1xy1_173, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_174, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_175, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_176, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_177, 38, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_178, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_179, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_180, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_181, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_182, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_183, 147, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_184, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_185, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 36, -1       ; show monika 4 at l31
-        dq ENTRY_SAY, name_monika, ch1xy1_186, -1, -1
-        dq ENTRY_SHOW, CHAR_YURI, 0, 37,  2       ; show yuri 3n at h11
-        dq ENTRY_SAY, name_yuri, ch1xy1_187, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
-        dq ENTRY_SAY, name_monika, ch1xy1_188, -1, -1
-        dq ENTRY_SAY, name_monika, ch1xy1_189, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_YURI, 0, -1, -1       ; show yuri zorder 3 at f11
-        dq ENTRY_SAY, name_yuri, ch1xy1_190, 116, -1
-        dq ENTRY_SAY, 0, ch1xy1_191, -1, -1
-        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  0       ; show yuri zorder 2 at t11
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
-        dq ENTRY_SAY, name_monika, ch1xy1_192, 16, -1
-        dq ENTRY_SAY, name_monika, ch1xy1_193, -1, -1
-        dq ENTRY_SAY, name_monika, ch1xy1_194, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_YURI, 0, -1, -1       ; show yuri zorder 3 at f11
-        dq ENTRY_SAY, name_yuri, ch1xy1_195, 67, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_196, -1, -1
-        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  0       ; show yuri zorder 2 at t11
-        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0,  5       ; show monika at thide; hide monika
-        dq ENTRY_SAY, 0, ch1xy1_197, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_198, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_199, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_200, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_201, 61, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_202, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_203, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_204, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_205, -1, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_206, 53, -1
-        dq ENTRY_SAY, name_yuri, ch1xy1_207, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xy1_208, -1, -1
-        dq ENTRY_HIDE, CHAR_YURI, 0, 0,  5       ; show yuri at thide; hide yuri
-        dq ENTRY_SAY, 0, ch1xy1_209, -1, -1
-        dq ENTRY_SAY, 0, ch1xy1_210, -1, -1
-        dq ENTRY_RETURN, 0, 0, 0, -1
-        dq ENTRY_RETURN, 0, 0, 0, -1
-        dq ENTRY_END, 0, 0, 0, -1
 
     ch1xn1_000 db "Ugh...!", 0
     ch1xn1_001 db "I hear Natsuki utter an exasperated sigh from within the closet.", 0
@@ -3114,6 +2670,458 @@ ch1x_end_002:
         dq ENTRY_SAY, name_mc, ch1xn1_226, -1, -1
         dq ENTRY_SAY, 0, ch1xn1_227, -1, -1
         dq ENTRY_SAY, 0, ch1xn1_228, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch1xy1_000 db "I'm really curious to talk to Yuri a little bit more...", 0
+    ch1xy1_001 db "But at the same time, I would feel bad for distracting her from reading.", 0
+    ch1xy1_002 db "I catch a glimpse of the cover of her book.", 0
+    ch1xy1_003 db "It looks like the same book that she lent to me...", 0
+    ch1xy1_004 db "More than that, she seems to be on the first few pages.", 0
+    ch1xy1_005 db "Ah...", 0
+    ch1xy1_006 db "Crap--", 0
+    ch1xy1_007 db "I think she noticed me looking at her...", 0
+    ch1xy1_008 db "She sneaks another glance at me, and our eyes meet for a split second.", 0
+    ch1xy1_009 db "...", 0
+    ch1xy1_010 db "But that only makes her hide her face deeper in her book.", 0
+    ch1xy1_011 db "Sorry...", 0
+    ch1xy1_012 db "I was just spacing out...", 0
+    ch1xy1_013 db "I mutter this, sensing I made her uncomfortable.", 0
+    ch1xy1_014 db "Oh...", 0
+    ch1xy1_015 db "It's fine...", 0
+    ch1xy1_016 db "If I was focused, then I probably wouldn't have noticed in the first place.", 0
+    ch1xy1_017 db "But I'm just re-reading a bit of this, so...", 0
+    ch1xy1_018 db "That's the book that you gave me, right?", 0
+    ch1xy1_019 db "Mhm.", 0
+    ch1xy1_020 db "I wanted to re-read some of it.", 0
+    ch1xy1_021 db "Not for any particular reason...!", 0
+    ch1xy1_022 db "Just curious, how come you have two copies of the same book?", 0
+    ch1xy1_023 db "Ah...", 0
+    ch1xy1_024 db "Well, when I stopped at the bookstore yesterday--", 0
+    ch1xy1_025 db "Ah, that's not what I meant...", 0
+    ch1xy1_026 db "I mean--", 0
+    ch1xy1_027 db "I...just happened to buy two of them.", 0
+    ch1xy1_028 db "Ah, I see.", 0
+    ch1xy1_029 db "There's something fairly obvious here that Yuri isn't telling me, but I decide to let it go.", 0
+    ch1xy1_030 db "I'll definitely start reading it soon!", 0
+    ch1xy1_031 db "I'm glad to hear...", 0
+    ch1xy1_032 db "Once it starts to pick up, you might have a hard time putting it down.", 0
+    ch1xy1_033 db "It's a very engaging and relatable story.", 0
+    ch1xy1_034 db "Is that so...?", 0
+    ch1xy1_035 db "What's it about, anyway?", 0
+    ch1xy1_036 db "Well...", 0
+    ch1xy1_037 db "Mmm...", 0
+    ch1xy1_038 db "Yuri closes the book and scans her eyes over the back.", 0
+    ch1xy1_039 db "The book is titled ", 34, "Portrait of Markov", 34, ".", 0
+    ch1xy1_040 db "There's an ominous-looking eye symbol on the front cover.", 0
+    ch1xy1_041 db "Alright...", 0
+    ch1xy1_042 db "I just wanted to make sure I don't accidentally give anything away.", 0
+    ch1xy1_043 db "Basically, it's about this girl in high school who moves in with her long-lost younger sister...", 0
+    ch1xy1_044 db "But as soon as she does so, her life gets really strange.", 0
+    ch1xy1_045 db "She gets targeted by these people who escaped from a human experiment prison...", 0
+    ch1xy1_046 db "And while her life is in danger, she needs to desperately choose who to trust.", 0
+    ch1xy1_047 db "No matter what she does, she ends up destroying most of her relationships and her life starts to fall apart...", 0
+    ch1xy1_048 db "That's kind of--!", 0
+    ch1xy1_049 db "That's kind of dark, isn't it?", 0
+    ch1xy1_050 db "Yuri made it sound like it was going to be a nice story, so that dark turn came from nowhere.", 0
+    ch1xy1_051 db "Ahaha.", 0
+    ch1xy1_052 db "Yuri gently giggles, all of a sudden.", 0
+    ch1xy1_053 db "Are you not a fan of that sort of thing, [player]?", 0
+    ch1xy1_054 db "No, it's not that...", 0
+    ch1xy1_055 db "I mean, I can definitely enjoy those kinds of stories, so don't worry.", 0
+    ch1xy1_056 db "I hope so...", 0
+    ch1xy1_057 db "Yeah... I totally forgot that Yuri is into those things.", 0
+    ch1xy1_058 db "She's so shy and reclusive on the outside, but her mind seems to be completely different.", 0
+    ch1xy1_059 db "It's just that those kinds of stories...", 0
+    ch1xy1_060 db "They challenge you to look at life from a strange new perspective.", 0
+    ch1xy1_061 db "When horrible things happen not just because someone wants to be evil...", 0
+    ch1xy1_062 db "But because they have their own goals, or their own philosophy that they believe in.", 0
+    ch1xy1_063 db "Then suddenly, when you thought you related to the protagonist...", 0
+    ch1xy1_064 db "They're made out to be the naive one for letting their one-sided morals interfere with the villain's plans.", 0
+    ch1xy1_065 db "I'm...I'm rambling, aren't I...?", 0
+    ch1xy1_066 db "Not again...", 0
+    ch1xy1_067 db "I'm sorry...", 0
+    ch1xy1_068 db "Hey, don't apologize...!", 0
+    ch1xy1_069 db "I haven't lost interest or anything.", 0
+    ch1xy1_070 db "Well...", 0
+    ch1xy1_071 db "I guess it's alright, then...", 0
+    ch1xy1_072 db "But I feel like I should let you know that I have this problem...", 0
+    ch1xy1_073 db "When I let things like books and writing fill my thoughts...", 0
+    ch1xy1_074 db "I kind of forget to pay attention to other people...", 0
+    ch1xy1_075 db "So I'm sorry if I end up saying something strange!", 0
+    ch1xy1_076 db "And please stop me if I start talking too much!", 0
+    ch1xy1_077 db "That's--", 0
+    ch1xy1_078 db "I really don't think you need to worry...", 0
+    ch1xy1_079 db "That just means you're passionate about reading.", 0
+    ch1xy1_080 db "The least I can do is listen.", 0
+    ch1xy1_081 db "It's a literature club, after all...", 0
+    ch1xy1_082 db "Ah--", 0
+    ch1xy1_083 db "That's...", 0
+    ch1xy1_084 db "Well, that's true...", 0
+    ch1xy1_085 db "In fact...", 0
+    ch1xy1_086 db "I might as well get started reading it, right?", 0
+    ch1xy1_087 db "Y-You don't have to!", 0
+    ch1xy1_088 db "Ahaha, what are you saying?", 0
+    ch1xy1_089 db "Just a moment ago, you said you were looking forward to it.", 0
+    ch1xy1_090 db "...", 0
+    ch1xy1_091 db "Let me just get the book...", 0
+    ch1xy1_092 db "I quickly retrieve the book that I had put into my bag.", 0
+    ch1xy1_093 db "Alright...it's fine if I sit here, right?", 0
+    ch1xy1_094 db "I slip into the seat next to Yuri's.", 0
+    ch1xy1_095 db "Ah...!", 0
+    ch1xy1_096 db "Yeah...", 0
+    ch1xy1_097 db "Are you sure?", 0
+    ch1xy1_098 db "You seem a little apprehensive...", 0
+    ch1xy1_099 db "That's...", 0
+    ch1xy1_100 db "I'm sorry...", 0
+    ch1xy1_101 db "It's not that I don't want you to!", 0
+    ch1xy1_102 db "It's just something I'm not very used to...", 0
+    ch1xy1_103 db "That is, reading in company with someone.", 0
+    ch1xy1_104 db "I see...", 0
+    ch1xy1_105 db "Well, just tell me if I end up distracting you or anything.", 0
+    ch1xy1_106 db "A-Alright...", 0
+    ch1xy1_107 db "I open the book and start the prologue.", 0
+    ch1xy1_108 db "I soon understand what Yuri means about reading in company.", 0
+    ch1xy1_109 db "It's as if I can feel her presence over my shoulder as I read.", 0
+    ch1xy1_110 db "It's not a particularly bad thing.", 0
+    ch1xy1_111 db "Maybe a little distracting, but the feeling is somewhat comforting.", 0
+    ch1xy1_112 db "Yuri is in the corner of my eye.", 0
+    ch1xy1_113 db "I realize that she's not actually looking at her own book.", 0
+    ch1xy1_114 db "I glance over.", 0
+    ch1xy1_115 db "It looks like she's reading from my book instead--", 0
+    ch1xy1_116 db "S-Sorry!", 0
+    ch1xy1_117 db "I was just--!", 0
+    ch1xy1_118 db "Yuri, you really apologize a lot, don't you?", 0
+    ch1xy1_119 db "I...I do?", 0
+    ch1xy1_120 db "I don't really mean to...", 0
+    ch1xy1_121 db "Sorry...", 0
+    ch1xy1_122 db "I mean--!", 0
+    ch1xy1_123 db "Ahaha.", 0
+    ch1xy1_124 db "Here, this should work, right?", 0
+    ch1xy1_125 db "I slide my desk until it's up against Yuri's, then hold my book more between the two of them.", 0
+    ch1xy1_126 db "Ah...", 0
+    ch1xy1_127 db "I suppose so...", 0
+    ch1xy1_128 db "Yuri timidly closes her own copy.", 0
+    ch1xy1_129 db "Once we each lean in a little bit, our shoulders are almost touching.", 0
+    ch1xy1_130 db "It feels like my left arm is in the way, so instead I use my right hand to hold the book open.", 0
+    ch1xy1_131 db "Ah, I guess that makes it kind of difficult to turn the page...", 0
+    ch1xy1_132 db "Here...", 0
+    ch1xy1_133 db "Yuri takes her left arm and holds the left side of the book between her thumb and forefinger.", 0
+    ch1xy1_134 db "Ah...", 0
+    ch1xy1_135 db "I do the same with my right arm, on the right side of the book.", 0
+    ch1xy1_136 db "That way, I turn a page, and Yuri slides it under her thumb after it flips to her side.", 0
+    ch1xy1_137 db "But in holding it like this...", 0
+    ch1xy1_138 db "We're huddled even closer together than before.", 0
+    ch1xy1_139 db "It's actually kind of distracting me...!", 0
+    ch1xy1_140 db "It's as if I can feel the warmth of Yuri's face, and she's in the corner of my vision...", 0
+    ch1xy1_141 db "...Are you ready?", 0
+    ch1xy1_142 db "Eh?", 0
+    ch1xy1_143 db "To turn the page...", 0
+    ch1xy1_144 db "Ah...sorry!", 0
+    ch1xy1_145 db "I think I got a bit distracted for a second...", 0
+    ch1xy1_146 db "I glance over at Yuri's face again, and our eyes meet.", 0
+    ch1xy1_147 db "I don't know how I'll be able to keep up with her...", 0
+    ch1xy1_148 db "Ah...", 0
+    ch1xy1_149 db "That's okay.", 0
+    ch1xy1_150 db "You're not as used to reading, right?", 0
+    ch1xy1_151 db "I don't mind being patient if it takes you a bit longer...", 0
+    ch1xy1_152 db "It's probably the least I can do...", 0
+    ch1xy1_153 db "Since you've been so patient with me...", 0
+    ch1xy1_154 db "Y-Yeah...", 0
+    ch1xy1_155 db "Thanks.", 0
+    ch1xy1_156 db "We continue reading.", 0
+    ch1xy1_157 db "Yuri no longer asks me if I'm ready to turn the page.", 0
+    ch1xy1_158 db "Instead, I just assume that she finishes the page before me, so I turn it by my own volition.", 0
+    ch1xy1_159 db "We continue the first chapter in silence.", 0
+    ch1xy1_160 db "Even so, turning each page almost feels like an intimate exchange...", 0
+    ch1xy1_161 db "My thumb gently letting go of the page, letting it flutter over to her side as she catches it under her own thumb.", 0
+    ch1xy1_162 db "Hey, Yuri...", 0
+    ch1xy1_163 db "This might be a silly thought, but...", 0
+    ch1xy1_164 db "The main character kind of reminds me of you a little bit.", 0
+    ch1xy1_165 db "You...think so?", 0
+    ch1xy1_166 db "How does she?", 0
+    ch1xy1_167 db "Well, I guess she's more blunt in a lot of ways...", 0
+    ch1xy1_168 db "But she also second-guesses all of the things that she says and does.", 0
+    ch1xy1_169 db "Like she's afraid she'll do something wrong.", 0
+    ch1xy1_170 db "It's not like I can see into your head or anything...", 0
+    ch1xy1_171 db "But they're kind of reminiscent of some of your mannerisms.", 0
+    ch1xy1_172 db "I-I see...", 0
+    ch1xy1_173 db "Yuri remains silent for a moment.", 0
+    ch1xy1_174 db "But [player]...", 0
+    ch1xy1_175 db "That's probably...", 0
+    ch1xy1_176 db "...a terrible thing to have in common with her!", 0
+    ch1xy1_177 db "Uuuh, that's so embarrassing that you think that...", 0
+    ch1xy1_178 db "W-Wait!", 0
+    ch1xy1_179 db "I didn't mean it in a bad way or anything!", 0
+    ch1xy1_180 db "Sorry, I really didn't know you were self-conscious about that sort of thing...", 0
+    ch1xy1_181 db "...", 0
+    ch1xy1_182 db "I guess I more meant that it's kind of cute...", 0
+    ch1xy1_183 db "A-Ah--", 0
+    ch1xy1_184 db "What are you saying all of a sudden...?", 0
+    ch1xy1_185 db "I...!", 0
+    ch1xy1_186 db "Okay, everyone!", 0
+    ch1xy1_187 db "...!", 0
+    ch1xy1_188 db "I think it's about time we share today's poems with each other.", 0
+    ch1xy1_189 db "We might not have enough time if we wait too long.", 0
+    ch1xy1_190 db "Ah...", 0
+    ch1xy1_191 db "Yuri exhales, spared from finishing her thought.", 0
+    ch1xy1_192 db "Is that alright, Yuri?", 0
+    ch1xy1_193 db "You look kind of down...", 0
+    ch1xy1_194 db "I'm sorry if you haven't been looking forward to this...", 0
+    ch1xy1_195 db "Ah, it's not...", 0
+    ch1xy1_196 db "...It's fine.", 0
+    ch1xy1_197 db "Yuri releases her hand from the book, causing it to close on top of my thumb.", 0
+    ch1xy1_198 db "Alright...", 0
+    ch1xy1_199 db "I guess I'll do some more reading tonight.", 0
+    ch1xy1_200 db "Or would you prefer I only read it with you?", 0
+    ch1xy1_201 db "Um...!", 0
+    ch1xy1_202 db "I...guess I don't have too much of a preference either way...", 0
+    ch1xy1_203 db "Hmm...", 0
+    ch1xy1_204 db "In that case, I'll read a little more tonight.", 0
+    ch1xy1_205 db "It'll be more fun to read with you after it picks up a bit, you know?", 0
+    ch1xy1_206 db "That's good reasoning.", 0
+    ch1xy1_207 db "In that case, feel free to finish the first two chapters in your own time.", 0
+    ch1xy1_208 db "Alright!", 0
+    ch1xy1_209 db "I stand up.", 0
+    ch1xy1_210 db "I make a mental note of where I left off in the book, then slip it back into my bag.", 0
+
+    ch1ex_yuri_1_script:
+        dq ENTRY_SCENE, 2, 3, -1, -1       ; scene bg club_day with wipeleft_scene
+        dq ENTRY_SAY, 0, ch1xy1_000, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_001, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_002, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_003, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_004, -1, -1
+        dq ENTRY_MUSIC, 4, 0, -1, -1       ; play music t6
+        dq ENTRY_SHOW, CHAR_YURI, 0, 149,  0       ; show yuri 4a zorder 2 at t11
+        dq ENTRY_SAY, name_yuri, ch1xy1_005, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_006, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_007, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_008, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_009, 38, -1
+        dq ENTRY_SAY, 0, ch1xy1_010, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_011, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_012, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_013, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_014, 103, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_015, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_016, 11, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_017, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_018, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_019, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_020, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_021, 165, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_022, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_023, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_024, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_025, 63, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_026, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_027, 196, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_028, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_029, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_030, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_031, 39, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_032, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_033, 197, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_034, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_035, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_036, 54, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_037, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_038, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_039, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_040, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_041, 11, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_042, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_043, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_044, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_045, 79, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_046, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_047, 103, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_048, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_049, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_050, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_051, 195, -1
+        dq ENTRY_SAY, 0, ch1xy1_052, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_053, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_054, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_055, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_056, 39, -1
+        dq ENTRY_SAY, 0, ch1xy1_057, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_058, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_059, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_060, 11, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_061, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_062, 79, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_063, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_064, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_065, 67, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_066, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_067, 38, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_068, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_069, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_070, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_071, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_072, 149, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_073, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_074, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_075, 167, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_076, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_077, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_078, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_079, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_080, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_081, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_082, 149, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_083, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_084, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_085, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_086, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_087, 37, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_088, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_089, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_090, 63, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_091, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_092, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_093, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_094, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_095, 37, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_096, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_097, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_098, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_099, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_100, 38, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_101, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_102, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_103, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_104, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_105, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_106, -1, -1
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0,  5       ; show yuri at thide; hide yuri
+        dq ENTRY_SAY, 0, ch1xy1_107, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_108, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_109, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_110, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_111, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_112, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_113, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_114, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_115, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 37,  0       ; show yuri 3n zorder 2 at t11
+        dq ENTRY_SAY, name_yuri, ch1xy1_116, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_117, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_118, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_119, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_120, 149, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_121, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_122, 91, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_123, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_124, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_125, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_126, 70, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_127, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_128, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_129, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_130, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_131, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_132, -1, -1
+        dq ENTRY_CG_SHOW, 5, 0, 1, -1       ; scene y_cg1_base
+        dq ENTRY_SAY, 0, ch1xy1_133, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_134, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_135, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_136, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_137, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_138, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_139, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_140, -1, -1
+        dq ENTRY_CG_SHOW, 6, 0, 0, -1       ; show y_cg1_exp1 at cgfade
+        dq ENTRY_SAY, name_yuri, ch1xy1_141, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_142, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_143, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_144, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_145, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_146, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_147, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_148, -1, -1
+        dq ENTRY_CG_SHOW, 7, 0, 0, -1       ; show y_cg1_exp2 at cgfade
+        dq ENTRY_SAY, name_yuri, ch1xy1_149, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_150, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_151, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_152, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_153, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_154, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_155, -1, -1
+        dq ENTRY_CG_HIDE, 6, 0, 0, -1       ; hide y_cg1_exp1
+        dq ENTRY_CG_HIDE, 7, 0, 0, -1       ; hide y_cg1_exp2
+        dq ENTRY_SAY, 0, ch1xy1_156, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_157, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_158, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_159, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_160, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_161, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_162, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_163, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_164, -1, -1
+        dq ENTRY_CG_SHOW, 6, 0, 0, -1       ; show y_cg1_exp1 at cgfade
+        dq ENTRY_SAY, name_yuri, ch1xy1_165, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_166, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_167, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_168, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_169, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_170, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_171, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_172, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 145, -1       ; show yuri 2t zorder 2 at i11
+        dq ENTRY_SCENE, 2, 1, -1, -1       ; scene bg club_day with dissolve_cg
+        dq ENTRY_SAY, 0, ch1xy1_173, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_174, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_175, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_176, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_177, 38, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_178, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_179, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_180, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_181, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_182, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_183, 147, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_184, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_185, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 36, -1       ; show monika 4 at l31
+        dq ENTRY_SAY, name_monika, ch1xy1_186, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 37,  2       ; show yuri 3n at h11
+        dq ENTRY_SAY, name_yuri, ch1xy1_187, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch1xy1_188, -1, -1
+        dq ENTRY_SAY, name_monika, ch1xy1_189, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, -1       ; show yuri zorder 3 at f11
+        dq ENTRY_SAY, name_yuri, ch1xy1_190, 116, -1
+        dq ENTRY_SAY, 0, ch1xy1_191, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  0       ; show yuri zorder 2 at t11
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch1xy1_192, 16, -1
+        dq ENTRY_SAY, name_monika, ch1xy1_193, -1, -1
+        dq ENTRY_SAY, name_monika, ch1xy1_194, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, -1       ; show yuri zorder 3 at f11
+        dq ENTRY_SAY, name_yuri, ch1xy1_195, 67, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_196, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  0       ; show yuri zorder 2 at t11
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0,  5       ; show monika at thide; hide monika
+        dq ENTRY_SAY, 0, ch1xy1_197, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_198, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_199, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_200, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_201, 61, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_202, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_203, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_204, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_205, -1, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_206, 53, -1
+        dq ENTRY_SAY, name_yuri, ch1xy1_207, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xy1_208, -1, -1
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0,  5       ; show yuri at thide; hide yuri
+        dq ENTRY_SAY, 0, ch1xy1_209, -1, -1
+        dq ENTRY_SAY, 0, ch1xy1_210, -1, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1

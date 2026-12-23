@@ -1777,8 +1777,12 @@ section .rodata
     cg_n_cg1_exp1 db "assets/images/cg/n_cg1_exp1.png", 0
     cg_n_cg1_exp2 db "assets/images/cg/n_cg1_exp2.png", 0
     cg_n_cg1_exp3 db "assets/images/cg/n_cg1_exp3.png", 0
+    cg_y_cg1_base db "assets/images/cg/y_cg1_base.png", 0
+    cg_y_cg1_exp1 db "assets/images/cg/y_cg1_exp1.png", 0
+    cg_y_cg1_exp2 db "assets/images/cg/y_cg1_exp2.png", 0
     cg_paths:
         dq cg_n_cg1_bg, cg_n_cg1_base, cg_n_cg1_exp1, cg_n_cg1_exp2, cg_n_cg1_exp3
+        dq cg_y_cg1_base, cg_y_cg1_exp1, cg_y_cg1_exp2
 
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c

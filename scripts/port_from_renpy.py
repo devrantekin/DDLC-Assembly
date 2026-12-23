@@ -259,6 +259,12 @@ def main():
         i += 1
         if not s or s.startswith('#'):
             continue
+        # Satir ici 'with X' (orn. scene y_cg1_base with dissolve_cg)
+        inline_with = None
+        mw = re.match(r'^(.*?) with (\w+)$', s)
+        if mw and mw.group(1).startswith(('scene', 'show', 'hide', 'play', 'stop')):
+            s = mw.group(1)
+            inline_with = mw.group(2)
         ind = len(raw) - len(raw.lstrip())
         if not re.match(r'^(elif|else)\b', s):
             while ifstack and ind <= ifstack[-1]['indent']:
@@ -329,6 +335,11 @@ def main():
                 pending_scene = None
             else:
                 pending_scene = m.group(1)
+                if inline_with:
+                    bg, tr = BG.get(pending_scene), TRANS.get(inline_with)
+                    if bg is not None and tr is not None:
+                        entries.append('        dq ENTRY_SCENE, %d, %d, -1, -1       ; scene bg %s with %s' % (bg, tr, pending_scene, inline_with))
+                    pending_scene = None
             continue
         m = re.match(r'^with (\w+)$', s)
         if m:
