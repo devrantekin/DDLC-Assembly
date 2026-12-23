@@ -803,6 +803,7 @@
     ch1se_029 db "Well, I guess I look forward to it.", 0
 
     ch1pr_s_end_script:
+        dq ENTRY_SHOWPOEM, 0, -1, -1, -1
         dq ENTRY_SAY, name_mc, ch1se_000, -1, -1
         dq ENTRY_SAY, name_mc, ch1se_001, -1, -1
         dq ENTRY_SAY, name_mc, ch1se_002, -1, -1
@@ -1019,6 +1020,7 @@
     ch1ne_029 db "I don't really care how old everyone is, but if Natsuki is feeling proud then I won't take that away from her.", 0
 
     ch1pr_n_end_script:
+        dq ENTRY_SHOWPOEM, 1, -1, -1, -1
         dq ENTRY_SAY, name_natsuki, ch1ne_000, 132, -1
         dq ENTRY_SAY, name_natsuki, ch1ne_001, -1, -1
         dq ENTRY_SAY, name_mc, ch1ne_002, -1, -1
@@ -1366,6 +1368,7 @@
     ch1ye_052 db "I'm counting on you.", 0
 
     ch1pr_y_end_script:
+        dq ENTRY_SHOWPOEM, 2, -1, -1, -1
         dq ENTRY_SAY, name_yuri, ch1ye_000, 167, -1
         dq ENTRY_SAY, name_yuri, ch1ye_001, -1, -1
         dq ENTRY_SAY, name_mc, ch1ye_002, -1, -1
@@ -1711,6 +1714,7 @@ ch1x_end_002:
     ch1me_025 db "Thanks for listening~", 0
 
     ch1pr_m_end2_script:
+        dq ENTRY_SHOWPOEM, 3, -1, -1, -1
         dq ENTRY_SAY, name_monika, ch1me_000, 16, -1
         dq ENTRY_SAY, name_mc, ch1me_001, -1, -1
         dq ENTRY_SAY, name_mc, ch1me_002, -1, -1

@@ -92,6 +92,24 @@ section .rodata
         dd 3, 0xFF9955BB, 2, 2
         dd -1
 
+    ; Siir goruntuleme (screen poem).
+    dlg_poem_paper_path db "assets/images/bg/poem.jpg", 0
+    dlg_poem_dismiss_path db "assets/images/gui/poem_dismiss.png", 0
+    dlg_font_y_path db "assets/fonts/y1.ttf", 0
+    dlg_font_s_path db "assets/fonts/s1.ttf", 0
+    dlg_font_n_path db "assets/fonts/n1.ttf", 0
+    dlg_font_m_path db "assets/fonts/m1.TTF", 0
+
+    ; poems.rpy bolum 1 siirleri (baslik + metin).
+    %include "src/data/poems.inc"
+
+    ; id -> (baslik, metin, font slotu)
+    pv_poems:
+        dq pv_s1_title, pv_s1_text, 0
+        dq pv_n1_title, pv_n1_text, 1
+        dq pv_y1_title, pv_y1_text, 2
+        dq pv_m1_title, pv_m1_text, 3
+
     ; Secim menusu (screen choice).
     dlg_choice_idle_path  db "assets/images/gui/choice_idle_background.png", 0
     dlg_choice_hover_path db "assets/images/gui/choice_hover_background.png", 0
@@ -231,6 +249,17 @@ section .bss
     dlg_allow_skip   resd 1
     quick_tex_sel    resq QUICK_COUNT
 
+    ; Siir goruntuleme durumu.
+    pv_active      resd 1
+    pv_tex         resq 1
+    pv_h           resd 1
+    pv_scroll      resd 1
+    pv_max         resd 1
+    pv_paper_tex   resq 1
+    pv_dismiss_tex resq 1
+    pv_fonts       resq 4
+    pv_buf         resb 4096
+
     ; Secim menusu durumu.
     ch_idle_tex   resq 1
     ch_hover_tex  resq 1
@@ -284,6 +313,10 @@ section .text
     global dialog_show
     global dialog_render
     global dialog_handle_event
+    global poemview_open
+    global poemview_render
+    global poemview_handle_event
+    global poemview_is_active
     global choice_open
     global choice_close
     global choice_render
@@ -386,6 +419,12 @@ dialogue_init:
     mov dword [rel dlg_allow_skip], 1
     mov dword [rel quick_top_y], QUICK_TOP_Y
     mov dword [rel quick_y], QUICK_TEXT_Y
+    mov dword [rel pv_active], 0
+    mov dword [rel pv_scroll], 0
+    mov dword [rel pv_h], 0
+    mov qword [rel pv_tex], 0
+    mov qword [rel pv_paper_tex], 0
+    mov qword [rel pv_dismiss_tex], 0
     mov dword [rel ch_active], 0
     mov dword [rel ch_count], 0
     mov dword [rel ch_hover], -1
@@ -483,6 +522,49 @@ dialogue_init:
     test rax, rax
     jz .failed
     mov [rel dlg_ctc_tex], rax
+
+    ; Siir goruntuleme gorselleri ve fontlari.
+    mov rdi, [rbp-8]
+    lea rsi, [rel dlg_poem_paper_path]
+    call image_load
+    test rax, rax
+    jz .failed
+    mov [rel pv_paper_tex], rax
+
+    mov rdi, [rbp-8]
+    lea rsi, [rel dlg_poem_dismiss_path]
+    call image_load
+    test rax, rax
+    jz .failed
+    mov [rel pv_dismiss_tex], rax
+
+    lea rdi, [rel dlg_font_y_path]
+    mov esi, 32
+    call text_load_font
+    test rax, rax
+    jz .failed
+    mov [rel pv_fonts], rax
+
+    lea rdi, [rel dlg_font_s_path]
+    mov esi, 34
+    call text_load_font
+    test rax, rax
+    jz .failed
+    mov [rel pv_fonts+8], rax
+
+    lea rdi, [rel dlg_font_n_path]
+    mov esi, 28
+    call text_load_font
+    test rax, rax
+    jz .failed
+    mov [rel pv_fonts+16], rax
+
+    lea rdi, [rel dlg_font_m_path]
+    mov esi, 34
+    call text_load_font
+    test rax, rax
+    jz .failed
+    mov [rel pv_fonts+24], rax
 
     ; Secim menusu arka planlari.
     mov rdi, [rbp-8]
@@ -2006,6 +2088,324 @@ quick_menu_handle_event:
 
 
 ; -----------------------------------------
+; poemview_close
+; -----------------------------------------
+
+poemview_close:
+    push rbp
+    mov rbp, rsp
+
+    mov rdi, [rel pv_tex]
+    test rdi, rdi
+    jz .none
+    call text_destroy_texture
+    mov qword [rel pv_tex], 0
+.none:
+    mov dword [rel pv_active], 0
+    mov dword [rel pv_scroll], 0
+    mov dword [rel pv_h], 0
+    mov dword [rel pv_max], 0
+    leave
+    ret
+
+
+; -----------------------------------------
+; poemview_scroll_by
+; EDI = piksel
+; -----------------------------------------
+
+poemview_scroll_by:
+    mov eax, [rel pv_scroll]
+    add eax, edi
+    cmp eax, 0
+    jge .lo
+    xor eax, eax
+.lo:
+    cmp eax, [rel pv_max]
+    jle .store
+    mov eax, [rel pv_max]
+.store:
+    mov [rel pv_scroll], eax
+    ret
+
+
+; -----------------------------------------
+; poemview_open
+; EDI = siir id (0=s, 1=n, 2=y, 3=m)
+; EAX = 1 basarili
+; -----------------------------------------
+
+poemview_open:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    mov [rbp-4], edi
+    call poemview_close
+
+    cmp dword [rbp-4], 0
+    jl .fail
+    cmp dword [rbp-4], 3
+    jg .fail
+
+    ; Tablo girdisi: baslik, metin, font slotu.
+    lea rax, [rel pv_poems]
+    mov ecx, [rbp-4]
+    imul ecx, ecx, 24
+    add rax, rcx
+    mov [rbp-16], rax
+
+    ; baslik + "\n\n"
+    lea rdi, [rel pv_buf]
+    mov rsi, [rax]
+    mov edx, 4000
+    call splash_copy_string_into
+
+    lea rdi, [rel pv_buf]
+    call strlen wrt ..plt
+    lea rdi, [rel pv_buf]
+    add rdi, rax
+    mov byte [rdi], 10
+    mov byte [rdi+1], 10
+    mov byte [rdi+2], 0
+
+    ; metin
+    mov rax, [rbp-16]
+    mov rsi, [rax+8]
+    lea rdi, [rel pv_buf]
+    call strlen wrt ..plt
+    mov [rbp-20], eax
+    lea rdi, [rel pv_buf]
+    add rdi, rax
+    mov edx, 4000
+    sub edx, eax
+    call splash_copy_string_into
+
+    ; texture
+    mov rax, [rbp-16]
+    mov ecx, [rax+16]
+    lea r11, [rel pv_fonts]
+    mov rsi, [r11 + rcx*8]
+    test rsi, rsi
+    jz .fail
+    mov rdi, [rel dlg_renderer]
+    lea rdx, [rel pv_buf]
+    mov ecx, 0xFF000000
+    mov r8d, 710
+    call text_create_texture_wrapped
+    test rax, rax
+    jz .fail
+    mov [rel pv_tex], rax
+
+    mov rdi, rax
+    lea rsi, [rbp-32]
+    lea rdx, [rbp-28]
+    call SDL_GetTextureSize wrt ..plt
+    cvttss2si eax, dword [rbp-28]
+    mov [rel pv_h], eax
+
+    ; En fazla kaydirma: yukseklik - gorunen alan (620).
+    sub eax, 620
+    cmp eax, 0
+    jge .max_ok
+    xor eax, eax
+.max_ok:
+    mov [rel pv_max], eax
+    mov dword [rel pv_scroll], 0
+    mov dword [rel pv_active], 1
+    mov eax, 1
+    leave
+    ret
+
+.fail:
+    xor eax, eax
+    leave
+    ret
+
+
+poemview_is_active:
+    mov eax, [rel pv_active]
+    ret
+
+
+; -----------------------------------------
+; poemview_render
+; RDI = renderer
+; -----------------------------------------
+
+poemview_render:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    mov [rbp-8], rdi
+    cmp dword [rel pv_active], 0
+    je .done
+
+    ; Kagit.
+    mov rdi, [rbp-8]
+    mov rsi, [rel pv_paper_tex]
+    xor edx, edx
+    xor ecx, ecx
+    mov r8d, 1280
+    mov r9d, 720
+    call image_draw
+
+    ; Metin alanini kirp (280,0,720,620) ve kaydirilmis metni ciz.
+    mov dword [rbp-32], 280
+    mov dword [rbp-28], 0
+    mov dword [rbp-24], 720
+    mov dword [rbp-20], 620
+    mov rdi, [rbp-8]
+    lea rsi, [rbp-32]
+    call SDL_SetRenderClipRect wrt ..plt
+
+    mov rdi, [rbp-8]
+    mov rsi, [rel pv_tex]
+    mov edx, 280
+    mov ecx, 40
+    sub ecx, [rel pv_scroll]
+    call text_draw_texture
+
+    mov rdi, [rbp-8]
+    xor esi, esi
+    call SDL_SetRenderClipRect wrt ..plt
+
+    ; Dikey cubuk.
+    mov rdi, [rbp-8]
+    mov rsi, [rel hist_bar_idle_tex]
+    mov edx, 1000
+    mov ecx, 60
+    mov r8d, 12
+    mov r9d, 600
+    call image_draw
+
+    ; Basparmak.
+    mov eax, [rel pv_h]
+    cmp eax, 0
+    jle .dismiss
+    mov ecx, 600
+    imul ecx, ecx
+    mov eax, ecx
+    xor edx, edx
+    mov ecx, [rel pv_h]
+    div ecx
+    cmp eax, 600
+    jle .thumb_ok
+    mov eax, 600
+.thumb_ok:
+    cmp eax, 24
+    jge .thumb_have
+    mov eax, 24
+.thumb_have:
+    mov [rbp-12], eax
+    mov ecx, [rel pv_max]
+    test ecx, ecx
+    jle .thumb_top0
+    cvtsi2ss xmm0, dword [rel pv_scroll]
+    cvtsi2ss xmm1, ecx
+    divss xmm0, xmm1
+    mov eax, 600
+    sub eax, [rbp-12]
+    cvtsi2ss xmm1, eax
+    mulss xmm0, xmm1
+    cvttss2si eax, xmm0
+    add eax, 60
+    jmp .thumb_y
+.thumb_top0:
+    mov eax, 60
+.thumb_y:
+    mov rdi, [rbp-8]
+    mov rsi, [rel hist_thumb_idle_tex]
+    mov edx, 1000
+    mov ecx, eax
+    mov r8d, 12
+    mov r9d, [rbp-12]
+    call image_draw
+
+.dismiss:
+    mov rdi, [rbp-8]
+    mov rsi, [rel pv_dismiss_tex]
+    mov edx, 1050
+    mov ecx, 590
+    mov r8d, 220
+    mov r9d, 120
+    call image_draw
+
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; poemview_handle_event
+; RDI = SDL_Event*
+; EAX = 1 ise ekran kapandi
+; -----------------------------------------
+
+poemview_handle_event:
+    push rbp
+    mov rbp, rsp
+
+    cmp dword [rel pv_active], 0
+    je .no
+
+    test rdi, rdi
+    jz .no
+
+    mov eax, [rdi]
+    cmp eax, 0x403                    ; tekerlek
+    je .wheel
+    cmp eax, 0x300                    ; tus
+    je .key
+    cmp eax, 0x401                    ; tik
+    je .click
+    jmp .no
+
+.wheel:
+    cvttss2si edi, dword [rdi+28]
+    imul edi, edi, -60
+    call poemview_scroll_by
+    jmp .no
+
+.key:
+    mov eax, [rdi+28]
+    cmp eax, 0x40000052               ; yukari
+    je .up
+    cmp eax, 0x40000051               ; asagi
+    je .down
+    cmp eax, 0x1B                     ; ESC
+    je .close
+    cmp eax, 0x0D                     ; Return
+    je .close
+    cmp eax, 0x20                     ; Space
+    je .close
+    jmp .no
+.up:
+    mov edi, -60
+    call poemview_scroll_by
+    jmp .no
+.down:
+    mov edi, 60
+    call poemview_scroll_by
+    jmp .no
+
+.click:
+    cmp byte [rdi+24], 1
+    jne .no
+.close:
+    call poemview_close
+    mov eax, 1
+    leave
+    ret
+
+.no:
+    xor eax, eax
+    leave
+    ret
+
+
+; -----------------------------------------
 ; dialogue_history_add
 ; RDI = isim (0 olabilir), RSI = metin
 ; -----------------------------------------
@@ -3471,6 +3871,32 @@ dialogue_destroy:
     mov rdi, [rel dlg_ctc_tex]
     call image_destroy
     mov qword [rel dlg_ctc_tex], 0
+
+    ; Siir goruntuleme.
+    call poemview_close
+    mov rdi, [rel pv_paper_tex]
+    call image_destroy
+    mov qword [rel pv_paper_tex], 0
+    mov rdi, [rel pv_dismiss_tex]
+    call image_destroy
+    mov qword [rel pv_dismiss_tex], 0
+    mov dword [rbp-4], 0
+.pv_font_loop:
+    mov eax, [rbp-4]
+    cmp eax, 4
+    jae .pv_font_done
+    lea rcx, [rel pv_fonts]
+    mov rdi, [rcx + rax*8]
+    test rdi, rdi
+    jz .pv_font_next
+    call text_destroy_font
+    lea rcx, [rel pv_fonts]
+    mov eax, [rbp-4]
+    mov qword [rcx + rax*8], 0
+.pv_font_next:
+    inc dword [rbp-4]
+    jmp .pv_font_loop
+.pv_font_done:
 
     ; Gecmis ekrani.
     call history_close

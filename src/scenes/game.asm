@@ -39,6 +39,7 @@ default rel
 %define ENTRY_CALL_INDEX 13
 %define ENTRY_ADD    14
 %define ENTRY_CALL_WIN 15
+%define ENTRY_SHOWPOEM 16
 
 %define ANIM_NONE    0
 %define ANIM_SHOW    1
@@ -2245,6 +2246,7 @@ section .bss
     game_script_next resq 1
     game_poem_active resd 1
     game_poem_done   resd 1
+    game_poemview_active resd 1
 
     ; Secim menusu ve cagri yigini.
     game_menu_active resd 1
@@ -2320,6 +2322,9 @@ section .text
     extern choice_render
     extern choice_handle_event
     extern quick_menu_set_skip
+    extern poemview_open
+    extern poemview_render
+    extern poemview_handle_event
     extern dialogue_set_quick_menu
     extern dialogue_render
     extern dialogue_handle_event
@@ -2444,6 +2449,7 @@ game_init:
     mov dword [rel game_z_counter], 0
     mov dword [rel game_poem_active], 0
     mov dword [rel game_poem_done], 0
+    mov dword [rel game_poemview_active], 0
     mov dword [rel game_menu_active], 0
     mov qword [rel game_menu_after], 0
     mov dword [rel game_menu_n], 0
@@ -2652,6 +2658,8 @@ game_next_line:
     je .addvar
     cmp rcx, ENTRY_CALL_WIN
     je .call_win
+    cmp rcx, ENTRY_SHOWPOEM
+    je .showpoem
 
     ; SAY
     mov [rbp-8], rax                  ; entry
@@ -2816,6 +2824,15 @@ game_next_line:
     add rax, ENTRY_SIZE
     mov [rel game_script_pos], rax
     jmp .next
+
+; SHOWPOEM: isim = siir id; ekran kapanana kadar bekle.
+.showpoem:
+    mov [rbp-8], rax
+    mov edi, [rax+8]
+    call poemview_open
+    mov dword [rel game_poemview_active], 1
+    leave
+    ret
 
 ; CALL_WIN: isim = 3x3 tablo (kazanan x itibar sayaci).
 ; Satir = siir kazanani (sayori/natsuki/yuri), sutun = kazanma sayisi.
@@ -4623,6 +4640,13 @@ game_render:
     call choice_render
 .no_choice:
 
+    ; Siir goruntuleme ekrani.
+    cmp dword [rel game_poemview_active], 0
+    je .no_poemview
+    mov rdi, [rbp-8]
+    call poemview_render
+.no_poemview:
+
     ; Auto / Skip ilerletmesi.
     cmp dword [rel game_active], 0
     je .no_auto
@@ -4740,6 +4764,17 @@ game_handle_event:
     jmp .no
 
 .dialogue_plain:
+    ; Siir goruntuleme ekrani acikken olaylar oraya gider.
+    cmp dword [rel game_poemview_active], 0
+    je .not_poemview
+    call poemview_handle_event
+    test eax, eax
+    jz .no
+    mov dword [rel game_poemview_active], 0
+    call game_next_line
+    jmp .no
+
+.not_poemview:
     cmp dword [rel game_active], 0
     je .no
 
@@ -4812,6 +4847,7 @@ game_destroy:
     call poem_destroy
     mov dword [rel game_poem_active], 0
     mov dword [rel game_poem_done], 0
+    mov dword [rel game_poemview_active], 0
     mov dword [rel game_menu_active], 0
     mov qword [rel game_menu_after], 0
     mov dword [rel game_menu_n], 0
