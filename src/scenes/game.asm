@@ -1650,6 +1650,7 @@ section .rodata
         dq ENTRY_SAY, 0, ch1eb_057, -1, -1
         dq ENTRY_SAY, 0, ch1eb_058, -1, -1
         dq ENTRY_POEM, 0, 0, 0, -1       ; ikinci siir
+        dq ENTRY_CALL, ch1_pr_script, 0, 0, -1  ; ikinci poemresponse
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Karaktere ozel ch1_end dallari (uretilmis).
@@ -3021,6 +3022,19 @@ game_var_set:
     mov [rel game_ch1_choice], esi
     ret
 .other:
+    cmp edi, 8
+    jl .vars_set
+    cmp edi, 11
+    jg .vars_set
+    sub edi, 8
+    test esi, esi
+    jz .flag_clear
+    bts dword [rel game_read_flags], edi
+    ret
+.flag_clear:
+    btr dword [rel game_read_flags], edi
+    ret
+.vars_set:
     cmp edi, 4
     jl .done
     sub edi, 4

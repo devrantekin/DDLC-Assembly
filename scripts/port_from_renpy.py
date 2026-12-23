@@ -36,6 +36,7 @@ TRANS_ALIAS = {'h32': 'h11', 'face': 't11'}
 JUMP_MAP = {
     'ch2_s_shared': 'ch2pr_s_shared_script',
     'ch2_s_med_shared': 'ch2pr_s_med_shared_script',
+    'ch2_n_med_shared': 'ch2pr_n_med_shared_script',
 }
 
 
@@ -102,9 +103,9 @@ def cond_term(t):
     m = re.match(r'^(\w)_readpoem$', t)
     if m:
         return (8 + COND_CHAR[m.group(1)], 2, 1)
-    m = re.match(r'^(\w)_poemappeal\[(\d+)\]\s*(<=|>=|==|<|>)\s*(-?\d+)$', t)
+    m = re.match(r'^(\w)_poemappeal\[(\d+)\]\s*(<=|>=|==|!=|<|>)\s*(-?\d+)$', t)
     if m:
-        ops = {'<': 0, '<=': 1, '==': 2, '>=': 4, '>': 5}
+        ops = {'<': 0, '<=': 1, '==': 2, '>=': 4, '>': 5, '!=': 3}
         return (16 + COND_CHAR[m.group(1)] * 4 + int(m.group(2)), ops[m.group(3)], int(m.group(4)))
     m = re.match(r'^poemopinion == "(\w+)"$', t)
     if m:
@@ -420,6 +421,9 @@ def main():
             continue
         if re.match(r'^call showpoem', s):
             warnings.append('showpoem atlandi: ' + s)
+            continue
+        if re.match(r'^\$ skip_poem = True$', s):
+            entries.append('        dq ENTRY_SET, 5, 1, -1, -1       ; $ skip_poem = True')
             continue
         if re.match(r'^\$ ', s):
             warnings.append('atlandi ($): ' + s)

@@ -1098,6 +1098,12 @@
         dq ENTRY_IF, ch1_pr_ret, 4, 4, 4
         dq ENTRY_JUMP, ch1_pr_menu, 0, 0, -1
     ch1_pr_ret:
+        ; Orijinal: poemresponse_start sonunda bayraklar sifirlanir.
+        dq ENTRY_SET, 4, 0, -1, -1
+        dq ENTRY_SET, 8, 0, -1, -1
+        dq ENTRY_SET, 9, 0, -1, -1
+        dq ENTRY_SET, 10, 0, -1, -1
+        dq ENTRY_SET, 11, 0, -1, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
 
