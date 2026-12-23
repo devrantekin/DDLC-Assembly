@@ -95,19 +95,21 @@ section .rodata
     bg_club        db "assets/images/bg/club.png", 0
     bg_class       db "assets/images/bg/class_day.png", 0
     bg_black       db "assets/images/bg/black.png", 0
+    bg_closet      db "assets/images/bg/closet.png", 0
 
     bg_paths:
-        dq bg_residential, bg_corridor, bg_club, bg_class, bg_black
+        dq bg_residential, bg_corridor, bg_club, bg_class, bg_black, bg_closet
 
     music_1 db "assets/bgm/1.wav", 0
     music_2 db "assets/bgm/2.wav", 0
     music_3 db "assets/bgm/3.wav", 0
     music_4 db "assets/bgm/4.wav", 0
+    music_6 db "assets/bgm/6.wav", 0
     music_7 db "assets/bgm/7.wav", 0
     music_paths:
-        dq music_1, music_2, music_3, music_7
+        dq music_1, music_2, music_3, music_7, music_6
     music_loops:
-        dd 22073, 4499, 4618, 2291
+        dd 22073, 4499, 4618, 2291, 10893
 
     name_sayori  db "Sayori", 0
     name_mc      db "MC", 0
@@ -1763,6 +1765,10 @@ section .rodata
     sf_e db "assets/images/sayori/e.png", 0
     sf_o db "assets/images/sayori/o.png", 0
 
+    nf_p db "assets/images/natsuki/p.png", 0
+    nf_u db "assets/images/natsuki/u.png", 0
+    nf_l db "assets/images/natsuki/l.png", 0
+
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
         dq sf_a, sf_c, sf_g, sf_h, sf_j, sf_p, sf_q, sf_r
@@ -1805,6 +1811,9 @@ section .rodata
         dq yf_c
         dq sf_e
         dq sf_o
+        dq nf_p
+        dq nf_u
+        dq nf_l
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -1997,6 +2006,22 @@ section .rodata
         dq 0, 1, 103, CHAR_SAYORI        ; sayori 1o
         dq 2, 3, 93, CHAR_SAYORI        ; sayori 4i
         dq 2, 3, 69, CHAR_SAYORI        ; sayori 4y
+        dq 18, 32, 99, CHAR_NATSUKI        ; natsuki 1b
+        dq 18, 32, 104, CHAR_NATSUKI        ; natsuki 1p
+        dq 18, 32, 28, CHAR_NATSUKI        ; natsuki 1s
+        dq 18, 20, 92, CHAR_NATSUKI        ; natsuki 2m
+        dq 18, 20, 54, CHAR_NATSUKI        ; natsuki 2o
+        dq 18, 20, 105, CHAR_NATSUKI        ; natsuki 2u
+        dq 18, 20, 35, CHAR_NATSUKI        ; natsuki 2z
+        dq 19, 20, 99, CHAR_NATSUKI        ; natsuki 4b
+        dq 19, 20, 40, CHAR_NATSUKI        ; natsuki 4h
+        dq 19, 20, 106, CHAR_NATSUKI        ; natsuki 4l
+        dq 99, 29, -1, CHAR_NATSUKI        ; natsuki 5b
+        dq 66, 29, -1, CHAR_NATSUKI        ; natsuki 5g
+        dq 55, 29, -1, CHAR_NATSUKI        ; natsuki 5r
+        dq 13, 14, 101, CHAR_YURI        ; yuri 1c
+        dq 13, 14, 86, CHAR_YURI        ; yuri 1w
+        dq 13, 16, 101, CHAR_YURI        ; yuri 2c
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
         dd 0, 0, 0, 0, 0, 0
@@ -2181,6 +2206,22 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0        ; sayori 1o
         dd 0, 0, 0, 0, 0, 0        ; sayori 4i
         dd 0, 0, 0, 0, 0, 0        ; sayori 4y
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1b
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1p
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1s
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2m
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2o
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2u
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2z
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4b
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4h
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4l
+        dd 18, 22, 0, 0, 0, 0        ; natsuki 5b
+        dd 18, 22, 0, 0, 0, 0        ; natsuki 5g
+        dd 18, 22, 0, 0, 0, 0        ; natsuki 5r
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1c
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1w
+        dd 0, 0, 0, 0, 0, 0        ; yuri 2c
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:

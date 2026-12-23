@@ -26,9 +26,9 @@ CHAR_SYM = {'sayori': 'CHAR_SAYORI', 'yuri': 'CHAR_YURI', 'natsuki': 'CHAR_NATSU
 NAME_SYM = {'sayori': 'name_sayori', 'yuri': 'name_yuri', 'natsuki': 'name_natsuki',
             'monika': 'name_monika', 'mc': 'name_mc', 'ny': 'name_ny'}
 SPEAKER = {'s': 'sayori', 'n': 'natsuki', 'y': 'yuri', 'm': 'monika', 'mc': 'mc', 'ny': 'ny'}
-BG = {'residential_day': 0, 'corridor': 1, 'club_day': 2, 'class_day': 3, 'black': 4}
+BG = {'residential_day': 0, 'corridor': 1, 'club_day': 2, 'class_day': 3, 'black': 4, 'closet': 5}
 TRANS = {'wipeleft_scene': 3, 'wipeleft': 2, 'dissolve': 1, 'dissolve_scene_half': 4, 'open_eyes': 1, 'close_eyes': 1}
-MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3}
+MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4}
 COND_CHAR = {'s': 0, 'n': 1, 'y': 2, 'm': 3}
 TRANS_ALIAS = {'h32': 'h11', 'face': 't11'}
 
@@ -331,7 +331,7 @@ def main():
                     entries.append('        dq ENTRY_SCENE, %d, %d, -1, -1       ; scene bg %s with %s' % (bg, tr, pending_scene, m.group(1)))
             pending_scene = None
             continue
-        m = re.match(r'^play music (\w+)$', s)
+        m = re.match(r'^play music (\w+)(?: fadeout [\d.]+)?$', s)
         if m:
             entries.append('        dq ENTRY_MUSIC, %d, 0, -1, -1       ; play music %s' % (MUSIC.get(m.group(1), -1), m.group(1)))
             continue
@@ -339,6 +339,12 @@ def main():
             entries.append('        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music')
             continue
         m = re.match(r'^show (\w+)((?: [^ ]+)*)$', s)
+        if m and m.group(1) == 'bg':
+            warnings.append('show bg atlandi (arka plan zaten ekranda): ' + s)
+            continue
+        if m and m.group(1) not in CHAR_SYM:
+            warnings.append('CG/gorsel atlandi: ' + s)
+            continue
         if m:
             char, toks = m.group(1), (m.group(2).strip().split() if m.group(2).strip() else [])
             expr = anim = None
@@ -369,7 +375,10 @@ def main():
             continue
         m = re.match(r'^hide (\w+)', s)
         if m:
-            entries.append('        dq ENTRY_HIDE, %s, 0, 0, -1       ; %s' % (CHAR_SYM.get(m.group(1), '0'), s))
+            if m.group(1) not in CHAR_SYM:
+                warnings.append('CG/gorsel gizleme atlandi: ' + s)
+                continue
+            entries.append('        dq ENTRY_HIDE, %s, 0, 0, -1       ; %s' % (CHAR_SYM[m.group(1)], s))
             continue
         m = re.match(r'^(?:(\w+)(?: ([0-9]\w*))? )?"(.*)"$', s)
         if m and (m.group(1) is None or m.group(1) in SPEAKER):

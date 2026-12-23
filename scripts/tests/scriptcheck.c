@@ -16,10 +16,10 @@ static int check(const char *name, long *script, int expr_count, int trans_count
             if (e[1] < 1 || e[1] > 4) { printf("%s girdi %d: gecersiz karakter %ld\n", name, i, e[1]); fails++; }
         }
         if (type == 5) {                     /* MUSIC */
-            if (e[1] < -1 || e[1] > 3) { printf("%s girdi %d: gecersiz parca %ld\n", name, i, e[1]); fails++; }
+            if (e[1] < -1 || e[1] > 4) { printf("%s girdi %d: gecersiz parca %ld\n", name, i, e[1]); fails++; }
         }
         if (type == 4) {                     /* SCENE */
-            if (e[1] < 0 || e[1] > 4) { printf("%s girdi %d: gecersiz bg %ld\n", name, i, e[1]); fails++; }
+            if (e[1] < 0 || e[1] > 5) { printf("%s girdi %d: gecersiz bg %ld\n", name, i, e[1]); fails++; }
             if (e[2] < 0 || e[2] > 4) { printf("%s girdi %d: gecersiz gecis %ld\n", name, i, e[2]); fails++; }
         }
         if (type == 0 || type == 2) {
