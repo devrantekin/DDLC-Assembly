@@ -1101,11 +1101,24 @@
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
 
+    ch2pr_s_table:
+        dq ch2pr_s_bad_script, ch2pr_s_med_script, ch2pr_s_good_script
+
     ch1pr_sayori_dispatch:
         dq ENTRY_SCENE, 2, 3, -1, -1
         dq ENTRY_SHOW, CHAR_SAYORI, 0, 2, 6
+        dq ENTRY_IF, ch1pr_s_c2, 6, 2, 2        ; chapter == 2
         dq ENTRY_CALL_INDEX, ch1pr_s_table, 0, -1, -1
+        dq ENTRY_JUMP, ch1pr_s_after, 0, 0, -1
+    ch1pr_s_c2:
+        dq ENTRY_CALL_INDEX, ch2pr_s_table, 0, -1, -1
+    ch1pr_s_after:
+        dq ENTRY_IF, ch1pr_s_e2, 6, 2, 2
         dq ENTRY_CALL, ch1pr_s_end_script, 0, 0, -1
+        dq ENTRY_JUMP, ch1pr_s_done, 0, 0, -1
+    ch1pr_s_e2:
+        dq ENTRY_CALL, ch2pr_s_end_script, 0, 0, -1
+    ch1pr_s_done:
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
 
@@ -3126,6 +3139,523 @@ ch1x_end_002:
         dq ENTRY_HIDE, CHAR_YURI, 0, 0,  5       ; show yuri at thide; hide yuri
         dq ENTRY_SAY, 0, ch1xy1_209, -1, -1
         dq ENTRY_SAY, 0, ch1xy1_210, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+
+
+
+    ch2sb_000 db "...", 0
+    ch2sb_001 db "Ehehe, I love reading your poems~", 0
+    ch2sb_002 db "It's like I never know what I'm going to get!", 0
+    ch2sb_003 db "So basically you're saying it sucks.", 0
+    ch2sb_004 db "No! Not at all!", 0
+    ch2sb_005 db "...Maybe!", 0
+    ch2sb_006 db "Just a little?", 0
+    ch2sb_007 db "Yuri must have spoiled me a little bit with her poems...", 0
+    ch2sb_008 db "Ehehe...", 0
+    ch2sb_009 db "It's fine, it's fine.", 0
+    ch2sb_010 db "After all, I still have no idea what kinds of writing you even like.", 0
+    ch2sb_011 db "Yeah!", 0
+    ch2sb_012 db "Me neither!", 0
+    ch2sb_013 db "Ugh...", 0
+    ch2sb_014 db "Why don't you at least try giving it some thought?", 0
+    ch2sb_015 db "Aww, you want to write something for me?", 0
+    ch2sb_016 db "That's so sweet~", 0
+    ch2sb_017 db "Yeah, right.", 0
+    ch2sb_018 db "But you're always thinking about other people.", 0
+    ch2sb_019 db "You need to think about yourself once in a while.", 0
+    ch2sb_020 db "If you don't, you might end up getting hurt at some point.", 0
+    ch2sb_021 db "Ehh?", 0
+    ch2sb_022 db "Well...", 0
+    ch2sb_023 db "I don't really know what you mean, but I'll try to keep it in mind!", 0
+    ch2sb_024 db "Well, whatever...", 0
+    ch2sb_025 db "Anyway, let's see...", 0
+    ch2sb_026 db "Hmm...", 0
+    ch2sb_027 db "I guess I like...happy poems~", 0
+    ch2sb_028 db "Wait, sometimes I like sad poems too...", 0
+    ch2sb_029 db "Sometimes a little bit of both...", 0
+    ch2sb_030 db "There's a word for that, right...?", 0
+    ch2sb_031 db "What's the word I'm looking for...", 0
+    ch2sb_032 db "...Bittersweet!", 0
+    ch2sb_033 db "Yeah!", 0
+    ch2sb_034 db "I like things that are happy and things that are sad.", 0
+    ch2sb_035 db "Happy and sad?", 0
+    ch2sb_036 db "I can't see you liking something sad, Sayori...", 0
+    ch2sb_037 db "Well...", 0
+    ch2sb_038 db "I like happy the most!", 0
+    ch2sb_039 db "But sometimes when you have a little raincloud in your head...", 0
+    ch2sb_040 db "A sad poem can help give the raincloud a little hug...", 0
+    ch2sb_041 db "...And make a nice happy rainbow!", 0
+    ch2sb_042 db "...Sayori, that's unexpectedly poetic.", 0
+    ch2sb_043 db "Eh? It is?", 0
+    ch2sb_044 db "Maybe I'm getting better at expressing my feelings after all!", 0
+    ch2sb_045 db "Thanks, [player]!", 0
+    ch2sb_046 db "I should go write that down, then~", 0
+    ch2sb_047 db "You can read my poem now, okay?", 0
+
+    ch2pr_s_bad_script:
+        dq ENTRY_SAY, name_sayori, ch2sb_000, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_001,  3, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_002, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sb_003, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_004, 199, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_005, 151, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_006, 25, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_007, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_008, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sb_009, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sb_010, -1, -1
+ch2pr_s_shared_script:
+        dq ENTRY_SAY, name_sayori, ch2sb_011,  3, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_012, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sb_013, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sb_014, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_015, 198, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_016, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sb_017, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sb_018, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sb_019, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sb_020, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_021, 150, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_022, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_023, 179, -1
+        dq ENTRY_SAY, name_mc, ch2sb_024, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_025, 81, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_026, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_027, 32, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_028, 180, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_029, 136, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_030, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_031, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_032, 29, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_033, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_034, 18, -1
+        dq ENTRY_SAY, name_mc, ch2sb_035, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sb_036, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_037, 175, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_038, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_039, 119, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_040, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_041, 32, -1
+        dq ENTRY_SAY, name_mc, ch2sb_042, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_043, 200, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_044, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_045, 17, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_046, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sb_047, 85, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch2sm_000 db "...", 0
+    ch2sm_001 db "Ooh!", 0
+    ch2sm_002 db "I like this one, [player]!", 0
+    ch2sm_003 db "It has some nice feelings in it~", 0
+    ch2sm_004 db "Ah, I'm glad.", 0
+    ch2sm_005 db "So it's at least better than yesterday's.", 0
+    ch2sm_006 db "Uh-huh!", 0
+    ch2sm_007 db "Maybe I'm getting better at this, then.", 0
+    ch2sm_008 db "Well, I'm not very good at figuring out if poems are good or bad...", 0
+    ch2sm_009 db "But that's why I just go by my heart~", 0
+    ch2sm_010 db "If it makes me feel things, then it must be a good poem!", 0
+    ch2sm_011 db "I'm not sure that's exactly how it works...", 0
+    ch2sm_012 db "...Then again, I guess conveying feelings is a pretty important part of this whole thing.", 0
+    ch2sm_013 db "Yeah, maybe...", 0
+    ch2sm_014 db "Honestly, I don't even know what kind of writing you like in the first place.", 0
+    ch2sm_015 db "...", 0
+    ch2sm_016 db "Ooh!", 0
+    ch2sm_017 db "I like this one, [player]!", 0
+    ch2sm_018 db "It has some nice feelings in it~", 0
+    ch2sm_019 db "Ah, I'm glad.", 0
+    ch2sm_020 db "Does that mean it's better than yesterday's?", 0
+    ch2sm_021 db "Mmm, lemme think...", 0
+    ch2sm_022 db "I dunno!", 0
+    ch2sm_023 db "I guess I like them both!", 0
+    ch2sm_024 db "Ehehe~", 0
+    ch2sm_025 db "That's not very helpful, you know...", 0
+    ch2sm_026 db "...", 0
+    ch2sm_027 db "Ooh!", 0
+    ch2sm_028 db "I like this one, [player]!", 0
+    ch2sm_029 db "It has some nice feelings in it~", 0
+    ch2sm_030 db "Ah, I'm glad.", 0
+    ch2sm_031 db "Still, though...", 0
+    ch2sm_032 db "Your tone makes it sound like you liked yesterday's poem better.", 0
+    ch2sm_033 db "Ehehe, I guess you caught me...", 0
+    ch2sm_034 db "Sometimes you know me a little too well for my own good!", 0
+    ch2sm_035 db "Well, don't just try to be nice about it.", 0
+    ch2sm_036 db "If I'm doing a bad job then I'd rather just hear it.", 0
+    ch2sm_037 db "No, no!", 0
+    ch2sm_038 db "I still liked this one! I promise!", 0
+    ch2sm_039 db "You know I wouldn't lie to you, [player]...!", 0
+    ch2sm_040 db "Never ever!", 0
+    ch2sm_041 db "Yeah, I guess so...", 0
+    ch2sm_042 db "What made yesterday's poem so great compared to this one, then?", 0
+    ch2sm_043 db "Umm.....", 0
+
+    ch2pr_s_med_script:
+        dq ENTRY_IF, ch2pr_s_med_script_ch1x_else_001, 16, 0, 0
+        dq ENTRY_SAY, name_sayori, ch2sm_000, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_001, 23, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_002, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_003, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sm_004, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sm_005, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_006,  3, -1
+        dq ENTRY_SAY, name_mc, ch2sm_007, -1, -1
+ch2pr_s_med_shared_script:
+        dq ENTRY_SAY, name_sayori, ch2sm_008,  2, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_009, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_010, -1, -1
+        dq ENTRY_SAY, 0, ch2sm_011, -1, -1
+        dq ENTRY_SAY, 0, ch2sm_012, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sm_013, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sm_014, -1, -1
+        dq ENTRY_JUMP, ch2pr_s_shared_script, 0, 0, -1       ; jump ch2_s_shared
+        dq ENTRY_JUMP, ch2pr_s_med_script_ch1x_end_002, 0, 0, -1
+ch2pr_s_med_script_ch1x_else_001:
+        dq ENTRY_IF, ch2pr_s_med_script_ch1x_else_003, 16, 2, 0
+        dq ENTRY_SAY, name_sayori, ch2sm_015, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_016, 23, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_017, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_018, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sm_019, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sm_020, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_021, 78, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_022,  3, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_023, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_024, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sm_025, -1, -1
+        dq ENTRY_JUMP, ch2pr_s_med_shared_script, 0, 0, -1       ; jump ch2_s_med_shared
+        dq ENTRY_JUMP, ch2pr_s_med_script_ch1x_end_002, 0, 0, -1
+ch2pr_s_med_script_ch1x_else_003:
+        dq ENTRY_SAY, name_sayori, ch2sm_026, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_027, 23, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_028, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_029, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sm_030, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sm_031, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sm_032, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_033, 102, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_034, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sm_035, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sm_036, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_037, 175, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_038, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_039,  8, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_040, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sm_041, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sm_042, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sm_043, 81, -1
+        dq ENTRY_JUMP, ch2pr_s_med_shared_script, 0, 0, -1       ; jump ch2_s_med_shared
+ch2pr_s_med_script_ch1x_end_002:
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch2sg_000 db "...", 0
+    ch2sg_001 db "...Oh my goodness!", 0
+    ch2sg_002 db "This is sooooo good, [player]!", 0
+    ch2sg_003 db "Eh?", 0
+    ch2sg_004 db "I love it~!", 0
+    ch2sg_005 db "Especially after yesterday's poem!", 0
+    ch2sg_006 db "Ugh...", 0
+    ch2sg_007 db "You're too honest sometimes, Sayori.", 0
+    ch2sg_008 db "No, but really!!", 0
+    ch2sg_009 db "I wanna put this on my wall~", 0
+    ch2sg_010 db "Can I?", 0
+    ch2sg_011 db "Sayori...", 0
+    ch2sg_012 db "You must be seriously overreacting.", 0
+    ch2sg_013 db "I'm not a good writer at all.", 0
+    ch2sg_014 db "I honestly have no idea what I'm doing.", 0
+    ch2sg_015 db "Well...", 0
+    ch2sg_016 db "Maybe that's why!", 0
+    ch2sg_017 db "Because I have no idea what I like, either!", 0
+    ch2sg_018 db "Ahahaha!", 0
+    ch2sg_019 db "Jeez...", 0
+    ch2sg_020 db "I'm sure Yuri's opinion has to be a little more constructive than this.", 0
+    ch2sg_021 db "Maybe even Natsuki's.", 0
+    ch2sg_022 db "Are you sure you don't like it just because I wrote it?", 0
+    ch2sg_023 db "Eh?", 0
+    ch2sg_024 db "Well, I'm sure that's part of it.", 0
+    ch2sg_025 db "I think I understand you better than a lot of other people, you know?", 0
+    ch2sg_026 db "So when I read your poem...", 0
+    ch2sg_027 db "It's not just a poem...", 0
+    ch2sg_028 db "It's a [player] poem!", 0
+    ch2sg_029 db "And that makes it feel extra special!", 0
+    ch2sg_030 db "Like I can feel your feelings in it~", 0
+    ch2sg_031 db "Sayori hugs the sheet against her chest.", 0
+    ch2sg_032 db "You're so weird, Sayori...", 0
+    ch2sg_033 db "Ehehe...", 0
+    ch2sg_034 db "...", 0
+    ch2sg_035 db "[player]...", 0
+    ch2sg_036 db "I really love your poems.", 0
+    ch2sg_037 db "I can't believe you've been hiding these from me!", 0
+    ch2sg_038 db "Eh? I'm not hiding anything!", 0
+    ch2sg_039 db "But...", 0
+    ch2sg_040 db "Your poems are sooo good...", 0
+    ch2sg_041 db "Yesterday's, and this one too!", 0
+    ch2sg_042 db "You can't tell me you haven't done this before!", 0
+    ch2sg_043 db "I mean...", 0
+    ch2sg_044 db "You're really the only one who feels that way, so...", 0
+    ch2sg_045 db "Eh?!", 0
+    ch2sg_046 db "No way!!", 0
+    ch2sg_047 db "Not even Natsuki...?", 0
+    ch2sg_048 db "Well, I guess Natsuki is the least likely to admit how much she likes something...", 0
+    ch2sg_049 db "But I don't think it's that.", 0
+    ch2sg_050 db "What do you mean?", 0
+    ch2sg_051 db "Well...", 0
+    ch2sg_052 db "I guess I'll be honest about it.", 0
+    ch2sg_053 db "It's a lot easier to write poems when I'm thinking about you.", 0
+    ch2sg_054 db "E-Eh?!", 0
+    ch2sg_055 db "Wawawa--!", 0
+    ch2sg_056 db "Stop thinking weird things, idiot!", 0
+    ch2sg_057 db "I just mean that you're a really...expressive person, I guess.", 0
+    ch2sg_058 db "How am I supposed to write poems about my own stupid life?", 0
+    ch2sg_059 db "But you somehow make everything in your life an adventure.", 0
+    ch2sg_060 db "Even the little things.", 0
+    ch2sg_061 db "Like cooking!!", 0
+    ch2sg_062 db "Let's not talk about that!", 0
+    ch2sg_063 db "Ehehe...", 0
+    ch2sg_064 db "So, yeah...", 0
+    ch2sg_065 db "I guess what I'm saying is that I can feel more feelings through you than I can through myself.", 0
+    ch2sg_066 db "We have that kind of weird connection.", 0
+    ch2sg_067 db "It's your fault for getting in my business all the time.", 0
+    ch2sg_068 db "Ehh...?", 0
+    ch2sg_069 db "I don't know if I understand...", 0
+    ch2sg_070 db "Sigh...", 0
+    ch2sg_071 db "You never understand when I try to explain things to you, do you, Sayori?", 0
+    ch2sg_072 db "I pat Sayori's head.", 0
+    ch2sg_073 db "Ahaha! Heyyy!", 0
+    ch2sg_074 db "I'm not a kid, you know!", 0
+    ch2sg_075 db "Are you sure about that?", 0
+    ch2sg_076 db "Mmmm, maybe~", 0
+    ch2sg_077 db "Sayori starts fiddling with her pencil between her hands.", 0
+    ch2sg_078 db "Hey, [player]...", 0
+    ch2sg_079 db "Will you give me your poem?", 0
+    ch2sg_080 db "I kinda want to keep it.", 0
+    ch2sg_081 db "Huh? Why?", 0
+    ch2sg_082 db "Because...", 0
+    ch2sg_083 db "Well...", 0
+    ch2sg_084 db "It's the first time you've written something for me...", 0
+    ch2sg_085 db "Ehehe...", 0
+    ch2sg_086 db "!!", 0
+    ch2sg_087 db "Sayori, you completely misunderstood!", 0
+    ch2sg_088 db "I didn't write this for you!", 0
+    ch2sg_089 db "Ehehehehe...", 0
+    ch2sg_090 db "Sigh...", 0
+    ch2sg_091 db "Are you even listening anymore?", 0
+    ch2sg_092 db "Well, whatever.", 0
+    ch2sg_093 db "I'll give it to you when we go home.", 0
+    ch2sg_094 db "Really?!", 0
+    ch2sg_095 db "{i}Snap!{/i}", 0
+    ch2sg_096 db "A-Ah!!", 0
+    ch2sg_097 db "I broke my pencil...", 0
+    ch2sg_098 db "Sayori hastily bends down to pick up the piece she dropped.", 0
+    ch2sg_099 db "But being inattentive of her surroundings, she bumps right into me.", 0
+    ch2sg_100 db "S-S-Sorry--!!", 0
+    ch2sg_101 db "It's fine, it's fine.", 0
+    ch2sg_102 db "I'll get it for you.", 0
+    ch2sg_103 db "I bend down and pick up the broken pencil.", 0
+    ch2sg_104 db "Sayori clutches the desk beside her to support herself, knees shaking.", 0
+    ch2sg_105 db "I-I'm a little clumsy today...", 0
+    ch2sg_106 db "Ahahaha...", 0
+    ch2sg_107 db "Let's sit down, Sayori...", 0
+    ch2sg_108 db "Y-Yeah...", 0
+    ch2sg_109 db "I grab Sayori's arm and help her sit at the desk.", 0
+    ch2sg_110 db "Anyway, I still haven't read your poem...", 0
+    ch2sg_111 db "Oh!", 0
+    ch2sg_112 db "Sorry, I forgot about that~", 0
+    ch2sg_113 db "But it's not as good as yours!!", 0
+    ch2sg_114 db "Jeez, don't worry.", 0
+    ch2sg_115 db "I'm sure I'll like it.", 0
+
+    ch2pr_s_good_script:
+        dq ENTRY_IF, ch2pr_s_good_script_ch1x_else_001, 16, 0, 1
+        dq ENTRY_SAY, name_sayori, ch2sg_000, 150, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_001, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_002, 29, -1
+        dq ENTRY_SAY, name_mc, ch2sg_003, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_004, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_005, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_006, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_007, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_008, 23, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_009, 18, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_010, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_011, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_012, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_013, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_014, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_015, 177, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_016, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_017, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_018, 29, -1
+        dq ENTRY_SAY, name_mc, ch2sg_019, -1, -1
+        dq ENTRY_SAY, 0, ch2sg_020, -1, -1
+        dq ENTRY_SAY, 0, ch2sg_021, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_022, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_023, 78, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_024, 81, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_025, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_026, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_027, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_028, 32, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_029, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_030, -1, -1
+        dq ENTRY_SAY, 0, ch2sg_031, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_032, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_033, 151, -1
+        dq ENTRY_JUMP, ch2pr_s_med_shared_script, 0, 0, -1       ; jump ch2_s_med_shared
+        dq ENTRY_JUMP, ch2pr_s_good_script_ch1x_end_002, 0, 0, -1
+ch2pr_s_good_script_ch1x_else_001:
+        dq ENTRY_SAY, name_sayori, ch2sg_034, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_035, 119, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_036, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_037, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_038, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_039, 81, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_040, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_041, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_042, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_043, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_044, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_045,  5, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_046, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_047, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_048, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_049, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_050, 81, -1
+        dq ENTRY_SAY, name_mc, ch2sg_051, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_052, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_053, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_054, 27, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_055, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_056, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_057, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_058, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_059, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_060, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_061, 201, -1
+        dq ENTRY_SAY, name_mc, ch2sg_062, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_063, 25, -1
+        dq ENTRY_SAY, name_mc, ch2sg_064, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_065, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_066, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_067, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_068, 176, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_069, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_070, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_071, -1, -1
+        dq ENTRY_SAY, 0, ch2sg_072, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_073, 202, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_074, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_075, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_076, 151, -1
+        dq ENTRY_SAY, 0, ch2sg_077, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_078, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_079, 198, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_080, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_081, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_082, 82, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_083, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_084, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_085, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_086, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_087, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_088, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_089, 83, -1
+        dq ENTRY_SAY, name_mc, ch2sg_090, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_091, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_092, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_093, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  2       ; show sayori at h11
+        dq ENTRY_SAY, name_sayori, ch2sg_094, 27, -1
+        dq ENTRY_SAY, 0, ch2sg_095, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_096,  0, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_097, -1, -1
+        dq ENTRY_SAY, 0, ch2sg_098, -1, -1
+        dq ENTRY_SAY, 0, ch2sg_099, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_100, 151, -1
+        dq ENTRY_SAY, name_mc, ch2sg_101, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_102, -1, -1
+        dq ENTRY_SAY, 0, ch2sg_103, -1, -1
+        dq ENTRY_SAY, 0, ch2sg_104, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_105, 83, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_106, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_107, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_108, 181, -1
+        dq ENTRY_SAY, 0, ch2sg_109, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_110, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_111, 78, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_112, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2sg_113,  8, -1
+        dq ENTRY_SAY, name_mc, ch2sg_114, -1, -1
+        dq ENTRY_SAY, name_mc, ch2sg_115, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+ch2pr_s_good_script_ch1x_end_002:
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch2se_000 db "Holy crap...", 0
+    ch2se_001 db "Sayori, did you really write this?", 0
+    ch2se_002 db "Of course I did!", 0
+    ch2se_003 db "Didn't I tell you yesterday I was gonna write the best poem ever?", 0
+    ch2se_004 db "Yeah, but...", 0
+    ch2se_005 db "I mean, I didn't expect something like this, coming from you.", 0
+    ch2se_006 db "Monika taught me a whole lot!", 0
+    ch2se_007 db "And I've been really in touch with my feelings recently...", 0
+    ch2se_008 db "I see that...", 0
+    ch2se_009 db "It's almost kind of creepy.", 0
+    ch2se_010 db "Creepy...?", 0
+    ch2se_011 db "Well, not exactly...", 0
+    ch2se_012 db "Maybe because I'm so used to you being cheerful...", 0
+    ch2se_013 db "...Well, never mind.", 0
+    ch2se_014 db "I'm thinking too hard about it.", 0
+    ch2se_015 db "The point is, it came out good, so you should be proud of it.", 0
+    ch2se_016 db "Aw, thanks~", 0
+    ch2se_017 db "I feel like...", 0
+    ch2se_018 db "I feel like I was meant to express myself this way.", 0
+    ch2se_019 db "It even helps me understand my own feelings a little bit better...", 0
+    ch2se_020 db "Writing is like magic!", 0
+    ch2se_021 db "You've gotten pretty passionate about this, huh?", 0
+    ch2se_022 db "I hope you keep it up.", 0
+    ch2se_023 db "Yeah!", 0
+    ch2se_024 db "Writing's the best!", 0
+    ch2se_025 db "I'm gonna keep writing until I die!", 0
+    ch2se_026 db "Ahaha...don't get ahead of yourself.", 0
+    ch2se_027 db "Sayori's always had a habit of getting obsessed with something, before dropping it no more than a week later.", 0
+    ch2se_028 db "I wonder if this is one of those times?", 0
+    ch2se_029 db "But seeing the passion in her eyes makes it hard for me to be pessimistic.", 0
+
+    ch2pr_s_end_script:
+        dq ENTRY_SAY, name_mc, ch2se_000, -1, -1
+        dq ENTRY_SAY, name_mc, ch2se_001, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2se_002, 141, -1
+        dq ENTRY_SAY, name_sayori, ch2se_003, -1, -1
+        dq ENTRY_SAY, name_mc, ch2se_004, -1, -1
+        dq ENTRY_SAY, name_mc, ch2se_005, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2se_006, 23, -1
+        dq ENTRY_SAY, name_sayori, ch2se_007, -1, -1
+        dq ENTRY_SAY, name_mc, ch2se_008, -1, -1
+        dq ENTRY_SAY, name_mc, ch2se_009, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2se_010, 81, -1
+        dq ENTRY_SAY, name_mc, ch2se_011, -1, -1
+        dq ENTRY_SAY, name_mc, ch2se_012, -1, -1
+        dq ENTRY_SAY, name_mc, ch2se_013, -1, -1
+        dq ENTRY_SAY, name_mc, ch2se_014, -1, -1
+        dq ENTRY_SAY, name_mc, ch2se_015, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2se_016, 82, -1
+        dq ENTRY_SAY, name_sayori, ch2se_017, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2se_018, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2se_019, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2se_020,  2, -1
+        dq ENTRY_SAY, name_mc, ch2se_021, -1, -1
+        dq ENTRY_SAY, name_mc, ch2se_022, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2se_023, 29, -1
+        dq ENTRY_SAY, name_sayori, ch2se_024, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2se_025, -1, -1
+        dq ENTRY_SAY, name_mc, ch2se_026, -1, -1
+        dq ENTRY_SAY, 0, ch2se_027, -1, -1
+        dq ENTRY_SAY, 0, ch2se_028, -1, -1
+        dq ENTRY_SAY, 0, ch2se_029, -1, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1

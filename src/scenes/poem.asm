@@ -172,6 +172,9 @@ section .text
     global poem_destroy
     global poem_chapter
     global poem_win_appeal
+    global poem_s_appeals
+    global poem_n_appeals
+    global poem_y_appeals
     global poem_prev_winner
     global poem_winner
     global poem_s_appeal

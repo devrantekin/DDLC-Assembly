@@ -1786,6 +1786,8 @@ section .rodata
         dq cg_n_cg1_bg, cg_n_cg1_base, cg_n_cg1_exp1, cg_n_cg1_exp2, cg_n_cg1_exp3
         dq cg_y_cg1_base, cg_y_cg1_exp1, cg_y_cg1_exp2
 
+    sf_s db "assets/images/sayori/s.png", 0
+
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
         dq sf_a, sf_c, sf_g, sf_h, sf_j, sf_p, sf_q, sf_r
@@ -1831,6 +1833,7 @@ section .rodata
         dq nf_p
         dq nf_u
         dq nf_l
+        dq sf_s
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -2039,6 +2042,11 @@ section .rodata
         dq 13, 14, 101, CHAR_YURI        ; yuri 1c
         dq 13, 14, 86, CHAR_YURI        ; yuri 1w
         dq 13, 16, 101, CHAR_YURI        ; yuri 2c
+        dq 0, 3, 87, CHAR_SAYORI        ; sayori 2d
+        dq 2, 3, 6, CHAR_SAYORI        ; sayori 4c
+        dq 2, 3, 97, CHAR_SAYORI        ; sayori 4n
+        dq 2, 3, 103, CHAR_SAYORI        ; sayori 4o
+        dq 2, 3, 107, CHAR_SAYORI        ; sayori 4s
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
         dd 0, 0, 0, 0, 0, 0
@@ -2239,6 +2247,11 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0        ; yuri 1c
         dd 0, 0, 0, 0, 0, 0        ; yuri 1w
         dd 0, 0, 0, 0, 0, 0        ; yuri 2c
+        dd 0, 0, 0, 0, 0, 0        ; sayori 2d
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4c
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4n
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4o
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4s
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:
@@ -2399,6 +2412,7 @@ section .text
     global game_menu_active
     global game_active
     global game_ch1_choice
+    global game_chapter
     global game_bg_index
     global sprite_slots
     global sprite_exprs
@@ -2442,6 +2456,9 @@ section .text
     extern poem_win_appeal
     extern poem_winner
     extern poem_chapter
+    extern poem_s_appeals
+    extern poem_n_appeals
+    extern poem_y_appeals
     extern poem_s_appeal
     extern poem_n_appeal
     extern poem_y_appeal
@@ -2936,7 +2953,7 @@ game_var_get:
 .other:
     cmp edi, 6
     jne .c7
-    mov eax, 1                      ; chapter
+    mov eax, [rel game_chapter]      ; chapter
     ret
 .c7:
     cmp edi, 7
@@ -2945,6 +2962,26 @@ game_var_get:
     dec eax                         ; poemopinion (-1/0/1)
     ret
 .cread:
+    cmp edi, 16
+    jl .readflag
+    cmp edi, 31
+    jg .vars
+    ; 16..19 sayori, 20..23 natsuki, 24..27 yuri (bolum bazli)
+    sub edi, 16
+    mov ecx, edi
+    and ecx, 3
+    shr edi, 2
+    lea r11, [rel poem_s_appeals]
+    test edi, edi
+    jz .appeal_read
+    lea r11, [rel poem_n_appeals]
+    cmp edi, 1
+    je .appeal_read
+    lea r11, [rel poem_y_appeals]
+.appeal_read:
+    mov eax, [r11 + rcx*4]
+    ret
+.readflag:
     cmp edi, 8
     jl .vars
     cmp edi, 11

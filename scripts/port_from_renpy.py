@@ -32,6 +32,12 @@ MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4}
 COND_CHAR = {'s': 0, 'n': 1, 'y': 2, 'm': 3}
 TRANS_ALIAS = {'h32': 'h11', 'face': 't11'}
 
+# jump <etiket> -> hedef script sembolu
+JUMP_MAP = {
+    'ch2_s_shared': 'ch2pr_s_shared_script',
+    'ch2_s_med_shared': 'ch2pr_s_med_shared_script',
+}
+
 
 def parse_game_asm(src):
     files = []
@@ -96,10 +102,10 @@ def cond_term(t):
     m = re.match(r'^(\w)_readpoem$', t)
     if m:
         return (8 + COND_CHAR[m.group(1)], 2, 1)
-    m = re.match(r'^(\w)_poemappeal\[\d+\]\s*(<=|>=|==|<|>)\s*(-?\d+)$', t)
+    m = re.match(r'^(\w)_poemappeal\[(\d+)\]\s*(<=|>=|==|<|>)\s*(-?\d+)$', t)
     if m:
         ops = {'<': 0, '<=': 1, '==': 2, '>=': 4, '>': 5}
-        return (COND_CHAR[m.group(1)], ops[m.group(2)], int(m.group(3)))
+        return (16 + COND_CHAR[m.group(1)] * 4 + int(m.group(2)), ops[m.group(3)], int(m.group(4)))
     m = re.match(r'^poemopinion == "(\w+)"$', t)
     if m:
         return (7, 2, {'bad': -1, 'med': 0, 'good': 1}[m.group(1)])
@@ -234,7 +240,7 @@ def main():
 
     def new_label(prefix):
         label_no[0] += 1
-        return '%s_%03d' % (prefix, label_no[0])
+        return '%s_%s_%03d' % (args.label, prefix, label_no[0])
 
     def close_block(b):
         if b.get('else'):
@@ -419,9 +425,20 @@ def main():
             warnings.append('atlandi ($): ' + s)
             continue
         if re.match(r'^label ', s):
+            m = re.match(r'^label (\w+):$', s)
+            if m and m.group(1) in JUMP_MAP:
+                entries.append('%s:' % JUMP_MAP[m.group(1)])
             continue
         if re.match(r'^return\b', s):
             entries.append('        dq ENTRY_RETURN, 0, 0, 0, -1')
+            continue
+        m = re.match(r'^jump (\w+)$', s)
+        if m:
+            tgt = JUMP_MAP.get(m.group(1))
+            if tgt:
+                entries.append('        dq ENTRY_JUMP, %s, 0, 0, -1       ; %s' % (tgt, s))
+            else:
+                warnings.append('bilinmeyen jump hedefi: ' + s)
             continue
         if re.match(r'^(menu:|if |elif |else|jump |call |pause|window)', s):
             warnings.append('DESTEKLENMEYEN, durdu: ' + s)
