@@ -150,6 +150,7 @@ section .bss
 
     ; Bolum bazli sonuclar (ileri bolumler icin).
     poem_winners      resd 4
+    poem_win_appeal   resd 4
     poem_s_appeals    resd 4
     poem_n_appeals    resd 4
     poem_y_appeals    resd 4
@@ -170,6 +171,7 @@ section .text
     global poem_handle_event
     global poem_destroy
     global poem_chapter
+    global poem_win_appeal
     global poem_prev_winner
     global poem_winner
     global poem_s_appeal
@@ -1159,6 +1161,11 @@ poem_finish:
     mov dword [rel poem_y_appeal], 1
 
 .store:
+    ; Kazanma sayaci (m_* dallari icin).
+    mov edx, [rel poem_winner]
+    dec edx
+    inc dword [rel poem_win_appeal + rdx*4]
+
     ; Bolum dizilerine yaz.
     mov ecx, [rel poem_chapter]
     and ecx, 3

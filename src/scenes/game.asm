@@ -38,6 +38,7 @@ default rel
 %define ENTRY_IF     12
 %define ENTRY_CALL_INDEX 13
 %define ENTRY_ADD    14
+%define ENTRY_CALL_WIN 15
 
 %define ANIM_NONE    0
 %define ANIM_SHOW    1
@@ -1973,6 +1974,11 @@ section .rodata
         dq 13, 16, 95, CHAR_YURI        ; yuri 2q
         dq 43, 16, 101, CHAR_YURI        ; yuri 3c
         dq 43, 16, 82, CHAR_YURI        ; yuri 3t
+        dq 22, 30, 48, CHAR_MONIKA        ; monika 2j
+        dq 42, 23, 24, CHAR_MONIKA        ; monika 3a
+        dq 42, 23, 37, CHAR_MONIKA        ; monika 3d
+        dq 42, 23, 25, CHAR_MONIKA        ; monika 3k
+        dq 42, 30, 37, CHAR_MONIKA        ; monika 4d
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
         dd 0, 0, 0, 0, 0, 0
@@ -2143,6 +2149,11 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0        ; yuri 2q
         dd 0, 0, 0, 0, 0, 0        ; yuri 3c
         dd 0, 0, 0, 0, 0, 0        ; yuri 3t
+        dd 0, 0, 0, 0, 0, 0        ; monika 2j
+        dd 0, 0, 0, 0, 0, 0        ; monika 3a
+        dd 0, 0, 0, 0, 0, 0        ; monika 3d
+        dd 0, 0, 0, 0, 0, 0        ; monika 3k
+        dd 0, 0, 0, 0, 0, 0        ; monika 4d
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:
@@ -2329,6 +2340,8 @@ section .text
     extern music_stop
 
     extern poem_init
+    extern poem_win_appeal
+    extern poem_winner
     extern poem_s_appeal
     extern poem_n_appeal
     extern poem_y_appeal
@@ -2637,6 +2650,8 @@ game_next_line:
     je .call_index
     cmp rcx, ENTRY_ADD
     je .addvar
+    cmp rcx, ENTRY_CALL_WIN
+    je .call_win
 
     ; SAY
     mov [rbp-8], rax                  ; entry
@@ -2799,6 +2814,59 @@ game_next_line:
     call game_var_set
     mov rax, [rbp-8]
     add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    jmp .next
+
+; CALL_WIN: isim = 3x3 tablo (kazanan x itibar sayaci).
+; Satir = siir kazanani (sayori/natsuki/yuri), sutun = kazanma sayisi.
+.call_win:
+    mov [rbp-8], rax
+    mov ecx, [rel poem_winner]
+    test ecx, ecx
+    jz .cw_zero
+    dec ecx
+    cmp ecx, 2
+    jle .cw_row
+.cw_zero:
+    xor ecx, ecx
+.cw_row:
+    imul ecx, ecx, 3
+    mov edx, [rel poem_winner]
+    test edx, edx
+    jz .cw_col0
+    dec edx
+    mov eax, [rel poem_win_appeal + rdx*4]
+    dec eax
+    cmp eax, 0
+    jge .cw_lo
+    xor eax, eax
+.cw_lo:
+    cmp eax, 2
+    jle .cw_ok
+    mov eax, 2
+.cw_ok:
+    add ecx, eax
+    jmp .cw_pick
+.cw_col0:
+    xor ecx, ecx
+.cw_pick:
+    mov rdx, [rbp-8]
+    mov rdx, [rdx+8]
+    mov rax, [rdx + rcx*8]
+    mov [rbp-16], rax
+
+    mov ecx, [rel game_ret_sp]
+    cmp ecx, 8
+    jae .cw_go
+    lea r11, [rel game_ret_stack]
+    mov rdx, [rbp-8]
+    add rdx, ENTRY_SIZE
+    mov [r11 + rcx*8], rdx
+    inc dword [rel game_ret_sp]
+.cw_go:
+    mov rax, [rbp-16]
+    test rax, rax
+    jz .stop
     mov [rel game_script_pos], rax
     jmp .next
 

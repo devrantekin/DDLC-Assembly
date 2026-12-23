@@ -1059,6 +1059,7 @@
     ch1pr_sayori db "Sayori", 0
     ch1pr_natsuki db "Natsuki", 0
     ch1pr_yuri db "Yuri", 0
+    ch1pr_monika db "Monika", 0
 
     ; bad / med / good
     ch1pr_s_table:
@@ -1077,19 +1078,21 @@
     ch1_pr_menu:
         dq ENTRY_SCENE, 2, 3, -1, -1
         dq ENTRY_IF, ch1_pr_menu2, 4, 5, 0
-        dq ENTRY_MENU, 3, ch1pr_caption1, -1, -1
+        dq ENTRY_MENU, 4, ch1pr_caption1, -1, -1
         dq ENTRY_OPTION, ch1pr_sayori_dispatch, ch1pr_sayori, 0, -1
         dq ENTRY_OPTION, ch1pr_natsuki_dispatch, ch1pr_natsuki, 1, -1
         dq ENTRY_OPTION, ch1pr_yuri_dispatch, ch1pr_yuri, 2, -1
+        dq ENTRY_OPTION, ch1pr_monika_dispatch, ch1pr_monika, 3, -1
         dq ENTRY_JUMP, ch1_pr_after, 0, 0, -1
     ch1_pr_menu2:
-        dq ENTRY_MENU, 3, ch1pr_caption2, -1, -1
+        dq ENTRY_MENU, 4, ch1pr_caption2, -1, -1
         dq ENTRY_OPTION, ch1pr_sayori_dispatch, ch1pr_sayori, 0, -1
         dq ENTRY_OPTION, ch1pr_natsuki_dispatch, ch1pr_natsuki, 1, -1
         dq ENTRY_OPTION, ch1pr_yuri_dispatch, ch1pr_yuri, 2, -1
+        dq ENTRY_OPTION, ch1pr_monika_dispatch, ch1pr_monika, 3, -1
     ch1_pr_after:
         dq ENTRY_ADD, 4, 1, -1, -1
-        dq ENTRY_IF, ch1_pr_ret, 4, 4, 3
+        dq ENTRY_IF, ch1_pr_ret, 4, 4, 4
         dq ENTRY_JUMP, ch1_pr_menu, 0, 0, -1
     ch1_pr_ret:
         dq ENTRY_RETURN, 0, 0, 0, -1
@@ -1431,3 +1434,324 @@ ch1x_end_002:
         dq ENTRY_CALL, ch1pr_y_end_script, 0, 0, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
+    ch1ma_000 db "Hi, [player]!", 0
+    ch1ma_001 db "Having a good time so far?", 0
+    ch1ma_002 db "Ah...yeah.", 0
+    ch1ma_003 db "Good! Glad to hear it!", 0
+    ch1ma_004 db "By the way, since you're new and everything...", 0
+    ch1ma_005 db "If you ever have any suggestions for the club, like new activities, or things we can do better...", 0
+    ch1ma_006 db "I'm always listening!", 0
+    ch1ma_007 db "Don't be afraid to bring things up, okay?", 0
+    ch1ma_008 db "Alright...I'll keep that in mind.", 0
+    ch1ma_009 db "Of course I'll be afraid to bring things up.", 0
+    ch1ma_010 db "I'm much better off just going with the flow until I'm more settled in.", 0
+    ch1ma_011 db "Anyway...", 0
+    ch1ma_012 db "Want to share your poem with me?", 0
+    ch1ma_013 db "It's kind of embarrassing, but I guess I have to.", 0
+    ch1ma_014 db "Ahahaha!", 0
+    ch1ma_015 db "Don't worry, [player]!", 0
+    ch1ma_016 db "We're all a little embarrassed today, you know?", 0
+    ch1ma_017 db "But it's that sort of barrier that we'll all learn to get past soon.", 0
+    ch1ma_018 db "Yeah, that's true.", 0
+    ch1ma_019 db "I hand Monika my poem.", 0
+    ch1ma_020 db "...Mhm!", 0
+
+    ch1pr_m_start_script:
+        dq ENTRY_SAY, name_monika, ch1ma_000, 41, -1
+        dq ENTRY_SAY, name_monika, ch1ma_001, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ma_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ma_003, 15, -1
+        dq ENTRY_SAY, name_monika, ch1ma_004, 36, -1
+        dq ENTRY_SAY, name_monika, ch1ma_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ma_006, 117, -1
+        dq ENTRY_SAY, name_monika, ch1ma_007, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 36, -1       ; show monika 4a
+        dq ENTRY_SAY, name_mc, ch1ma_008, -1, -1
+        dq ENTRY_SAY, 0, ch1ma_009, -1, -1
+        dq ENTRY_SAY, 0, ch1ma_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ma_011, 16, -1
+        dq ENTRY_SAY, name_monika, ch1ma_012, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ma_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ma_014, 42, -1
+        dq ENTRY_SAY, name_monika, ch1ma_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ma_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ma_017, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ma_018, -1, -1
+        dq ENTRY_SAY, 0, ch1ma_019, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ma_020, 21, -1
+        dq ENTRY_CALL_WIN, ch1pr_m_table, 0, 0, -1
+        dq ENTRY_CALL, ch1pr_m_start_b_script, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch1mb_000 db "I'm sure I'll end up trying different things a lot.", 0
+    ch1mb_001 db "It could take a while before I feel comfortable doing this.", 0
+    ch1mb_002 db "That's okay!", 0
+    ch1mb_003 db "I'd love to see you try new things.", 0
+    ch1mb_004 db "That's the best way to find the kind of style that suits you.", 0
+    ch1mb_005 db "Everyone else might be a little bit biased toward their own kinds of styles...", 0
+    ch1mb_006 db "But I'll always help you find what suits you the most!", 0
+    ch1mb_007 db "So don't force yourself to write the way everyone else wants you to write.", 0
+    ch1mb_008 db "It's not like you have to worry about impressing them or anything.", 0
+    ch1mb_009 db "Ahaha!", 0
+    ch1mb_010 db "Ahaha...", 0
+    ch1mb_011 db "Anyway, do you want to read my poem now?", 0
+    ch1mb_012 db "Don't worry, I'm not very good...", 0
+    ch1mb_013 db "You sound pretty confident for someone who claims to not be very good.", 0
+    ch1mb_014 db "Well...that's 'cause I have to sound confident.", 0
+    ch1mb_015 db "That doesn't mean I always feel that way, you know?", 0
+    ch1mb_016 db "I see...", 0
+
+    ch1pr_m_start_b_script:
+        dq ENTRY_SAY, name_mc, ch1mb_000, -1, -1
+        dq ENTRY_SAY, name_mc, ch1mb_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mb_002, 15, -1
+        dq ENTRY_SAY, name_monika, ch1mb_003, 41, -1
+        dq ENTRY_SAY, name_monika, ch1mb_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mb_005, 126, -1
+        dq ENTRY_SAY, name_monika, ch1mb_006, 169, -1
+        dq ENTRY_SAY, name_monika, ch1mb_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mb_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mb_009, 42, -1
+        dq ENTRY_SAY, name_mc, ch1mb_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mb_011, 16, -1
+        dq ENTRY_SAY, name_monika, ch1mb_012, 75, -1
+        dq ENTRY_SAY, name_mc, ch1mb_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mb_014, 40, -1
+        dq ENTRY_SAY, name_monika, ch1mb_015, 41, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, -1       ; show monika 1a
+        dq ENTRY_SAY, name_mc, ch1mb_016, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch1mn1_000 db "I like it, [player]!", 0
+    ch1mn1_001 db "Really...?", 0
+    ch1mn1_002 db "It's a lot cuter than I expected.", 0
+    ch1mn1_003 db "Ahahaha!", 0
+    ch1mn1_004 db "Oh jeez...", 0
+    ch1mn1_005 db "No, no!", 0
+    ch1mn1_006 db "It kind of makes me think of something Natsuki would write.", 0
+    ch1mn1_007 db "And she's a good writer, too.", 0
+    ch1mn1_008 db "So take that as a compliment!", 0
+    ch1mn1_009 db "Ahaha...", 0
+    ch1mn1_010 db "If you say so.", 0
+    ch1mn1_011 db "Yep!", 0
+    ch1mn1_012 db "By any chance have you read anything by Shel Silverstein?", 0
+    ch1mn1_013 db "Eh?", 0
+    ch1mn1_014 db "Maybe a long time ago...", 0
+    ch1mn1_015 db "He's famous for telling all kinds of stories in just a few simple words.", 0
+    ch1mn1_016 db "His poems can be funny, endearing, or even sad...", 0
+    ch1mn1_017 db "And sometimes they're only a few lines long.", 0
+    ch1mn1_018 db "They might even feel like they're written for kids, but if you think about them...", 0
+    ch1mn1_019 db "They can express views of the world that would apply to anybody.", 0
+    ch1mn1_020 db "I see...", 0
+    ch1mn1_021 db "So you're saying that Natsuki is kind of like that?", 0
+    ch1mn1_022 db "Sort of.", 0
+    ch1mn1_023 db "Maybe she's not an expert...", 0
+    ch1mn1_024 db "But you probably won't find much filler in her poems.", 0
+    ch1mn1_025 db "They might be easy to write, but they're super challenging to get the meaning through.", 0
+    ch1mn1_026 db "So I can see why it would be your kind of poem to explore!", 0
+
+    ch1pr_m_natsuki_1_script:
+        dq ENTRY_SAY, name_monika, ch1mn1_000, 30, -1
+        dq ENTRY_SAY, name_mc, ch1mn1_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_002, 47, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_003, 49, -1
+        dq ENTRY_SAY, name_mc, ch1mn1_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_005, 41, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_008, 42, -1
+        dq ENTRY_SAY, name_mc, ch1mn1_009, -1, -1
+        dq ENTRY_SAY, name_mc, ch1mn1_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_012, 16, -1
+        dq ENTRY_SAY, name_mc, ch1mn1_013, -1, -1
+        dq ENTRY_SAY, name_mc, ch1mn1_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_017, 170, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_018, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_019, -1, -1
+        dq ENTRY_SAY, name_mc, ch1mn1_020, -1, -1
+        dq ENTRY_SAY, name_mc, ch1mn1_021, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_022, 21, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_023, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_024, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_025, -1, -1
+        dq ENTRY_SAY, name_monika, ch1mn1_026, 30, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch1ms1_000 db "I like this one!", 0
+    ch1ms1_001 db "It makes me think of something Sayori would like.", 0
+    ch1ms1_002 db "Is that so?", 0
+    ch1ms1_003 db "You and Sayori are really good friends, right?", 0
+    ch1ms1_004 db "I wouldn't be surprised if you had those sorts of things in common.", 0
+    ch1ms1_005 db "Ah, well...", 0
+    ch1ms1_006 db "We may be good friends, but Sayori and I are actually really different.", 0
+    ch1ms1_007 db "Hmm...", 0
+    ch1ms1_008 db "Well, that may be the case.", 0
+    ch1ms1_009 db "But maybe there are also some similarities that you wouldn't expect.", 0
+    ch1ms1_010 db "The way she talks about you...", 0
+    ch1ms1_011 db "It sounds like the two of you really care about each other's well-being.", 0
+    ch1ms1_012 db "Even if you show it in different ways, it ends up being more similar than you'd think.", 0
+    ch1ms1_013 db "So I think that's the kind of vibe I get when reading your poem.", 0
+    ch1ms1_014 db "Hmm...", 0
+    ch1ms1_015 db "You sure you're not reading into it too much?", 0
+    ch1ms1_016 db "Ahaha! I could be!", 0
+    ch1ms1_017 db "Oh gosh, I sound like Yuri...", 0
+    ch1ms1_018 db "...But in any case, Sayori's writing has kind of a gentle feel to it.", 0
+    ch1ms1_019 db "I can tell that she likes exploring with emotions, like happiness and sadness.", 0
+    ch1ms1_020 db "Who knew that someone so happy would enjoy sad things, too?", 0
+    ch1ms1_021 db "Yeah... That's totally unexpected.", 0
+    ch1ms1_022 db "Well, to each their own~", 0
+    ch1ms1_023 db "And you shouldn't be afraid to experiment a little bit, either.", 0
+
+    ch1pr_m_sayori_1_script:
+        dq ENTRY_SAY, name_monika, ch1ms1_000, 21, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_001, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ms1_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_003, 28, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_004, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ms1_005, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ms1_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_009, 169, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_013, 16, -1
+        dq ENTRY_SAY, name_mc, ch1ms1_014, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ms1_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_016, 42, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_017, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_018, 21, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_019, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_020, -1, -1
+        dq ENTRY_SAY, name_mc, ch1ms1_021, -1, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_022, 168, -1
+        dq ENTRY_SAY, name_monika, ch1ms1_023, 21, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch1my1_000 db "Great job, [player]!", 0
+    ch1my1_001 db "I was going 'Ooh' in my head while reading it.", 0
+    ch1my1_002 db "It's really metaphorical!", 0
+    ch1my1_003 db "I'm not sure why, but I didn't expect you to go for something so deep.", 0
+    ch1my1_004 db "I guess I underestimated you!", 0
+    ch1my1_005 db "It's easiest for me to keep everyone's expectations low.", 0
+    ch1my1_006 db "That way, it always counts when I put in some effort.", 0
+    ch1my1_007 db "Ahaha! That's not very fair!", 0
+    ch1my1_008 db "Well, I guess it worked, anyway.", 0
+    ch1my1_009 db "You know that Yuri likes this kind of writing, right?", 0
+    ch1my1_010 db "Writing that's full of imagery and symbolism.", 0
+    ch1my1_011 db "Unlike Sayori, who likes using simple and direct words to describe happiness and sadness...", 0
+    ch1my1_012 db "Yuri likes it when readers are left to derive their own meaning out of it.", 0
+    ch1my1_013 db "It's very challenging to write like that effectively.", 0
+    ch1my1_014 db "Both allowing people to get something out of it just by feel...", 0
+    ch1my1_015 db "Or letting them deeply analyze all of the nuances.", 0
+    ch1my1_016 db "It can take years of practice, which I'm assuming Yuri has at this point.", 0
+    ch1my1_017 db "I never really asked, though...", 0
+    ch1my1_018 db "I'm sure I'm nowhere near her level yet.", 0
+    ch1my1_019 db "Don't worry so much about that!", 0
+    ch1my1_020 db "You do your own thing.", 0
+    ch1my1_021 db "Just keep exploring, and learn by trying new things!", 0
+
+    ch1pr_m_yuri_1_script:
+        dq ENTRY_SAY, name_monika, ch1my1_000, 16, -1
+        dq ENTRY_SAY, name_monika, ch1my1_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch1my1_002, 40, -1
+        dq ENTRY_SAY, name_monika, ch1my1_003, 16, -1
+        dq ENTRY_SAY, name_monika, ch1my1_004, 48, -1
+        dq ENTRY_SAY, name_mc, ch1my1_005, -1, -1
+        dq ENTRY_SAY, name_mc, ch1my1_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch1my1_007, 42, -1
+        dq ENTRY_SAY, name_monika, ch1my1_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch1my1_009, 21, -1
+        dq ENTRY_SAY, name_monika, ch1my1_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch1my1_011, 28, -1
+        dq ENTRY_SAY, name_monika, ch1my1_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch1my1_013, 172, -1
+        dq ENTRY_SAY, name_monika, ch1my1_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch1my1_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch1my1_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch1my1_017, 75, -1
+        dq ENTRY_SAY, name_mc, ch1my1_018, -1, -1
+        dq ENTRY_SAY, name_monika, ch1my1_019, 30, -1
+        dq ENTRY_SAY, name_monika, ch1my1_020, -1, -1
+        dq ENTRY_SAY, name_monika, ch1my1_021, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch1me_000 db "So...what do you think?", 0
+    ch1me_001 db "Hmm...it's very...freeform, if that's what you call it.", 0
+    ch1me_002 db "Sorry, I'm not really the right person to ask for feedback...", 0
+    ch1me_003 db "Ahaha. It's okay.", 0
+    ch1me_004 db "Yeah, that kind of style has gotten pretty popular nowadays.", 0
+    ch1me_005 db "That is, a lot of poems have been putting emphasis on the timing between words and lines.", 0
+    ch1me_006 db "When performed out loud, it can be really powerful.", 0
+    ch1me_007 db "What was the inspiration behind this one?", 0
+    ch1me_008 db "Ah...", 0
+    ch1me_009 db "Well, I'm not sure if I know how to put it...", 0
+    ch1me_010 db "I guess you could say that I had some kind of epiphany recently.", 0
+    ch1me_011 db "It's been influencing my poems a bit.", 0
+    ch1me_012 db "An epiphany?", 0
+    ch1me_013 db "Yeah...something like that.", 0
+    ch1me_014 db "I'm kind of nervous to talk about deep stuff like that, because it's kind of coming on strongly...", 0
+    ch1me_015 db "Maybe after everyone is better friends with each other.", 0
+    ch1me_016 db "Anyway...", 0
+    ch1me_017 db "Here's Monika's Writing Tip of the Day!", 0
+    ch1me_018 db "Sometimes when you're writing a poem - or a story - your brain gets too fixated on a specific point...", 0
+    ch1me_019 db "If you try so hard to make it perfect, then you'll never make any progress.", 0
+    ch1me_020 db "Just force yourself to get something down on the paper, and tidy it up later!", 0
+    ch1me_021 db "Another way to think about it is this:", 0
+    ch1me_022 db "If you keep your pen in the same spot for too long, you'll just get a big dark puddle of ink.", 0
+    ch1me_023 db "So just move your hand, and go with the flow!", 0
+    ch1me_024 db "...That's my advice for today!", 0
+    ch1me_025 db "Thanks for listening~", 0
+
+    ch1pr_m_end2_script:
+        dq ENTRY_SAY, name_monika, ch1me_000, 16, -1
+        dq ENTRY_SAY, name_mc, ch1me_001, -1, -1
+        dq ENTRY_SAY, name_mc, ch1me_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch1me_003, 47, -1
+        dq ENTRY_SAY, name_monika, ch1me_004, 30, -1
+        dq ENTRY_SAY, name_monika, ch1me_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch1me_006, 21, -1
+        dq ENTRY_SAY, name_mc, ch1me_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch1me_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch1me_009, 170, -1
+        dq ENTRY_SAY, name_monika, ch1me_010, 169, -1
+        dq ENTRY_SAY, name_monika, ch1me_011, -1, -1
+        dq ENTRY_SAY, name_mc, ch1me_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch1me_013, 16, -1
+        dq ENTRY_SAY, name_monika, ch1me_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch1me_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch1me_016, 40, -1
+        dq ENTRY_SAY, name_monika, ch1me_017, 48, -1
+        dq ENTRY_SAY, name_monika, ch1me_018, -1, -1
+        dq ENTRY_SAY, name_monika, ch1me_019, -1, -1
+        dq ENTRY_SAY, name_monika, ch1me_020, -1, -1
+        dq ENTRY_SAY, name_monika, ch1me_021, -1, -1
+        dq ENTRY_SAY, name_monika, ch1me_022, -1, -1
+        dq ENTRY_SAY, name_monika, ch1me_023, -1, -1
+        dq ENTRY_SAY, name_monika, ch1me_024, 171, -1
+        dq ENTRY_SAY, name_monika, ch1me_025, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch1pr_monika_dispatch:
+        dq ENTRY_SCENE, 2, 3, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, 6
+        dq ENTRY_CALL, ch1pr_m_start_script, 0, 0, -1
+        dq ENTRY_CALL, ch1pr_m_end2_script, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ; Satir: siir kazanani (sayori/natsuki/yuri); sutun: kazanma sayisi.
+    ; Coklu siir destegi gelene kadar 2./3. sutunlar 1. sahneye bagli.
+    ch1pr_m_table:
+        dq ch1pr_m_sayori_1_script, ch1pr_m_sayori_1_script, ch1pr_m_sayori_1_script
+        dq ch1pr_m_natsuki_1_script, ch1pr_m_natsuki_1_script, ch1pr_m_natsuki_1_script
+        dq ch1pr_m_yuri_1_script, ch1pr_m_yuri_1_script, ch1pr_m_yuri_1_script
