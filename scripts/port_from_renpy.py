@@ -27,7 +27,7 @@ NAME_SYM = {'sayori': 'name_sayori', 'yuri': 'name_yuri', 'natsuki': 'name_natsu
             'monika': 'name_monika', 'mc': 'name_mc', 'ny': 'name_ny'}
 SPEAKER = {'s': 'sayori', 'n': 'natsuki', 'y': 'yuri', 'm': 'monika', 'mc': 'mc', 'ny': 'ny'}
 BG = {'residential_day': 0, 'corridor': 1, 'club_day': 2, 'class_day': 3, 'black': 4, 'closet': 5}
-TRANS = {'wipeleft_scene': 3, 'wipeleft': 2, 'dissolve': 1, 'dissolve_scene_half': 4, 'open_eyes': 1, 'close_eyes': 1}
+TRANS = {'wipeleft_scene': 3, 'wipeleft': 2, 'dissolve': 1, 'dissolve_scene_half': 4, 'open_eyes': 1, 'close_eyes': 1, 'dissolve_cg': 1}
 MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4}
 COND_CHAR = {'s': 0, 'n': 1, 'y': 2, 'm': 3}
 TRANS_ALIAS = {'h32': 'h11', 'face': 't11'}
@@ -51,12 +51,17 @@ def parse_game_asm(src):
         vals = [v.strip() for v in line[2:].split(',')]
         vals = [{'CHAR_SAYORI': '1', 'CHAR_YURI': '2', 'CHAR_NATSUKI': '3', 'CHAR_MONIKA': '4'}.get(v, v) for v in vals]
         exprs.append(tuple(int(v) for v in vals))
+    cgmap = {}
+    mc = re.search(r'cg_paths:\n(.*?)\n\n', src, re.S)
+    if mc:
+        toks = [t for t in re.findall(r'(\w+)', mc.group(1)) if t != 'dq']
+        cgmap = {t[3:]: i for i, t in enumerate(toks)}
     trans = {}
     for line in src.splitlines():
         mm = re.search(r'dq ENTRY_\w+, CHAR_\w+,[^;]*,\s*(-?\d+)\s*;.*\bat (\w+)', line)
         if mm and mm.group(1) != '-1':
             trans.setdefault(mm.group(2), int(mm.group(1)))
-    return files, pathmap, exprs, trans
+    return files, pathmap, exprs, trans, cgmap
 
 
 def parse_definitions():
@@ -169,7 +174,7 @@ def main():
     args = ap.parse_args()
 
     src = open(GAME_ASM, encoding='utf-8').read()
-    files, pathmap, exprs, trans = parse_game_asm(src)
+    files, pathmap, exprs, trans, cgmap = parse_game_asm(src)
     defs = parse_definitions()
     names = build_expr_map(exprs, files, pathmap, defs)
 
@@ -319,7 +324,11 @@ def main():
 
         m = re.match(r'^scene (?:bg )?(\w+)$', s)
         if m:
-            pending_scene = m.group(1)
+            if m.group(1) in cgmap:
+                entries.append('        dq ENTRY_CG_SHOW, %d, 0, 1, -1       ; scene %s' % (cgmap[m.group(1)], m.group(1)))
+                pending_scene = None
+            else:
+                pending_scene = m.group(1)
             continue
         m = re.match(r'^with (\w+)$', s)
         if m:
@@ -343,7 +352,10 @@ def main():
             warnings.append('show bg atlandi (arka plan zaten ekranda): ' + s)
             continue
         if m and m.group(1) not in CHAR_SYM:
-            warnings.append('CG/gorsel atlandi: ' + s)
+            if m.group(1) in cgmap:
+                entries.append('        dq ENTRY_CG_SHOW, %d, 0, 0, -1       ; %s' % (cgmap[m.group(1)], s))
+            else:
+                warnings.append('CG/gorsel atlandi: ' + s)
             continue
         if m:
             char, toks = m.group(1), (m.group(2).strip().split() if m.group(2).strip() else [])
@@ -376,7 +388,10 @@ def main():
         m = re.match(r'^hide (\w+)', s)
         if m:
             if m.group(1) not in CHAR_SYM:
-                warnings.append('CG/gorsel gizleme atlandi: ' + s)
+                if m.group(1) in cgmap:
+                    entries.append('        dq ENTRY_CG_HIDE, %d, 0, 0, -1       ; %s' % (cgmap[m.group(1)], s))
+                else:
+                    warnings.append('CG/gorsel gizleme atlandi: ' + s)
                 continue
             entries.append('        dq ENTRY_HIDE, %s, 0, 0, -1       ; %s' % (CHAR_SYM[m.group(1)], s))
             continue

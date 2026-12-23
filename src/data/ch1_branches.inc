@@ -2172,487 +2172,7 @@ ch1x_end_002:
         dq ch1ex_sayori_1_script, ch1ex_sayori_1_script, ch1ex_sayori_1_script
         dq ch1ex_natsuki_1_script, ch1ex_natsuki_1_script, ch1ex_natsuki_1_script
         dq ch1ex_yuri_1_script, ch1ex_yuri_1_script, ch1ex_yuri_1_script
-    ch1xn1_000 db "Ugh...!", 0
-    ch1xn1_001 db "I hear Natsuki utter an exasperated sigh from within the closet.", 0
-    ch1xn1_002 db "She seems to be annoyed by something.", 0
-    ch1xn1_003 db "I approach her, in case she needs a hand.", 0
-    ch1xn1_004 db "You looking for something in there?", 0
-    ch1xn1_005 db "Freaking Monika...", 0
-    ch1xn1_006 db "She never puts my stuff back in the right spot!", 0
-    ch1xn1_007 db "What's the point in keeping your collection organized if someone else is just gonna mess it up?", 0
-    ch1xn1_008 db "Natsuki slides a bunch of stacked books and boxes across the shelf.", 0
-    ch1xn1_009 db "Manga...", 0
-    ch1xn1_010 db "You read manga, right?", 0
-    ch1xn1_011 db "Ah--", 0
-    ch1xn1_012 db "...Sometimes...", 0
-    ch1xn1_013 db "Manga is one of those things where you can't admit you're really into it until you figure out where the other person stands.", 0
-    ch1xn1_014 db "...How did you know, anyway?", 0
-    ch1xn1_015 db "I heard you bring it up at some point.", 0
-    ch1xn1_016 db "Besides, it's kind of written on your face.", 0
-    ch1xn1_017 db "What's that supposed to mean...?", 0
-    ch1xn1_018 db "I-I see...", 0
-    ch1xn1_019 db "There's a lone volume of manga amidst a stack of various books on the side of one of the shelves.", 0
-    ch1xn1_020 db "Curious, I pull it out of the stack.", 0
-    ch1xn1_021 db "{i}There{/i} it is!", 0
-    ch1xn1_022 db "Natsuki snatches it out of my hand.", 0
-    ch1xn1_023 db "She then turns to a box of manga and slips the volume right into the middle of the rest.", 0
-    ch1xn1_024 db "Aah, much better!", 0
-    ch1xn1_025 db "Seeing a box set with one book missing is probably the most irritating sight in the world.", 0
-    ch1xn1_026 db "I know that feel...", 0
-    ch1xn1_027 db "I get a closer look at the box set she's admiring.", 0
-    ch1xn1_028 db "Parfait Girls...?", 0
-    ch1xn1_029 db "It's a series I've never heard of in my life.", 0
-    ch1xn1_030 db "That probably means it's either way out of my demographic, or it's simply terrible.", 0
-    ch1xn1_031 db "If you're gonna judge, you can go do it through the glass on that door.", 0
-    ch1xn1_032 db "She points to the classroom door.", 0
-    ch1xn1_033 db "H-Hey, I wasn't judging anything...!", 0
-    ch1xn1_034 db "I didn't even say anything.", 0
-    ch1xn1_035 db "It was the tone of your voice.", 0
-    ch1xn1_036 db "But I'll tell you one thing, [player].", 0
-    ch1xn1_037 db "Consider this a lesson straight from the Literature Club: Don't judge a book by its cover!", 0
-    ch1xn1_038 db "In fact--", 0
-    ch1xn1_039 db "Natsuki pulls out the first volume of Parfait Girls from the box.", 0
-    ch1xn1_040 db "I'm gonna show you exactly why!", 0
-    ch1xn1_041 db "She shoves the book right into my hands.", 0
-    ch1xn1_042 db "Ah...", 0
-    ch1xn1_043 db "I stare at the cover.", 0
-    ch1xn1_044 db "It features four girls in colorful attire striking animated feminine poses.", 0
-    ch1xn1_045 db "It's...exceedingly ", 34, "moe", 34, ".", 0
-    ch1xn1_046 db "Don't just stand there!", 0
-    ch1xn1_047 db "Uwa--", 0
-    ch1xn1_048 db "Natsuki grabs my arm and pulls me out of the closet.", 0
-    ch1xn1_049 db "She then takes a seat against the wall, beneath the windowsills.", 0
-    ch1xn1_050 db "She pats on the ground next to her, signaling me to sit there.", 0
-    ch1xn1_051 db "Wouldn't chairs be more comfortable...?", 0
-    ch1xn1_052 db "I take my seat.", 0
-    ch1xn1_053 db "Chairs wouldn't work.", 0
-    ch1xn1_054 db "We can't read at the same time like that.", 0
-    ch1xn1_055 db "Eh? Why's that?", 0
-    ch1xn1_056 db "Ah...I guess it's easier to be close together like this...", 0
-    ch1xn1_057 db "--!", 0
-    ch1xn1_058 db "D-Don't just say that!", 0
-    ch1xn1_059 db "You'll make me feel weird about it!", 0
-    ch1xn1_060 db "Natsuki crosses her arms and scootches an inch away from me.", 0
-    ch1xn1_061 db "Sorry...", 0
-    ch1xn1_062 db "I didn't exactly expect to be sitting this close to her, either...", 0
-    ch1xn1_063 db "Not that I can say it's a particularly bad thing.", 0
-    ch1xn1_064 db "I open the book.", 0
-    ch1xn1_065 db "It's only a few seconds before Natsuki once again inches closer, reclaiming the additional space while she hopes I won't notice.", 0
-    ch1xn1_066 db "I can feel her peering over my shoulder, much more eager to begin reading than I am.", 0
-    ch1xn1_067 db "Wow, how long has it been since I read the beginning...?", 0
-    ch1xn1_068 db "Hm?", 0
-    ch1xn1_069 db "You don't go back and flip through the older volumes every now and then?", 0
-    ch1xn1_070 db "Not really.", 0
-    ch1xn1_071 db "Maybe sometimes after I've already finished the series.", 0
-    ch1xn1_072 db "Hey, are you paying attention?", 0
-    ch1xn1_073 db "Uh...", 0
-    ch1xn1_074 db "I am, but nothing's really happened yet, so I can talk at the same time.", 0
-    ch1xn1_075 db "It looks like it's about a bunch of friends in high school.", 0
-    ch1xn1_076 db "Typical slice-of-life affair.", 0
-    ch1xn1_077 db "I kind of grew out of these, since it's rare for the writing to be entertaining enough to make up for the lack of plot.", 0
-    ch1xn1_078 db "So...", 0
-    ch1xn1_079 db "What should I expect from this?", 0
-    ch1xn1_080 db "Is there going to be plot?", 0
-    ch1xn1_081 db "Well, obviously!", 0
-    ch1xn1_082 db "You think I would enjoy something that didn't have a plot?", 0
-    ch1xn1_083 db "I mean...", 0
-    ch1xn1_084 db "Well, I guess I know what you're saying...", 0
-    ch1xn1_085 db "A lot of the beginning is about simple things...", 0
-    ch1xn1_086 db "Like there's a really funny chapter where they're obsessed with a guy at the ice cream shop...", 0
-    ch1xn1_087 db "But that just helps you get to know the characters!", 0
-    ch1xn1_088 db "And besides, it's still entertaining.", 0
-    ch1xn1_089 db "But later on, there's all kinds of drama...", 0
-    ch1xn1_090 db "Like when they get into all their backstories, and when some of the romance starts to happen...", 0
-    ch1xn1_091 db "That's really what makes it so good.", 0
-    ch1xn1_092 db "There are so many touching parts.", 0
-    ch1xn1_093 db "Ah, is that so?", 0
-    ch1xn1_094 db "It sounds like you really know what you're talking about.", 0
-    ch1xn1_095 db "Maybe I underestimated you.", 0
-    ch1xn1_096 db "Ehehe.", 0
-    ch1xn1_097 db "...Hey, wait!", 0
-    ch1xn1_098 db "What's {i}that{/i} supposed to mean?!", 0
-    ch1xn1_099 db "Uwa--", 0
-    ch1xn1_100 db "Natsuki gives me a little shove.", 0
-    ch1xn1_101 db "I just meant that I haven't yet seen you at your full power...", 0
-    ch1xn1_102 db "Hmph. Good save.", 0
-    ch1xn1_103 db "Ah... This chapter seems like it's about baking.", 0
-    ch1xn1_104 db "This is just a guess, but is there a lot of baking in this manga?", 0
-    ch1xn1_105 db "Well--", 0
-    ch1xn1_106 db "Natsuki pauses for a moment, as if she doesn't want to admit something.", 0
-    ch1xn1_107 db "...Yeah.", 0
-    ch1xn1_108 db "Why does that matter?", 0
-    ch1xn1_109 db "It doesn't, I was just curious...", 0
-    ch1xn1_110 db "Since you enjoy baking too, right?", 0
-    ch1xn1_111 db "That's--", 0
-    ch1xn1_112 db "Just a coincidence!", 0
-    ch1xn1_113 db "I just happened to get into baking around the same time I got this manga.", 0
-    ch1xn1_114 db "Like I would ever get into anything because it's in a manga.", 0
-    ch1xn1_115 db "I feel bad for anyone that impressionable.", 0
-    ch1xn1_116 db "Ahaha!", 0
-    ch1xn1_117 db "Definitely not a coincidence...", 0
-    ch1xn1_118 db "I guess that explains Natsuki's interest in baking.", 0
-    ch1xn1_119 db "Still, of all the hobbies to pick up from a manga, that's definitely one of the better ones.", 0
-    ch1xn1_120 db "Not to mention she's really good at it, so who am I to judge?", 0
-    ch1xn1_121 db "...", 0
-    ch1xn1_122 db "We read on for a few more minutes.", 0
-    ch1xn1_123 db "I've finished a couple chapters at this point.", 0
-    ch1xn1_124 db "...", 0
-    ch1xn1_125 db "...Are you sure this isn't boring for you?", 0
-    ch1xn1_126 db "It's not!", 0
-    ch1xn1_127 db "Even though you're just watching me read?", 0
-    ch1xn1_128 db "Well...!", 0
-    ch1xn1_129 db "I'm...fine with that.", 0
-    ch1xn1_130 db "If you say so...", 0
-    ch1xn1_131 db "...I guess it's fun sharing something you like with someone else.", 0
-    ch1xn1_132 db "I always get excited when I convince any of my friends to pick up a series I enjoy.", 0
-    ch1xn1_133 db "You know what I mean?", 0
-    ch1xn1_134 db "...?", 0
-    ch1xn1_135 db "Hm?", 0
-    ch1xn1_136 db "You don't?", 0
-    ch1xn1_137 db "Um...", 0
-    ch1xn1_138 db "That's not...", 0
-    ch1xn1_139 db "Well, I wouldn't really know.", 0
-    ch1xn1_140 db "...What do you mean?", 0
-    ch1xn1_141 db "Don't you share your manga with your friends?", 0
-    ch1xn1_142 db "Could you not rub it in?", 0
-    ch1xn1_143 db "Jeez...", 0
-    ch1xn1_144 db "Ah... Sorry...", 0
-    ch1xn1_145 db "Hmph.", 0
-    ch1xn1_146 db "Like I could ever get my friends to read this...", 0
-    ch1xn1_147 db "They just think manga is for kids.", 0
-    ch1xn1_148 db "I can't even bring it up without them being all like...", 0
-    ch1xn1_149 db "'Eh? You still haven't grown out of that yet?'", 0
-    ch1xn1_150 db "Makes me want to punch them in the face...", 0
-    ch1xn1_151 db "Urgh, I know those kinds of people...", 0
-    ch1xn1_152 db "Honestly, it takes a lot of effort to find friends who don't judge, much less friends who are also into it...", 0
-    ch1xn1_153 db "I'm already kind of a loser, so I guess I gravitated toward the other losers over time.", 0
-    ch1xn1_154 db "But it's probably harder for someone like you...", 0
-    ch1xn1_155 db "Hm.", 0
-    ch1xn1_156 db "Yeah, that's pretty accurate.", 0
-    ch1xn1_157 db "{i}...Wait, which part??{/i}", 0
-    ch1xn1_158 db "I mean, I feel like I can't even keep it in my own room...", 0
-    ch1xn1_159 db "I don't even know what my dad would do if he found this.", 0
-    ch1xn1_160 db "At least it's safe here in the clubroom.", 0
-    ch1xn1_161 db "'Cept Monika was kind of a jerk about it...", 0
-    ch1xn1_162 db "Ugh! I just can't win, can I?", 0
-    ch1xn1_163 db "Well, it paid off in the end, didn't it?", 0
-    ch1xn1_164 db "I mean, here I am, reading it.", 0
-    ch1xn1_165 db "Well, it's not like that solves any of my problems.", 0
-    ch1xn1_166 db "Maybe...", 0
-    ch1xn1_167 db "But at least you're enjoying yourself, right?", 0
-    ch1xn1_168 db "--", 0
-    ch1xn1_169 db "...", 0
-    ch1xn1_170 db "...So?", 0
-    ch1xn1_171 db "Ahaha.", 0
-    ch1xn1_172 db "Jeez, that's enough!", 0
-    ch1xn1_173 db "Are you gonna keep reading, or what?", 0
-    ch1xn1_174 db "Yeah, yeah...", 0
-    ch1xn1_175 db "I flip the page.", 0
-    ch1xn1_176 db "Suddenly, Natsuki starts laughing.", 0
-    ch1xn1_177 db "Ahahaha!", 0
-    ch1xn1_178 db "I totally forgot that happens!", 0
-    ch1xn1_179 db "Natsuki puts her finger on one of the panels.", 0
-    ch1xn1_180 db "Minori is my favorite character.", 0
-    ch1xn1_181 db "You always feel a little bad for her, since she's so unlucky.", 0
-    ch1xn1_182 db "But it gets especially bad when--", 0
-    ch1xn1_183 db "Uu...", 0
-    ch1xn1_184 db "I shouldn't be talking about that yet!", 0
-    ch1xn1_185 db "Just finish this chapter!", 0
-    ch1xn1_186 db "Natsuki's voice sparkles with excitement.", 0
-    ch1xn1_187 db "It's a stark contrast to her usual bossy tone.", 0
-    ch1xn1_188 db "But if she's not used to sharing her favorite manga with her friends, I can understand why.", 0
-    ch1xn1_189 db "It's hard to express in words the feeling you get when connecting with someone like that.", 0
-    ch1xn1_190 db "And being able to provide that to Natsuki, for whom it's a rare experience...", 0
-    ch1xn1_191 db "The thought makes me smile a little to myself.", 0
-    ch1xn1_192 db "Okay, everyone!", 0
-    ch1xn1_193 db "Eh?", 0
-    ch1xn1_194 db "Are you all ready with today's poems?", 0
-    ch1xn1_195 db "...", 0
-    ch1xn1_196 db "Oh, come on!", 0
-    ch1xn1_197 db "Could your timing be any worse?", 0
-    ch1xn1_198 db "Sorry~!", 0
-    ch1xn1_199 db "I just need to make sure we have enough time.", 0
-    ch1xn1_200 db "Though you do look pretty cozy over there. Ahaha!", 0
-    ch1xn1_201 db "Eh...?", 0
-    ch1xn1_202 db "A-Ah!", 0
-    ch1xn1_203 db "Natsuki suddenly notices how close she's gotten to me.", 0
-    ch1xn1_204 db "She hastily slides herself a good twelve inches away from me.", 0
-    ch1xn1_205 db "Alright...", 0
-    ch1xn1_206 db "Guess I'll stop here for now.", 0
-    ch1xn1_207 db "I close the book and hand it towards Natsuki.", 0
-    ch1xn1_208 db "You're just giving it back...?", 0
-    ch1xn1_209 db "Don't you want to know what happens?", 0
-    ch1xn1_210 db "Ah... Yeah, but...", 0
-    ch1xn1_211 db "Monika just said--", 0
-    ch1xn1_212 db "Don't be dumb.", 0
-    ch1xn1_213 db "Just take it home with you.", 0
-    ch1xn1_214 db "Eh?", 0
-    ch1xn1_215 db "...Is that really alright?", 0
-    ch1xn1_216 db "I say that mostly because I really didn't plan on using my spare time to read this...", 0
-    ch1xn1_217 db "Well, of course.", 0
-    ch1xn1_218 db "It would take forever to finish if you didn't take it home.", 0
-    ch1xn1_219 db "Just finish that one before tomorrow, so we can start the next one.", 0
-    ch1xn1_220 db "And if it gets bent, I'll kill you.", 0
-    ch1xn1_221 db "By tomorrow...?", 0
-    ch1xn1_222 db "I only got partway through the volume so far.", 0
-    ch1xn1_223 db "I might fall behind on some shows if I try to get through this...", 0
-    ch1xn1_224 db "But I suppose that's a necessary sacrifice in exchange for seeing Natsuki's enthusiastic face.", 0
-    ch1xn1_225 db "Or am I more scared of what will happen if I {i}don't{/i} finish it...?", 0
-    ch1xn1_226 db "Alright, then!", 0
-    ch1xn1_227 db "I stand up.", 0
-    ch1xn1_228 db "I return to where I put my stuff and carefully slip the book into my bag.", 0
 
-    ch1ex_natsuki_1_script:
-        dq ENTRY_SCENE, 2, 3, -1, -1       ; scene bg club_day with wipeleft_scene
-        dq ENTRY_SAY, name_natsuki, ch1xn1_000, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_001, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_002, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_003, -1, -1
-        dq ENTRY_MUSIC, 4, 0, -1, -1       ; play music t6
-        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 158,  0       ; show natsuki 4r zorder 2 at t11
-        dq ENTRY_SCENE, 5, 3, -1, -1       ; scene bg closet with wipeleft_scene
-        dq ENTRY_SAY, name_mc, ch1xn1_004, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_005, 159, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_006, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_007, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_008, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_009, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_010, 14, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_011, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_012, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_013, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_014, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_015, 66, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_016, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_017, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_018, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_019, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_020, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_021, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_022, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_023, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_024, 55, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_025, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_026, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_027, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_028, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_029, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_030, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_031, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_032, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_033, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_034, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_035, 57, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_036, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_037, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_038, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_039, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_040, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_041, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_042, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_043, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_044, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_045, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_046, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_047, -1, -1
-        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0,  5       ; show natsuki at thide; hide natsuki
-        dq ENTRY_SAY, 0, ch1xn1_048, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_049, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_050, -1, -1
-        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 153,  0       ; show natsuki 2a zorder 2 at t11
-        dq ENTRY_SAY, name_mc, ch1xn1_051, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_052, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_053, 66, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_054, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_055, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_056, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_057, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_058, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_059, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_060, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_061, -1, -1
-        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, -1       ; show natsuki 5g
-        dq ENTRY_SAY, 0, ch1xn1_062, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_063, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_064, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_065, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_066, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_067, 77, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_068, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_069, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_070, 66, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_071, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_072, 14, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_073, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_074, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_075, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_076, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_077, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_078, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_079, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_080, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_081, 98, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_082, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_083, 13, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_084, 14, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_085, 66, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_086, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_087, 14, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_088, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_089, 31, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_090, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_091, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_092, 153, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_093, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_094, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_095, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_096, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_097, 93, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_098, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_099, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_100, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_101, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_102, 20, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_103, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_104, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_105, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_106, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_107, 132, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_108, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_109, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_110, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_111, 58, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_112, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_113, 152, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_114, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_115, 99, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_116, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_117, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_118, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_119, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_120, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_121, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_122, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_123, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_124, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_125, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_126, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_127, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_128, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_129, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_130, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_131, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_132, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_133, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_134, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_135, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_136, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_137, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_138, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_139, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_140, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_141, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_142, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_143, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_144, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_145, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_146, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_147, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_148, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_149, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_150, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_151, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_152, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_153, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_154, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_155, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_156, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_157, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_158, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_159, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_160, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_161, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_162, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_163, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_164, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_165, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_166, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_167, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_168, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_169, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_170, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_171, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_172, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_173, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_174, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_175, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_176, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_177, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_178, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_179, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_180, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_181, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_182, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_183, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_184, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_185, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_186, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_187, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_188, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_189, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_190, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_191, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 117, 35       ; show monika 4b zorder 3 at f21
-        dq ENTRY_SAY, name_monika, ch1xn1_192, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_193, -1, -1
-        dq ENTRY_SAY, name_monika, ch1xn1_194, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_195, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 10       ; show monika zorder 2 at t21
-        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 98, 36       ; show natsuki 4w zorder 3 at f22
-        dq ENTRY_SAY, name_natsuki, ch1xn1_196, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_197, -1, -1
-        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 35       ; show monika zorder 3 at f21
-        dq ENTRY_SAY, name_monika, ch1xn1_198, 42, -1
-        dq ENTRY_SAY, name_monika, ch1xn1_199, -1, -1
-        dq ENTRY_SAY, name_monika, ch1xn1_200, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 10       ; show monika zorder 2 at t21
-        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
-        dq ENTRY_SAY, name_natsuki, ch1xn1_201, 88, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_202, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_203, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_204, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  5       ; show monika zorder 1 at thide
-        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  0       ; show natsuki 1s zorder 2 at t11
-        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, -1       ; hide monika
-        dq ENTRY_SAY, name_mc, ch1xn1_205, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_206, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_207, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_208, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_209, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_210, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_211, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_212, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_213, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_214, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_215, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_216, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_217, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_218, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_219, -1, -1
-        dq ENTRY_SAY, name_natsuki, ch1xn1_220, 73, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_221, -1, -1
-        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0,  5       ; show natsuki at thide; hide natsuki
-        dq ENTRY_SAY, 0, ch1xn1_222, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_223, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_224, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_225, -1, -1
-        dq ENTRY_SAY, name_mc, ch1xn1_226, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_227, -1, -1
-        dq ENTRY_SAY, 0, ch1xn1_228, -1, -1
-        dq ENTRY_RETURN, 0, 0, 0, -1
-        dq ENTRY_RETURN, 0, 0, 0, -1
-        dq ENTRY_END, 0, 0, 0, -1
 
 
     ch1xy1_000 db "I'm really curious to talk to Yuri a little bit more...", 0
@@ -3097,6 +2617,503 @@ ch1x_end_002:
         dq ENTRY_HIDE, CHAR_YURI, 0, 0,  5       ; show yuri at thide; hide yuri
         dq ENTRY_SAY, 0, ch1xy1_209, -1, -1
         dq ENTRY_SAY, 0, ch1xy1_210, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch1xn1_000 db "Ugh...!", 0
+    ch1xn1_001 db "I hear Natsuki utter an exasperated sigh from within the closet.", 0
+    ch1xn1_002 db "She seems to be annoyed by something.", 0
+    ch1xn1_003 db "I approach her, in case she needs a hand.", 0
+    ch1xn1_004 db "You looking for something in there?", 0
+    ch1xn1_005 db "Freaking Monika...", 0
+    ch1xn1_006 db "She never puts my stuff back in the right spot!", 0
+    ch1xn1_007 db "What's the point in keeping your collection organized if someone else is just gonna mess it up?", 0
+    ch1xn1_008 db "Natsuki slides a bunch of stacked books and boxes across the shelf.", 0
+    ch1xn1_009 db "Manga...", 0
+    ch1xn1_010 db "You read manga, right?", 0
+    ch1xn1_011 db "Ah--", 0
+    ch1xn1_012 db "...Sometimes...", 0
+    ch1xn1_013 db "Manga is one of those things where you can't admit you're really into it until you figure out where the other person stands.", 0
+    ch1xn1_014 db "...How did you know, anyway?", 0
+    ch1xn1_015 db "I heard you bring it up at some point.", 0
+    ch1xn1_016 db "Besides, it's kind of written on your face.", 0
+    ch1xn1_017 db "What's that supposed to mean...?", 0
+    ch1xn1_018 db "I-I see...", 0
+    ch1xn1_019 db "There's a lone volume of manga amidst a stack of various books on the side of one of the shelves.", 0
+    ch1xn1_020 db "Curious, I pull it out of the stack.", 0
+    ch1xn1_021 db "{i}There{/i} it is!", 0
+    ch1xn1_022 db "Natsuki snatches it out of my hand.", 0
+    ch1xn1_023 db "She then turns to a box of manga and slips the volume right into the middle of the rest.", 0
+    ch1xn1_024 db "Aah, much better!", 0
+    ch1xn1_025 db "Seeing a box set with one book missing is probably the most irritating sight in the world.", 0
+    ch1xn1_026 db "I know that feel...", 0
+    ch1xn1_027 db "I get a closer look at the box set she's admiring.", 0
+    ch1xn1_028 db "Parfait Girls...?", 0
+    ch1xn1_029 db "It's a series I've never heard of in my life.", 0
+    ch1xn1_030 db "That probably means it's either way out of my demographic, or it's simply terrible.", 0
+    ch1xn1_031 db "If you're gonna judge, you can go do it through the glass on that door.", 0
+    ch1xn1_032 db "She points to the classroom door.", 0
+    ch1xn1_033 db "H-Hey, I wasn't judging anything...!", 0
+    ch1xn1_034 db "I didn't even say anything.", 0
+    ch1xn1_035 db "It was the tone of your voice.", 0
+    ch1xn1_036 db "But I'll tell you one thing, [player].", 0
+    ch1xn1_037 db "Consider this a lesson straight from the Literature Club: Don't judge a book by its cover!", 0
+    ch1xn1_038 db "In fact--", 0
+    ch1xn1_039 db "Natsuki pulls out the first volume of Parfait Girls from the box.", 0
+    ch1xn1_040 db "I'm gonna show you exactly why!", 0
+    ch1xn1_041 db "She shoves the book right into my hands.", 0
+    ch1xn1_042 db "Ah...", 0
+    ch1xn1_043 db "I stare at the cover.", 0
+    ch1xn1_044 db "It features four girls in colorful attire striking animated feminine poses.", 0
+    ch1xn1_045 db "It's...exceedingly ", 34, "moe", 34, ".", 0
+    ch1xn1_046 db "Don't just stand there!", 0
+    ch1xn1_047 db "Uwa--", 0
+    ch1xn1_048 db "Natsuki grabs my arm and pulls me out of the closet.", 0
+    ch1xn1_049 db "She then takes a seat against the wall, beneath the windowsills.", 0
+    ch1xn1_050 db "She pats on the ground next to her, signaling me to sit there.", 0
+    ch1xn1_051 db "Wouldn't chairs be more comfortable...?", 0
+    ch1xn1_052 db "I take my seat.", 0
+    ch1xn1_053 db "Chairs wouldn't work.", 0
+    ch1xn1_054 db "We can't read at the same time like that.", 0
+    ch1xn1_055 db "Eh? Why's that?", 0
+    ch1xn1_056 db "Ah...I guess it's easier to be close together like this...", 0
+    ch1xn1_057 db "--!", 0
+    ch1xn1_058 db "D-Don't just say that!", 0
+    ch1xn1_059 db "You'll make me feel weird about it!", 0
+    ch1xn1_060 db "Natsuki crosses her arms and scootches an inch away from me.", 0
+    ch1xn1_061 db "Sorry...", 0
+    ch1xn1_062 db "I didn't exactly expect to be sitting this close to her, either...", 0
+    ch1xn1_063 db "Not that I can say it's a particularly bad thing.", 0
+    ch1xn1_064 db "I open the book.", 0
+    ch1xn1_065 db "It's only a few seconds before Natsuki once again inches closer, reclaiming the additional space while she hopes I won't notice.", 0
+    ch1xn1_066 db "I can feel her peering over my shoulder, much more eager to begin reading than I am.", 0
+    ch1xn1_067 db "Wow, how long has it been since I read the beginning...?", 0
+    ch1xn1_068 db "Hm?", 0
+    ch1xn1_069 db "You don't go back and flip through the older volumes every now and then?", 0
+    ch1xn1_070 db "Not really.", 0
+    ch1xn1_071 db "Maybe sometimes after I've already finished the series.", 0
+    ch1xn1_072 db "Hey, are you paying attention?", 0
+    ch1xn1_073 db "Uh...", 0
+    ch1xn1_074 db "I am, but nothing's really happened yet, so I can talk at the same time.", 0
+    ch1xn1_075 db "It looks like it's about a bunch of friends in high school.", 0
+    ch1xn1_076 db "Typical slice-of-life affair.", 0
+    ch1xn1_077 db "I kind of grew out of these, since it's rare for the writing to be entertaining enough to make up for the lack of plot.", 0
+    ch1xn1_078 db "So...", 0
+    ch1xn1_079 db "What should I expect from this?", 0
+    ch1xn1_080 db "Is there going to be plot?", 0
+    ch1xn1_081 db "Well, obviously!", 0
+    ch1xn1_082 db "You think I would enjoy something that didn't have a plot?", 0
+    ch1xn1_083 db "I mean...", 0
+    ch1xn1_084 db "Well, I guess I know what you're saying...", 0
+    ch1xn1_085 db "A lot of the beginning is about simple things...", 0
+    ch1xn1_086 db "Like there's a really funny chapter where they're obsessed with a guy at the ice cream shop...", 0
+    ch1xn1_087 db "But that just helps you get to know the characters!", 0
+    ch1xn1_088 db "And besides, it's still entertaining.", 0
+    ch1xn1_089 db "But later on, there's all kinds of drama...", 0
+    ch1xn1_090 db "Like when they get into all their backstories, and when some of the romance starts to happen...", 0
+    ch1xn1_091 db "That's really what makes it so good.", 0
+    ch1xn1_092 db "There are so many touching parts.", 0
+    ch1xn1_093 db "Ah, is that so?", 0
+    ch1xn1_094 db "It sounds like you really know what you're talking about.", 0
+    ch1xn1_095 db "Maybe I underestimated you.", 0
+    ch1xn1_096 db "Ehehe.", 0
+    ch1xn1_097 db "...Hey, wait!", 0
+    ch1xn1_098 db "What's {i}that{/i} supposed to mean?!", 0
+    ch1xn1_099 db "Uwa--", 0
+    ch1xn1_100 db "Natsuki gives me a little shove.", 0
+    ch1xn1_101 db "I just meant that I haven't yet seen you at your full power...", 0
+    ch1xn1_102 db "Hmph. Good save.", 0
+    ch1xn1_103 db "Ah... This chapter seems like it's about baking.", 0
+    ch1xn1_104 db "This is just a guess, but is there a lot of baking in this manga?", 0
+    ch1xn1_105 db "Well--", 0
+    ch1xn1_106 db "Natsuki pauses for a moment, as if she doesn't want to admit something.", 0
+    ch1xn1_107 db "...Yeah.", 0
+    ch1xn1_108 db "Why does that matter?", 0
+    ch1xn1_109 db "It doesn't, I was just curious...", 0
+    ch1xn1_110 db "Since you enjoy baking too, right?", 0
+    ch1xn1_111 db "That's--", 0
+    ch1xn1_112 db "Just a coincidence!", 0
+    ch1xn1_113 db "I just happened to get into baking around the same time I got this manga.", 0
+    ch1xn1_114 db "Like I would ever get into anything because it's in a manga.", 0
+    ch1xn1_115 db "I feel bad for anyone that impressionable.", 0
+    ch1xn1_116 db "Ahaha!", 0
+    ch1xn1_117 db "Definitely not a coincidence...", 0
+    ch1xn1_118 db "I guess that explains Natsuki's interest in baking.", 0
+    ch1xn1_119 db "Still, of all the hobbies to pick up from a manga, that's definitely one of the better ones.", 0
+    ch1xn1_120 db "Not to mention she's really good at it, so who am I to judge?", 0
+    ch1xn1_121 db "...", 0
+    ch1xn1_122 db "We read on for a few more minutes.", 0
+    ch1xn1_123 db "I've finished a couple chapters at this point.", 0
+    ch1xn1_124 db "...", 0
+    ch1xn1_125 db "...Are you sure this isn't boring for you?", 0
+    ch1xn1_126 db "It's not!", 0
+    ch1xn1_127 db "Even though you're just watching me read?", 0
+    ch1xn1_128 db "Well...!", 0
+    ch1xn1_129 db "I'm...fine with that.", 0
+    ch1xn1_130 db "If you say so...", 0
+    ch1xn1_131 db "...I guess it's fun sharing something you like with someone else.", 0
+    ch1xn1_132 db "I always get excited when I convince any of my friends to pick up a series I enjoy.", 0
+    ch1xn1_133 db "You know what I mean?", 0
+    ch1xn1_134 db "...?", 0
+    ch1xn1_135 db "Hm?", 0
+    ch1xn1_136 db "You don't?", 0
+    ch1xn1_137 db "Um...", 0
+    ch1xn1_138 db "That's not...", 0
+    ch1xn1_139 db "Well, I wouldn't really know.", 0
+    ch1xn1_140 db "...What do you mean?", 0
+    ch1xn1_141 db "Don't you share your manga with your friends?", 0
+    ch1xn1_142 db "Could you not rub it in?", 0
+    ch1xn1_143 db "Jeez...", 0
+    ch1xn1_144 db "Ah... Sorry...", 0
+    ch1xn1_145 db "Hmph.", 0
+    ch1xn1_146 db "Like I could ever get my friends to read this...", 0
+    ch1xn1_147 db "They just think manga is for kids.", 0
+    ch1xn1_148 db "I can't even bring it up without them being all like...", 0
+    ch1xn1_149 db "'Eh? You still haven't grown out of that yet?'", 0
+    ch1xn1_150 db "Makes me want to punch them in the face...", 0
+    ch1xn1_151 db "Urgh, I know those kinds of people...", 0
+    ch1xn1_152 db "Honestly, it takes a lot of effort to find friends who don't judge, much less friends who are also into it...", 0
+    ch1xn1_153 db "I'm already kind of a loser, so I guess I gravitated toward the other losers over time.", 0
+    ch1xn1_154 db "But it's probably harder for someone like you...", 0
+    ch1xn1_155 db "Hm.", 0
+    ch1xn1_156 db "Yeah, that's pretty accurate.", 0
+    ch1xn1_157 db "{i}...Wait, which part??{/i}", 0
+    ch1xn1_158 db "I mean, I feel like I can't even keep it in my own room...", 0
+    ch1xn1_159 db "I don't even know what my dad would do if he found this.", 0
+    ch1xn1_160 db "At least it's safe here in the clubroom.", 0
+    ch1xn1_161 db "'Cept Monika was kind of a jerk about it...", 0
+    ch1xn1_162 db "Ugh! I just can't win, can I?", 0
+    ch1xn1_163 db "Well, it paid off in the end, didn't it?", 0
+    ch1xn1_164 db "I mean, here I am, reading it.", 0
+    ch1xn1_165 db "Well, it's not like that solves any of my problems.", 0
+    ch1xn1_166 db "Maybe...", 0
+    ch1xn1_167 db "But at least you're enjoying yourself, right?", 0
+    ch1xn1_168 db "--", 0
+    ch1xn1_169 db "...", 0
+    ch1xn1_170 db "...So?", 0
+    ch1xn1_171 db "Ahaha.", 0
+    ch1xn1_172 db "Jeez, that's enough!", 0
+    ch1xn1_173 db "Are you gonna keep reading, or what?", 0
+    ch1xn1_174 db "Yeah, yeah...", 0
+    ch1xn1_175 db "I flip the page.", 0
+    ch1xn1_176 db "Suddenly, Natsuki starts laughing.", 0
+    ch1xn1_177 db "Ahahaha!", 0
+    ch1xn1_178 db "I totally forgot that happens!", 0
+    ch1xn1_179 db "Natsuki puts her finger on one of the panels.", 0
+    ch1xn1_180 db "Minori is my favorite character.", 0
+    ch1xn1_181 db "You always feel a little bad for her, since she's so unlucky.", 0
+    ch1xn1_182 db "But it gets especially bad when--", 0
+    ch1xn1_183 db "Uu...", 0
+    ch1xn1_184 db "I shouldn't be talking about that yet!", 0
+    ch1xn1_185 db "Just finish this chapter!", 0
+    ch1xn1_186 db "Natsuki's voice sparkles with excitement.", 0
+    ch1xn1_187 db "It's a stark contrast to her usual bossy tone.", 0
+    ch1xn1_188 db "But if she's not used to sharing her favorite manga with her friends, I can understand why.", 0
+    ch1xn1_189 db "It's hard to express in words the feeling you get when connecting with someone like that.", 0
+    ch1xn1_190 db "And being able to provide that to Natsuki, for whom it's a rare experience...", 0
+    ch1xn1_191 db "The thought makes me smile a little to myself.", 0
+    ch1xn1_192 db "Okay, everyone!", 0
+    ch1xn1_193 db "Eh?", 0
+    ch1xn1_194 db "Are you all ready with today's poems?", 0
+    ch1xn1_195 db "...", 0
+    ch1xn1_196 db "Oh, come on!", 0
+    ch1xn1_197 db "Could your timing be any worse?", 0
+    ch1xn1_198 db "Sorry~!", 0
+    ch1xn1_199 db "I just need to make sure we have enough time.", 0
+    ch1xn1_200 db "Though you do look pretty cozy over there. Ahaha!", 0
+    ch1xn1_201 db "Eh...?", 0
+    ch1xn1_202 db "A-Ah!", 0
+    ch1xn1_203 db "Natsuki suddenly notices how close she's gotten to me.", 0
+    ch1xn1_204 db "She hastily slides herself a good twelve inches away from me.", 0
+    ch1xn1_205 db "Alright...", 0
+    ch1xn1_206 db "Guess I'll stop here for now.", 0
+    ch1xn1_207 db "I close the book and hand it towards Natsuki.", 0
+    ch1xn1_208 db "You're just giving it back...?", 0
+    ch1xn1_209 db "Don't you want to know what happens?", 0
+    ch1xn1_210 db "Ah... Yeah, but...", 0
+    ch1xn1_211 db "Monika just said--", 0
+    ch1xn1_212 db "Don't be dumb.", 0
+    ch1xn1_213 db "Just take it home with you.", 0
+    ch1xn1_214 db "Eh?", 0
+    ch1xn1_215 db "...Is that really alright?", 0
+    ch1xn1_216 db "I say that mostly because I really didn't plan on using my spare time to read this...", 0
+    ch1xn1_217 db "Well, of course.", 0
+    ch1xn1_218 db "It would take forever to finish if you didn't take it home.", 0
+    ch1xn1_219 db "Just finish that one before tomorrow, so we can start the next one.", 0
+    ch1xn1_220 db "And if it gets bent, I'll kill you.", 0
+    ch1xn1_221 db "By tomorrow...?", 0
+    ch1xn1_222 db "I only got partway through the volume so far.", 0
+    ch1xn1_223 db "I might fall behind on some shows if I try to get through this...", 0
+    ch1xn1_224 db "But I suppose that's a necessary sacrifice in exchange for seeing Natsuki's enthusiastic face.", 0
+    ch1xn1_225 db "Or am I more scared of what will happen if I {i}don't{/i} finish it...?", 0
+    ch1xn1_226 db "Alright, then!", 0
+    ch1xn1_227 db "I stand up.", 0
+    ch1xn1_228 db "I return to where I put my stuff and carefully slip the book into my bag.", 0
+
+    ch1ex_natsuki_1_script:
+        dq ENTRY_SCENE, 2, 3, -1, -1       ; scene bg club_day with wipeleft_scene
+        dq ENTRY_SAY, name_natsuki, ch1xn1_000, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_001, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_002, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_003, -1, -1
+        dq ENTRY_MUSIC, 4, 0, -1, -1       ; play music t6
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 158,  0       ; show natsuki 4r zorder 2 at t11
+        dq ENTRY_SCENE, 5, 3, -1, -1       ; scene bg closet with wipeleft_scene
+        dq ENTRY_SAY, name_mc, ch1xn1_004, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_005, 159, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_006, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_007, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_008, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_009, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_010, 14, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_011, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_012, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_013, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_014, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_015, 66, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_016, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_017, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_018, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_019, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_020, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_021, 182, -1
+        dq ENTRY_SAY, 0, ch1xn1_022, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_023, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_024, 55, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_025, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_026, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_027, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_028, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_029, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_030, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_031, 193, -1
+        dq ENTRY_SAY, 0, ch1xn1_032, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_033, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_034, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_035, 57, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_036, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_037, 191, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_038, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_039, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_040, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_041, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_042, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_043, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_044, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_045, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_046, 189, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_047, -1, -1
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0,  5       ; show natsuki at thide; hide natsuki
+        dq ENTRY_SAY, 0, ch1xn1_048, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_049, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_050, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 153,  0       ; show natsuki 2a zorder 2 at t11
+        dq ENTRY_SAY, name_mc, ch1xn1_051, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_052, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_053, 66, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_054, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_055, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_056, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_057, 186, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_058, 194, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_059, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_060, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_061, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 193, -1       ; show natsuki 5g
+        dq ENTRY_SAY, 0, ch1xn1_062, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_063, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_064, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_065, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_066, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_067, 77, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_068, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_069, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_070, 66, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_071, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_072, 14, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_073, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_074, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_075, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_076, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_077, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_078, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_079, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_080, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_081, 98, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_082, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_083, 13, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_084, 14, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_085, 66, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_086, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_087, 14, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_088, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_089, 31, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_090, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_091, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_092, 153, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_093, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_094, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_095, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_096, 188, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_097, 93, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_098, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_099, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_100, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_101, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_102, 20, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_103, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_104, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_105, 192, -1
+        dq ENTRY_SAY, 0, ch1xn1_106, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_107, 132, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_108, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_109, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_110, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_111, 58, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_112, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_113, 152, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_114, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_115, 99, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_116, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_117, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_118, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_119, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_120, -1, -1
+        dq ENTRY_CG_SHOW, 0, 0, 1, -1       ; scene n_cg1_bg
+        dq ENTRY_CG_SHOW, 1, 0, 0, -1       ; show n_cg1_base
+        dq ENTRY_SAY, 0, ch1xn1_121, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_122, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_123, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_124, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_125, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_126, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_127, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_128, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_129, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_130, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_131, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_132, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_133, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_134, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_135, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_136, -1, -1
+        dq ENTRY_CG_SHOW, 3, 0, 0, -1       ; show n_cg1_exp2 at cgfade
+        dq ENTRY_SAY, name_natsuki, ch1xn1_137, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_138, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_139, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_140, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_141, -1, -1
+        dq ENTRY_CG_HIDE, 3, 0, 0, -1       ; hide n_cg1_exp2
+        dq ENTRY_CG_SHOW, 4, 0, 0, -1       ; show n_cg1_exp3 at cgfade
+        dq ENTRY_SAY, name_natsuki, ch1xn1_142, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_143, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_144, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_145, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_146, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_147, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_148, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_149, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_150, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_151, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_152, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_153, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_154, -1, -1
+        dq ENTRY_CG_HIDE, 4, 0, 0, -1       ; hide n_cg1_exp3
+        dq ENTRY_SAY, name_natsuki, ch1xn1_155, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_156, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_157, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_158, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_159, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_160, -1, -1
+        dq ENTRY_CG_SHOW, 4, 0, 0, -1       ; show n_cg1_exp3 at cgfade
+        dq ENTRY_SAY, name_natsuki, ch1xn1_161, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_162, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_163, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_164, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_165, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_166, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_167, -1, -1
+        dq ENTRY_CG_HIDE, 4, 0, 0, -1       ; hide n_cg1_exp3
+        dq ENTRY_CG_SHOW, 3, 0, 0, -1       ; show n_cg1_exp2 at cgfade
+        dq ENTRY_SAY, name_natsuki, ch1xn1_168, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_169, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_170, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_171, -1, -1
+        dq ENTRY_CG_HIDE, 3, 0, 0, -1       ; hide n_cg1_exp2
+        dq ENTRY_CG_SHOW, 4, 0, 0, -1       ; show n_cg1_exp3 at cgfade
+        dq ENTRY_SAY, name_natsuki, ch1xn1_172, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_173, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_174, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_175, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_176, -1, -1
+        dq ENTRY_CG_HIDE, 4, 0, 0, -1       ; hide n_cg1_exp3
+        dq ENTRY_CG_SHOW, 2, 0, 0, -1       ; show n_cg1_exp1 at cgfade
+        dq ENTRY_SAY, name_natsuki, ch1xn1_177, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_178, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_179, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_180, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_181, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_182, -1, -1
+        dq ENTRY_CG_HIDE, 2, 0, 0, -1       ; hide n_cg1_exp1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_183, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_184, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_185, -1, -1
+        dq ENTRY_SCENE, 2, 1, -1, -1       ; scene bg club_day with dissolve_cg
+        dq ENTRY_SAY, 0, ch1xn1_186, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_187, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_188, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_189, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_190, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_191, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 117, 35       ; show monika 4b zorder 3 at f21
+        dq ENTRY_SAY, name_monika, ch1xn1_192, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_193, -1, -1
+        dq ENTRY_SAY, name_monika, ch1xn1_194, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_195, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 10       ; show monika zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 98, 36       ; show natsuki 4w zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1xn1_196, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_197, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  9       ; show natsuki zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 35       ; show monika zorder 3 at f21
+        dq ENTRY_SAY, name_monika, ch1xn1_198, 42, -1
+        dq ENTRY_SAY, name_monika, ch1xn1_199, -1, -1
+        dq ENTRY_SAY, name_monika, ch1xn1_200, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 10       ; show monika zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 36       ; show natsuki zorder 3 at f22
+        dq ENTRY_SAY, name_natsuki, ch1xn1_201, 88, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_202, 183, -1
+        dq ENTRY_SAY, 0, ch1xn1_203, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_204, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  5       ; show monika zorder 1 at thide
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 184,  0       ; show natsuki 1s zorder 2 at t11
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, -1       ; hide monika
+        dq ENTRY_SAY, name_mc, ch1xn1_205, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_206, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_207, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_208, 185, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_209, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_210, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_211, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_212, 187, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_213, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_214, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_215, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_216, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_217, 190, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_218, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_219, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch1xn1_220, 73, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_221, -1, -1
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0,  5       ; show natsuki at thide; hide natsuki
+        dq ENTRY_SAY, 0, ch1xn1_222, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_223, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_224, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_225, -1, -1
+        dq ENTRY_SAY, name_mc, ch1xn1_226, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_227, -1, -1
+        dq ENTRY_SAY, 0, ch1xn1_228, -1, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1

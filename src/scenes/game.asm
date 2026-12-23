@@ -40,6 +40,8 @@ default rel
 %define ENTRY_ADD    14
 %define ENTRY_CALL_WIN 15
 %define ENTRY_SHOWPOEM 16
+%define ENTRY_CG_SHOW 17
+%define ENTRY_CG_HIDE 18
 
 %define ANIM_NONE    0
 %define ANIM_SHOW    1
@@ -1769,6 +1771,15 @@ section .rodata
     nf_u db "assets/images/natsuki/u.png", 0
     nf_l db "assets/images/natsuki/l.png", 0
 
+    ; CG gorselleri (tam ekran 1280x720).
+    cg_n_cg1_bg   db "assets/images/cg/n_cg1_bg.png", 0
+    cg_n_cg1_base db "assets/images/cg/n_cg1_base.png", 0
+    cg_n_cg1_exp1 db "assets/images/cg/n_cg1_exp1.png", 0
+    cg_n_cg1_exp2 db "assets/images/cg/n_cg1_exp2.png", 0
+    cg_n_cg1_exp3 db "assets/images/cg/n_cg1_exp3.png", 0
+    cg_paths:
+        dq cg_n_cg1_bg, cg_n_cg1_base, cg_n_cg1_exp1, cg_n_cg1_exp2, cg_n_cg1_exp3
+
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
         dq sf_a, sf_c, sf_g, sf_h, sf_j, sf_p, sf_q, sf_r
@@ -2315,6 +2326,9 @@ section .bss
     game_poem_active resd 1
     game_poem_done   resd 1
     game_poemview_active resd 1
+    cg_active resd 4
+    cg_id     resd 4
+    cg_tex    resq 4
 
     ; Secim menusu ve cagri yigini.
     game_menu_active resd 1
@@ -2519,6 +2533,17 @@ game_init:
     mov dword [rel game_poem_active], 0
     mov dword [rel game_poem_done], 0
     mov dword [rel game_poemview_active], 0
+    xor eax, eax
+.cg_init:
+    cmp eax, 4
+    jae .cg_init_done
+    lea r11, [rel cg_active]
+    mov dword [r11 + rax*4], 0
+    lea r11, [rel cg_tex]
+    mov qword [r11 + rax*8], 0
+    inc eax
+    jmp .cg_init
+.cg_init_done:
     mov dword [rel game_menu_active], 0
     mov qword [rel game_menu_after], 0
     mov dword [rel game_menu_n], 0
@@ -2592,6 +2617,200 @@ game_init:
     call game_destroy
 
     xor eax, eax
+    leave
+    ret
+
+
+; =========================================
+; cg_show
+; EDI = CG id; bos yuvaya yukler.
+; =========================================
+
+cg_show:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    mov [rbp-4], edi
+
+    ; Zaten aktif mi?
+    xor eax, eax
+.same:
+    cmp eax, 4
+    jae .find
+    lea r11, [rel cg_id]
+    cmp [r11 + rax*4], edi
+    jne .same_next
+    lea r11, [rel cg_active]
+    cmp dword [r11 + rax*4], 0
+    je .same_next
+    jmp .done
+.same_next:
+    inc eax
+    jmp .same
+
+.find:
+    xor eax, eax
+.free:
+    cmp eax, 4
+    jae .done
+    lea r11, [rel cg_active]
+    cmp dword [r11 + rax*4], 0
+    je .place
+    inc eax
+    jmp .free
+
+.place:
+    mov [rbp-8], eax
+
+    ; Texture yukle.
+    mov ecx, [rbp-4]
+    lea r11, [rel cg_paths]
+    mov rsi, [r11 + rcx*8]
+    mov rdi, [rel game_renderer]
+    call image_load
+    test rax, rax
+    jz .done
+
+    mov ecx, [rbp-8]
+    lea r11, [rel cg_tex]
+    mov [r11 + rcx*8], rax
+    lea r11, [rel cg_id]
+    mov edx, [rbp-4]
+    mov [r11 + rcx*4], edx
+    lea r11, [rel cg_active]
+    mov dword [r11 + rcx*4], 1
+
+.done:
+    leave
+    ret
+
+
+; =========================================
+; cg_hide
+; EDI = CG id
+; =========================================
+
+cg_hide:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    mov [rbp-4], edi
+    xor eax, eax
+.find:
+    cmp eax, 4
+    jae .done
+    lea r11, [rel cg_active]
+    cmp dword [r11 + rax*4], 0
+    je .next
+    lea r11, [rel cg_id]
+    cmp [r11 + rax*4], edi
+    jne .next
+    jmp .remove
+.next:
+    inc eax
+    jmp .find
+
+.remove:
+    mov [rbp-8], eax
+    lea r11, [rel cg_tex]
+    mov rdi, [r11 + rax*8]
+    call image_destroy
+    ; Kalanlari bir yukari kaydir (sira korunur).
+.shift:
+    mov eax, [rbp-8]
+    cmp eax, 3
+    jae .clear_last
+    lea r11, [rel cg_tex]
+    mov rdx, [r11 + rax*8 + 8]
+    mov [r11 + rax*8], rdx
+    lea r11, [rel cg_id]
+    mov edx, [r11 + rax*4 + 4]
+    mov [r11 + rax*4], edx
+    lea r11, [rel cg_active]
+    mov edx, [r11 + rax*4 + 4]
+    mov [r11 + rax*4], edx
+    inc dword [rbp-8]
+    jmp .shift
+.clear_last:
+    lea r11, [rel cg_tex]
+    mov qword [r11 + 24], 0
+    lea r11, [rel cg_id]
+    mov dword [r11 + 12], 0
+    lea r11, [rel cg_active]
+    mov dword [r11 + 12], 0
+.done:
+    leave
+    ret
+
+
+; =========================================
+; cg_clear_all
+; =========================================
+
+cg_clear_all:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov dword [rbp-4], 0
+.loop:
+    mov eax, [rbp-4]
+    cmp eax, 4
+    jae .done
+    lea r11, [rel cg_active]
+    cmp dword [r11 + rax*4], 0
+    je .next
+    lea r11, [rel cg_tex]
+    mov rdi, [r11 + rax*8]
+    call image_destroy
+    lea r11, [rel cg_tex]
+    mov eax, [rbp-4]
+    mov qword [r11 + rax*8], 0
+    lea r11, [rel cg_active]
+    mov eax, [rbp-4]
+    mov dword [r11 + rax*4], 0
+.next:
+    inc dword [rbp-4]
+    jmp .loop
+.done:
+    leave
+    ret
+
+
+; =========================================
+; cg_render
+; Aktif CG katmanlarini cizer.
+; =========================================
+
+cg_render:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov dword [rbp-4], 0
+.loop:
+    mov eax, [rbp-4]
+    cmp eax, 4
+    jae .done
+    lea r11, [rel cg_active]
+    cmp dword [r11 + rax*4], 0
+    je .next
+    lea r11, [rel cg_tex]
+    mov rsi, [r11 + rax*8]
+    test rsi, rsi
+    jz .next
+    mov rdi, [rel game_renderer]
+    xor edx, edx
+    xor ecx, ecx
+    mov r8d, 1280
+    mov r9d, 720
+    call image_draw
+.next:
+    inc dword [rbp-4]
+    jmp .loop
+.done:
     leave
     ret
 
@@ -2729,6 +2948,10 @@ game_next_line:
     je .call_win
     cmp rcx, ENTRY_SHOWPOEM
     je .showpoem
+    cmp rcx, ENTRY_CG_SHOW
+    je .cg_show_entry
+    cmp rcx, ENTRY_CG_HIDE
+    je .cg_hide_entry
 
     ; SAY
     mov [rbp-8], rax                  ; entry
@@ -2902,6 +3125,37 @@ game_next_line:
     mov dword [rel game_poemview_active], 1
     leave
     ret
+
+; CG_SHOW: isim = CG id, ifade = 1 ise once hepsini temizle.
+.cg_show_entry:
+    mov [rbp-8], rax
+    cmp dword [rax+24], 0
+    je .cg_no_clear
+    call cg_clear_all
+.cg_no_clear:
+    mov rax, [rbp-8]
+    mov edi, [rax+8]
+    call cg_show
+    mov rax, [rbp-8]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    jmp .next
+
+; CG_HIDE: isim = CG id (-1 = hepsi).
+.cg_hide_entry:
+    mov [rbp-8], rax
+    mov edi, [rax+8]
+    cmp edi, -1
+    jne .cg_hide_one
+    call cg_clear_all
+    jmp .cg_hide_done
+.cg_hide_one:
+    call cg_hide
+.cg_hide_done:
+    mov rax, [rbp-8]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    jmp .next
 
 ; CALL_WIN: isim = 3x3 tablo (kazanan x itibar sayaci).
 ; Satir = siir kazanani (sayori/natsuki/yuri), sutun = kazanma sayisi.
@@ -4693,6 +4947,9 @@ game_render:
     jmp .slot_pass
 .no_sprite:
 
+    ; CG katmani.
+    call cg_render
+
     ; Gecmis ekrani acikken diyalog ve hizli menu cizilmez.
     call history_is_open
     test eax, eax
@@ -4718,6 +4975,17 @@ game_render:
     test eax, eax
     jz .no_poemview
     mov dword [rel game_poemview_active], 0
+    xor eax, eax
+.cg_init:
+    cmp eax, 4
+    jae .cg_init_done
+    lea r11, [rel cg_active]
+    mov dword [r11 + rax*4], 0
+    lea r11, [rel cg_tex]
+    mov qword [r11 + rax*8], 0
+    inc eax
+    jmp .cg_init
+.cg_init_done:
     call game_next_line
     jmp .no_auto
 .no_poemview:
@@ -4846,6 +5114,17 @@ game_handle_event:
     test eax, eax
     jz .no
     mov dword [rel game_poemview_active], 0
+    xor eax, eax
+.cg_init:
+    cmp eax, 4
+    jae .cg_init_done
+    lea r11, [rel cg_active]
+    mov dword [r11 + rax*4], 0
+    lea r11, [rel cg_tex]
+    mov qword [r11 + rax*8], 0
+    inc eax
+    jmp .cg_init
+.cg_init_done:
     call game_next_line
     jmp .no
 
@@ -4918,11 +5197,25 @@ game_destroy:
     mov qword [rel game_start_ms], 0
     mov qword [rel game_renderer], 0
 
+    ; CG katmani.
+    call cg_clear_all
+
     ; Siir sahnesi kaynaklarini birak (aktif olmasa da guvenli).
     call poem_destroy
     mov dword [rel game_poem_active], 0
     mov dword [rel game_poem_done], 0
     mov dword [rel game_poemview_active], 0
+    xor eax, eax
+.cg_init:
+    cmp eax, 4
+    jae .cg_init_done
+    lea r11, [rel cg_active]
+    mov dword [r11 + rax*4], 0
+    lea r11, [rel cg_tex]
+    mov qword [r11 + rax*8], 0
+    inc eax
+    jmp .cg_init
+.cg_init_done:
     mov dword [rel game_menu_active], 0
     mov qword [rel game_menu_after], 0
     mov dword [rel game_menu_n], 0
