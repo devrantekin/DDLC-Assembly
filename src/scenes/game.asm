@@ -1649,7 +1649,6 @@ section .rodata
         dq ENTRY_SAY, name_sayori, ch1eb_056, 18, -1
         dq ENTRY_SAY, 0, ch1eb_057, -1, -1
         dq ENTRY_SAY, 0, ch1eb_058, -1, -1
-        dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_POEM, 0, 0, 0, -1       ; ikinci siir
         dq ENTRY_END, 0,           0,      0,  -1
 
@@ -3256,6 +3255,8 @@ game_next_line:
 .showpoem:
     mov [rbp-8], rax
     mov edi, [rax+8]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
     call poemview_open
     mov dword [rel game_poemview_active], 1
     leave
@@ -5178,17 +5179,6 @@ game_render:
     test eax, eax
     jz .no_poemview
     mov dword [rel game_poemview_active], 0
-    xor eax, eax
-.cg_init:
-    cmp eax, 4
-    jae .cg_init_done
-    lea r11, [rel cg_active]
-    mov dword [r11 + rax*4], 0
-    lea r11, [rel cg_tex]
-    mov qword [r11 + rax*8], 0
-    inc eax
-    jmp .cg_init
-.cg_init_done:
     call game_next_line
     jmp .no_auto
 .no_poemview:
