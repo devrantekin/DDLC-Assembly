@@ -1021,6 +1021,7 @@
 
     ch1pr_n_end_script:
         dq ENTRY_SHOWPOEM, 1, -1, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 173, 44       ; img="natsuki 2s" at i11
         dq ENTRY_SAY, name_natsuki, ch1ne_000, 132, -1
         dq ENTRY_SAY, name_natsuki, ch1ne_001, -1, -1
         dq ENTRY_SAY, name_mc, ch1ne_002, -1, -1
@@ -1369,6 +1370,7 @@
 
     ch1pr_y_end_script:
         dq ENTRY_SHOWPOEM, 2, -1, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 167, 44       ; img="yuri 3t" at i11
         dq ENTRY_SAY, name_yuri, ch1ye_000, 167, -1
         dq ENTRY_SAY, name_yuri, ch1ye_001, -1, -1
         dq ENTRY_SAY, name_mc, ch1ye_002, -1, -1

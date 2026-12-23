@@ -95,6 +95,13 @@ section .rodata
     ; Siir goruntuleme (screen poem).
     dlg_poem_paper_path db "assets/images/bg/poem.jpg", 0
     dlg_poem_dismiss_path db "assets/images/gui/poem_dismiss.png", 0
+    pv_music_s db "assets/bgm/5_sayori.wav", 0
+    pv_music_n db "assets/bgm/5_natsuki.wav", 0
+    pv_music_y db "assets/bgm/5_yuri.wav", 0
+    pv_music_m db "assets/bgm/5_monika.wav", 0
+    pv_music_base db "assets/bgm/5.wav", 0
+    pv_music_paths:
+        dq pv_music_s, pv_music_n, pv_music_y, pv_music_m
     dlg_font_y_path db "assets/fonts/y1.ttf", 0
     dlg_font_s_path db "assets/fonts/s1.ttf", 0
     dlg_font_n_path db "assets/fonts/n1.ttf", 0
@@ -337,6 +344,8 @@ section .text
     extern text_destroy_texture
 
     extern sfx_play_select
+    extern sfx_play_page
+    extern music_play_track
     extern sfx_play_hover
 
     extern SDL_GetTicks
@@ -538,22 +547,23 @@ dialogue_init:
     jz .failed
     mov [rel pv_dismiss_tex], rax
 
-    lea rdi, [rel dlg_font_y_path]
-    mov esi, 32
-    call text_load_font
-    test rax, rax
-    jz .failed
-    mov [rel pv_fonts], rax
-
+    ; Slot sirasi pv_poems ile ayni: 0=Sayori, 1=Natsuki, 2=Yuri, 3=Monika.
     lea rdi, [rel dlg_font_s_path]
     mov esi, 34
     call text_load_font
     test rax, rax
     jz .failed
-    mov [rel pv_fonts+8], rax
+    mov [rel pv_fonts], rax
 
     lea rdi, [rel dlg_font_n_path]
     mov esi, 28
+    call text_load_font
+    test rax, rax
+    jz .failed
+    mov [rel pv_fonts+8], rax
+
+    lea rdi, [rel dlg_font_y_path]
+    mov esi, 32
     call text_load_font
     test rax, rax
     jz .failed
@@ -2142,6 +2152,14 @@ poemview_open:
 
     mov [rbp-4], edi
     call poemview_close
+    call sfx_play_page
+
+    ; Yazar muzigi (t5_X, loop 4.444 sn).
+    lea rax, [rel pv_music_paths]
+    mov ecx, [rbp-4]
+    mov rdi, [rax + rcx*8]
+    mov esi, 4444
+    call music_play_track
 
     cmp dword [rbp-4], 0
     jl .fail
@@ -2395,6 +2413,9 @@ poemview_handle_event:
     jne .no
 .close:
     call poemview_close
+    lea rdi, [rel pv_music_base]
+    mov esi, 4444
+    call music_play_track
     mov eax, 1
     leave
     ret

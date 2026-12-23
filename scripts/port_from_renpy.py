@@ -156,11 +156,13 @@ def nasm_string(s):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--file', default='script-poemresponses.rpy')
-    ap.add_argument('--range', nargs=2, type=int, required=True)
+    ap.add_argument('--range', nargs=2, type=int, default=[1, 1])
     ap.add_argument('--label', required=True)
     ap.add_argument('--prefix', required=True)
     ap.add_argument('--out', default=None)
     ap.add_argument('--print-tables', action='store_true')
+    ap.add_argument('--exprs', nargs='*', default=None,
+                    help='Sadece bu ifadeler icin tablo eklerini yazdir (orn: "natsuki 2s")')
     ap.add_argument('--head', default='')
     ap.add_argument('--tail', default='')
     args = ap.parse_args()
@@ -182,6 +184,10 @@ def main():
         m = re.match(r'^([a-z]{1,2})(?: ([0-9]\w*))? "', t)
         if m and m.group(1) in SPEAKER and m.group(2):
             used.add((SPEAKER[m.group(1)], m.group(2)))
+    if args.exprs:
+        for item in args.exprs:
+            c, e = item.split()
+            used.add((c, e))
     missing = sorted(n for n in used if n not in names)
 
     rev = {}

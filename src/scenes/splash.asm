@@ -53,6 +53,7 @@ section .rodata
 
     sfx_select_path db "assets/gui/sfx/select.wav", 0
     sfx_hover_path  db "assets/gui/sfx/hover.wav", 0
+    sfx_page_path   db "assets/gui/sfx/pageflip.wav", 0
 
     f_sp_one        dd 1.0
 
@@ -103,6 +104,10 @@ section .bss
     sfx_hover_data    resq 1
     sfx_hover_len     resd 1
     sfx_hover_spec    resd 3
+    sfx_page_stream   resq 1
+    sfx_page_data     resq 1
+    sfx_page_len      resd 1
+    sfx_page_spec     resd 3
 
     ; Muzik fade durumu.
     music_fade_t0    resq 1
@@ -122,6 +127,7 @@ section .text
     global sfx_init
     global sfx_play_select
     global sfx_play_hover
+    global sfx_play_page
     global splash_get_phase
     global splash_is_done
     global splash_destroy
@@ -883,10 +889,13 @@ sfx_init:
 
     mov qword [rel sfx_select_stream], 0
     mov qword [rel sfx_hover_stream], 0
+    mov qword [rel sfx_page_stream], 0
     mov qword [rel sfx_select_data], 0
     mov qword [rel sfx_hover_data], 0
+    mov qword [rel sfx_page_data], 0
     mov dword [rel sfx_select_len], 0
     mov dword [rel sfx_hover_len], 0
+    mov dword [rel sfx_page_len], 0
 
     mov edi, 0x10                      ; SDL_INIT_AUDIO
     call SDL_InitSubSystem wrt ..plt
@@ -924,6 +933,22 @@ sfx_init:
     xor ecx, ecx
     call SDL_OpenAudioDeviceStream wrt ..plt
     mov [rel sfx_hover_stream], rax
+
+    ; Sayfa cevirme sesi.
+    lea rdi, [rel sfx_page_path]
+    lea rsi, [rel sfx_page_spec]
+    lea rdx, [rel sfx_page_data]
+    lea rcx, [rel sfx_page_len]
+    call SDL_LoadWAV wrt ..plt
+    test al, al
+    jz .done
+
+    mov edi, 0xFFFFFFFF
+    lea rsi, [rel sfx_page_spec]
+    xor edx, edx
+    xor ecx, ecx
+    call SDL_OpenAudioDeviceStream wrt ..plt
+    mov [rel sfx_page_stream], rax
 
 .done:
     leave
@@ -971,6 +996,33 @@ sfx_play_hover:
     call SDL_PutAudioStreamData wrt ..plt
 
     mov rdi, [rel sfx_hover_stream]
+    call SDL_ResumeAudioStreamDevice wrt ..plt
+
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; sfx_play_page
+; Sayfa cevirme sesi.
+; -----------------------------------------
+
+sfx_play_page:
+    push rbp
+    mov rbp, rsp
+
+    mov rdi, [rel sfx_page_stream]
+    test rdi, rdi
+    jz .done
+    call SDL_ClearAudioStream wrt ..plt
+
+    mov rdi, [rel sfx_page_stream]
+    mov rsi, [rel sfx_page_data]
+    mov edx, [rel sfx_page_len]
+    call SDL_PutAudioStreamData wrt ..plt
+
+    mov rdi, [rel sfx_page_stream]
     call SDL_ResumeAudioStreamDevice wrt ..plt
 
 .done:
@@ -1667,6 +1719,21 @@ splash_destroy:
 .no_sfx_hover_data:
     mov qword [rel sfx_hover_data], 0
     mov dword [rel sfx_hover_len], 0
+
+    mov rdi, [rel sfx_page_stream]
+    test rdi, rdi
+    jz .no_sfx_page_stream
+    call SDL_DestroyAudioStream wrt ..plt
+.no_sfx_page_stream:
+    mov qword [rel sfx_page_stream], 0
+
+    mov rdi, [rel sfx_page_data]
+    test rdi, rdi
+    jz .no_sfx_page_data
+    call SDL_free wrt ..plt
+.no_sfx_page_data:
+    mov qword [rel sfx_page_data], 0
+    mov dword [rel sfx_page_len], 0
 
     mov dword [rel music_fading], 0
     leave

@@ -1980,6 +1980,8 @@ section .rodata
         dq 42, 23, 37, CHAR_MONIKA        ; monika 3d
         dq 42, 23, 25, CHAR_MONIKA        ; monika 3k
         dq 42, 30, 37, CHAR_MONIKA        ; monika 4d
+        dq 18, 20, 28, CHAR_NATSUKI
+
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
         dd 0, 0, 0, 0, 0, 0
@@ -2155,6 +2157,7 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0        ; monika 3d
         dd 0, 0, 0, 0, 0, 0        ; monika 3k
         dd 0, 0, 0, 0, 0, 0        ; monika 4d
+        dd 0, 0, 0, 0, 0, 0
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:
@@ -2203,6 +2206,7 @@ section .rodata
         dd ANIM_HOP,     240.0, 0.84     ; hf31
         dd ANIM_HOP,     880.0, 0.84     ; hf22
         dd ANIM_LEFTIN,  240.0, 0.80     ; l31
+        dd ANIM_REPLACE, 640.0, 0.80     ; i11
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
     f_half_g    dd 0.5
