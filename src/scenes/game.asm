@@ -1791,6 +1791,12 @@ section .rodata
 
     sf_s db "assets/images/sayori/s.png", 0
 
+    nf_2ta db "assets/images/natsuki/2ta.png", 0
+
+    nf_j db "assets/images/natsuki/j.png", 0
+
+    nf_n db "assets/images/natsuki/n.png", 0
+
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
         dq sf_a, sf_c, sf_g, sf_h, sf_j, sf_p, sf_q, sf_r
@@ -1837,6 +1843,9 @@ section .rodata
         dq nf_u
         dq nf_l
         dq sf_s
+        dq nf_2ta
+        dq nf_j
+        dq nf_n
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -2050,6 +2059,14 @@ section .rodata
         dq 2, 3, 97, CHAR_SAYORI        ; sayori 4n
         dq 2, 3, 103, CHAR_SAYORI        ; sayori 4o
         dq 2, 3, 107, CHAR_SAYORI        ; sayori 4s
+        dq 19, 20, 108, CHAR_NATSUKI        ; natsuki 42a
+        dq 18, 20, 109, CHAR_NATSUKI        ; natsuki 2j
+        dq 22, 30, 62, CHAR_MONIKA        ; monika 2g
+        dq 18, 32, 100, CHAR_NATSUKI        ; natsuki 12b
+        dq 18, 32, 110, CHAR_NATSUKI        ; natsuki 1n
+        dq 18, 32, 105, CHAR_NATSUKI        ; natsuki 1u
+        dq 19, 20, 98, CHAR_NATSUKI        ; natsuki 4t
+        dq 18, 20, 66, CHAR_NATSUKI        ; natsuki 2g
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
         dd 0, 0, 0, 0, 0, 0
@@ -2255,6 +2272,14 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0        ; sayori 4n
         dd 0, 0, 0, 0, 0, 0        ; sayori 4o
         dd 0, 0, 0, 0, 0, 0        ; sayori 4s
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 42a
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2j
+        dd 0, 0, 0, 0, 0, 0        ; monika 2g
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 12b
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1n
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1u
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4t
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2g
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:
@@ -2304,6 +2329,7 @@ section .rodata
         dd ANIM_HOP,     880.0, 0.84     ; hf22
         dd ANIM_LEFTIN,  240.0, 0.80     ; l31
         dd ANIM_REPLACE, 640.0, 0.80     ; i11
+        dd ANIM_LEFTIN,  400.0, 0.80     ; l21
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
     f_half_g    dd 0.5
@@ -2366,6 +2392,7 @@ section .bss
     game_read_flags  resd 1
     game_ch1_choice  resd 1
     game_vars        resd 12
+    game_unfairto_idx resd 1
     game_last_dispatch resd 1
     game_ret_stack   resq 8
     game_ret_sp      resd 1
@@ -2417,6 +2444,9 @@ section .text
     global game_active
     global game_ch1_choice
     global game_chapter
+    global game_unfairto_idx
+    global game_script_pos
+    global ch1_pr_script
     global game_bg_index
     global sprite_slots
     global sprite_exprs
@@ -2584,6 +2614,7 @@ game_init:
     mov dword [rel game_read_flags], 0
     mov dword [rel game_chapter], 0
     mov dword [rel game_ch1_choice], 0
+    mov dword [rel game_unfairto_idx], 0
     lea rdi, [rel game_vars]
     xor eax, eax
     mov ecx, 12
@@ -3017,6 +3048,11 @@ game_var_get:
 ; =========================================
 
 game_var_set:
+    cmp edi, 13
+    jne .not_unfair
+    mov [rel game_unfairto_idx], esi
+    jmp .vars_set
+.not_unfair:
     cmp edi, 3
     jne .other
     mov [rel game_ch1_choice], esi

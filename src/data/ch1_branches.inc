@@ -1128,11 +1128,24 @@
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
 
+    ch2pr_n_table:
+        dq ch2pr_n_bad_script, ch2pr_n_med_script, ch2pr_n_good_script
+
     ch1pr_natsuki_dispatch:
         dq ENTRY_SCENE, 2, 3, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 33, 6
+        dq ENTRY_IF, ch1pr_n_c2, 6, 2, 2        ; chapter == 2
         dq ENTRY_CALL_INDEX, ch1pr_n_table, 1, -1, -1
+        dq ENTRY_JUMP, ch1pr_n_after, 0, 0, -1
+    ch1pr_n_c2:
+        dq ENTRY_CALL_INDEX, ch2pr_n_table, 1, -1, -1
+    ch1pr_n_after:
+        dq ENTRY_IF, ch1pr_n_e2, 6, 2, 2
         dq ENTRY_CALL, ch1pr_n_end_script, 0, 0, -1
+        dq ENTRY_JUMP, ch1pr_n_done, 0, 0, -1
+    ch1pr_n_e2:
+        dq ENTRY_CALL, ch2pr_n_end_script, 0, 0, -1
+    ch1pr_n_done:
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
     ch1yb_000 db "...", 0
@@ -1423,7 +1436,7 @@
         dq ENTRY_SAY, name_mc, ch1ye_030, -1, -1
         dq ENTRY_SAY, name_mc, ch1ye_031, -1, -1
         dq ENTRY_SAY, name_mc, ch1ye_032, -1, -1
-        dq ENTRY_IF, ch1x_else_001, 7, 2, 1
+        dq ENTRY_IF, ch1x_else_001, 7, 3, 1
         dq ENTRY_SAY, name_yuri, ch1ye_033, 61, -1
         dq ENTRY_SAY, name_yuri, ch1ye_034, 67, -1
         dq ENTRY_SAY, name_yuri, ch1ye_035, -1, -1
@@ -3300,7 +3313,7 @@ ch2pr_s_shared_script:
     ch2sm_043 db "Umm.....", 0
 
     ch2pr_s_med_script:
-        dq ENTRY_IF, ch2pr_s_med_script_ch1x_else_001, 16, 0, 0
+        dq ENTRY_IF, ch2pr_s_med_script_ch1x_else_001, 16, 4, 0
         dq ENTRY_SAY, name_sayori, ch2sm_000, -1, -1
         dq ENTRY_SAY, name_sayori, ch2sm_001, 23, -1
         dq ENTRY_SAY, name_sayori, ch2sm_002, -1, -1
@@ -3320,7 +3333,7 @@ ch2pr_s_med_shared_script:
         dq ENTRY_JUMP, ch2pr_s_shared_script, 0, 0, -1       ; jump ch2_s_shared
         dq ENTRY_JUMP, ch2pr_s_med_script_ch1x_end_002, 0, 0, -1
 ch2pr_s_med_script_ch1x_else_001:
-        dq ENTRY_IF, ch2pr_s_med_script_ch1x_else_003, 16, 2, 0
+        dq ENTRY_IF, ch2pr_s_med_script_ch1x_else_003, 16, 3, 0
         dq ENTRY_SAY, name_sayori, ch2sm_015, -1, -1
         dq ENTRY_SAY, name_sayori, ch2sm_016, 23, -1
         dq ENTRY_SAY, name_sayori, ch2sm_017, -1, -1
@@ -3475,7 +3488,7 @@ ch2pr_s_med_script_ch1x_end_002:
     ch2sg_115 db "I'm sure I'll like it.", 0
 
     ch2pr_s_good_script:
-        dq ENTRY_IF, ch2pr_s_good_script_ch1x_else_001, 16, 0, 1
+        dq ENTRY_IF, ch2pr_s_good_script_ch1x_else_001, 16, 4, 1
         dq ENTRY_SAY, name_sayori, ch2sg_000, 150, -1
         dq ENTRY_SAY, name_sayori, ch2sg_001, -1, -1
         dq ENTRY_SAY, name_sayori, ch2sg_002, 29, -1
@@ -3632,6 +3645,7 @@ ch2pr_s_good_script_ch1x_end_002:
     ch2se_029 db "But seeing the passion in her eyes makes it hard for me to be pessimistic.", 0
 
     ch2pr_s_end_script:
+        dq ENTRY_SHOWPOEM, 4, -1, -1, -1       ; poem_s2
         dq ENTRY_SAY, name_mc, ch2se_000, -1, -1
         dq ENTRY_SAY, name_mc, ch2se_001, -1, -1
         dq ENTRY_SAY, name_sayori, ch2se_002, 141, -1
@@ -3662,6 +3676,639 @@ ch2pr_s_good_script_ch1x_end_002:
         dq ENTRY_SAY, 0, ch2se_027, -1, -1
         dq ENTRY_SAY, 0, ch2se_028, -1, -1
         dq ENTRY_SAY, 0, ch2se_029, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch2nb_000 db "...Hm.", 0
+    ch2nb_001 db "Well, I can admit that it's better than the last one.", 0
+    ch2nb_002 db "It's nice to see that you're putting in some effort.", 0
+    ch2nb_003 db "That's good...", 0
+    ch2nb_004 db "But I still don't like this at all.", 0
+    ch2nb_005 db "It's trying too hard to be serious.", 0
+    ch2nb_006 db "Eh? What do you mean by that?", 0
+    ch2nb_007 db "Poems don't need to be all deep-sounding to express something.", 0
+    ch2nb_008 db "It's going to just sound like you're forcing it unless you really don't suck at it.", 0
+    ch2nb_009 db "Honestly... Don't bother trying to write poems like this until you're on Yuri's level--", 0
+    ch2nb_010 db "Natsuki stops short all of a sudden.", 0
+    ch2nb_011 db "D-Don't...tell me...", 0
+    ch2nb_012 db "Eh?", 0
+    ch2nb_013 db "You're not...you're not just trying to impress Yuri, are you?!", 0
+    ch2nb_014 db "W-What are you talking about?? And keep your voice down...!", 0
+    ch2nb_015 db "You know Yuri would love this kind of...this angsty.......!!", 0
+    ch2nb_016 db "Just because she's a talented writer doesn't mean...I-I mean...", 0
+    ch2nb_017 db "Uu....!!", 0
+    ch2nb_018 db "Looks like I'm in trouble.", 0
+    ch2nb_019 db "I somehow struck a nerve, though what I did is beyond me.", 0
+    ch2nb_020 db "I am so done with you.", 0
+    ch2nb_021 db "Natsuki shoves the poem I handed her back over to me.", 0
+    ch2nb_022 db "Take your stupid poem. If you wrote it for someone else, just don't show it to me!", 0
+    ch2nb_023 db "Ouch...", 0
+    ch2nb_024 db "This is what I get for letting a younger girl step into my business.", 0
+    ch2nb_025 db "Unless I was a mind reader, I was destined to be in a world of pain from the start.", 0
+    ch2nb_026 db "At least Natsuki wasn't really the girl I was trying to impress in the first place...", 0
+    ch2nb_027 db "...Hm.", 0
+    ch2nb_028 db "I liked your last one better.", 0
+    ch2nb_029 db "Eh? Really?", 0
+    ch2nb_030 db "Well yeah. I can tell you were a little more daring with this one.", 0
+    ch2nb_031 db "But you're really not good enough for that yet. It fell flat.", 0
+    ch2nb_032 db "That may be true, but I just wanted to try something different.", 0
+    ch2nb_033 db "I'm still figuring this all out.", 0
+    ch2nb_034 db "I mean, I always like poems that aren't trying too hard.", 0
+    ch2nb_035 db "I hate when people try to sound fancy or add more meaning just by using annoying and complicated language.", 0
+    ch2nb_036 db "Just make it simple, cute, and to the point!", 0
+    ch2nb_037 db "Yuri's head over heels for all this cryptic nonsense, but I see right through that BS. Hah!", 0
+    ch2nb_038 db "Making your reader look so hard for all this deep meaning is just an excuse to have no meaning at all.", 0
+    ch2nb_039 db "I guess that's one way to look at it.", 0
+    ch2nb_040 db "Well, everyone has their own opinion.", 0
+    ch2nb_041 db "But my opinion is the best opinion. I'm sure you've figured that out already.", 0
+    ch2nb_042 db "Er...", 0
+    ch2nb_043 db "Anyway, here's my poem. Maybe you'll learn something.", 0
+
+    ch2pr_n_bad_script:
+        dq ENTRY_IF, ch2pr_n_bad_script_ch1x_else_001, 20, 4, 0
+        dq ENTRY_SAY, name_natsuki, ch2nb_000, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_001, 66, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_002, -1, -1
+        dq ENTRY_SAY, name_mc, ch2nb_003, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_004, 14, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_005, -1, -1
+        dq ENTRY_SAY, name_mc, ch2nb_006, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_007, 13, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_008, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_009, 98, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 88, -1       ; show natsuki 4o
+        dq ENTRY_SAY, 0, ch2nb_010, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_011, 58, -1
+        dq ENTRY_SAY, name_mc, ch2nb_012, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_013, -1, -1
+        dq ENTRY_SAY, name_mc, ch2nb_014, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_015, 131, -1
+        dq ENTRY_SAY, name_mc, ch2nb_016, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_017, 58, -1
+        dq ENTRY_SAY, 0, ch2nb_018, -1, -1
+        dq ENTRY_SAY, 0, ch2nb_019, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_020, 33, -1
+        dq ENTRY_SAY, 0, ch2nb_021, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_022, 160, -1
+        dq ENTRY_SAY, name_mc, ch2nb_023, -1, -1
+        dq ENTRY_SAY, 0, ch2nb_024, -1, -1
+        dq ENTRY_SAY, 0, ch2nb_025, -1, -1
+        dq ENTRY_SAY, 0, ch2nb_026, -1, -1
+        dq ENTRY_SET, 5, 1, -1, -1       ; $ skip_poem = True
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_JUMP, ch2pr_n_bad_script_ch1x_end_002, 0, 0, -1
+ch2pr_n_bad_script_ch1x_else_001:
+        dq ENTRY_SAY, name_natsuki, ch2nb_027, 77, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_028, -1, -1
+        dq ENTRY_SAY, name_mc, ch2nb_029, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_030, 14, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_031, -1, -1
+        dq ENTRY_SAY, name_mc, ch2nb_032, -1, -1
+        dq ENTRY_SAY, name_mc, ch2nb_033, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_034, 66, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_035, 132, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_036, 189, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_037, 99, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_038, 203, -1
+        dq ENTRY_SAY, name_mc, ch2nb_039, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_040, 31, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_041, -1, -1
+        dq ENTRY_SAY, name_mc, ch2nb_042, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nb_043, 153, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+ch2pr_n_bad_script_ch1x_end_002:
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch2nm_000 db "...Hm.", 0
+    ch2nm_001 db "Well, I can admit that it's better than the last one.", 0
+    ch2nm_002 db "It's nice to see that you're putting in some effort.", 0
+    ch2nm_003 db "That's good...", 0
+    ch2nm_004 db "Come to think of it, this kind of reminds me of Sayori's poem from yesterday...", 0
+    ch2nm_005 db "Eh? You think so?", 0
+    ch2nm_006 db "Yeah. Well I guess if you've been friends with her for so long, you might be on the same wavelength.", 0
+    ch2nm_007 db "But you never really struck me as her type.", 0
+    ch2nm_008 db "Sayori has a 'type' all of a sudden...?", 0
+    ch2nm_009 db "Well, I don't know! But honestly, how can someone so...er, fluffy...spend so much time with someone like you?", 0
+    ch2nm_010 db "It's like she's dragging around a dead weight.", 0
+    ch2nm_011 db "Uug... That was a little unnecessary...", 0
+    ch2nm_012 db "But think of it this way. If it weren't for me, she would probably just fly away like letting go of a balloon.", 0
+    ch2nm_013 db "You could say we each take care of each other in our own way.", 0
+    ch2nm_014 db "Whatever it is, I don't get it...", 0
+    ch2nm_015 db "...Oh, yeah, I guess I'm supposed to show you my poem.", 0
+    ch2nm_016 db "Here.", 0
+    ch2nm_017 db "...Hm.", 0
+    ch2nm_018 db "Well, it's not really any worse than your last one.", 0
+    ch2nm_019 db "But I can't really say it's any better, either.", 0
+    ch2nm_020 db "Phew...", 0
+    ch2nm_021 db "Huh? 'Phew' what?", 0
+    ch2nm_022 db "Ah... Well anything that isn't a trainwreck, I'll take as a win.", 0
+    ch2nm_023 db "And I get the feeling you're probably the most critical.", 0
+    ch2nm_024 db "H-Hey! What makes you--", 0
+    ch2nm_025 db "{i}(Wait, maybe that was a compliment...?){/i}", 0
+    ch2nm_026 db "A-Ahah! Glad to see someone recognizes my experience!", 0
+    ch2nm_027 db "Well then, keep practicing and maybe you'll be as good as me someday!", 0
+    ch2nm_028 db "That's...uh...", 0
+    ch2nm_029 db "Something tells me Natsuki completely missed the point.", 0
+    ch2nm_030 db "...Hm.", 0
+    ch2nm_031 db "Well, it's not terrible.", 0
+    ch2nm_032 db "But it's pretty disappointing after your last one.", 0
+    ch2nm_033 db "Then again, if this one was as good as your last one, I would be completely pissed.", 0
+    ch2nm_034 db "Well, I guess I wanted to try something a little different this time.", 0
+    ch2nm_035 db "Fair enough. You're still new to this, so I wouldn't expect you to find your style right away.", 0
+
+    ch2pr_n_med_script:
+        dq ENTRY_IF, ch2pr_n_med_script_ch1x_else_001, 20, 4, 0
+        dq ENTRY_SAY, name_natsuki, ch2nm_000, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_001, 66, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_002, -1, -1
+        dq ENTRY_SAY, name_mc, ch2nm_003, -1, -1
+ch2pr_n_med_shared_script:
+        dq ENTRY_SAY, name_natsuki, ch2nm_004, 14, -1
+        dq ENTRY_SAY, name_mc, ch2nm_005, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_006, 204, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_007, 66, -1
+        dq ENTRY_SAY, name_mc, ch2nm_008, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_009, 156, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_010, -1, -1
+        dq ENTRY_SAY, name_mc, ch2nm_011, -1, -1
+        dq ENTRY_SAY, name_mc, ch2nm_012, -1, -1
+        dq ENTRY_SAY, name_mc, ch2nm_013, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_014, 132, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_015, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_016, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_JUMP, ch2pr_n_med_script_ch1x_end_002, 0, 0, -1
+ch2pr_n_med_script_ch1x_else_001:
+        dq ENTRY_IF, ch2pr_n_med_script_ch1x_else_003, 20, 3, 0
+        dq ENTRY_SAY, name_natsuki, ch2nm_017, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_018, 66, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_019, -1, -1
+        dq ENTRY_SAY, name_mc, ch2nm_020, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_021, 14, -1
+        dq ENTRY_SAY, name_mc, ch2nm_022, -1, -1
+        dq ENTRY_SAY, name_mc, ch2nm_023, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_024, 183, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_025, 96, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_026, 99, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_027, -1, -1
+        dq ENTRY_SAY, name_mc, ch2nm_028, -1, -1
+        dq ENTRY_SAY, 0, ch2nm_029, -1, -1
+        dq ENTRY_JUMP, ch2pr_n_med_shared_script, 0, 0, -1       ; jump ch2_n_med_shared
+        dq ENTRY_JUMP, ch2pr_n_med_script_ch1x_end_002, 0, 0, -1
+ch2pr_n_med_script_ch1x_else_003:
+        dq ENTRY_SAY, name_natsuki, ch2nm_030, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_031, 14, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_032, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_033, 173, -1
+        dq ENTRY_SAY, name_mc, ch2nm_034, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2nm_035, 14, -1
+        dq ENTRY_JUMP, ch2pr_n_med_shared_script, 0, 0, -1       ; jump ch2_n_med_shared
+ch2pr_n_med_script_ch1x_end_002:
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch2ng_000 db "...", 0
+    ch2ng_001 db "Natsuki reads my poem.", 0
+    ch2ng_002 db "She keeps glancing at me, then back at the poem.", 0
+    ch2ng_003 db "By now, she must have read it more than once.", 0
+    ch2ng_004 db "...Aren't you supposed to be bad at this?", 0
+    ch2ng_005 db "...Is that a compliment?", 0
+    ch2ng_006 db "N-No! I mean... You know...", 0
+    ch2ng_007 db "Natsuki struggles to find the words she wants.", 0
+    ch2ng_008 db "I just...expected a lot less after what you showed me yesterday.", 0
+    ch2ng_009 db "That's all.", 0
+    ch2ng_010 db "Well, I guess I just got lucky with this one.", 0
+    ch2ng_011 db "Y-Yeah!! Exactly!", 0
+    ch2ng_012 db "You just got lucky, you know?", 0
+    ch2ng_013 db "Don't get used to it.", 0
+    ch2ng_014 db "You won't always manage to write poems this cute. I mean--!", 0
+    ch2ng_015 db "I mean well-written! No, I mean--", 0
+    ch2ng_016 db "Ah, so that's how it is. My poem is cute?", 0
+    ch2ng_017 db "No! Why are you smiling?! It's not like I like cute things!", 0
+    ch2ng_018 db "Natsuki shoves my poem back towards me.", 0
+    ch2ng_019 db "H-Huh! Reading it again, I decided that it's not so great after all.", 0
+    ch2ng_020 db "It's too cute and doki-doki.", 0
+    ch2ng_021 db "It would only impress...you know, girls...who like those kinds of things.", 0
+    ch2ng_022 db "Ahaha!", 0
+    ch2ng_023 db "For some reason, Natsuki is incredibly easy to see through.", 0
+    ch2ng_024 db "Well, anyway...!", 0
+    ch2ng_025 db "You're gonna read mine now, right?", 0
+    ch2ng_026 db "Judging by your tastes, you'll probably like it a lot.", 0
+    ch2ng_027 db "You'll probably learn something, too. Don't forget who the {i}real{/i} pro is.", 0
+    ch2ng_028 db "...", 0
+    ch2ng_029 db "Natsuki reads my poem.", 0
+    ch2ng_030 db "She keeps glancing at me, then back at the poem.", 0
+    ch2ng_031 db "By now, she must have read it more than once.", 0
+    ch2ng_032 db "Rrgh...", 0
+    ch2ng_033 db "...?", 0
+    ch2ng_034 db "Is it that bad?", 0
+    ch2ng_035 db "No! No, it's not!", 0
+    ch2ng_036 db "It's good. It's really good, okay?!", 0
+    ch2ng_037 db "There, I said it!", 0
+    ch2ng_038 db "Ugh, this wasn't supposed to happen at all...!", 0
+    ch2ng_039 db "Why can't you just be bad at this?", 0
+    ch2ng_040 db "My poems are supposed to impress {i}you{/i}, not the other way around!", 0
+    ch2ng_041 db "You're trying to impress me?", 0
+    ch2ng_042 db "Obviously! You think I'd let you enjoy Yuri's writing more than mine?", 0
+    ch2ng_043 db "Give me a break.", 0
+    ch2ng_044 db "Well...", 0
+    ch2ng_045 db "In that case, what's the problem with me trying to impress you?", 0
+    ch2ng_046 db "I'll tell you! You--", 0
+    ch2ng_047 db "--", 0
+    ch2ng_048 db "Natsuki's face freezes, like she just realized something.", 0
+    ch2ng_049 db "Y-Y-You...", 0
+    ch2ng_050 db "You're trying to...impress {i}me?{/i}", 0
+    ch2ng_051 db "Natsuki vigorously scans her eyes over my poem one more time.", 0
+    ch2ng_052 db "Then, the poem slips out of her hands and flutters to the floor.", 0
+    ch2ng_053 db "I...have to use the bathroom!", 0
+    ch2ng_054 db "Red-faced, Natsuki quickly walks out of the room.", 0
+    ch2ng_055 db "Hey, [player]...", 0
+    ch2ng_056 db "Did you do something to Natsuki?", 0
+    ch2ng_057 db "I just saw her rush out like that...", 0
+    ch2ng_058 db "You didn't do anything terrible, did you?", 0
+    ch2ng_059 db "N-No!", 0
+    ch2ng_060 db "I just told her that--", 0
+    ch2ng_061 db "My voice gets caught in my throat.", 0
+    ch2ng_062 db "There's no way I could tell Monika that I'm trying to impress Natsuki.", 0
+    ch2ng_063 db "Hmm?", 0
+    ch2ng_064 db "Monika sees the poem lying on the floor and swiftly picks it up.", 0
+    ch2ng_065 db "She skims over it a second time, her smile not fading from her face.", 0
+    ch2ng_066 db "I see.", 0
+    ch2ng_067 db "At first I just thought you liked her writing style...", 0
+    ch2ng_068 db "But you wrote this {i}for{/i} Natsuki, didn't you?", 0
+    ch2ng_069 db "She reads through it, her smile not fading from her face.", 0
+    ch2ng_070 db "I see.", 0
+    ch2ng_071 db "You wrote this for Natsuki, didn't you?", 0
+    ch2ng_072 db "I-I mean...", 0
+    ch2ng_073 db "Not really...", 0
+    ch2ng_074 db "In fact, didn't she like your poem a lot the other day, too?", 0
+    ch2ng_075 db "I'm surprised you know her taste so well already.", 0
+    ch2ng_076 db "Are you sure you're not cheating, [player]?", 0
+    ch2ng_077 db "Cheating...?", 0
+    ch2ng_078 db "What do you mean by that?", 0
+    ch2ng_079 db "Never mind, I'm just kidding. Ahaha!", 0
+    ch2ng_080 db "I didn't understand Monika's joke at all.", 0
+    ch2ng_081 db "Anyway...", 0
+    ch2ng_082 db "How do you think Natsuki feels about you?", 0
+    ch2ng_083 db "Oh, you don't need to answer that.", 0
+    ch2ng_084 db "It was just something for you to think about.", 0
+    ch2ng_085 db "Hey!", 0
+    ch2ng_086 db "Natsuki comes up and snatches the poem out of Monika's hands.", 0
+    ch2ng_087 db "Neither of us had noticed her reenter the classroom.", 0
+    ch2ng_088 db "Did you read this, Monika?", 0
+    ch2ng_089 db "Of course! I liked it!", 0
+    ch2ng_090 db "Ugh...", 0
+    ch2ng_091 db "You should really stop reading things that aren't for you, you know.", 0
+    ch2ng_092 db "You have a bad habit of doing that.", 0
+    ch2ng_093 db "Eh?", 0
+    ch2ng_094 db "But [player] wrote this poem.", 0
+    ch2ng_095 db "And we're supposed to share with everyone, right?", 0
+    ch2ng_096 db "Uu--", 0
+    ch2ng_097 db "Natsuki freezes.", 0
+    ch2ng_098 db "She apparently forgot that my poem is technically for everyone to read.", 0
+    ch2ng_099 db "Okay, well, I think [player] is done sharing this poem with everyone.", 0
+    ch2ng_100 db "It's not like anyone would want to read this anyway.", 0
+    ch2ng_101 db "In fact, I'm just going to hold onto this.", 0
+    ch2ng_102 db "If you insist~", 0
+    ch2ng_103 db "What?", 0
+    ch2ng_104 db "Why are you looking at me like that??", 0
+    ch2ng_105 db "Like what?", 0
+    ch2ng_106 db "Ugh...", 0
+    ch2ng_107 db "Never mind.", 0
+    ch2ng_108 db "Well, I guess Natsuki has my poem now.", 0
+    ch2ng_109 db "Not that I really planned on keeping it.", 0
+    ch2ng_110 db "Ah, Natsuki...", 0
+    ch2ng_111 db "I'll give you the poem, but that's still not very fair to [unfairto]...", 0
+    ch2ng_112 db "...She hasn't gotten to read it yet.", 0
+    ch2ng_113 db "So what?", 0
+    ch2ng_114 db "Well... I guess [player] is right, Natsuki...", 0
+    ch2ng_115 db "It's not fair if you don't let everyone finish reading it.", 0
+    ch2ng_116 db "...", 0
+    ch2ng_117 db "...Fine.", 0
+    ch2ng_118 db "Natsuki returns my poem.", 0
+    ch2ng_119 db "It's not like she's going to like it, though.", 0
+    ch2ng_120 db "Anyway, read my poem now.", 0
+    ch2ng_121 db "And no, I won't let you keep it.", 0
+    ch2ng_122 db "This is my only copy.", 0
+
+    ch2pr_n_good_script:
+        dq ENTRY_IF, ch2pr_n_good_script_ch1x_else_001, 20, 2, 1
+        dq ENTRY_SAY, name_natsuki, ch2ng_000, 95, -1
+        dq ENTRY_SAY, 0, ch2ng_001, -1, -1
+        dq ENTRY_SAY, 0, ch2ng_002, -1, -1
+        dq ENTRY_SAY, 0, ch2ng_003, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_004, 96, -1
+        dq ENTRY_SAY, name_mc, ch2ng_005, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_006, 58, -1
+        dq ENTRY_SAY, 0, ch2ng_007, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_008, 160, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_009, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ng_010, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_011, 209, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_012, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_013, 99, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_014, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_015, 183, -1
+        dq ENTRY_SAY, name_mc, ch2ng_016, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_017, 60, -1
+        dq ENTRY_SAY, 0, ch2ng_018, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_019, 98, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_020, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_021, 209, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_022, -1, -1
+        dq ENTRY_SAY, 0, ch2ng_023, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_024, 130, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_025, 95, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_026, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_027, 132, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_JUMP, ch2pr_n_good_script_ch1x_end_002, 0, 0, -1
+ch2pr_n_good_script_ch1x_else_001:
+        dq ENTRY_SAY, name_natsuki, ch2ng_028, 207, -1
+        dq ENTRY_SAY, 0, ch2ng_029, -1, -1
+        dq ENTRY_SAY, 0, ch2ng_030, -1, -1
+        dq ENTRY_SAY, 0, ch2ng_031, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_032, 208, -1
+        dq ENTRY_SAY, name_mc, ch2ng_033, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ng_034, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_035, 59, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_036, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_037, 160, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_038, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_039, 20, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_040, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ng_041, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_042, 35, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_043, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ng_044, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ng_045, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_046, 24, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_047, 183, -1
+        dq ENTRY_SAY, 0, ch2ng_048, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_049, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_050, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 96, -1       ; show natsuki 1q
+        dq ENTRY_SAY, 0, ch2ng_051, -1, -1
+        dq ENTRY_SAY, 0, ch2ng_052, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_053, 183, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  8       ; show natsuki at lhide
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, -1       ; hide natsuki
+        dq ENTRY_SAY, 0, ch2ng_054, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 46,  0       ; show monika 1d zorder 2 at t11
+        dq ENTRY_SAY, name_monika, ch2ng_055, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ng_056, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ng_057, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ng_058, 205, -1
+        dq ENTRY_SAY, name_mc, ch2ng_059, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ng_060, -1, -1
+        dq ENTRY_SAY, 0, ch2ng_061, -1, -1
+        dq ENTRY_SAY, 0, ch2ng_062, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ng_063, 28, -1
+        dq ENTRY_SAY, 0, ch2ng_064, -1, -1
+        dq ENTRY_IF, ch2pr_n_good_script_ch1x_else_003, 11, 3, 1
+        dq ENTRY_SAY, 0, ch2ng_065, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ng_066, 21, -1
+        dq ENTRY_SAY, name_monika, ch2ng_067, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ng_068, -1, -1
+        dq ENTRY_JUMP, ch2pr_n_good_script_ch1x_end_004, 0, 0, -1
+ch2pr_n_good_script_ch1x_else_003:
+        dq ENTRY_SET, 12, 1, -1, -1       ; $ n_poemearly = True
+        dq ENTRY_SAY, 0, ch2ng_069, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ng_070, 21, -1
+        dq ENTRY_SAY, name_monika, ch2ng_071, -1, -1
+ch2pr_n_good_script_ch1x_end_004:
+        dq ENTRY_SAY, name_mc, ch2ng_072, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ng_073, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ng_074, 28, -1
+        dq ENTRY_SAY, name_monika, ch2ng_075, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ng_076, 36, -1
+        dq ENTRY_SAY, name_mc, ch2ng_077, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ng_078, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ng_079, 42, -1
+        dq ENTRY_SAY, 0, ch2ng_080, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ng_081, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ng_082, 16, -1
+        dq ENTRY_SAY, name_monika, ch2ng_083, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ng_084, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 87, 45       ; show natsuki 4e at l21
+        dq ENTRY_SAY, name_natsuki, ch2ng_085, -1, -1
+        dq ENTRY_SAY, 0, ch2ng_086, -1, -1
+        dq ENTRY_SAY, 0, ch2ng_087, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 35       ; show natsuki zorder 3 at f21
+        dq ENTRY_SAY, name_natsuki, ch2ng_088, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 10       ; show natsuki zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 36       ; show monika zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch2ng_089, 40, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16,  9       ; show monika 1a zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 35       ; show natsuki zorder 3 at f21
+        dq ENTRY_SAY, name_natsuki, ch2ng_090, 59, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_091, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_092, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 10       ; show natsuki zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 36       ; show monika zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch2ng_093, 46, -1
+        dq ENTRY_SAY, name_monika, ch2ng_094, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ng_095, 16, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 35       ; show natsuki zorder 3 at f21
+        dq ENTRY_SAY, name_natsuki, ch2ng_096, 131, -1
+        dq ENTRY_SAY, 0, ch2ng_097, -1, -1
+        dq ENTRY_SAY, 0, ch2ng_098, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_099, 156, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_100, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_101, 190, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 10       ; show natsuki zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 36       ; show monika zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch2ng_102, 42, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 35       ; show natsuki zorder 3 at f21
+        dq ENTRY_SAY, name_natsuki, ch2ng_103, 128, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_104, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 10       ; show natsuki zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 36       ; show monika zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch2ng_105, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 35       ; show natsuki zorder 3 at f21
+        dq ENTRY_SAY, name_natsuki, ch2ng_106, 206, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_107, -1, -1
+        dq ENTRY_IF, ch2pr_n_good_script_ch1x_else_005, 8, 3, 1
+        dq ENTRY_IF, ch2pr_n_good_script_ch1x_else_005, 10, 3, 1
+        dq ENTRY_SAY, 0, ch2ng_108, -1, -1
+        dq ENTRY_SAY, 0, ch2ng_109, -1, -1
+        dq ENTRY_JUMP, ch2pr_n_good_script_ch1x_end_006, 0, 0, -1
+ch2pr_n_good_script_ch1x_else_005:
+        dq ENTRY_SET, 13, 0, -1, -1       ; $ unfairto = "Sayori"
+        dq ENTRY_IF, ch2pr_n_good_script_ch1x_else_007, 8, 3, 1
+        dq ENTRY_SET, 13, 1, -1, -1       ; $ unfairto = "Yuri"
+ch2pr_n_good_script_ch1x_else_007:
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 10       ; show natsuki zorder 2 at t21
+        dq ENTRY_SAY, name_mc, ch2ng_110, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ng_111, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ng_112, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 35       ; show natsuki zorder 3 at f21
+        dq ENTRY_SAY, name_natsuki, ch2ng_113, 132, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 10       ; show natsuki zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 36       ; show monika zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch2ng_114, 21, -1
+        dq ENTRY_SAY, name_monika, ch2ng_115, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 35       ; show natsuki zorder 3 at f21
+        dq ENTRY_SAY, name_natsuki, ch2ng_116, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_117, 97, -1
+        dq ENTRY_SAY, 0, ch2ng_118, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_119, -1, -1
+ch2pr_n_good_script_ch1x_end_006:
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  5       ; show monika zorder 1 at thide
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  0       ; show natsuki zorder 2 at t11
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, -1       ; hide monika
+        dq ENTRY_SAY, name_natsuki, ch2ng_120, 97, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_121, 190, -1
+        dq ENTRY_SAY, name_natsuki, ch2ng_122, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+ch2pr_n_good_script_ch1x_end_002:
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch2ne_000 db "Not bad, right?", 0
+    ch2ne_001 db "It's quite a bit longer than yesterday's.", 0
+    ch2ne_002 db "Yesterday's was way too short...", 0
+    ch2ne_003 db "I was just warming up!", 0
+    ch2ne_004 db "I hope you didn't think that was the best I could do.", 0
+    ch2ne_005 db "No, of course not...", 0
+    ch2ne_006 db "Anyway, the message is pretty straightforward in this poem.", 0
+    ch2ne_007 db "I doubt I have to explain it.", 0
+    ch2ne_008 db "Sometimes you can explain complicated issues with much simpler analogies...", 0
+    ch2ne_009 db "And it helps people realize how stupid they're being.", 0
+    ch2ne_010 db "Like, anyone would agree that the subject of this poem is an ignorant jerk...", 0
+    ch2ne_011 db "Do you know people like that?", 0
+    ch2ne_012 db "Of course. It's about how everyone thinks my--", 0
+    ch2ne_013 db "...That doesn't matter! It can be about anything!", 0
+    ch2ne_014 db "I wrote it to be easy to relate to...", 0
+    ch2ne_015 db "Everyone has some kind of weird hobby, or a guilty pleasure.", 0
+    ch2ne_016 db "Something that you're afraid if people find out, they'd make fun of you or think less of you.", 0
+    ch2ne_017 db "...But that just makes people stupid!", 0
+    ch2ne_018 db "Who cares what someone likes, as long as they're not hurting anyone, and it makes them happy?", 0
+    ch2ne_019 db "I think people really need to learn to respect others for liking weird things...", 0
+    ch2ne_020 db "Huh, that's funny...", 0
+    ch2ne_021 db "Yuri wrote about something similar today.", 0
+    ch2ne_022 db "Huh?", 0
+    ch2ne_023 db "Did you say Yuri?", 0
+    ch2ne_024 db "Yeah...", 0
+    ch2ne_025 db "She said her poem was about an unusual hobby of hers.", 0
+    ch2ne_026 db "I didn't really get it, but she said something similar to you...", 0
+    ch2ne_027 db "That people shouldn't make each other feel insecure about those things.", 0
+    ch2ne_028 db "Really?", 0
+    ch2ne_029 db "Well...", 0
+    ch2ne_030 db "I mean, Yuri's pretty weird, so I wouldn't doubt that she has some weird hobbies...", 0
+    ch2ne_031 db "...Not that there's anything wrong with that!", 0
+    ch2ne_032 db "Uu...", 0
+    ch2ne_033 db "It's not like...I would judge her or anything...", 0
+    ch2ne_034 db "Natsuki has trouble finding words.", 0
+    ch2ne_035 db "I-I guess I should try not to be so mean to her...", 0
+    ch2ne_036 db "If she feels insecure about her weird behaviors and stuff...", 0
+    ch2ne_037 db "I mean, I always hate people who make me feel insecure...", 0
+    ch2ne_038 db "And Yuri made me feel insecure yesterday!", 0
+    ch2ne_039 db "But the way you put it, it sounds like she's learned her lesson...", 0
+    ch2ne_040 db "Well, I would say so.", 0
+    ch2ne_041 db "Even if her writing style is really different, I'm sure she'll appreciate the message in your poem.", 0
+    ch2ne_042 db "Well, you're definitely right.", 0
+    ch2ne_043 db "At least, I can relate to that.", 0
+    ch2ne_044 db "And I'm sure a lot of other people can, too.", 0
+    ch2ne_045 db "You know...", 0
+    ch2ne_046 db "I'm glad that you can appreciate this kind of writing...", 0
+    ch2ne_047 db "I mean...I know I was talking about that yesterday.", 0
+    ch2ne_048 db "But I've been...well, I've been enjoying sharing my writing with you, so...", 0
+    ch2ne_049 db "...So consider yourself lucky, okay?", 0
+    ch2ne_050 db "Ahaha.", 0
+    ch2ne_051 db "Well, thanks for being honest.", 0
+    ch2ne_052 db "What's that supposed to mean?", 0
+    ch2ne_053 db "I'm always honest!", 0
+    ch2ne_054 db "Jeez...", 0
+    ch2ne_055 db "Just look forward to tomorrow too, okay?", 0
+    ch2ne_056 db "Alright, I will.", 0
+    ch2ne_057 db "It's what I do best, after all!", 0
+    ch2ne_058 db "I don't like writing unless there's a good message to take away from it.", 0
+    ch2ne_059 db "Like, conveying emotions is important...", 0
+    ch2ne_060 db "But I want to make people think, not just feel.", 0
+    ch2ne_061 db "Remember that!", 0
+    ch2ne_062 db "I'm gonna write a good one for tomorrow, too, so look forward to it.", 0
+
+    ch2pr_n_end_script:
+        dq ENTRY_SHOWPOEM, 5, -1, -1, -1       ; poem_n2
+        dq ENTRY_SAY, name_natsuki, ch2ne_000, 153, -1
+        dq ENTRY_SAY, name_mc, ch2ne_001, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_002, 133, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_003, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_004, 14, -1
+        dq ENTRY_SAY, name_mc, ch2ne_005, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_006, 153, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_007, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_008, 14, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_009, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_010, 210, -1
+        dq ENTRY_SAY, name_mc, ch2ne_011, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_012, 14, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_013, 160, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_014, 34, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_015, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_016, 56, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_017, 24, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_018, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_019, 96, -1
+        dq ENTRY_IF, ch2pr_n_end_script_ch1x_else_001, 10, 3, 1
+        dq ENTRY_IF, ch2pr_n_end_script_ch1x_cont_002, 24, 4, 0
+        dq ENTRY_IF, ch2pr_n_end_script_ch1x_cont_002, 25, 4, 0
+        dq ENTRY_JUMP, ch2pr_n_end_script_ch1x_else_001, 0, 0, -1
+ch2pr_n_end_script_ch1x_cont_002:
+        dq ENTRY_SAY, name_mc, ch2ne_020, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ne_021, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_022, 95, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_023, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ne_024, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ne_025, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ne_026, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ne_027, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_028, 96, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_029, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_030, 152, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_031, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_032, 208, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_033, -1, -1
+        dq ENTRY_SAY, 0, ch2ne_034, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_035, 96, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_036, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_037, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_038, 130, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_039, 184, -1
+        dq ENTRY_SAY, name_mc, ch2ne_040, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ne_041, -1, -1
+        dq ENTRY_JUMP, ch2pr_n_end_script_ch1x_end_003, 0, 0, -1
+ch2pr_n_end_script_ch1x_else_001:
+        dq ENTRY_SAY, name_mc, ch2ne_042, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ne_043, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ne_044, -1, -1
+ch2pr_n_end_script_ch1x_end_003:
+        dq ENTRY_IF, ch2pr_n_end_script_ch1x_else_004, 1, 0, 2
+        dq ENTRY_SAY, name_natsuki, ch2ne_045, 190, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_046, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_047, 118, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_048, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_049, 98, -1
+        dq ENTRY_SAY, name_mc, ch2ne_050, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ne_051, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_052, 207, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_053, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_054, 206, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_055, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ne_056, -1, -1
+        dq ENTRY_JUMP, ch2pr_n_end_script_ch1x_end_005, 0, 0, -1
+ch2pr_n_end_script_ch1x_else_004:
+        dq ENTRY_SAY, name_natsuki, ch2ne_057, 13, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_058, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_059, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_060, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_061, 189, -1
+        dq ENTRY_SAY, name_natsuki, ch2ne_062, -1, -1
+ch2pr_n_end_script_ch1x_end_005:
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1

@@ -36,7 +36,7 @@ static int check(const char *name, long *script, int expr_count, int trans_count
             if (e[3] < -1 || e[3] > 3) { printf("%s girdi %d: gecersiz kosul %ld\n", name, i, e[3]); fails++; }
         }
         if ((type == 8 || type == 13 || type == 15) && e[1] == 0) { printf("%s girdi %d: call hedefi yok\n", name, i); fails++; }
-        if (type == 16 && (e[1] < 0 || e[1] > 3)) { printf("%s girdi %d: gecersiz siir %ld\n", name, i, e[1]); fails++; }
+        if (type == 16 && (e[1] < 0 || e[1] > 7)) { printf("%s girdi %d: gecersiz siir %ld\n", name, i, e[1]); fails++; }
         i++;
     }
     printf(fails ? "%s: %d SENARYO HATASI (%d girdi)\n" : "%s: SENARYO TUTARLI (%d girdi)\n",

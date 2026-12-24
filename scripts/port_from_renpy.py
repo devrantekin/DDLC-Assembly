@@ -107,6 +107,12 @@ def cond_term(t):
     if m:
         ops = {'<': 0, '<=': 1, '==': 2, '>=': 4, '>': 5, '!=': 3}
         return (16 + COND_CHAR[m.group(1)] * 4 + int(m.group(2)), ops[m.group(3)], int(m.group(4)))
+    m = re.match(r'^(\w)_appeal\s*(<=|>=|==|!=|<|>)\s*(-?\d+)$', t)
+    if m:
+        ops = {'<': 0, '<=': 1, '==': 2, '>=': 4, '>': 5, '!=': 3}
+        return (COND_CHAR[m.group(1)], ops[m.group(2)], int(m.group(3)))
+    if t == 'n_poemearly':
+        return (12, 2, 1)
     m = re.match(r'^poemopinion == "(\w+)"$', t)
     if m:
         return (7, 2, {'bad': -1, 'med': 0, 'good': 1}[m.group(1)])
@@ -118,6 +124,44 @@ def cond_term(t):
     if re.match(r'^persistent\.playthrough != 2$', t):
         return ('const', 1)
     return None
+
+
+INV_OP = {0: 4, 1: 5, 2: 3, 3: 2, 4: 0, 5: 1}
+
+
+def split_top(s, sep):
+    parts, depth, cur, i = [], 0, '', 0
+    while i < len(s):
+        if s[i] == '(':
+            depth += 1
+        elif s[i] == ')':
+            depth -= 1
+        if depth == 0 and s.startswith(sep, i):
+            parts.append(cur)
+            cur = ''
+            i += len(sep)
+            continue
+        cur += s[i]
+        i += 1
+    parts.append(cur)
+    return parts
+
+
+def parse_clauses(c):
+    # 'A and (B or C) and D' -> [[A],[B,C],[D]]; bilinmeyen terimde None.
+    clauses = []
+    for part in split_top(c.strip(), ' and '):
+        part = part.strip()
+        if part.startswith('(') and part.endswith(')'):
+            part = part[1:-1]
+        terms = []
+        for t in split_top(part, ' or '):
+            term = cond_term(t.strip())
+            if term is None or term[0] == 'const':
+                return None
+            terms.append(term)
+        clauses.append(terms)
+    return clauses
 
 
 def translate_cond(c):
@@ -243,6 +287,20 @@ def main():
         label_no[0] += 1
         return '%s_%s_%03d' % (args.label, prefix, label_no[0])
 
+    def emit_clauses(clauses, else_label):
+        # ENTRY_IF kosul dogruysa hedefe atlar; govde dusus yoluyla yurunur,
+        # bu yuzden kosulun tersi else etiketine atlayacak sekilde yazilir.
+        for clause in clauses:
+            if len(clause) == 1:
+                v, op, val = clause[0]
+                entries.append('        dq ENTRY_IF, %s, %d, %d, %d' % (else_label, v, INV_OP[op], val))
+            else:
+                cont = new_label('ch1x_cont')
+                for v, op, val in clause:
+                    entries.append('        dq ENTRY_IF, %s, %d, %d, %d' % (cont, v, op, val))
+                entries.append('        dq ENTRY_JUMP, %s, 0, 0, -1' % else_label)
+                entries.append('%s:' % cont)
+
     def close_block(b):
         if b.get('else'):
             entries.append('%s:' % b['else'])
@@ -295,14 +353,15 @@ def main():
                         break
                     i += 1
                 continue
-            if cond is None:
-                warnings.append('DESTEKLENMEYEN kosul, durdu: ' + s)
-                break
             if cond == ('const', 1):
                 ifstack.append({'indent': ind, 'else': None, 'end': None})
                 continue
+            clauses = parse_clauses(m.group(1))
+            if clauses is None:
+                warnings.append('DESTEKLENMEYEN kosul, durdu: ' + s)
+                break
             lelse = new_label('ch1x_else')
-            entries.append('        dq ENTRY_IF, %s, %d, %d, %d' % (lelse, cond[0], cond[1], cond[2]))
+            emit_clauses(clauses, lelse)
             ifstack.append({'indent': ind, 'else': lelse, 'end': None})
             continue
         m = re.match(r'^elif (.+):$', s)
@@ -317,11 +376,22 @@ def main():
             if top['else']:
                 entries.append('%s:' % top['else'])
             cond = translate_cond(m.group(1))
-            if cond is None or cond[0] == 'const':
+            if cond == ('const', 0):
+                # Bu dal hic calismaz: dogrudan sonraki else'e atla.
+                lelse = new_label('ch1x_else')
+                top['else'] = lelse
+                entries.append('        dq ENTRY_JUMP, %s, 0, 0, -1' % lelse)
+                continue
+            if cond == ('const', 1):
                 top['else'] = None
                 continue
+            clauses = parse_clauses(m.group(1))
+            if clauses is None:
+                top['else'] = None
+                warnings.append('DESTEKLENMEYEN elif kosulu: ' + s)
+                continue
             lelse = new_label('ch1x_else')
-            entries.append('        dq ENTRY_IF, %s, %d, %d, %d' % (lelse, cond[0], cond[1], cond[2]))
+            emit_clauses(clauses, lelse)
             top['else'] = lelse
             continue
         if s == 'else:':
@@ -421,6 +491,14 @@ def main():
             continue
         if re.match(r'^call showpoem', s):
             warnings.append('showpoem atlandi: ' + s)
+            continue
+        m = re.match(r'^\$ unfairto = "(Yuri|Sayori)"$', s)
+        if m:
+            entries.append('        dq ENTRY_SET, 13, %d, -1, -1       ; $ unfairto = "%s"' %
+                           (1 if m.group(1) == 'Yuri' else 0, m.group(1)))
+            continue
+        if re.match(r'^\$ n_poemearly = True$', s):
+            entries.append('        dq ENTRY_SET, 12, 1, -1, -1       ; $ n_poemearly = True')
             continue
         if re.match(r'^\$ skip_poem = True$', s):
             entries.append('        dq ENTRY_SET, 5, 1, -1, -1       ; $ skip_poem = True')

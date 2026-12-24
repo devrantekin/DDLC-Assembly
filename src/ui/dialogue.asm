@@ -50,6 +50,9 @@ section .rodata
     QUICK_COUNT equ 6
     dlg_empty_string db 0
     tok_player db "[player]", 0
+    tok_unfair db "[unfairto]", 0
+    unfair_sayori db "Sayori", 0
+    unfair_yuri db "Yuri", 0
 
     ; Gecmis ekrani (screen history) - oyun menuesu duzeni.
     dlg_history_overlay_path db "assets/images/gui/overlay/game_menu.png", 0
@@ -102,6 +105,7 @@ section .rodata
     pv_music_base db "assets/bgm/5.wav", 0
     pv_music_paths:
         dq pv_music_s, pv_music_n, pv_music_y, pv_music_m
+        dq pv_music_s, pv_music_n, pv_music_y, pv_music_m
     dlg_font_y_path db "assets/fonts/y1.ttf", 0
     dlg_font_s_path db "assets/fonts/s1.ttf", 0
     dlg_font_n_path db "assets/fonts/n1.ttf", 0
@@ -116,6 +120,10 @@ section .rodata
         dq pv_n1_title, pv_n1_text, 1
         dq pv_y1_title, pv_y1_text, 2
         dq pv_m1_title, pv_m1_text, 3
+        dq pv_s2_title, pv_s2_text, 0
+        dq pv_n2_title, pv_n2_text, 1
+        dq pv_y2_title, pv_y2_text, 2
+        dq pv_m2_title, pv_m2_text, 3
 
     ; Secim menusu (screen choice).
     dlg_choice_idle_path  db "assets/images/gui/choice_idle_background.png", 0
@@ -318,6 +326,7 @@ section .text
     global dialogue_update
     global dlg_auto
     global dlg_skip_toggle
+    global dlg_text_buffer
     global history_open
     global history_close
     global history_is_open
@@ -370,6 +379,7 @@ section .text
     extern cosf
 
     extern name_input_get_name
+    extern game_unfairto_idx
 
 
 ; -----------------------------------------
@@ -1264,9 +1274,49 @@ dialogue_expand_text:
     add rax, rcx
     mov dl, [rax + r10]
     cmp dl, [r9 + r10]
-    jne .copy
+    jne .try_unfair
     inc r10d
     jmp .cmp
+
+.try_unfair:
+    lea r9, [rel tok_unfair]
+    xor r10d, r10d
+.ucmp:
+    cmp r10d, 10
+    jae .umatch
+    mov rax, [rbp-16]
+    add rax, rcx
+    mov dl, [rax + r10]
+    cmp dl, [r9 + r10]
+    jne .copy
+    inc r10d
+    jmp .ucmp
+.umatch:
+    cmp dword [rel game_unfairto_idx], 1
+    je .use_yuri
+    lea rsi, [rel unfair_sayori]
+    jmp .ufair_copy
+.use_yuri:
+    lea rsi, [rel unfair_yuri]
+.ufair_copy:
+    xor r10d, r10d
+.ucopy:
+    mov dl, [rsi + r10]
+    test dl, dl
+    jz .udone
+    cmp r8d, [rbp-20]
+    jae .end
+    mov rdi, [rbp-8]
+    mov [rdi + r8], dl
+    lea rdi, [rel dlg_style_flags]
+    mov eax, [rbp-24]
+    mov [rdi + r8], al
+    inc r8d
+    inc r10d
+    jmp .ucopy
+.udone:
+    add ecx, 10
+    jmp .loop
 
 .match:
     mov rsi, [rbp-32]
@@ -2182,7 +2232,7 @@ poemview_open:
 
     cmp dword [rbp-4], 0
     jl .fail
-    cmp dword [rbp-4], 3
+    cmp dword [rbp-4], 7
     jg .fail
 
     ; Tablo girdisi: baslik, metin, font slotu.
