@@ -104,9 +104,13 @@ section .rodata
     bg_class       db "assets/images/bg/class_day.png", 0
     bg_black       db "assets/images/bg/black.png", 0
     bg_closet      db "assets/images/bg/closet.png", 0
+    bg_house       db "assets/images/bg/house.png", 0
+    bg_kitchen     db "assets/images/bg/kitchen.png", 0
+    bg_bedroom     db "assets/images/bg/bedroom.png", 0
+    bg_sayori_bed  db "assets/images/bg/sayori_bedroom.png", 0
 
     bg_paths:
-        dq bg_residential, bg_corridor, bg_club, bg_class, bg_black, bg_closet
+        dq bg_residential, bg_corridor, bg_club, bg_class, bg_black, bg_closet, bg_house, bg_kitchen, bg_bedroom, bg_sayori_bed
 
     music_1 db "assets/bgm/1.wav", 0
     music_2 db "assets/bgm/2.wav", 0
@@ -116,10 +120,11 @@ section .rodata
     music_7 db "assets/bgm/7.wav", 0
     music_8 db "assets/bgm/8.wav", 0
     music_9 db "assets/bgm/9.wav", 0
+    music_10 db "assets/bgm/10.wav", 0
     music_paths:
-        dq music_1, music_2, music_3, music_7, music_6, music_8, music_9
+        dq music_1, music_2, music_3, music_7, music_6, music_8, music_9, music_10
     music_loops:
-        dd 22073, 4499, 4618, 2291, 10893, 9938, 3172
+        dd 22073, 4499, 4618, 2291, 10893, 9938, 3172, 5861
 
     name_sayori  db "Sayori", 0
     name_mc      db "MC", 0
@@ -1661,6 +1666,8 @@ section .rodata
         dq ENTRY_CALL, ch3_main_script, 0, 0, -1 ; ch3_main
         dq ENTRY_CALL, ch1_pr_script, 0, 0, -1  ; ucuncu poemresponse
         dq ENTRY_CALL, ch3_end_script, 0, 0, -1 ; ch3_end
+        dq ENTRY_SET, 6, 4, -1, -1        ; chapter = 4
+        dq ENTRY_CALL, ch4_main_script, 0, 0, -1 ; ch4_main
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Karaktere ozel ch1_end dallari (uretilmis).
@@ -1668,6 +1675,7 @@ section .rodata
     %include "src/data/ch2_main.inc"
     %include "src/data/ch3_story.inc"
     %include "src/data/ch3_reactions.inc"
+    %include "src/data/ch4_story.inc"
 
     ; Katman dosyalari (index ile).
     sf_1l db "assets/images/sayori/1l.png", 0
@@ -1819,10 +1827,18 @@ section .rodata
     cg_y_cg2_exp3 db "assets/images/cg/y_cg2_exp3.png", 0
     cg_y_cg2_nochoc db "assets/images/cg/y_cg2_nochoc.png", 0
     cg_y_cg2_bg db "assets/images/cg/y_cg2_bg.png", 0
+    cg_n_cg3_base db "assets/images/cg/n_cg3_base.png", 0
+    cg_n_cg3_cake db "assets/images/cg/n_cg3_cake.png", 0
+    cg_n_cg3_exp1 db "assets/images/cg/n_cg3_exp1.png", 0
+    cg_n_cg3_exp2 db "assets/images/cg/n_cg3_exp2.png", 0
+    cg_y_cg3_base db "assets/images/cg/y_cg3_base.png", 0
+    cg_y_cg3_exp1 db "assets/images/cg/y_cg3_exp1.png", 0
+    cg_s_cg3 db "assets/images/cg/s_cg3.png", 0
     cg_paths:
         dq cg_n_cg1_bg, cg_n_cg1_base, cg_n_cg1_exp1, cg_n_cg1_exp2, cg_n_cg1_exp3
         dq cg_y_cg1_base, cg_y_cg1_exp1, cg_y_cg1_exp2
         dq cg_n_cg2_bg, cg_n_cg2_base, cg_n_cg2_exp1, cg_n_cg2_exp2, cg_s_cg2_base1, cg_s_cg2_base2, cg_s_cg2_exp1, cg_s_cg2_exp2, cg_s_cg2_exp3, cg_y_cg2_bg1, cg_y_cg2_base, cg_y_cg2_details, cg_y_cg2_dust1, cg_y_cg2_dust2, cg_y_cg2_dust3, cg_y_cg2_dust4, cg_y_cg2_exp2, cg_y_cg2_exp3, cg_y_cg2_nochoc, cg_y_cg2_bg
+        dq cg_n_cg3_base, cg_n_cg3_cake, cg_n_cg3_exp1, cg_n_cg3_exp2, cg_y_cg3_base, cg_y_cg3_exp1, cg_s_cg3
 
     sf_s db "assets/images/sayori/s.png", 0
 
@@ -1841,6 +1857,24 @@ section .rodata
 
     nf_n db "assets/images/natsuki/n.png", 0
 
+    xf_n_1bl db "assets/images/natsuki/1bl.png", 0
+    xf_n_1br db "assets/images/natsuki/1br.png", 0
+    xf_n_2br db "assets/images/natsuki/2br.png", 0
+    xf_n_2bl db "assets/images/natsuki/2bl.png", 0
+    xf_n_3b db "assets/images/natsuki/3b.png", 0
+    xf_s_1bl db "assets/images/sayori/1bl.png", 0
+    xf_s_1br db "assets/images/sayori/1br.png", 0
+    xf_s_t db "assets/images/sayori/t.png", 0
+    xf_s_u db "assets/images/sayori/u.png", 0
+    xf_s_w db "assets/images/sayori/w.png", 0
+    xf_s_2br db "assets/images/sayori/2br.png", 0
+    xf_s_2bl db "assets/images/sayori/2bl.png", 0
+    xf_y_1bl db "assets/images/yuri/1bl.png", 0
+    xf_y_1br db "assets/images/yuri/1br.png", 0
+    xf_y_d db "assets/images/yuri/d.png", 0
+    xf_y_2br db "assets/images/yuri/2br.png", 0
+    xf_y_2bl db "assets/images/yuri/2bl.png", 0
+    xf_y_3b db "assets/images/yuri/3b.png", 0
     sprite_files:
         dq sf_1l, sf_1r, sf_2l, sf_2r, sf_3c
         dq sf_a, sf_c, sf_g, sf_h, sf_j, sf_p, sf_q, sf_r
@@ -1893,6 +1927,7 @@ section .rodata
         dq mf_n
         dq nf_1t, nf_2td, nf_2tf, nf_2th, nf_2ti
         dq mf_3b, yf_e2, nf_2te, mf_c
+        dq xf_n_1bl, xf_n_1br, xf_n_2br, xf_n_2bl, xf_n_3b, xf_s_1bl, xf_s_1br, xf_s_t, xf_s_u, xf_s_w, xf_s_2br, xf_s_2bl, xf_y_1bl, xf_y_1br, xf_y_d, xf_y_2br, xf_y_2bl, xf_y_3b
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -2167,6 +2202,112 @@ section .rodata
         dq 92, 29, -1, CHAR_NATSUKI        ; natsuki 5m
         dq 109, 29, -1, CHAR_NATSUKI        ; natsuki 5j
         dq 19, 32, 76, CHAR_NATSUKI        ; natsuki 3w
+        dq 121, 122, 67, CHAR_NATSUKI        ; natsuki 1ba
+        dq 121, 122, 99, CHAR_NATSUKI        ; natsuki 1bb
+        dq 121, 122, 21, CHAR_NATSUKI        ; natsuki 1bc
+        dq 121, 122, 66, CHAR_NATSUKI        ; natsuki 1bg
+        dq 121, 122, 40, CHAR_NATSUKI        ; natsuki 1bh
+        dq 121, 122, 91, CHAR_NATSUKI        ; natsuki 1bi
+        dq 121, 122, 109, CHAR_NATSUKI        ; natsuki 1bj
+        dq 121, 122, 60, CHAR_NATSUKI        ; natsuki 1bk
+        dq 121, 122, 92, CHAR_NATSUKI        ; natsuki 1bm
+        dq 121, 122, 110, CHAR_NATSUKI        ; natsuki 1bn
+        dq 121, 122, 54, CHAR_NATSUKI        ; natsuki 1bo
+        dq 121, 122, 104, CHAR_NATSUKI        ; natsuki 1bp
+        dq 121, 122, 53, CHAR_NATSUKI        ; natsuki 1bq
+        dq 121, 122, 55, CHAR_NATSUKI        ; natsuki 1br
+        dq 121, 122, 28, CHAR_NATSUKI        ; natsuki 1bs
+        dq 121, 122, 76, CHAR_NATSUKI        ; natsuki 1bw
+        dq 121, 122, 78, CHAR_NATSUKI        ; natsuki 1bx
+        dq 121, 123, 67, CHAR_NATSUKI        ; natsuki 2ba
+        dq 121, 123, 99, CHAR_NATSUKI        ; natsuki 2bb
+        dq 121, 123, 39, CHAR_NATSUKI        ; natsuki 2bd
+        dq 121, 123, 109, CHAR_NATSUKI        ; natsuki 2bj
+        dq 121, 123, 60, CHAR_NATSUKI        ; natsuki 2bk
+        dq 121, 123, 106, CHAR_NATSUKI        ; natsuki 2bl
+        dq 121, 123, 53, CHAR_NATSUKI        ; natsuki 2bq
+        dq 121, 123, 77, CHAR_NATSUKI        ; natsuki 2by
+        dq 124, 123, 67, CHAR_NATSUKI        ; natsuki 4ba
+        dq 124, 123, 21, CHAR_NATSUKI        ; natsuki 4bc
+        dq 124, 123, 39, CHAR_NATSUKI        ; natsuki 4bd
+        dq 124, 123, 33, CHAR_NATSUKI        ; natsuki 4be
+        dq 124, 123, 66, CHAR_NATSUKI        ; natsuki 4bg
+        dq 124, 123, 40, CHAR_NATSUKI        ; natsuki 4bh
+        dq 124, 123, 109, CHAR_NATSUKI        ; natsuki 4bj
+        dq 124, 123, 60, CHAR_NATSUKI        ; natsuki 4bk
+        dq 124, 123, 106, CHAR_NATSUKI        ; natsuki 4bl
+        dq 124, 123, 53, CHAR_NATSUKI        ; natsuki 4bq
+        dq 124, 123, 28, CHAR_NATSUKI        ; natsuki 4bs
+        dq 124, 123, 77, CHAR_NATSUKI        ; natsuki 4by
+        dq 124, 123, 35, CHAR_NATSUKI        ; natsuki 4bz
+        dq 40, 125, -1, CHAR_NATSUKI        ; natsuki 5bh
+        dq 110, 125, -1, CHAR_NATSUKI        ; natsuki 5bn
+        dq 53, 125, -1, CHAR_NATSUKI        ; natsuki 5bq
+        dq 28, 125, -1, CHAR_NATSUKI        ; natsuki 5bs
+        dq 76, 125, -1, CHAR_NATSUKI        ; natsuki 5bw
+        dq 78, 125, -1, CHAR_NATSUKI        ; natsuki 5bx
+        dq 126, 127, 5, CHAR_SAYORI        ; sayori 1ba
+        dq 126, 127, 65, CHAR_SAYORI        ; sayori 1bb
+        dq 126, 127, 6, CHAR_SAYORI        ; sayori 1bc
+        dq 126, 127, 87, CHAR_SAYORI        ; sayori 1bd
+        dq 126, 127, 7, CHAR_SAYORI        ; sayori 1bg
+        dq 126, 127, 8, CHAR_SAYORI        ; sayori 1bh
+        dq 126, 127, 64, CHAR_SAYORI        ; sayori 1bk
+        dq 126, 127, 79, CHAR_SAYORI        ; sayori 1bl
+        dq 126, 127, 11, CHAR_SAYORI        ; sayori 1bq
+        dq 126, 127, 128, CHAR_SAYORI        ; sayori 1bt
+        dq 126, 127, 129, CHAR_SAYORI        ; sayori 1bu
+        dq 126, 127, 94, CHAR_SAYORI        ; sayori 1bv
+        dq 126, 127, 130, CHAR_SAYORI        ; sayori 1bw
+        dq 126, 127, 69, CHAR_SAYORI        ; sayori 1by
+        dq 126, 131, 79, CHAR_SAYORI        ; sayori 2bl
+        dq 126, 131, 94, CHAR_SAYORI        ; sayori 2bv
+        dq 132, 131, 5, CHAR_SAYORI        ; sayori 4ba
+        dq 132, 131, 65, CHAR_SAYORI        ; sayori 4bb
+        dq 132, 131, 87, CHAR_SAYORI        ; sayori 4bd
+        dq 132, 131, 64, CHAR_SAYORI        ; sayori 4bk
+        dq 132, 131, 79, CHAR_SAYORI        ; sayori 4bl
+        dq 132, 131, 11, CHAR_SAYORI        ; sayori 4bq
+        dq 132, 131, 128, CHAR_SAYORI        ; sayori 4bt
+        dq 132, 131, 94, CHAR_SAYORI        ; sayori 4bv
+        dq 132, 131, 130, CHAR_SAYORI        ; sayori 4bw
+        dq 132, 131, 69, CHAR_SAYORI        ; sayori 4by
+        dq 15, 133, 134, CHAR_YURI        ; yuri 1ba
+        dq 27, 133, 134, CHAR_YURI        ; yuri 1bb
+        dq 101, 133, 134, CHAR_YURI        ; yuri 1bc
+        dq 135, 133, 134, CHAR_YURI        ; yuri 1bd
+        dq 59, 133, 134, CHAR_YURI        ; yuri 1be
+        dq 51, 133, 134, CHAR_YURI        ; yuri 1bf
+        dq 84, 133, 134, CHAR_YURI        ; yuri 1bh
+        dq 49, 133, 134, CHAR_YURI        ; yuri 1bj
+        dq 17, 133, 134, CHAR_YURI        ; yuri 1bl
+        dq 52, 133, 134, CHAR_YURI        ; yuri 1bm
+        dq 95, 133, 134, CHAR_YURI        ; yuri 1bq
+        dq 72, 133, 134, CHAR_YURI        ; yuri 1bs
+        dq 82, 133, 134, CHAR_YURI        ; yuri 1bt
+        dq 47, 133, 134, CHAR_YURI        ; yuri 1bu
+        dq 15, 133, 136, CHAR_YURI        ; yuri 2ba
+        dq 51, 133, 136, CHAR_YURI        ; yuri 2bf
+        dq 84, 133, 136, CHAR_YURI        ; yuri 2bh
+        dq 80, 133, 136, CHAR_YURI        ; yuri 2bi
+        dq 17, 133, 136, CHAR_YURI        ; yuri 2bl
+        dq 52, 133, 136, CHAR_YURI        ; yuri 2bm
+        dq 95, 133, 136, CHAR_YURI        ; yuri 2bq
+        dq 72, 133, 136, CHAR_YURI        ; yuri 2bs
+        dq 82, 133, 136, CHAR_YURI        ; yuri 2bt
+        dq 47, 133, 136, CHAR_YURI        ; yuri 2bu
+        dq 61, 133, 136, CHAR_YURI        ; yuri 2bv
+        dq 15, 137, 136, CHAR_YURI        ; yuri 3ba
+        dq 17, 137, 136, CHAR_YURI        ; yuri 3bl
+        dq 52, 137, 136, CHAR_YURI        ; yuri 3bm
+        dq 44, 137, 136, CHAR_YURI        ; yuri 3bn
+        dq 58, 137, 136, CHAR_YURI        ; yuri 3bo
+        dq 95, 137, 136, CHAR_YURI        ; yuri 3bq
+        dq 47, 137, 136, CHAR_YURI        ; yuri 3bu
+        dq 61, 137, 136, CHAR_YURI        ; yuri 3bv
+        dq 96, 138, -1, CHAR_YURI        ; yuri 4ba
+        dq 46, 138, -1, CHAR_YURI        ; yuri 4bb
+        dq 73, 138, -1, CHAR_YURI        ; yuri 4bc
         dq 0, 1, 107, CHAR_SAYORI        ; sayori 1s
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -2434,6 +2575,112 @@ section .rodata
         dd 18, 22, 0, 0, 0, 0        ; natsuki 5m
         dd 18, 22, 0, 0, 0, 0        ; natsuki 5j
         dd 0, 0, 0, 0, 0, 0        ; natsuki 3w
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1ba
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1bb
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1bc
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1bg
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1bh
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1bi
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1bj
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1bk
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1bm
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1bn
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1bo
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1bp
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1bq
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1br
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1bs
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1bw
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1bx
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2ba
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2bb
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2bd
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2bj
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2bk
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2bl
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2bq
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2by
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4ba
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4bc
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4bd
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4be
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4bg
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4bh
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4bj
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4bk
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4bl
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4bq
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4bs
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4by
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4bz
+        dd 18, 22, 0, 0, 0, 0        ; natsuki 5bh
+        dd 18, 22, 0, 0, 0, 0        ; natsuki 5bn
+        dd 18, 22, 0, 0, 0, 0        ; natsuki 5bq
+        dd 18, 22, 0, 0, 0, 0        ; natsuki 5bs
+        dd 18, 22, 0, 0, 0, 0        ; natsuki 5bw
+        dd 18, 22, 0, 0, 0, 0        ; natsuki 5bx
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1ba
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1bb
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1bc
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1bd
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1bg
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1bh
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1bk
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1bl
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1bq
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1bt
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1bu
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1bv
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1bw
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1by
+        dd 0, 0, 0, 0, 0, 0        ; sayori 2bl
+        dd 0, 0, 0, 0, 0, 0        ; sayori 2bv
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4ba
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4bb
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4bd
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4bk
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4bl
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4bq
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4bt
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4bv
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4bw
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4by
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1ba
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1bb
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1bc
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1bd
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1be
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1bf
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1bh
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1bj
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1bl
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1bm
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1bq
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1bs
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1bt
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1bu
+        dd 0, 0, 0, 0, 0, 0        ; yuri 2ba
+        dd 0, 0, 0, 0, 0, 0        ; yuri 2bf
+        dd 0, 0, 0, 0, 0, 0        ; yuri 2bh
+        dd 0, 0, 0, 0, 0, 0        ; yuri 2bi
+        dd 0, 0, 0, 0, 0, 0        ; yuri 2bl
+        dd 0, 0, 0, 0, 0, 0        ; yuri 2bm
+        dd 0, 0, 0, 0, 0, 0        ; yuri 2bq
+        dd 0, 0, 0, 0, 0, 0        ; yuri 2bs
+        dd 0, 0, 0, 0, 0, 0        ; yuri 2bt
+        dd 0, 0, 0, 0, 0, 0        ; yuri 2bu
+        dd 0, 0, 0, 0, 0, 0        ; yuri 2bv
+        dd 0, 0, 0, 0, 0, 0        ; yuri 3ba
+        dd 0, 0, 0, 0, 0, 0        ; yuri 3bl
+        dd 0, 0, 0, 0, 0, 0        ; yuri 3bm
+        dd 0, 0, 0, 0, 0, 0        ; yuri 3bn
+        dd 0, 0, 0, 0, 0, 0        ; yuri 3bo
+        dd 0, 0, 0, 0, 0, 0        ; yuri 3bq
+        dd 0, 0, 0, 0, 0, 0        ; yuri 3bu
+        dd 0, 0, 0, 0, 0, 0        ; yuri 3bv
+        dd 0, 0, 0, 0, 0, 0        ; yuri 4ba
+        dd 0, 0, 0, 0, 0, 0        ; yuri 4bb
+        dd 0, 0, 0, 0, 0, 0        ; yuri 4bc
         dd 0, 0, 0, 0, 0, 0        ; sayori 1s
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
@@ -2560,6 +2807,7 @@ section .bss
     game_currentname resd 1
     game_y_read3     resd 1
     game_n_read3     resd 1
+    game_sayori_confess resd 1
     game_last_dispatch resd 1
     game_ret_stack   resq 8
     game_ret_sp      resd 1
@@ -2619,6 +2867,8 @@ section .text
     global game_currentname
     global game_script_pos
     global game_next_line
+    global game_ret_sp
+    global game_ret_stack
     global ch1_pr_script
     global game_bg_index
     global sprite_slots
@@ -2636,6 +2886,12 @@ section .text
     global ch3_end_script
     global ch3pr_s_bad_script
     global ch3pr_m_start_script
+    global ch4_main_script
+    global ch4_end_script
+    global ch4ex_natsuki_script
+    global ch4ex_yuri_script
+    global ch4end_yes_script
+    global ch4end_no_script
     global sprite_transforms
 
     extern dialogue_show
@@ -2813,6 +3069,7 @@ game_init:
     mov dword [rel game_currentname], 0
     mov dword [rel game_y_read3], 0
     mov dword [rel game_n_read3], 0
+    mov dword [rel game_sayori_confess], 0
     lea rdi, [rel game_vars]
     xor eax, eax
     mov ecx, 12
@@ -3224,6 +3481,8 @@ game_var_get:
     je .var28
     cmp edi, 44
     je .var44
+    cmp edi, 45
+    je .var45
     cmp edi, 29
     jl .not_special
     cmp edi, 32
@@ -3325,6 +3584,9 @@ game_var_get:
 .zero:
     xor eax, eax
     ret
+.var45:
+    mov eax, [rel game_sayori_confess]
+    ret
 .var44:
     lea r11, [rel poem_n_appeals]
     mov eax, [r11 + 8]
@@ -3346,6 +3608,16 @@ game_var_set:
     mov [rel game_unfairto_idx], esi
     jmp .vars_set
 .not_unfair:
+    cmp edi, 45
+    jne .ws45
+    mov [rel game_sayori_confess], esi
+    ret
+.ws45:
+    cmp edi, 6
+    jne .wchap
+    mov [rel game_chapter], esi
+    ret
+.wchap:
     cmp edi, 36
     jl .chk3
     cmp edi, 43

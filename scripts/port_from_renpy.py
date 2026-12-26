@@ -26,11 +26,12 @@ CHAR_SYM = {'sayori': 'CHAR_SAYORI', 'yuri': 'CHAR_YURI', 'natsuki': 'CHAR_NATSU
 NAME_SYM = {'sayori': 'name_sayori', 'yuri': 'name_yuri', 'natsuki': 'name_natsuki',
             'monika': 'name_monika', 'mc': 'name_mc', 'ny': 'name_ny'}
 SPEAKER = {'s': 'sayori', 'n': 'natsuki', 'y': 'yuri', 'm': 'monika', 'mc': 'mc', 'ny': 'ny'}
-BG = {'residential_day': 0, 'corridor': 1, 'club_day': 2, 'class_day': 3, 'black': 4, 'closet': 5}
-TRANS = {'wipeleft_scene': 3, 'wipeleft': 2, 'dissolve': 1, 'dissolve_scene_half': 4, 'open_eyes': 1, 'close_eyes': 1, 'dissolve_cg': 1}
-MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4, 't8': 5, 't9': 6}
+BG = {'residential_day': 0, 'corridor': 1, 'club_day': 2, 'class_day': 3, 'black': 4, 'closet': 5,
+      'house': 6, 'kitchen': 7, 'bedroom': 8, 'sayori_bedroom': 9}
+TRANS = {'dissolve_scene_full': 4, 'wipeleft_scene': 3, 'wipeleft': 2, 'dissolve': 1, 'dissolve_scene_half': 4, 'open_eyes': 1, 'close_eyes': 1, 'dissolve_cg': 1}
+MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4, 't8': 5, 't9': 6, 't10': 7}
 COND_CHAR = {'s': 0, 'n': 1, 'y': 2, 'm': 3}
-TRANS_ALIAS = {'h32': 'h11', 'face': 't11', 'f41': 39, 'hf32': 46, 'l31': 43, 'f11': 6, 'd11': 3, 's22': 47, 'i11': 44, 'hf21': 48, 'l21': 45}
+TRANS_ALIAS = {'h32': 'h11', 'face': 't11', 'f41': 39, 'hf32': 46, 'l31': 43, 'f11': 6, 'd11': 3, 's22': 47, 'i11': 44, 'hf21': 48, 'l21': 45, 'face(y=600)': 6}
 
 # jump <etiket> -> hedef script sembolu
 JUMP_MAP = {
@@ -123,6 +124,9 @@ def cond_term(t):
     t = t.strip()
     if t == 'n_poemappeal[2] > y_poemappeal[2]':
         return (44, 2, 1)
+    m = re.match(r'^ch4_scene == "(natsuki|yuri)"$', t)
+    if m:
+        return (40, 2, 1 if m.group(1) == 'natsuki' else 2)
     m = re.match(r'^not (\w)_readpoem$', t)
     if m:
         return (8 + COND_CHAR[m.group(1)], 3, 1)
@@ -597,6 +601,10 @@ def main():
         if re.match(r'^\$ ch2_winner = ', s):
             continue
         if re.match(r'^\$ ch4_name = ', s):
+            continue
+        m = re.match(r'^\$ sayori_confess = (True|False)$', s)
+        if m:
+            entries.append('        dq ENTRY_SET, 45, %d, -1, -1       ; %s' % (1 if m.group(1)=='True' else 0, s))
             continue
         m = re.match(r'^\$ (help_sayori|help_monika) = True$', s)
         if m:

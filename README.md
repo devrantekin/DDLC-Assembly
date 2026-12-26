@@ -135,7 +135,10 @@ Proje şu an **ch0'ın tamamını oynatabilecek** seviyede.
 
 ### Henüz yok
 
-- ch4 ve sonrası
+- ch5 ve final (endgame/credits)
+- **ch4:** Pazar günü (`ch4_main`), Natsuki ve Yuri'ye özel ev sahneleri
+  (`ch4_exclusive_*`, CG'lerle), `ch4_end` ve itiraf/arkadaşlık sonları
+  (`ch4_end_yes`/`ch4_end_no`) port edildi. Yeni arka planlar, 371 ifade.
 - **ch3:** `ch3_main` (başlangıç dalları ve exclusive çağrıları), üçüncü şiir
   metinleri (s3/n3/y3/m3 + y3b/n3b), ch3 şiir tepkileri (Sayori/Natsuki/Yuri/
   Monika) ve `ch3_end` (menüler ve dört karakter dalı) port edildi.
