@@ -135,7 +135,12 @@ Proje şu an **ch0'ın tamamını oynatabilecek** seviyede.
 
 ### Henüz yok
 
-- ch3-ch4 hikâyesi
+- ch4 ve sonrası
+- **ch3:** `ch3_main` (başlangıç dalları ve exclusive çağrıları), üçüncü şiir
+  metinleri (s3/n3/y3/m3 + y3b/n3b), ch3 şiir tepkileri (Sayori/Natsuki/Yuri/
+  Monika) ve `ch3_end` (menüler ve dört karakter dalı) port edildi.
+  `[ch4_name]`, `[currentname]` yer tutucuları; `help_sayori`/`help_monika`,
+  `ch4_scene`, `*_exclusivewatched`, `*_read3` değişkenleri eklendi.
 - **ch2 exclusive sahneleri:** Sayori, Natsuki ve Yuri için
   `*_exclusive_2` sahneleri (CG'lerle) port edildi; CG katman sayısı 16'ya
   çıkarıldı, CG fade-in/out etkinleştirildi, `smack` sesi ve `t9` müziği eklendi.

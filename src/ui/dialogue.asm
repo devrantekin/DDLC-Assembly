@@ -52,6 +52,8 @@ section .rodata
     tok_player db "[player]", 0
     tok_unfair db "[unfairto]", 0
     tok_ch2win db "[ch2_winner]", 0
+    tok_ch4name db "[ch4_name]", 0
+    tok_cur_name db "[currentname]", 0
     win_natsuki db "Natsuki", 0
     win_yuri db "Yuri", 0
     unfair_sayori db "Sayori", 0
@@ -109,6 +111,8 @@ section .rodata
     pv_music_paths:
         dq pv_music_s, pv_music_n, pv_music_y, pv_music_m
         dq pv_music_s, pv_music_n, pv_music_y, pv_music_m
+        dq pv_music_s, pv_music_n, pv_music_y, pv_music_m
+        dq pv_music_y, pv_music_n
     dlg_font_y_path db "assets/fonts/y1.ttf", 0
     dlg_font_s_path db "assets/fonts/s1.ttf", 0
     dlg_font_n_path db "assets/fonts/n1.ttf", 0
@@ -127,6 +131,12 @@ section .rodata
         dq pv_n2_title, pv_n2_text, 1
         dq pv_y2_title, pv_y2_text, 2
         dq pv_m2_title, pv_m2_text, 3
+        dq pv_s3_title, pv_s3_text, 0
+        dq pv_n3_title, pv_n3_text, 1
+        dq pv_y3_title, pv_y3_text, 2
+        dq pv_m3_title, pv_m3_text, 3
+        dq pv_y3b_title, pv_y3b_text, 2
+        dq pv_n3b_title, pv_n3b_text, 1
 
     ; Secim menusu (screen choice).
     dlg_choice_idle_path  db "assets/images/gui/choice_idle_background.png", 0
@@ -384,6 +394,8 @@ section .text
     extern name_input_get_name
     extern game_unfairto_idx
     extern poem_winners
+    extern game_ch4_scene
+    extern game_currentname
 
 
 ; -----------------------------------------
@@ -1305,9 +1317,86 @@ dialogue_expand_text:
     add rax, rcx
     mov dl, [rax + r10]
     cmp dl, [r9 + r10]
-    jne .copy
+    jne .try_ch4name
     inc r10d
     jmp .ccmp
+.try_ch4name:
+    lea r9, [rel tok_ch4name]
+    xor r10d, r10d
+.n4cmp:
+    cmp r10d, 10
+    jae .n4match
+    mov rax, [rbp-16]
+    add rax, rcx
+    mov dl, [rax + r10]
+    cmp dl, [r9 + r10]
+    jne .try_curname
+    inc r10d
+    jmp .n4cmp
+.n4match:
+    mov eax, [rel game_ch4_scene]
+    lea rsi, [rel win_natsuki]
+    cmp eax, 2
+    jne .n4_copy
+    lea rsi, [rel win_yuri]
+    jmp .n4_copy
+.try_curname:
+    lea r9, [rel tok_cur_name]
+    xor r10d, r10d
+.cncmp:
+    cmp r10d, 13
+    jae .cnmatch
+    mov rax, [rbp-16]
+    add rax, rcx
+    mov dl, [rax + r10]
+    cmp dl, [r9 + r10]
+    jne .copy
+    inc r10d
+    jmp .cncmp
+.cnmatch:
+    mov eax, [rel game_currentname]
+    lea rsi, [rel win_yuri]
+    cmp eax, 1
+    jne .cn_go
+    lea rsi, [rel win_natsuki]
+.cn_go:
+    xor r10d, r10d
+.cn_loop:
+    mov dl, [rsi + r10]
+    test dl, dl
+    jz .cn_done
+    cmp r8d, [rbp-20]
+    jae .end
+    mov rdi, [rbp-8]
+    mov [rdi + r8], dl
+    lea rdi, [rel dlg_style_flags]
+    mov eax, [rbp-24]
+    mov [rdi + r8], al
+    inc r8d
+    inc r10d
+    jmp .cn_loop
+.cn_done:
+    add ecx, 13
+    jmp .loop
+.n4_copy:
+    xor r10d, r10d
+.n4_loop:
+    mov dl, [rsi + r10]
+    test dl, dl
+    jz .n4_done
+    cmp r8d, [rbp-20]
+    jae .end
+    mov rdi, [rbp-8]
+    mov [rdi + r8], dl
+    lea rdi, [rel dlg_style_flags]
+    mov eax, [rbp-24]
+    mov [rdi + r8], al
+    inc r8d
+    inc r10d
+    jmp .n4_loop
+.n4_done:
+    add ecx, 10
+    jmp .loop
 .cmatch:
     mov eax, [rel poem_winners + 4]
     lea rsi, [rel win_natsuki]
@@ -2274,7 +2363,7 @@ poemview_open:
 
     cmp dword [rbp-4], 0
     jl .fail
-    cmp dword [rbp-4], 7
+    cmp dword [rbp-4], 13
     jg .fail
 
     ; Tablo girdisi: baslik, metin, font slotu.

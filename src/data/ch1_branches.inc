@@ -1114,14 +1114,23 @@
     ch1pr_sayori_dispatch:
         dq ENTRY_SCENE, 2, 3, -1, -1
         dq ENTRY_SHOW, CHAR_SAYORI, 0, 2, 6
+        dq ENTRY_IF, ch1pr_s_c3, 6, 2, 3        ; chapter == 3
         dq ENTRY_IF, ch1pr_s_c2, 6, 2, 2        ; chapter == 2
         dq ENTRY_CALL_INDEX, ch1pr_s_table, 0, -1, -1
+        dq ENTRY_JUMP, ch1pr_s_after, 0, 0, -1
+    ch1pr_s_c3:
+        dq ENTRY_CALL_INDEX, ch3pr_s_table, 0, -1, -1
         dq ENTRY_JUMP, ch1pr_s_after, 0, 0, -1
     ch1pr_s_c2:
         dq ENTRY_CALL_INDEX, ch2pr_s_table, 0, -1, -1
     ch1pr_s_after:
+        dq ENTRY_IF, ch1pr_s_done, 5, 2, 1      ; skip_poem
+        dq ENTRY_IF, ch1pr_s_e3, 6, 2, 3
         dq ENTRY_IF, ch1pr_s_e2, 6, 2, 2
         dq ENTRY_CALL, ch1pr_s_end_script, 0, 0, -1
+        dq ENTRY_JUMP, ch1pr_s_done, 0, 0, -1
+    ch1pr_s_e3:
+        dq ENTRY_CALL, ch3pr_s_end_script, 0, 0, -1
         dq ENTRY_JUMP, ch1pr_s_done, 0, 0, -1
     ch1pr_s_e2:
         dq ENTRY_CALL, ch2pr_s_end_script, 0, 0, -1
@@ -1135,14 +1144,23 @@
     ch1pr_natsuki_dispatch:
         dq ENTRY_SCENE, 2, 3, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 33, 6
+        dq ENTRY_IF, ch1pr_n_c3, 6, 2, 3        ; chapter == 3
         dq ENTRY_IF, ch1pr_n_c2, 6, 2, 2        ; chapter == 2
         dq ENTRY_CALL_INDEX, ch1pr_n_table, 1, -1, -1
+        dq ENTRY_JUMP, ch1pr_n_after, 0, 0, -1
+    ch1pr_n_c3:
+        dq ENTRY_CALL_INDEX, ch3pr_n_table, 1, -1, -1
         dq ENTRY_JUMP, ch1pr_n_after, 0, 0, -1
     ch1pr_n_c2:
         dq ENTRY_CALL_INDEX, ch2pr_n_table, 1, -1, -1
     ch1pr_n_after:
+        dq ENTRY_IF, ch1pr_n_done, 5, 2, 1      ; skip_poem
+        dq ENTRY_IF, ch1pr_n_e3, 6, 2, 3
         dq ENTRY_IF, ch1pr_n_e2, 6, 2, 2
         dq ENTRY_CALL, ch1pr_n_end_script, 0, 0, -1
+        dq ENTRY_JUMP, ch1pr_n_done, 0, 0, -1
+    ch1pr_n_e3:
+        dq ENTRY_CALL, ch3pr_n_end_script, 0, 0, -1
         dq ENTRY_JUMP, ch1pr_n_done, 0, 0, -1
     ch1pr_n_e2:
         dq ENTRY_CALL, ch2pr_n_end_script, 0, 0, -1
@@ -1471,17 +1489,25 @@ ch1x_end_002:
     ch1pr_yuri_dispatch:
         dq ENTRY_SCENE, 2, 3, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, 11, 6
+        dq ENTRY_IF, ch1pr_y_c3, 6, 2, 3
         dq ENTRY_IF, ch1pr_y_c2, 6, 2, 2
         dq ENTRY_CALL_INDEX, ch1pr_y_table, 2, -1, -1
+        dq ENTRY_JUMP, ch1pr_y_after, 0, 0, -1
+    ch1pr_y_c3:
+        dq ENTRY_CALL_INDEX, ch3pr_y_table, 2, -1, -1
         dq ENTRY_JUMP, ch1pr_y_after, 0, 0, -1
     ch1pr_y_c2:
         dq ENTRY_CALL_INDEX, ch2pr_y_table, 2, -1, -1
     ch1pr_y_after:
+        dq ENTRY_IF, ch1pr_y_done, 5, 2, 1
+        dq ENTRY_IF, ch1pr_y_e3, 6, 2, 3
         dq ENTRY_IF, ch1pr_y_e2, 6, 2, 2
         dq ENTRY_CALL, ch1pr_y_end_script, 0, 0, -1
         dq ENTRY_JUMP, ch1pr_y_done, 0, 0, -1
+    ch1pr_y_e3:
+        dq ENTRY_CALL, ch3pr_y_end_script, 0, 0, -1
+        dq ENTRY_JUMP, ch1pr_y_done, 0, 0, -1
     ch1pr_y_e2:
-        dq ENTRY_IF, ch1pr_y_done, 5, 2, 1
         dq ENTRY_CALL, ch2pr_y_end_script, 0, 0, -1
     ch1pr_y_done:
         dq ENTRY_RETURN, 0, 0, 0, -1
@@ -1802,15 +1828,23 @@ ch1x_end_002:
     ch1pr_monika_dispatch:
         dq ENTRY_SCENE, 2, 3, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, 6
+        dq ENTRY_IF, ch1pr_m_c3, 6, 2, 3
         dq ENTRY_IF, ch1pr_m_c2, 6, 2, 2
         dq ENTRY_CALL, ch1pr_m_start_script, 0, 0, -1
+        dq ENTRY_JUMP, ch1pr_m_after, 0, 0, -1
+    ch1pr_m_c3:
+        dq ENTRY_CALL, ch3pr_m_start_script, 0, 0, -1
         dq ENTRY_JUMP, ch1pr_m_after, 0, 0, -1
     ch1pr_m_c2:
         dq ENTRY_CALL, ch2pr_m_start_script, 0, 0, -1
     ch1pr_m_after:
         dq ENTRY_IF, ch1pr_m_done, 5, 2, 1
+        dq ENTRY_IF, ch1pr_m_e3, 6, 2, 3
         dq ENTRY_IF, ch1pr_m_e2, 6, 2, 2
         dq ENTRY_CALL, ch1pr_m_end2_script, 0, 0, -1
+        dq ENTRY_JUMP, ch1pr_m_done, 0, 0, -1
+    ch1pr_m_e3:
+        dq ENTRY_CALL, ch3pr_m_end_script, 0, 0, -1
         dq ENTRY_JUMP, ch1pr_m_done, 0, 0, -1
     ch1pr_m_e2:
         dq ENTRY_CALL, ch2pr_m_end_script, 0, 0, -1
@@ -6932,6 +6966,7 @@ ch2pr_end_shared_script:
         dq ENTRY_SAY, 0, ch2exn_001, -1, -1
         dq ENTRY_SAY, name_mc, ch2exn_002, -1, -1
         dq ENTRY_SAY, name_mc, ch2exn_003, -1, -1
+natsuki_exclusive_2_ch3_script:
         dq ENTRY_SAY, 0, ch2exn_004, -1, -1
         dq ENTRY_SAY, 0, ch2exn_005, -1, -1
         dq ENTRY_SAY, name_mc, ch2exn_006, -1, -1
@@ -7535,6 +7570,7 @@ ch2pr_end_shared_script:
         dq ENTRY_SAY, name_yuri, ch2exy_006, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, 53, -1       ; show yuri 2a
         dq ENTRY_SAY, name_mc, ch2exy_007, -1, -1
+yuri_exclusive_2_ch3_script:
         dq ENTRY_SAY, name_mc, ch2exy_008, -1, -1
         dq ENTRY_SAY, name_yuri, ch2exy_009, 197, -1
         dq ENTRY_SAY, name_yuri, ch2exy_010, 236, -1

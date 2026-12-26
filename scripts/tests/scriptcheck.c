@@ -5,6 +5,8 @@ extern int sprite_transforms[];
 extern long ch0_script[];
 extern long ch1_script[];
 extern long ch2_script[];
+extern long ch3_main_script[];
+extern long ch3_end_script[];
 
 static int check(const char *name, long *script, int expr_count, int trans_count){
     int fails=0, i=0;
@@ -34,10 +36,10 @@ static int check(const char *name, long *script, int expr_count, int trans_count
         if (type == 7) {                     /* OPTION */
             if (e[1] == 0) { printf("%s girdi %d: hedef yok\n", name, i); fails++; }
             if (e[2] == 0) { printf("%s girdi %d: secenek metni yok\n", name, i); fails++; }
-            if (e[3] < -1 || e[3] > 3) { printf("%s girdi %d: gecersiz kosul %ld\n", name, i, e[3]); fails++; }
+            if (e[3] < -1 || e[3] > 5) { printf("%s girdi %d: gecersiz kosul %ld\n", name, i, e[3]); fails++; }
         }
         if ((type == 8 || type == 13 || type == 15) && e[1] == 0) { printf("%s girdi %d: call hedefi yok\n", name, i); fails++; }
-        if (type == 16 && (e[1] < 0 || e[1] > 7)) { printf("%s girdi %d: gecersiz siir %ld\n", name, i, e[1]); fails++; }
+        if (type == 16 && (e[1] < 0 || e[1] > 13)) { printf("%s girdi %d: gecersiz siir %ld\n", name, i, e[1]); fails++; }
         i++;
     }
     printf(fails ? "%s: %d SENARYO HATASI (%d girdi)\n" : "%s: SENARYO TUTARLI (%d girdi)\n",
@@ -54,5 +56,7 @@ int main(void){
     int fails = check("ch0", ch0_script, expr_count, trans_count);
     fails += check("ch1", ch1_script, expr_count, trans_count);
     fails += check("ch2", ch2_script, expr_count, trans_count);
+    fails += check("ch3_main", ch3_main_script, expr_count, trans_count);
+    fails += check("ch3_end", ch3_end_script, expr_count, trans_count);
     return fails;
 }

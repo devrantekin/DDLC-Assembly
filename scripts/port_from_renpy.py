@@ -30,7 +30,7 @@ BG = {'residential_day': 0, 'corridor': 1, 'club_day': 2, 'class_day': 3, 'black
 TRANS = {'wipeleft_scene': 3, 'wipeleft': 2, 'dissolve': 1, 'dissolve_scene_half': 4, 'open_eyes': 1, 'close_eyes': 1, 'dissolve_cg': 1}
 MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4, 't8': 5, 't9': 6}
 COND_CHAR = {'s': 0, 'n': 1, 'y': 2, 'm': 3}
-TRANS_ALIAS = {'h32': 'h11', 'face': 't11', 'f41': 39, 'hf32': 46, 'l31': 43, 'f11': 6, 'd11': 3, 's22': 47, 'i11': 44, 'hf21': 48}
+TRANS_ALIAS = {'h32': 'h11', 'face': 't11', 'f41': 39, 'hf32': 46, 'l31': 43, 'f11': 6, 'd11': 3, 's22': 47, 'i11': 44, 'hf21': 48, 'l21': 45}
 
 # jump <etiket> -> hedef script sembolu
 JUMP_MAP = {
@@ -40,8 +40,28 @@ JUMP_MAP = {
     'ch2_y_shared': 'ch2pr_y_shared_script',
     'ch2_y_good_shared': 'ch2pr_y_good_shared_script',
     'ch2_end_shared': 'ch2pr_end_shared_script',
+    'ch3_start_natsuki': 'ch3_start_natsuki_script',
+    'ch3_start_yuri': 'ch3_start_yuri_script',
+    'ch3_start_none': 'ch3_start_none_script',
+    'ch3_y_end_special': 'ch3pr_y_end_special_script',
+    'ch3_n_end_special': 'ch3pr_n_end_special_script',
+    'ch3_y_bad12_shared': 'ch3pr_y_bad12_shared_script',
+    'ch3_y_shared': 'ch3pr_y_shared_script',
+    'ch3_y_good_shared': 'ch3pr_y_good_shared_script',
+    'ch3_n_bad12_shared': 'ch3pr_n_bad12_shared_script',
+    'ch3_n_shared': 'ch3pr_n_shared_script',
+    'ch2_n_bad_sharedwithch3': 'ch2n_bad_shared_ch3_script',
+    'ch2_n_good_sharedwithch3': 'ch2n_good_shared_ch3_script',
+    'ch3_end_sayori': 'ch3end_sayori_script',
+    'ch3_end_natsuki': 'ch3end_natsuki_script',
+    'ch3_end_yuri': 'ch3end_yuri_script',
+    'ch3_end_monika': 'ch3end_monika_script',
+    'ch3_s_bad': 'ch3pr_s_bad_script',
+    'natsuki_exclusive_2_ch3': 'natsuki_exclusive_2_ch3_script',
+    'yuri_exclusive_2_ch3': 'yuri_exclusive_2_ch3_script',
 }
-SHOWPOEM = {'s1': 0, 'n1': 1, 'y1': 2, 'm1': 3, 's2': 4, 'n2': 5, 'y2': 6, 'm2': 7}
+SHOWPOEM = {'s1': 0, 'n1': 1, 'y1': 2, 'm1': 3, 's2': 4, 'n2': 5, 'y2': 6, 'm2': 7,
+            's3': 8, 'n3': 9, 'y3': 10, 'm3': 11, 'y3b': 12, 'n3b': 13}
 
 
 def parse_game_asm(src):
@@ -101,6 +121,8 @@ def build_expr_map(exprs, files, pathmap, defs):
 
 def cond_term(t):
     t = t.strip()
+    if t == 'n_poemappeal[2] > y_poemappeal[2]':
+        return (44, 2, 1)
     m = re.match(r'^not (\w)_readpoem$', t)
     if m:
         return (8 + COND_CHAR[m.group(1)], 3, 1)
@@ -114,7 +136,20 @@ def cond_term(t):
     m = re.match(r'^(\w)_appeal\s*(<=|>=|==|!=|<|>)\s*(-?\d+)$', t)
     if m:
         ops = {'<': 0, '<=': 1, '==': 2, '>=': 4, '>': 5, '!=': 3}
-        return (COND_CHAR[m.group(1)], ops[m.group(2)], int(m.group(3)))
+        return (29 + COND_CHAR[m.group(1)], ops[m.group(2)], int(m.group(3)))
+    m = re.match(r'^(not )?([ny])_exclusivewatched$', t)
+    if m:
+        return (36 + (0 if m.group(2) == 'n' else 1), 2, 0 if m.group(1) else 1)
+    m = re.match(r'^help_(sayori|monika)$', t)
+    if m:
+        return (38 + (0 if m.group(1) == 'sayori' else 1), 2, 1)
+    m = re.match(r'^(not )?([ny])_read3$', t)
+    if m:
+        return (41 + (1 if m.group(2) == 'n' else 0), 2, 0 if m.group(1) else 1)
+    m = re.match(r'^poemwinner\[(\d)\]\s*(==|!=)\s*"(\w+)"$', t)
+    if m:
+        names = {'sayori': 1, 'natsuki': 2, 'yuri': 3, 'monika': 4}
+        return (33 + int(m.group(1)), 2 if m.group(2) == '==' else 3, names[m.group(3)])
     if t == 'n_poemearly':
         return (12, 2, 1)
     m = re.match(r'^ch2_winner == "(\w+)"$', t)
@@ -244,6 +279,16 @@ def main():
             trans[alias] = trans[target]
 
     rng = open(os.path.join(DDLC, args.file), encoding='utf-8').read().splitlines()[args.range[0] - 1:args.range[1]]
+    merged = []
+    k = 0
+    while k < len(rng):
+        line = rng[k]
+        while line.count('"') % 2 == 1 and k + 1 < len(rng):
+            k += 1
+            line = line.rstrip() + ' ' + rng[k].strip()
+        merged.append(line)
+        k += 1
+    rng = merged
 
     # 1) eksik ifadeler
     used = set()
@@ -551,6 +596,28 @@ def main():
             continue
         if re.match(r'^\$ ch2_winner = ', s):
             continue
+        if re.match(r'^\$ ch4_name = ', s):
+            continue
+        m = re.match(r'^\$ (help_sayori|help_monika) = True$', s)
+        if m:
+            entries.append('        dq ENTRY_SET, %d, 1, -1, -1       ; %s' % (38 + (m.group(1) == 'help_monika'), s))
+            continue
+        m = re.match(r'^\$ ch4_scene = "(natsuki|yuri)"$', s)
+        if m:
+            entries.append('        dq ENTRY_SET, 40, %d, -1, -1       ; %s' % (1 if m.group(1) == 'natsuki' else 2, s))
+            continue
+        m = re.match(r'^\$ currentname = "(Natsuki|Yuri)"$', s)
+        if m:
+            entries.append('        dq ENTRY_SET, 43, %d, -1, -1       ; %s' % (1 if m.group(1) == 'Natsuki' else 2, s))
+            continue
+        m = re.match(r'^\$ ([ny])_exclusivewatched = True$', s)
+        if m:
+            entries.append('        dq ENTRY_SET, %d, 1, -1, -1       ; %s' % (36 if m.group(1) == 'n' else 37, s))
+            continue
+        m = re.match(r'^\$ ([ny])_read3 = True$', s)
+        if m:
+            entries.append('        dq ENTRY_SET, %d, 1, -1, -1       ; %s' % (41 if m.group(1) == 'y' else 42, s))
+            continue
         if re.match(r'^\$ skip_poem = True$', s):
             entries.append('        dq ENTRY_SET, 5, 1, -1, -1       ; $ skip_poem = True')
             continue
@@ -572,6 +639,14 @@ def main():
                 entries.append('        dq ENTRY_JUMP, %s, 0, 0, -1       ; %s' % (tgt, s))
             else:
                 warnings.append('bilinmeyen jump hedefi: ' + s)
+            continue
+        m = re.match(r'^call (\w+)$', s)
+        if m:
+            tgt = JUMP_MAP.get(m.group(1))
+            if tgt:
+                entries.append('        dq ENTRY_CALL, %s, 0, 0, -1       ; %s' % (tgt, s))
+            else:
+                warnings.append('bilinmeyen call hedefi: ' + s)
             continue
         if re.match(r'^(menu:|if |elif |else|jump |call |pause|window)', s):
             warnings.append('DESTEKLENMEYEN, durdu: ' + s)

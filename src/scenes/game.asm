@@ -1657,11 +1657,17 @@ section .rodata
         dq ENTRY_CALL, ch2_script, 0, 0, -1     ; ch2_main
         dq ENTRY_CALL, ch1_pr_script, 0, 0, -1  ; ikinci poemresponse
         dq ENTRY_CALL, ch2_end_script, 0, 0, -1 ; ch2_end
+        dq ENTRY_POEM, 0, 0, 0, -1       ; ucuncu siir
+        dq ENTRY_CALL, ch3_main_script, 0, 0, -1 ; ch3_main
+        dq ENTRY_CALL, ch1_pr_script, 0, 0, -1  ; ucuncu poemresponse
+        dq ENTRY_CALL, ch3_end_script, 0, 0, -1 ; ch3_end
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Karaktere ozel ch1_end dallari (uretilmis).
     %include "src/data/ch1_branches.inc"
     %include "src/data/ch2_main.inc"
+    %include "src/data/ch3_story.inc"
+    %include "src/data/ch3_reactions.inc"
 
     ; Katman dosyalari (index ile).
     sf_1l db "assets/images/sayori/1l.png", 0
@@ -1826,6 +1832,10 @@ section .rodata
     nf_2tf db "assets/images/natsuki/2tf.png", 0
     nf_2th db "assets/images/natsuki/2th.png", 0
     nf_2ti db "assets/images/natsuki/2ti.png", 0
+    mf_3b db "assets/images/monika/3b.png", 0
+    yf_e2 db "assets/images/yuri/e2.png", 0
+    nf_2te db "assets/images/natsuki/2te.png", 0
+    mf_c db "assets/images/monika/c.png", 0
 
     nf_j db "assets/images/natsuki/j.png", 0
 
@@ -1882,6 +1892,7 @@ section .rodata
         dq nf_n
         dq mf_n
         dq nf_1t, nf_2td, nf_2tf, nf_2th, nf_2ti
+        dq mf_3b, yf_e2, nf_2te, mf_c
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -2129,6 +2140,33 @@ section .rodata
         dq 42, 30, 48, CHAR_MONIKA        ; monika 4j
         dq 13, 14, 84, CHAR_YURI        ; yuri 1h
         dq 43, 16, 15, CHAR_YURI        ; yuri 3a
+        dq 42, 30, 74, CHAR_MONIKA        ; monika 4l
+        dq 117, -1, -1, CHAR_MONIKA        ; monika 5b
+        dq 18, 32, 39, CHAR_NATSUKI        ; natsuki 1d
+        dq 18, 32, 35, CHAR_NATSUKI        ; natsuki 1z
+        dq 19, 20, 92, CHAR_NATSUKI        ; natsuki 4m
+        dq 19, 32, 53, CHAR_NATSUKI        ; natsuki 3q
+        dq 110, 29, -1, CHAR_NATSUKI        ; natsuki 5n
+        dq 45, 118, -1, CHAR_YURI        ; yuri 4e
+        dq 13, 14, 61, CHAR_YURI        ; yuri 1v
+        dq 18, 32, 108, CHAR_NATSUKI        ; natsuki 12a
+        dq 18, 20, 55, CHAR_NATSUKI        ; natsuki 2r
+        dq 18, 20, 77, CHAR_NATSUKI        ; natsuki 2y
+        dq 19, 20, 109, CHAR_NATSUKI        ; natsuki 4j
+        dq 18, 32, 106, CHAR_NATSUKI        ; natsuki 1l
+        dq 98, 29, -1, CHAR_NATSUKI        ; natsuki 5t
+        dq 18, 32, 119, CHAR_NATSUKI        ; natsuki 12e
+        dq 2, 3, 94, CHAR_SAYORI        ; sayori 4v
+        dq 43, 16, 72, CHAR_YURI        ; yuri 3s
+        dq 0, 3, 69, CHAR_SAYORI        ; sayori 2y
+        dq 22, 23, 120, CHAR_MONIKA        ; monika 1c
+        dq 42, 23, 111, CHAR_MONIKA        ; monika 3n
+        dq 19, 32, 33, CHAR_NATSUKI        ; natsuki 3e
+        dq 13, 14, 49, CHAR_YURI        ; yuri 1j
+        dq 18, 32, 67, CHAR_NATSUKI        ; natsuki 1a
+        dq 92, 29, -1, CHAR_NATSUKI        ; natsuki 5m
+        dq 109, 29, -1, CHAR_NATSUKI        ; natsuki 5j
+        dq 19, 32, 76, CHAR_NATSUKI        ; natsuki 3w
         dq 0, 1, 107, CHAR_SAYORI        ; sayori 1s
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -2369,6 +2407,33 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0        ; monika 4j
         dd 0, 0, 0, 0, 0, 0        ; yuri 1h
         dd 0, 0, 0, 0, 0, 0        ; yuri 3a
+        dd 0, 0, 0, 0, 0, 0        ; monika 4l
+        dd 0, 0, 0, 0, 0, 0        ; monika 5b
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1d
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1z
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4m
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 3q
+        dd 18, 22, 0, 0, 0, 0        ; natsuki 5n
+        dd 0, 0, 0, 0, 0, 0        ; yuri 4e
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1v
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 12a
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2r
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2y
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 4j
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1l
+        dd 18, 22, 0, 0, 0, 0        ; natsuki 5t
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 12e
+        dd 0, 0, 0, 0, 0, 0        ; sayori 4v
+        dd 0, 0, 0, 0, 0, 0        ; yuri 3s
+        dd 0, 0, 0, 0, 0, 0        ; sayori 2y
+        dd 0, 0, 0, 0, 0, 0        ; monika 1c
+        dd 0, 0, 0, 0, 0, 0        ; monika 3n
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 3e
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1j
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1a
+        dd 18, 22, 0, 0, 0, 0        ; natsuki 5m
+        dd 18, 22, 0, 0, 0, 0        ; natsuki 5j
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 3w
         dd 0, 0, 0, 0, 0, 0        ; sayori 1s
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
@@ -2487,6 +2552,14 @@ section .bss
     game_ch1_choice  resd 1
     game_vars        resd 12
     game_unfairto_idx resd 1
+    game_n_excl      resd 1
+    game_y_excl      resd 1
+    game_help_sayori resd 1
+    game_help_monika resd 1
+    game_ch4_scene   resd 1
+    game_currentname resd 1
+    game_y_read3     resd 1
+    game_n_read3     resd 1
     game_last_dispatch resd 1
     game_ret_stack   resq 8
     game_ret_sp      resd 1
@@ -2496,7 +2569,7 @@ section .bss
     game_active     resd 1
 
     sprite_slots        resb MAX_SLOTS*SLOT_SIZE
-    expr_comp           resq 256
+    expr_comp           resq 512
     expr_rr             resd 1
 
     ; Sahne / gecis durumu.
@@ -2542,6 +2615,8 @@ section .text
     global game_ch1_choice
     global game_chapter
     global game_unfairto_idx
+    global game_ch4_scene
+    global game_currentname
     global game_script_pos
     global game_next_line
     global ch1_pr_script
@@ -2557,6 +2632,10 @@ section .text
     global ch2ex_sayori_2_script
     global ch2ex_natsuki_2_script
     global ch2ex_yuri_2_script
+    global ch3_main_script
+    global ch3_end_script
+    global ch3pr_s_bad_script
+    global ch3pr_m_start_script
     global sprite_transforms
 
     extern dialogue_show
@@ -2726,6 +2805,14 @@ game_init:
     mov dword [rel game_chapter], 0
     mov dword [rel game_ch1_choice], 0
     mov dword [rel game_unfairto_idx], 0
+    mov dword [rel game_n_excl], 0
+    mov dword [rel game_y_excl], 0
+    mov dword [rel game_help_sayori], 0
+    mov dword [rel game_help_monika], 0
+    mov dword [rel game_ch4_scene], 0
+    mov dword [rel game_currentname], 0
+    mov dword [rel game_y_read3], 0
+    mov dword [rel game_n_read3], 0
     lea rdi, [rel game_vars]
     xor eax, eax
     mov ecx, 12
@@ -2752,7 +2839,7 @@ game_init:
 
     xor eax, eax
 .tex_loop:
-    cmp eax, 256
+    cmp eax, 512
     jae .tex_done
     lea rcx, [rel expr_comp]
     mov qword [rcx + rax*8], 0
@@ -3135,6 +3222,61 @@ game_var_get:
 .cread:
     cmp edi, 28
     je .var28
+    cmp edi, 44
+    je .var44
+    cmp edi, 29
+    jl .not_special
+    cmp edi, 32
+    jle .zero
+    cmp edi, 35
+    jle .poemwin
+    cmp edi, 36
+    jl .zero
+    cmp edi, 43
+    jg .not_special
+    cmp edi, 36
+    jne .s37
+    mov eax, [rel game_n_excl]
+    ret
+.s37:
+    cmp edi, 37
+    jne .s38
+    mov eax, [rel game_y_excl]
+    ret
+.s38:
+    cmp edi, 38
+    jne .s39
+    mov eax, [rel game_help_sayori]
+    ret
+.s39:
+    cmp edi, 39
+    jne .s40
+    mov eax, [rel game_help_monika]
+    ret
+.s40:
+    cmp edi, 40
+    jne .s41
+    mov eax, [rel game_ch4_scene]
+    ret
+.s41:
+    cmp edi, 41
+    jne .s42
+    mov eax, [rel game_y_read3]
+    ret
+.s42:
+    cmp edi, 42
+    jne .s43
+    mov eax, [rel game_n_read3]
+    ret
+.s43:
+    mov eax, [rel game_currentname]
+    ret
+.poemwin:
+    sub edi, 33
+    lea r11, [rel poem_winners]
+    mov eax, [r11 + rdi*4]
+    ret
+.not_special:
     cmp edi, 16
     jl .readflag
     cmp edi, 31
@@ -3183,6 +3325,14 @@ game_var_get:
 .zero:
     xor eax, eax
     ret
+.var44:
+    lea r11, [rel poem_n_appeals]
+    mov eax, [r11 + 8]
+    lea r11, [rel poem_y_appeals]
+    cmp eax, [r11 + 8]
+    jle .zero
+    mov eax, 1
+    ret
 
 
 ; =========================================
@@ -3196,6 +3346,60 @@ game_var_set:
     mov [rel game_unfairto_idx], esi
     jmp .vars_set
 .not_unfair:
+    cmp edi, 36
+    jl .chk3
+    cmp edi, 43
+    jg .vars_set
+    cmp edi, 36
+    jne .w37
+    mov [rel game_n_excl], esi
+    ret
+.w37:
+    cmp edi, 37
+    jne .w38
+    mov [rel game_y_excl], esi
+    ret
+.w38:
+    cmp edi, 38
+    jne .w39
+    mov [rel game_help_sayori], esi
+    test esi, esi
+    jz .w38_clr
+    bts dword [rel game_read_flags], 4
+    ret
+.w38_clr:
+    btr dword [rel game_read_flags], 4
+    ret
+.w39:
+    cmp edi, 39
+    jne .w40
+    mov [rel game_help_monika], esi
+    test esi, esi
+    jz .w39_clr
+    bts dword [rel game_read_flags], 5
+    ret
+.w39_clr:
+    btr dword [rel game_read_flags], 5
+    ret
+.w40:
+    cmp edi, 40
+    jne .w41
+    mov [rel game_ch4_scene], esi
+    ret
+.w41:
+    cmp edi, 41
+    jne .w42
+    mov [rel game_y_read3], esi
+    ret
+.w42:
+    cmp edi, 42
+    jne .w43
+    mov [rel game_n_read3], esi
+    ret
+.w43:
+    mov [rel game_currentname], esi
+    ret
+.chk3:
     cmp edi, 3
     jne .other
     mov [rel game_ch1_choice], esi
@@ -5663,7 +5867,7 @@ game_destroy:
     mov dword [rbp-4], 0
 .spr_loop:
     mov eax, [rbp-4]
-    cmp eax, 256
+    cmp eax, 512
     jae .spr_done
 
     lea rcx, [rel expr_comp]
