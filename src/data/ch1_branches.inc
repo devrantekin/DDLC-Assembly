@@ -5098,3 +5098,978 @@ ch2_m_start_script_ch1x_end_002:
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
+
+    ch2e_000 db "Okay, everyone!", 0
+    ch2e_001 db "We're all done reading each other's poems, right?", 0
+    ch2e_002 db "I have something extra planned today, so if everyone could come sit at the front of the room...", 0
+    ch2e_003 db "Is this about the festival?", 0
+    ch2e_004 db "Well, sort of~", 0
+    ch2e_005 db "Ugh. Do we really have to do something for the festival?", 0
+    ch2e_006 db "It's not like we can put together anything good in just a few days.", 0
+    ch2e_007 db "We'll just end up embarrassing ourselves instead of getting any new members.", 0
+    ch2e_008 db "That's a concern of mine as well.", 0
+    ch2e_009 db "I don't really do well with last-minute preparations...", 0
+    ch2e_010 db "Don't worry so much!", 0
+    ch2e_011 db "We're going to keep it simple, okay?", 0
+    ch2e_012 db "We won't need much more than a few decorations.", 0
+    ch2e_013 db "Sayori has been working on posters, and I've designed some pamphlets we can give out during the event.", 0
+    ch2e_014 db "Okay, that's great and all...", 0
+    ch2e_015 db "But that doesn't tell us what we're actually going to be doing for the event.", 0
+    ch2e_016 db "Ah, sorry! I thought you heard about it already.", 0
+    ch2e_017 db "We're going to be performing!", 0
+    ch2e_018 db "Performing?", 0
+    ch2e_019 db "P...", 0
+    ch2e_020 db "Um, Monika...", 0
+    ch2e_021 db "Yeah! We're going to be having a poetry performance.", 0
+    ch2e_022 db "Each of us are going to choose a poem to recite during the event.", 0
+    ch2e_023 db "But the cool part is, we're also going to let anyone else come up and recite poems too!", 0
+    ch2e_024 db "Sayori's putting it on all the posters in case anyone wants to prepare ahead of time.", 0
+    ch2e_025 db "Ehehe~", 0
+    ch2e_026 db "Sayori, who's been coloring a poster, holds it up for us to see.", 0
+    ch2e_027 db "Are you kidding me, Monika?", 0
+    ch2e_028 db "You didn't...you didn't already start putting those posters up, did you?", 0
+    ch2e_029 db "Eh? Well, I did...", 0
+    ch2e_030 db "Do you really think it's that bad of an idea...?", 0
+    ch2e_031 db "Well, no.", 0
+    ch2e_032 db "It's not a bad idea.", 0
+    ch2e_033 db "But I didn't sign up for this, you know!", 0
+    ch2e_034 db "There is {i}no{/i} way I'm going to be performing in front of a group of people like that!", 0
+    ch2e_035 db "I...I agree with Natsuki!", 0
+    ch2e_036 db "I could never...in my life...do something like that...", 0
+    ch2e_037 db "Imagining it, Yuri shakes her head in fear.", 0
+    ch2e_038 db "Guys...", 0
+    ch2e_039 db "No, Sayori...", 0
+    ch2e_040 db "I understand where they're coming from.", 0
+    ch2e_041 db "Remember that Natsuki and Yuri have never shared their poems with anyone until just a couple days ago...", 0
+    ch2e_042 db "It's a lot to ask for them to recite their poems out loud to a whole room full of people.", 0
+    ch2e_043 db "I guess I kind of overlooked that.", 0
+    ch2e_044 db "So, I'm sorry.", 0
+    ch2e_045 db "...", 0
+    ch2e_046 db "...But!", 0
+    ch2e_047 db "I still think we should give it our best!", 0
+    ch2e_048 db "We're the only ones responsible for the fate of this club.", 0
+    ch2e_049 db "If we start the event and each put on a good performance...", 0
+    ch2e_050 db "Then it will inspire others to do the same!", 0
+    ch2e_051 db "And the more people who perform, the better we'll be able to show everyone what literature is all about!", 0
+    ch2e_052 db "Yeah!", 0
+    ch2e_053 db "It's about expressing your feelings...", 0
+    ch2e_054 db "Being intimate with yourself...", 0
+    ch2e_055 db "Finding new horizons...", 0
+    ch2e_056 db "And having fun!", 0
+    ch2e_057 db "That's right!", 0
+    ch2e_058 db "And it's those reasons that we're all in this club today.", 0
+    ch2e_059 db "Don't you want to share that with others?", 0
+    ch2e_060 db "To inspire them to find the same feelings that brought you here in the first place?", 0
+    ch2e_061 db "I know you do.", 0
+    ch2e_062 db "I know we all do.", 0
+    ch2e_063 db "And if all it takes is standing in front of the room for two minutes and reciting a poem...", 0
+    ch2e_064 db "...Then I know you can do it!", 0
+    ch2e_065 db "...", 0
+    ch2e_066 db "...", 0
+    ch2e_067 db "Natsuki and Yuri remain silent.", 0
+    ch2e_068 db "Sayori looks worried.", 0
+    ch2e_069 db "I guess that leaves me no choice...", 0
+    ch2e_070 db "I agree...", 0
+    ch2e_071 db "I don't think it's too much to ask.", 0
+    ch2e_072 db "I think that Sayori and Monika have been trying really hard to get new members.", 0
+    ch2e_073 db "The least we can do is help them out a little bit.", 0
+    ch2e_074 db "Well...maybe, but...", 0
+    ch2e_075 db "...", 0
+    ch2e_076 db "It looks like Natsuki doesn't have any arguments left.", 0
+    ch2e_077 db "Uu...", 0
+    ch2e_078 db "...Okay, fine!", 0
+    ch2e_079 db "I guess I'll just have to get it over with.", 0
+    ch2e_080 db "Alright~!", 0
+    ch2e_081 db "Phew...", 0
+    ch2e_082 db "Thanks, Natsuki.", 0
+    ch2e_083 db "What about you, Yuri...?", 0
+    ch2e_084 db "...", 0
+    ch2e_085 db "Yuri dejectedly glances around at everyone else's expectant faces.", 0
+    ch2e_086 db "Sigh...", 0
+    ch2e_087 db "I-I guess I don't really have a choice...", 0
+    ch2e_088 db "Ahaha! That's everyone!", 0
+    ch2e_089 db "You're the best, Yuri~", 0
+    ch2e_090 db "This club is seriously going to be the death of me...", 0
+    ch2e_091 db "Oh gosh...", 0
+    ch2e_092 db "You'll be fine, Yuri.", 0
+    ch2e_093 db "But anyway...", 0
+    ch2e_094 db "Let's move onto the main event!", 0
+    ch2e_095 db "I want each of you to choose a poem of yours.", 0
+    ch2e_096 db "We're going to practice reciting them in front of each other.", 0
+    ch2e_097 db "N-N-No way!!", 0
+    ch2e_098 db "Monika...!", 0
+    ch2e_099 db "This is too sudden...!", 0
+    ch2e_100 db "Well, if you can't recite your poem in front of the club, how do you expect to do it in front of strangers?", 0
+    ch2e_101 db "Oh no...", 0
+    ch2e_102 db "Don't worry.", 0
+    ch2e_103 db "I'll start off to help everyone feel a little more comfortable.", 0
+    ch2e_104 db "Can I go next??", 0
+    ch2e_105 db "Ahaha. Of course.", 0
+    ch2e_106 db "Now, let's see...", 0
+    ch2e_107 db "Monika flips through her notebook to the specific poem she has in mind for herself.", 0
+    ch2e_108 db "She then stands behind the podium.", 0
+    ch2e_109 db "The title of this poem is {i}The Way They Fly{/i}.", 0
+    ch2e_110 db "Ahem...", 0
+    ch2e_111 db "Monika begins reciting her poem.", 0
+    ch2e_112 db "Her clear, confident voice fills the room.", 0
+    ch2e_113 db "More than that, her inflection is pristine.", 0
+    ch2e_114 db "She knows exactly how to apply emotion behind each line she recites, bringing the words to life.", 0
+    ch2e_115 db "Is this something she's done before, or is she simply a natural?", 0
+    ch2e_116 db "I glance around me.", 0
+    ch2e_117 db "Everyone has their eyes on Monika.", 0
+    ch2e_118 db "Sayori looks amazed.", 0
+    ch2e_119 db "Yuri has an intense expression on her face that I don't understand.", 0
+    ch2e_120 db "Finally, Monika finishes the recitation.", 0
+    ch2e_121 db "The four of us applaud.", 0
+    ch2e_122 db "Monika takes a breath and smiles.", 0
+    ch2e_123 db "That...that was so good, Monika!", 0
+    ch2e_124 db "Ahaha, thank you very much.", 0
+    ch2e_125 db "I was just hoping to set a good example.", 0
+    ch2e_126 db "Are you ready to go next, Sayori?", 0
+    ch2e_127 db "I...I'll go next!!", 0
+    ch2e_128 db "Uwah! Yuri's fired up all of a sudden!", 0
+    ch2e_129 db "Yuri clutches a sheet of paper between her hands and stands up.", 0
+    ch2e_130 db "Keeping her head down, she walks quickly over to the podium.", 0
+    ch2e_131 db "This poem is called--!", 0
+    ch2e_132 db "Yuri anxiously glances at each of us.", 0
+    ch2e_133 db "You can do it, Yuri...", 0
+    ch2e_134 db "It...It's called...{i}Afterimage of a Crimson Eye{/i}.", 0
+    ch2e_135 db "Yuri's voice shakes as she starts reading the poem.", 0
+    ch2e_136 db "Just a moment ago, she practically refused to do this.", 0
+    ch2e_137 db "Why is she suddenly putting in so much effort?", 0
+    ch2e_138 db "As Yuri gets past the first couple of lines, her voice changes.", 0
+    ch2e_139 db "It's almost like what happens when Yuri gets absorbed into her books.", 0
+    ch2e_140 db "Her quivering words transform into the sharp syllables of a fierce and confident woman.", 0
+    ch2e_141 db "The poem is full of twists and turns in its structure that she enunciates with perfect timing.", 0
+    ch2e_142 db "This must be a rare glimpse into the whirling fire Yuri keeps concealed inside her head...!", 0
+    ch2e_143 db "Suddenly, she's finished.", 0
+    ch2e_144 db "Everyone is stunned.", 0
+    ch2e_145 db "Yuri snaps back into reality and glances around her, as if she bewildered even herself.", 0
+    ch2e_146 db "I...", 0
+    ch2e_147 db "...It's up to me to save this situation.", 0
+    ch2e_148 db "I'm the first to start applauding.", 0
+    ch2e_149 db "Everyone joins me afterward, and we give Yuri the recognition she deserves.", 0
+    ch2e_150 db "It's not that we didn't want to applaud for her.", 0
+    ch2e_151 db "But we were caught so off-guard that we must have forgotten.", 0
+    ch2e_152 db "As we applaud, Yuri holds the poem to her chest and rushes back into her seat.", 0
+    ch2e_153 db "Yuri, that was really good.", 0
+    ch2e_154 db "Thank you for sharing.", 0
+    ch2e_155 db "...", 0
+    ch2e_156 db "Looks like Yuri is down for the count...", 0
+    ch2e_157 db "Okaay~", 0
+    ch2e_158 db "I guess I'm next, then!", 0
+    ch2e_159 db "Sayori hops out of her chair and cheerfully walks to the podium.", 0
+    ch2e_160 db "This one's called...{i}My Meadow{/i}.", 0
+    ch2e_161 db "Ah...", 0
+    ch2e_162 db "...Ahaha!", 0
+    ch2e_163 db "Sorry, I giggled...", 0
+    ch2e_164 db "Ehehe...", 0
+    ch2e_165 db "Sayori...", 0
+    ch2e_166 db "It's a lot harder than I thought!", 0
+    ch2e_167 db "How did you guys do it so easily?", 0
+    ch2e_168 db "Ah...", 0
+    ch2e_169 db "Try not to think of it like you're reciting to other people.", 0
+    ch2e_170 db "Imagine you're reciting it to yourself, like in front of a mirror, or in your own head.", 0
+    ch2e_171 db "It's your poem, so it'll come out the best that way.", 0
+    ch2e_172 db "I see, I see...", 0
+    ch2e_173 db "Okay, then...", 0
+    ch2e_174 db "Sayori begins her poem.", 0
+    ch2e_175 db "Somehow, it feels like her soft voice was made as a perfect match.", 0
+    ch2e_176 db "The poem isn't aimlessly cheery like Sayori is.", 0
+    ch2e_177 db "It's serene and bittersweet.", 0
+    ch2e_178 db "If I were to read this on paper, I probably wouldn't think much of it...", 0
+    ch2e_179 db "But hearing it come from Sayori's voice almost gives it a whole new meaning.", 0
+    ch2e_180 db "Maybe this is what Sayori meant when she said she likes my poems.", 0
+    ch2e_181 db "It's like I get to reach more deeply into someone I thought I knew through and through.", 0
+    ch2e_182 db "Sayori finishes, and we applaud.", 0
+    ch2e_183 db "I did it~!", 0
+    ch2e_184 db "Good job, Sayori.", 0
+    ch2e_185 db "Ehehe, even [player] liked it.", 0
+    ch2e_186 db "I guess that's a good sign~", 0
+    ch2e_187 db "What does that even mean...?", 0
+    ch2e_188 db "It came out nicely, Sayori.", 0
+    ch2e_189 db "The atmosphere of the poem fits you really nicely.", 0
+    ch2e_190 db "But it might be that other poems wouldn't work quite as well with that kind of delivery...", 0
+    ch2e_191 db "Eh? I don't really understand...", 0
+    ch2e_192 db "In other words, I've seen poems of yours where that sort of gentle delivery wouldn't work as well.", 0
+    ch2e_193 db "They might need a little more force behind them, depending on what you're reading...", 0
+    ch2e_194 db "Oh, I know what you mean!", 0
+    ch2e_195 db "That's...well, I've been practicing that kind of thing...", 0
+    ch2e_196 db "It's just embarrassing to do in front of everyone...", 0
+    ch2e_197 db "Ehehe...", 0
+    ch2e_198 db "Then next time, I'm going to make you pick a poem that challenges you a little more.", 0
+    ch2e_199 db "We don't have much time before the festival, you know?", 0
+    ch2e_200 db "Okaaaaay.", 0
+    ch2e_201 db "Now, who's next...?", 0
+    ch2e_202 db "Natsuki?", 0
+    ch2e_203 db "Hmph.", 0
+    ch2e_204 db "Don't make me go before [player].", 0
+    ch2e_205 db "It's not like I can compare to you guys, anyway...", 0
+    ch2e_206 db "Might as well let [player] lower everyone's standards a little before I have to do it.", 0
+    ch2e_207 db "Natsuki...", 0
+    ch2e_208 db "It's fine, it's fine.", 0
+    ch2e_209 db "I might as well get it over with.", 0
+    ch2e_210 db "But it's not like I have much of a selection of what to read...", 0
+    ch2e_211 db "I'll just have to go with what I wrote for today.", 0
+    ch2e_212 db "I stand up and step in front of the podium.", 0
+    ch2e_213 db "Everyone has their eyes on me, making me feel terribly awkward.", 0
+    ch2e_214 db "I recite my poem.", 0
+    ch2e_215 db "Since I'm not exactly confident in my own writing, it's hard to put energy into it.", 0
+    ch2e_216 db "Despite that, once I finish, I receive applause anyway.", 0
+    ch2e_217 db "Sorry I'm not really as good as everyone else...", 0
+    ch2e_218 db "Don't worry about it so much.", 0
+    ch2e_219 db "I think it's less about your abilities, and more about your lack of confidence in your writing.", 0
+    ch2e_220 db "That's something that'll improve over time, though.", 0
+    ch2e_221 db "Yeah... Maybe.", 0
+    ch2e_222 db "Alright, then!", 0
+    ch2e_223 db "That just leaves you, Natsuki.", 0
+    ch2e_224 db "Yeah, yeah.", 0
+    ch2e_225 db "I'm going.", 0
+    ch2e_226 db "Natsuki begrudgingly gets out of her seat and makes her way to the podium.", 0
+    ch2e_227 db "The poem is called...", 0
+    ch2e_228 db "It's called...", 0
+    ch2e_229 db "W-Why are you all looking at me?!", 0
+    ch2e_230 db "Because you're presenting...", 0
+    ch2e_231 db "Hmph...", 0
+    ch2e_232 db "Anyway...the poem is called {i}Jump{/i}.", 0
+    ch2e_233 db "Natsuki takes a breath.", 0
+    ch2e_234 db "Once she starts reciting the poem, her sour attitude disappears a little.", 0
+    ch2e_235 db "While she's still a little unenthused, her poem has a rhythm and rhyme to it.", 0
+    ch2e_236 db "It's Natsuki's trademark style, and it works surprisingly well when spoken aloud.", 0
+    ch2e_237 db "The words feel like they bounce up and down, as if giving life to the poem.", 0
+    ch2e_238 db "Natsuki finishes, and everyone applauds.", 0
+    ch2e_239 db "She huffs back to her seat.", 0
+    ch2e_240 db "That wasn't so bad, was it?", 0
+    ch2e_241 db "Easy for you to say...", 0
+    ch2e_242 db "You'd better not make me do that again.", 0
+    ch2e_243 db "Ah, well...", 0
+    ch2e_244 db "Do you at least feel prepared enough to recite a poem in front of other people?", 0
+    ch2e_245 db "I mean, doing it in front of other people will be way easier!", 0
+    ch2e_246 db "I can put on whatever face I want for other people.", 0
+    ch2e_247 db "But when it's just my friends...", 0
+    ch2e_248 db "It's just...embarrassing.", 0
+    ch2e_249 db "That's a surprise, Natsuki...", 0
+    ch2e_250 db "I think it would be the other way around for me.", 0
+    ch2e_251 db "Well, that's just how it is, so...", 0
+    ch2e_252 db "Well, I guess in that case...", 0
+    ch2e_253 db "You won't have much to worry about for the festival.", 0
+    ch2e_254 db "That said, I want to thank everyone for coming through.", 0
+    ch2e_255 db "It might be hard, but I hope that you all have an idea of what it's like now.", 0
+    ch2e_256 db "Make sure you pick a poem and get enough practice before the festival, okay?", 0
+    ch2e_257 db "I'll be making pamphlets, so let me know ahead of time what you'll be reciting.", 0
+    ch2e_258 db "Jeez...", 0
+    ch2e_259 db "I should probably find some other poem to recite instead.", 0
+    ch2e_260 db "That's fine, too!", 0
+    ch2e_261 db "It doesn't have to be your own.", 0
+    ch2e_262 db "I'm already pleasantly surprised that you're putting in all this effort for the club.", 0
+    ch2e_263 db "It makes me really happy.", 0
+    ch2e_264 db "Ah... Yeah, no problem...", 0
+    ch2e_265 db "Okay, everyone!", 0
+    ch2e_266 db "I think that's about it for today.", 0
+    ch2e_267 db "I know the festival is coming up, but let's try to write poems for tomorrow, as well.", 0
+    ch2e_268 db "It's been working out really nicely so far, so I'd like to continue that.", 0
+    ch2e_269 db "As for the festival, we'll finish planning tomorrow, and then we'll have the weekend to prepare.", 0
+    ch2e_270 db "Monday's the big day!", 0
+    ch2e_271 db "I can't wait~!", 0
+    ch2e_272 db "I can do this... I can do this...", 0
+    ch2e_273 db "Alright--", 0
+    ch2e_274 db "I stand up.", 0
+    ch2e_275 db "There's no way I'll be able to find the same enthusiasm as Sayori and Monika, but I'll do my best to get through it.", 0
+    ch2e_276 db "If it's for the sake of the club...", 0
+    ch2e_277 db "And impressing Monika...", 0
+    ch2e_278 db "Then I'll have to do my best.", 0
+    ch2e_279 db "Ready to go, Sayori?", 0
+    ch2e_280 db "Yep!", 0
+    ch2e_281 db "Look at you two, always going home together like that.", 0
+    ch2e_282 db "It's kind of adorable, isn't it?", 0
+    ch2e_283 db "Ehehe~", 0
+    ch2e_284 db "Jeez, guys...", 0
+    ch2e_285 db "Don't make such a big deal out of it.", 0
+    ch2e_286 db "It must be a little nice, though...", 0
+    ch2e_287 db "Well...", 0
+    ch2e_288 db "Ah...", 0
+    ch2e_289 db "How am I supposed to respond to that?", 0
+    ch2e_290 db "It's okay, [player], you don't have to say it.", 0
+    ch2e_291 db "...Whatever. Let's go already.", 0
+    ch2e_292 db "I walk home with Sayori once more.", 0
+    ch2e_293 db "Even though it's only been a few days, a lot of things have already changed.", 0
+    ch2e_294 db "But today, Sayori is being a little quieter than usual on the way home.", 0
+    ch2e_295 db "Hey, Sayori...", 0
+    ch2e_296 db "...", 0
+    ch2e_297 db "...Sorry! I was spacing out!", 0
+    ch2e_298 db "Ah, no wonder...", 0
+    ch2e_299 db "Um...", 0
+    ch2e_300 db "I was...thinking about something from earlier.", 0
+    ch2e_301 db "I like how we get to...", 0
+    ch2e_302 db "I-I mean...", 0
+    ch2e_303 db "Sayori fumbles with her words.", 0
+    ch2e_304 db "So...let's just say that one day, [ch2_winner] asked to walk home with you...", 0
+    ch2e_305 db "Huh?!", 0
+    ch2e_306 db "What would you do?", 0
+    ch2e_307 db "What kind of question is that...?", 0
+    ch2e_308 db "You're kind of putting me on the spot here...", 0
+    ch2e_309 db "Ehehe...", 0
+
+    ch2_end_script:
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 117, 12       ; show monika 4b zorder 2 at t32
+        dq ENTRY_SCENE, 2, 3, -1, -1       ; scene bg club_day with wipeleft_scene
+        dq ENTRY_MUSIC, 2, 0, -1, -1       ; play music t3
+        dq ENTRY_SAY, name_monika, ch2e_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_002, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 221, 14       ; show natsuki 3c zorder 3 at f31
+        dq ENTRY_SAY, name_natsuki, ch2e_003, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 40,  6       ; show monika 1j zorder 3 at f32
+        dq ENTRY_SAY, name_monika, ch2e_004, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, 12       ; show monika 1a zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 129, 14       ; show natsuki 1m zorder 3 at f31
+        dq ENTRY_SAY, name_natsuki, ch2e_005, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_006, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_007, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 109, 16       ; show yuri 2g zorder 3 at f33
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
+        dq ENTRY_SAY, name_yuri, ch2e_008, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2e_009, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SAY, name_monika, ch2e_010, 41, -1
+        dq ENTRY_SAY, name_monika, ch2e_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_012, 16, -1
+        dq ENTRY_SAY, name_monika, ch2e_013, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 221, 14       ; show natsuki 3c zorder 3 at f31
+        dq ENTRY_SAY, name_natsuki, ch2e_014, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_015, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SAY, name_monika, ch2e_016, 46, -1
+        dq ENTRY_SAY, name_monika, ch2e_017, 41, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 14       ; show natsuki zorder 3 at f31
+        dq ENTRY_SAY, name_natsuki, ch2e_018, 222, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 16       ; show yuri zorder 3 at f33
+        dq ENTRY_SAY, name_yuri, ch2e_019, 37, -1
+        dq ENTRY_SAY, name_yuri, ch2e_020, 63, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SAY, name_monika, ch2e_021, 15, -1
+        dq ENTRY_SAY, name_monika, ch2e_022, 41, -1
+        dq ENTRY_SAY, name_monika, ch2e_023, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_024, 16, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 20       ; show yuri zorder 2 at t44
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 21       ; show monika zorder 2 at t43
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 22       ; show natsuki zorder 2 at t42
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 32,  7       ; show sayori 4q at l41
+        dq ENTRY_SAY, name_sayori, ch2e_025, -1, -1
+        dq ENTRY_SAY, 0, ch2e_026, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 98, 33       ; show natsuki 4w zorder 3 at f42
+        dq ENTRY_SAY, name_natsuki, ch2e_027, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_028, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 22       ; show natsuki zorder 2 at t42
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 27       ; show monika zorder 3 at f43
+        dq ENTRY_SAY, name_monika, ch2e_029, 46, -1
+        dq ENTRY_SAY, name_monika, ch2e_030, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 21       ; show monika zorder 2 at t43
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 184, 33       ; show natsuki 1s zorder 3 at f42
+        dq ENTRY_SAY, name_natsuki, ch2e_031, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_032, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_033, 130, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_034, 131, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 22       ; show natsuki zorder 2 at t42
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 34       ; show yuri zorder 3 at f44
+        dq ENTRY_SAY, name_yuri, ch2e_035, 148, -1
+        dq ENTRY_SAY, name_yuri, ch2e_036, 116, -1
+        dq ENTRY_SAY, 0, ch2e_037, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 20       ; show yuri zorder 2 at t44
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 72, 39       ; show sayori 1g zorder 3 at f41
+        dq ENTRY_SAY, name_sayori, ch2e_038, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 23       ; show sayori zorder 2 at t41
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 27       ; show monika zorder 3 at f43
+        dq ENTRY_SAY, name_monika, ch2e_039, 68, -1
+        dq ENTRY_SAY, name_monika, ch2e_040, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_041, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_042, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_043, 123, -1
+        dq ENTRY_SAY, name_monika, ch2e_044, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 21       ; show monika zorder 2 at t43
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 193, 33       ; show natsuki 5g zorder 3 at f42
+        dq ENTRY_SAY, name_natsuki, ch2e_045, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 22       ; show natsuki zorder 2 at t42
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 27       ; show monika zorder 3 at f43
+        dq ENTRY_SAY, name_monika, ch2e_046, 120, -1
+        dq ENTRY_SAY, name_monika, ch2e_047, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_048, 46, -1
+        dq ENTRY_SAY, name_monika, ch2e_049, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_050, 169, -1
+        dq ENTRY_SAY, name_monika, ch2e_051, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 21       ; show monika zorder 2 at t43
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 44, 39       ; show sayori 1r zorder 3 at f41
+        dq ENTRY_SAY, name_sayori, ch2e_052, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_053, 18, -1
+        dq ENTRY_SAY, name_sayori, ch2e_054, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_055, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_056, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 23       ; show sayori zorder 2 at t41
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 27       ; show monika zorder 3 at f43
+        dq ENTRY_SAY, name_monika, ch2e_057, 117, -1
+        dq ENTRY_SAY, name_monika, ch2e_058, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_059, 219, -1
+        dq ENTRY_SAY, name_monika, ch2e_060, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_061, 75, -1
+        dq ENTRY_SAY, name_monika, ch2e_062, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_063, 41, -1
+        dq ENTRY_SAY, name_monika, ch2e_064, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, 21       ; show monika 1a zorder 2 at t43
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 20, 33       ; show natsuki 5s zorder 3 at f42
+        dq ENTRY_SAY, name_natsuki, ch2e_065, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 22       ; show natsuki zorder 2 at t42
+        dq ENTRY_SHOW, CHAR_YURI, 0, 38, 34       ; show yuri 4b zorder 3 at f44
+        dq ENTRY_SAY, name_yuri, ch2e_066, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 20       ; show yuri zorder 2 at t44
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 72, -1       ; show sayori 1g
+        dq ENTRY_SAY, 0, ch2e_067, -1, -1
+        dq ENTRY_SAY, 0, ch2e_068, -1, -1
+        dq ENTRY_SAY, 0, ch2e_069, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_070, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_071, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_072, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_073, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 33       ; show natsuki zorder 3 at f42
+        dq ENTRY_SAY, name_natsuki, ch2e_074, 34, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_075, -1, -1
+        dq ENTRY_SAY, 0, ch2e_076, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_077, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_078, 96, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_079, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 22       ; show natsuki zorder 2 at t42
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 39       ; show sayori zorder 3 at f41
+        dq ENTRY_SAY, name_sayori, ch2e_080, 29, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 10, 23       ; show sayori 4a zorder 2 at t41
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 27       ; show monika zorder 3 at f43
+        dq ENTRY_SAY, name_monika, ch2e_081, 75, -1
+        dq ENTRY_SAY, name_monika, ch2e_082, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_083, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 21       ; show monika zorder 2 at t43
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 34       ; show yuri zorder 3 at f44
+        dq ENTRY_SAY, name_yuri, ch2e_084, -1, -1
+        dq ENTRY_SAY, 0, ch2e_085, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2e_086, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2e_087, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 20       ; show yuri zorder 2 at t44
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 39       ; show sayori zorder 3 at f41
+        dq ENTRY_SAY, name_sayori, ch2e_088, 29, -1
+        dq ENTRY_SAY, name_sayori, ch2e_089, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 10, 23       ; show sayori 4a zorder 2 at t41
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 34       ; show yuri zorder 3 at f44
+        dq ENTRY_SAY, name_yuri, ch2e_090, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 20       ; show yuri zorder 2 at t44
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 27       ; show monika zorder 3 at f43
+        dq ENTRY_SAY, name_monika, ch2e_091, 121, -1
+        dq ENTRY_SAY, name_monika, ch2e_092, 218, -1
+        dq ENTRY_SAY, name_monika, ch2e_093, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_094, 41, -1
+        dq ENTRY_SAY, name_monika, ch2e_095, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_096, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, 21       ; show monika 1a zorder 2 at t43
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 33       ; show natsuki zorder 3 at f42
+        dq ENTRY_SAY, name_natsuki, ch2e_097, 183, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 22       ; show natsuki zorder 2 at t42
+        dq ENTRY_SHOW, CHAR_YURI, 0, 37, 34       ; show yuri 3n zorder 3 at f44
+        dq ENTRY_SAY, name_yuri, ch2e_098, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2e_099, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 20       ; show yuri zorder 2 at t44
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 27       ; show monika zorder 3 at f43
+        dq ENTRY_SAY, name_monika, ch2e_100, 21, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 21       ; show monika zorder 2 at t43
+        dq ENTRY_SHOW, CHAR_YURI, 0, 91, 34       ; show yuri 4c zorder 3 at f44
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 58, -1       ; show natsuki 1o
+        dq ENTRY_SAY, name_yuri, ch2e_101, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 20       ; show yuri zorder 2 at t44
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 27       ; show monika zorder 3 at f43
+        dq ENTRY_SAY, name_monika, ch2e_102, 21, -1
+        dq ENTRY_SAY, name_monika, ch2e_103, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 21       ; show monika zorder 2 at t43
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 44, 39       ; show sayori 1r zorder 3 at f41
+        dq ENTRY_SAY, name_sayori, ch2e_104, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 23       ; show sayori zorder 2 at t41
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 27       ; show monika zorder 3 at f43
+        dq ENTRY_SAY, name_monika, ch2e_105, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_106, 28, -1
+        dq ENTRY_SAY, 0, ch2e_107, -1, -1
+        dq ENTRY_SAY, 0, ch2e_108, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  0       ; show monika zorder 2 at t11
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  5       ; show sayori zorder 1 at thide
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  5       ; show natsuki zorder 1 at thide
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  5       ; show yuri zorder 1 at thide
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1       ; hide sayori
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, -1       ; hide natsuki
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0, -1       ; hide yuri
+        dq ENTRY_SAY, name_monika, ch2e_109, 16, -1
+        dq ENTRY_SAY, name_monika, ch2e_110, 123, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, -1       ; show monika 1a
+        dq ENTRY_SAY, 0, ch2e_111, -1, -1
+        dq ENTRY_SAY, 0, ch2e_112, -1, -1
+        dq ENTRY_SAY, 0, ch2e_113, -1, -1
+        dq ENTRY_SAY, 0, ch2e_114, -1, -1
+        dq ENTRY_SAY, 0, ch2e_115, -1, -1
+        dq ENTRY_SAY, 0, ch2e_116, -1, -1
+        dq ENTRY_SAY, 0, ch2e_117, -1, -1
+        dq ENTRY_SAY, 0, ch2e_118, -1, -1
+        dq ENTRY_SAY, 0, ch2e_119, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 40, -1       ; show monika 1j
+        dq ENTRY_SAY, 0, ch2e_120, -1, -1
+        dq ENTRY_SAY, 0, ch2e_121, -1, -1
+        dq ENTRY_SAY, 0, ch2e_122, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, -1       ; show monika 1a
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 27, 16       ; show sayori 4m zorder 3 at f33
+        dq ENTRY_SAY, name_sayori, ch2e_123, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 13       ; show sayori zorder 2 at t33
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SAY, name_monika, ch2e_124, 40, -1
+        dq ENTRY_SAY, name_monika, ch2e_125, 16, -1
+        dq ENTRY_SAY, name_monika, ch2e_126, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_YURI, 0, 113, 43       ; show yuri 2r at l31
+        dq ENTRY_SAY, name_yuri, ch2e_127, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 37       ; show sayori at h33
+        dq ENTRY_SAY, name_sayori, ch2e_128, 150, -1
+        dq ENTRY_SAY, 0, ch2e_129, -1, -1
+        dq ENTRY_SAY, 0, ch2e_130, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  5       ; show monika zorder 1 at thide
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  5       ; show sayori zorder 1 at thide
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  0       ; show yuri zorder 2 at t11
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, -1       ; hide monika
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1       ; hide sayori
+        dq ENTRY_SAY, name_yuri, ch2e_131, 70, -1
+        dq ENTRY_SAY, 0, ch2e_132, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_133, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2e_134, -1, -1
+        dq ENTRY_SAY, 0, ch2e_135, -1, -1
+        dq ENTRY_SAY, 0, ch2e_136, -1, -1
+        dq ENTRY_SAY, 0, ch2e_137, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 12, -1       ; show yuri 2l
+        dq ENTRY_SAY, 0, ch2e_138, -1, -1
+        dq ENTRY_SAY, 0, ch2e_139, -1, -1
+        dq ENTRY_SAY, 0, ch2e_140, -1, -1
+        dq ENTRY_SAY, 0, ch2e_141, -1, -1
+        dq ENTRY_SAY, 0, ch2e_142, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 145, -1       ; show yuri 2t
+        dq ENTRY_SAY, 0, ch2e_143, -1, -1
+        dq ENTRY_SAY, 0, ch2e_144, -1, -1
+        dq ENTRY_SAY, 0, ch2e_145, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2e_146, 63, -1
+        dq ENTRY_SAY, 0, ch2e_147, -1, -1
+        dq ENTRY_SAY, 0, ch2e_148, -1, -1
+        dq ENTRY_SAY, 0, ch2e_149, -1, -1
+        dq ENTRY_SAY, 0, ch2e_150, -1, -1
+        dq ENTRY_SAY, 0, ch2e_151, -1, -1
+        dq ENTRY_SAY, 0, ch2e_152, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  8       ; show yuri at lhide
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0, -1       ; hide yuri
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16,  0       ; show monika 1a zorder 2 at t11
+        dq ENTRY_SAY, name_monika, ch2e_153, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_154, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2e_155, -1, -1
+        dq ENTRY_SAY, 0, ch2e_156, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  3, 11       ; show sayori 1q zorder 2 at t31
+        dq ENTRY_SAY, name_sayori, ch2e_157, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_158, -1, -1
+        dq ENTRY_SAY, 0, ch2e_159, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  0       ; show sayori zorder 2 at t11
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0,  5       ; show monika at thide; hide monika
+        dq ENTRY_SAY, name_sayori, ch2e_160, 18, -1
+        dq ENTRY_SAY, name_sayori, ch2e_161, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_162, 223, -1
+        dq ENTRY_SAY, name_sayori, ch2e_163, 202, -1
+        dq ENTRY_SAY, name_sayori, ch2e_164, 32, -1
+        dq ENTRY_SAY, name_mc, ch2e_165, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_166, 177, -1
+        dq ENTRY_SAY, name_sayori, ch2e_167, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 169, 11       ; show monika 3a zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 81, -1       ; show sayori 1b
+        dq ENTRY_SAY, name_monika, ch2e_168, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_169, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_170, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_171, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 136, -1       ; show sayori 1i
+        dq ENTRY_SAY, name_sayori, ch2e_172, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_173, -1, -1
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0,  5       ; show monika at thide; hide monika
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 175, -1       ; show sayori 1c
+        dq ENTRY_SAY, 0, ch2e_174, -1, -1
+        dq ENTRY_SAY, 0, ch2e_175, -1, -1
+        dq ENTRY_SAY, 0, ch2e_176, -1, -1
+        dq ENTRY_SAY, 0, ch2e_177, -1, -1
+        dq ENTRY_SAY, 0, ch2e_178, -1, -1
+        dq ENTRY_SAY, 0, ch2e_179, -1, -1
+        dq ENTRY_SAY, 0, ch2e_180, -1, -1
+        dq ENTRY_SAY, 0, ch2e_181, -1, -1
+        dq ENTRY_SAY, 0, ch2e_182, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_183, 43, -1
+        dq ENTRY_SAY, name_mc, ch2e_184, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_185, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_186, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_187, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 30, 14       ; show monika 2b zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2e_188, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_189, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_190, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SAY, name_sayori, ch2e_191, 72, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2e_192, 16, -1
+        dq ENTRY_SAY, name_monika, ch2e_193, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SAY, name_sayori, ch2e_194, 18, -1
+        dq ENTRY_SAY, name_sayori, ch2e_195, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_196, 25, -1
+        dq ENTRY_SAY, name_sayori, ch2e_197, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2e_198, 36, -1
+        dq ENTRY_SAY, name_monika, ch2e_199, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SAY, name_sayori, ch2e_200,  3, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2e_201, 16, -1
+        dq ENTRY_SAY, name_monika, ch2e_202, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 20, 16       ; show natsuki 5s zorder 3 at f33
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SAY, name_natsuki, ch2e_203, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_204, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_205, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_206, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 13       ; show natsuki zorder 2 at t33
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SAY, name_sayori, ch2e_207, 72, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
+        dq ENTRY_SAY, name_mc, ch2e_208, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_209, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_210, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_211, -1, -1
+        dq ENTRY_SAY, 0, ch2e_212, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 14, 20       ; show natsuki 2c zorder 2 at t44
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  2, 21       ; show sayori 1a zorder 2 at t43
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, 22       ; show monika 1a zorder 2 at t42
+        dq ENTRY_SHOW, CHAR_YURI, 0, 161, 23       ; show yuri 1e zorder 2 at t41
+        dq ENTRY_SAY, 0, ch2e_213, -1, -1
+        dq ENTRY_SAY, 0, ch2e_214, -1, -1
+        dq ENTRY_SAY, 0, ch2e_215, -1, -1
+        dq ENTRY_SAY, 0, ch2e_216, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_217, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 33       ; show monika zorder 3 at f42
+        dq ENTRY_SAY, name_monika, ch2e_218, 16, -1
+        dq ENTRY_SAY, name_monika, ch2e_219, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_220, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 22       ; show monika zorder 2 at t42
+        dq ENTRY_SAY, name_mc, ch2e_221, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 33       ; show monika zorder 3 at f42
+        dq ENTRY_SAY, name_monika, ch2e_222, 40, -1
+        dq ENTRY_SAY, name_monika, ch2e_223, 16, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 22       ; show monika zorder 2 at t42
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 34       ; show natsuki zorder 3 at f44
+        dq ENTRY_SAY, name_natsuki, ch2e_224, 210, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_225, -1, -1
+        dq ENTRY_SAY, 0, ch2e_226, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  5       ; show sayori zorder 1 at thide
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  5       ; show monika zorder 1 at thide
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  5       ; show yuri zorder 1 at thide
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  0       ; show natsuki zorder 2 at t11
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1       ; hide sayori
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, -1       ; hide monika
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0, -1       ; hide yuri
+        dq ENTRY_SAY, name_natsuki, ch2e_227, 14, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_228, 132, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_229, 131, -1
+        dq ENTRY_SAY, name_monika, ch2e_230, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_231, 220, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_232, 97, -1
+        dq ENTRY_SAY, 0, ch2e_233, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 14, -1       ; show natsuki 2c
+        dq ENTRY_SAY, 0, ch2e_234, -1, -1
+        dq ENTRY_SAY, 0, ch2e_235, -1, -1
+        dq ENTRY_SAY, 0, ch2e_236, -1, -1
+        dq ENTRY_SAY, 0, ch2e_237, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 173, -1       ; show natsuki 2s
+        dq ENTRY_SAY, 0, ch2e_238, -1, -1
+        dq ENTRY_SAY, 0, ch2e_239, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 21, 14       ; show monika 2a zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2e_240, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 160,  6       ; show natsuki 5w zorder 3 at f32
+        dq ENTRY_SAY, name_natsuki, ch2e_241, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_242, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 12       ; show natsuki zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 46, 14       ; show monika 1d zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2e_243, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_244, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 14,  6       ; show natsuki 2c zorder 3 at f32
+        dq ENTRY_SAY, name_natsuki, ch2e_245, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_246, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_247, 132, -1
+        dq ENTRY_SAY, name_natsuki, ch2e_248, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 12       ; show natsuki zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 81, 16       ; show sayori 1b zorder 3 at f33
+        dq ENTRY_SAY, name_sayori, ch2e_249, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_250, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 13       ; show sayori zorder 2 at t33
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  6       ; show natsuki zorder 3 at f32
+        dq ENTRY_SAY, name_natsuki, ch2e_251, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 12       ; show natsuki zorder 2 at t32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2e_252, 16, -1
+        dq ENTRY_SAY, name_monika, ch2e_253, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_254, 30, -1
+        dq ENTRY_SAY, name_monika, ch2e_255, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_256, 117, -1
+        dq ENTRY_SAY, name_monika, ch2e_257, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SAY, name_mc, ch2e_258, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_259, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2e_260, 40, -1
+        dq ENTRY_SAY, name_monika, ch2e_261, 16, -1
+        dq ENTRY_SAY, name_monika, ch2e_262, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_263, 42, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SAY, name_mc, ch2e_264, -1, -1
+        dq ENTRY_MUSIC, 5, 0, -1, -1       ; play music t8
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  0       ; show monika zorder 2 at t11
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  5       ; show sayori zorder 1 at thide
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  5       ; show natsuki zorder 1 at thide
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1       ; hide sayori
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, -1       ; hide natsuki
+        dq ENTRY_SAY, name_monika, ch2e_265, 117, -1
+        dq ENTRY_SAY, name_monika, ch2e_266, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_267, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_268, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_269, -1, -1
+        dq ENTRY_SAY, name_monika, ch2e_270, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 29, 11       ; show sayori 4r zorder 2 at t31
+        dq ENTRY_SAY, name_sayori, ch2e_271, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 38, 13       ; show yuri 4b zorder 2 at t33
+        dq ENTRY_SAY, name_yuri, ch2e_272, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_273, -1, -1
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0, -1       ; hide sayori
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, -1       ; hide monika
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0, -1       ; hide yuri
+        dq ENTRY_SAY, 0, ch2e_274, -1, -1
+        dq ENTRY_SAY, 0, ch2e_275, -1, -1
+        dq ENTRY_SAY, 0, ch2e_276, -1, -1
+        dq ENTRY_SAY, 0, ch2e_277, -1, -1
+        dq ENTRY_SAY, 0, ch2e_278, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  2, 12       ; show sayori 1a zorder 2 at t32
+        dq ENTRY_SAY, name_mc, ch2e_279, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  2       ; show sayori at h32
+        dq ENTRY_SAY, name_sayori, ch2e_280, 18, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 31, 16       ; show natsuki 2d zorder 3 at f33
+        dq ENTRY_SAY, name_natsuki, ch2e_281, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 42, 14       ; show monika 5 zorder 3 at f31
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 13       ; show natsuki zorder 2 at t33
+        dq ENTRY_SAY, name_monika, ch2e_282, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SAY, name_sayori, ch2e_283,  3, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
+        dq ENTRY_SAY, name_mc, ch2e_284, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_285, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 20       ; show natsuki zorder 2 at t44
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 21       ; show sayori zorder 2 at t43
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 22       ; show monika zorder 2 at t42
+        dq ENTRY_SHOW, CHAR_YURI, 0, 90, 39       ; show yuri 1u zorder 3 at f41
+        dq ENTRY_SAY, name_yuri, ch2e_286, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 23       ; show yuri zorder 2 at t41
+        dq ENTRY_SAY, name_mc, ch2e_287, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_288, -1, -1
+        dq ENTRY_SAY, 0, ch2e_289, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 27       ; show sayori zorder 3 at f43
+        dq ENTRY_SAY, name_sayori, ch2e_290, 119, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 21       ; show sayori zorder 2 at t43
+        dq ENTRY_SAY, name_mc, ch2e_291, -1, -1
+        dq ENTRY_SCENE, 0, 3, -1, -1       ; scene bg residential_day with wipeleft_scene
+        dq ENTRY_IF, ch2_end_script_ch1x_else_001, 28, 3, 1
+ch2_end_script_ch1x_else_001:
+        dq ENTRY_SAY, 0, ch2e_292, -1, -1
+        dq ENTRY_SAY, 0, ch2e_293, -1, -1
+        dq ENTRY_SAY, 0, ch2e_294, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_295, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 71,  0       ; show sayori 1k at t11
+        dq ENTRY_SAY, name_sayori, ch2e_296, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_297, 150, -1
+        dq ENTRY_SAY, name_mc, ch2e_298, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_299, 119, -1
+        dq ENTRY_SAY, name_sayori, ch2e_300, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_301, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_302, 82, -1
+        dq ENTRY_SAY, 0, ch2e_303, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_304,  2, -1
+        dq ENTRY_SAY, name_mc, ch2e_305, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_306, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_307, -1, -1
+        dq ENTRY_SAY, name_mc, ch2e_308, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2e_309, 82, -1
+        dq ENTRY_MENU, 2, ch2em_000, -1, -1
+        dq ENTRY_OPTION, ch2end_opt_walk, ch2em_001, 0, -1
+        dq ENTRY_OPTION, ch2end_opt_sayori, ch2em_002, 0, -1
+        dq ENTRY_JUMP, ch2end_after, 0, 0, -1
+ch2end_opt_walk:
+        dq ENTRY_IF, ch2end_opt_yuri, 28, 2, 2
+        dq ENTRY_CALL, ch2pr_end_natsuki_script, 0, 0, -1
+        dq ENTRY_JUMP, ch2end_after, 0, 0, -1
+ch2end_opt_yuri:
+        dq ENTRY_CALL, ch2pr_end_yuri_script, 0, 0, -1
+        dq ENTRY_JUMP, ch2end_after, 0, 0, -1
+ch2end_opt_sayori:
+        dq ENTRY_CALL, ch2pr_end_sayori_script, 0, 0, -1
+ch2end_after:
+        dq ENTRY_SAY, 0, ch2em_003, -1, -1
+        dq ENTRY_SAY, 0, ch2em_004, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch2em_000 db "Well...", 0
+    ch2em_001 db "I would walk home with [ch2_winner].", 0
+    ch2em_002 db "I would still walk home with Sayori.", 0
+    ch2em_003 db "Then again, the festival is only a few days away...", 0
+    ch2em_004 db "Who knows what will happen in that time?", 0
+
+    ch2es_000 db "Sayori...", 0
+    ch2es_001 db "You really think I would ditch you for [ch2_winner]?", 0
+    ch2es_002 db "Eh?!", 0
+    ch2es_003 db "B-But...", 0
+    ch2es_004 db "She's so cute and fun to be around...", 0
+    ch2es_005 db "She's so beautiful and smart...", 0
+    ch2es_006 db "Jeez...", 0
+    ch2es_007 db "I already see her in the club every day.", 0
+    ch2es_008 db "Besides, you always seem to really like going home together...", 0
+    ch2es_009 db "I wouldn't just ruin that for you.", 0
+    ch2es_010 db "You're so silly, [player]...", 0
+    ch2es_011 db "You think about me too much sometimes.", 0
+    ch2es_012 db "[ch2_winner] would deserve it if she wanted it, so...", 0
+    ch2es_013 db "Sayori, I've already made up my mind.", 0
+    ch2es_014 db "I really can't figure you out sometimes...", 0
+    ch2es_015 db "Sorry...", 0
+    ch2es_016 db "Besides, what's the point in speculating something that's never going to happen?", 0
+    ch2es_017 db "Hm...", 0
+    ch2es_018 db "The conversation trails off.", 0
+    ch2es_019 db "It's kind of a weird thing for Sayori to care so much about...", 0
+    ch2es_020 db "But I want to respect her and keep her happy, too.", 0
+
+    ch2pr_end_sayori_script:
+        dq ENTRY_SAY, name_mc, ch2es_000, -1, -1
+        dq ENTRY_SAY, name_mc, ch2es_001, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2es_002, 176, -1
+        dq ENTRY_SAY, name_sayori, ch2es_003, -1, -1
+        dq ENTRY_IF, ch2_end_sayori_script_ch1x_else_001, 28, 3, 2
+        dq ENTRY_SAY, name_sayori, ch2es_004, -1, -1
+        dq ENTRY_JUMP, ch2_end_sayori_script_ch1x_end_002, 0, 0, -1
+ch2_end_sayori_script_ch1x_else_001:
+        dq ENTRY_SAY, name_sayori, ch2es_005, -1, -1
+ch2_end_sayori_script_ch1x_end_002:
+        dq ENTRY_SAY, name_mc, ch2es_006, -1, -1
+        dq ENTRY_SAY, name_mc, ch2es_007, -1, -1
+        dq ENTRY_SAY, name_mc, ch2es_008, -1, -1
+        dq ENTRY_SAY, name_mc, ch2es_009, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2es_010, 82, -1
+        dq ENTRY_SAY, name_sayori, ch2es_011, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2es_012, -1, -1
+        dq ENTRY_SAY, name_mc, ch2es_013, -1, -1
+        dq ENTRY_SAY, name_mc, ch2es_014, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2es_015, -1, -1
+        dq ENTRY_SAY, name_mc, ch2es_016, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2es_017, 71, -1
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0,  5       ; show sayori at thide; hide sayori
+        dq ENTRY_SAY, 0, ch2es_018, -1, -1
+        dq ENTRY_SAY, 0, ch2es_019, -1, -1
+        dq ENTRY_SAY, 0, ch2es_020, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch2en_000 db "Walking home with Natsuki, huh...", 0
+    ch2en_001 db "Why does the thought of that make my heart pound...?", 0
+    ch2en_002 db "I mean...", 0
+    ch2en_003 db "I think I would be afraid of what she'd do to me if I turned her down...", 0
+    ch2en_004 db "Isn't she so cute and fun to be around?", 0
+
+    ch2pr_end_natsuki_script:
+        dq ENTRY_SAY, name_mc, ch2en_000, -1, -1
+        dq ENTRY_SAY, 0, ch2en_001, -1, -1
+        dq ENTRY_SAY, name_mc, ch2en_002, -1, -1
+        dq ENTRY_SAY, name_mc, ch2en_003, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2en_004, 18, -1
+        dq ENTRY_JUMP, ch2pr_end_shared_script, 0, 0, -1       ; jump ch2_end_shared
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch2ey_000 db "Walking home with Yuri, huh...", 0
+    ch2ey_001 db "Why does the thought of that make my heart pound...?", 0
+    ch2ey_002 db "I mean...", 0
+    ch2ey_003 db "Given how hard it is for her to socialize, I would feel awful turning her down, so...", 0
+    ch2ey_004 db "Isn't she so beautiful and smart?", 0
+
+    ch2pr_end_yuri_script:
+        dq ENTRY_SAY, name_mc, ch2ey_000, -1, -1
+        dq ENTRY_SAY, 0, ch2ey_001, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ey_002, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ey_003, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2ey_004, 18, -1
+        dq ENTRY_JUMP, ch2pr_end_shared_script, 0, 0, -1       ; jump ch2_end_shared
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch2esh_000 db "That has nothing to do with what I just said!", 0
+    ch2esh_001 db "Ahaha! You admitted it!", 0
+    ch2esh_002 db "Jeez...", 0
+    ch2esh_003 db "There's not even any point in speculating something that's never going to happen.", 0
+    ch2esh_004 db "Well, maybe...", 0
+    ch2esh_005 db "But I just like to think about it.", 0
+    ch2esh_006 db "It's not long before you won't need me anymore, you know?", 0
+    ch2esh_007 db "Need you...?", 0
+    ch2esh_008 db "Sayori...", 0
+    ch2esh_009 db "I can't figure out how you're seeing things in your head right now.", 0
+    ch2esh_010 db "Sorry...", 0
+    ch2esh_011 db "Everyone is different...", 0
+    ch2esh_012 db "Nobody in the club is a replacement for you.", 0
+    ch2esh_013 db "Hmm...", 0
+    ch2esh_014 db "If you say so...", 0
+    ch2esh_015 db "The conversation trails off, and I'm left feeling awkward.", 0
+    ch2esh_016 db "But it was kind of her fault for trapping me with such a weird question...", 0
+    ch2esh_017 db "I can't just lie to her.", 0
+    ch2esh_018 db "But if there's something that makes her happy, I would hate to take that away from her.", 0
+    ch2esh_019 db "That's why I said there's no point in speculating.", 0
+
+ch2pr_end_shared_script:
+        dq ENTRY_SAY, name_mc, ch2esh_000, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2esh_001, 202, -1
+        dq ENTRY_SAY, name_mc, ch2esh_002, -1, -1
+        dq ENTRY_SAY, name_mc, ch2esh_003, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2esh_004, 119, -1
+        dq ENTRY_SAY, name_sayori, ch2esh_005, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2esh_006, 82, -1
+        dq ENTRY_SAY, name_mc, ch2esh_007, -1, -1
+        dq ENTRY_SAY, name_mc, ch2esh_008, -1, -1
+        dq ENTRY_SAY, name_mc, ch2esh_009, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2esh_010, -1, -1
+        dq ENTRY_SAY, name_mc, ch2esh_011, -1, -1
+        dq ENTRY_SAY, name_mc, ch2esh_012, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2esh_013, 71, -1
+        dq ENTRY_SAY, name_sayori, ch2esh_014, -1, -1
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0,  5       ; show sayori at thide; hide sayori
+        dq ENTRY_SAY, 0, ch2esh_015, -1, -1
+        dq ENTRY_SAY, 0, ch2esh_016, -1, -1
+        dq ENTRY_SAY, 0, ch2esh_017, -1, -1
+        dq ENTRY_SAY, 0, ch2esh_018, -1, -1
+        dq ENTRY_SAY, 0, ch2esh_019, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1

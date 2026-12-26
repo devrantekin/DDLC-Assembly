@@ -129,10 +129,13 @@ Proje şu an **ch0'ın tamamını oynatabilecek** seviyede.
 - **ch2_main:** 211 konuşma satırıyla birebir port edildi; beyaz ekran
   parlaması + slap sesi (`play sound`/`show white`) ve `f41`/`hf32`
   transformları eklendi.
+- **ch2_end:** festival hazırlığı ve eve dönüş sahnesi (310 satır + son
+  seçim ve Natsuki/Yuri/Sayori dalları) port edildi. `[ch2_winner]` yer
+  tutucusu, menü seçeneklerinde yer tutucu genişletme ve `t8` müziği eklendi.
 
 ### Henüz yok
 
-- **ch2_end** ve ch3-ch4 hikâyesi
+- ch3-ch4 hikâyesi
 - **ch2 exclusive sahneleri** (sayori/natsuki/yuri_exclusive_2) — şu an boş yer tutucu
 - Şiir paylaşımında kelime bazlı tepkiler (itibar puanları hesaplanıyor ama
   henüz kullanılmıyor)

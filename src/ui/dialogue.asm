@@ -51,6 +51,9 @@ section .rodata
     dlg_empty_string db 0
     tok_player db "[player]", 0
     tok_unfair db "[unfairto]", 0
+    tok_ch2win db "[ch2_winner]", 0
+    win_natsuki db "Natsuki", 0
+    win_yuri db "Yuri", 0
     unfair_sayori db "Sayori", 0
     unfair_yuri db "Yuri", 0
 
@@ -380,6 +383,7 @@ section .text
 
     extern name_input_get_name
     extern game_unfairto_idx
+    extern poem_winners
 
 
 ; -----------------------------------------
@@ -1288,9 +1292,47 @@ dialogue_expand_text:
     add rax, rcx
     mov dl, [rax + r10]
     cmp dl, [r9 + r10]
-    jne .copy
+    jne .try_ch2
     inc r10d
     jmp .ucmp
+.try_ch2:
+    lea r9, [rel tok_ch2win]
+    xor r10d, r10d
+.ccmp:
+    cmp r10d, 12
+    jae .cmatch
+    mov rax, [rbp-16]
+    add rax, rcx
+    mov dl, [rax + r10]
+    cmp dl, [r9 + r10]
+    jne .copy
+    inc r10d
+    jmp .ccmp
+.cmatch:
+    mov eax, [rel poem_winners + 4]
+    lea rsi, [rel win_natsuki]
+    cmp eax, 2
+    je .cw_copy
+    lea rsi, [rel win_yuri]
+.cw_copy:
+    xor r10d, r10d
+.cw_loop:
+    mov dl, [rsi + r10]
+    test dl, dl
+    jz .cw_done
+    cmp r8d, [rbp-20]
+    jae .end
+    mov rdi, [rbp-8]
+    mov [rdi + r8], dl
+    lea rdi, [rel dlg_style_flags]
+    mov eax, [rbp-24]
+    mov [rdi + r8], al
+    inc r8d
+    inc r10d
+    jmp .cw_loop
+.cw_done:
+    add ecx, 12
+    jmp .loop
 .umatch:
     cmp dword [rel game_unfairto_idx], 1
     je .use_yuri

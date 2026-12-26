@@ -28,9 +28,9 @@ NAME_SYM = {'sayori': 'name_sayori', 'yuri': 'name_yuri', 'natsuki': 'name_natsu
 SPEAKER = {'s': 'sayori', 'n': 'natsuki', 'y': 'yuri', 'm': 'monika', 'mc': 'mc', 'ny': 'ny'}
 BG = {'residential_day': 0, 'corridor': 1, 'club_day': 2, 'class_day': 3, 'black': 4, 'closet': 5}
 TRANS = {'wipeleft_scene': 3, 'wipeleft': 2, 'dissolve': 1, 'dissolve_scene_half': 4, 'open_eyes': 1, 'close_eyes': 1, 'dissolve_cg': 1}
-MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4}
+MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4, 't8': 5}
 COND_CHAR = {'s': 0, 'n': 1, 'y': 2, 'm': 3}
-TRANS_ALIAS = {'h32': 'h11', 'face': 't11', 'f41': 39, 'hf32': 46}
+TRANS_ALIAS = {'h32': 'h11', 'face': 't11', 'f41': 39, 'hf32': 46, 'l31': 43}
 
 # jump <etiket> -> hedef script sembolu
 JUMP_MAP = {
@@ -39,6 +39,7 @@ JUMP_MAP = {
     'ch2_n_med_shared': 'ch2pr_n_med_shared_script',
     'ch2_y_shared': 'ch2pr_y_shared_script',
     'ch2_y_good_shared': 'ch2pr_y_good_shared_script',
+    'ch2_end_shared': 'ch2pr_end_shared_script',
 }
 SHOWPOEM = {'s1': 0, 'n1': 1, 'y1': 2, 'm1': 3, 's2': 4, 'n2': 5, 'y2': 6, 'm2': 7}
 
@@ -116,6 +117,9 @@ def cond_term(t):
         return (COND_CHAR[m.group(1)], ops[m.group(2)], int(m.group(3)))
     if t == 'n_poemearly':
         return (12, 2, 1)
+    m = re.match(r'^ch2_winner == "(\w+)"$', t)
+    if m:
+        return (28, 2, {'Sayori': 1, 'Natsuki': 2, 'Yuri': 3}[m.group(1)])
     m = re.match(r'^poemopinion == "(\w+)"$', t)
     if m:
         return (7, 2, {'bad': -1, 'med': 0, 'good': 1}[m.group(1)])
@@ -529,6 +533,8 @@ def main():
             continue
         if re.match(r'^\$ n_poemearly = False$', s):
             entries.append('        dq ENTRY_SET, 12, 0, -1, -1       ; $ n_poemearly = False')
+            continue
+        if re.match(r'^\$ ch2_winner = ', s):
             continue
         if re.match(r'^\$ skip_poem = True$', s):
             entries.append('        dq ENTRY_SET, 5, 1, -1, -1       ; $ skip_poem = True')

@@ -113,10 +113,11 @@ section .rodata
     music_4 db "assets/bgm/4.wav", 0
     music_6 db "assets/bgm/6.wav", 0
     music_7 db "assets/bgm/7.wav", 0
+    music_8 db "assets/bgm/8.wav", 0
     music_paths:
-        dq music_1, music_2, music_3, music_7, music_6
+        dq music_1, music_2, music_3, music_7, music_6, music_8
     music_loops:
-        dd 22073, 4499, 4618, 2291, 10893
+        dd 22073, 4499, 4618, 2291, 10893, 9938
 
     name_sayori  db "Sayori", 0
     name_mc      db "MC", 0
@@ -1653,6 +1654,7 @@ section .rodata
         dq ENTRY_POEM, 0, 0, 0, -1       ; ikinci siir
         dq ENTRY_CALL, ch2_script, 0, 0, -1     ; ch2_main
         dq ENTRY_CALL, ch1_pr_script, 0, 0, -1  ; ikinci poemresponse
+        dq ENTRY_CALL, ch2_end_script, 0, 0, -1 ; ch2_end
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Karaktere ozel ch1_end dallari (uretilmis).
@@ -1701,6 +1703,7 @@ section .rodata
     nf_z  db "assets/images/natsuki/z.png", 0
     sf_m  db "assets/images/sayori/m.png", 0
     mf_d  db "assets/images/monika/d.png", 0
+    mf_n  db "assets/images/monika/n.png", 0
     mf_b  db "assets/images/monika/b.png", 0
     nf_d  db "assets/images/natsuki/d.png", 0
     nf_h  db "assets/images/natsuki/h.png", 0
@@ -1849,6 +1852,7 @@ section .rodata
         dq nf_2ta
         dq nf_j
         dq nf_n
+        dq mf_n
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -2077,6 +2081,12 @@ section .rodata
         dq 19, 32, 98, CHAR_NATSUKI        ; natsuki 3t
         dq 19, 32, 35, CHAR_NATSUKI        ; natsuki 3z
         dq 43, 16, 17, CHAR_YURI        ; yuri 3l
+        dq 22, 23, 111, CHAR_MONIKA        ; monika 1n
+        dq 42, 30, 50, CHAR_MONIKA        ; monika 4e
+        dq 18, 20, 78, CHAR_NATSUKI        ; natsuki 2x
+        dq 19, 32, 21, CHAR_NATSUKI        ; natsuki 3c
+        dq 19, 32, 40, CHAR_NATSUKI        ; natsuki 3h
+        dq 0, 1, 107, CHAR_SAYORI        ; sayori 1s
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
         dd 0, 0, 0, 0, 0, 0
@@ -2297,6 +2307,12 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0        ; natsuki 3t
         dd 0, 0, 0, 0, 0, 0        ; natsuki 3z
         dd 0, 0, 0, 0, 0, 0        ; yuri 3l
+        dd 0, 0, 0, 0, 0, 0        ; monika 1n
+        dd 0, 0, 0, 0, 0, 0        ; monika 4e
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2x
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 3c
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 3h
+        dd 0, 0, 0, 0, 0, 0        ; sayori 1s
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:
@@ -2404,6 +2420,7 @@ section .bss
     game_menu_active resd 1
     game_menu_after  resq 1
     game_menu_n      resd 1
+    game_menu_buf resb 8*256
     game_menu_labels resq 8
     game_menu_targets resq 8
     game_menu_conds  resd 8
@@ -2477,6 +2494,7 @@ section .text
     global ch0_script
     global ch1_script
     global ch2_script
+    global ch2_end_script
     global sprite_transforms
 
     extern dialogue_show
@@ -2491,6 +2509,7 @@ section .text
     extern poemview_handle_event
     extern poemview_update
     extern dialogue_set_quick_menu
+    extern dialogue_expand_text
     extern dialogue_render
     extern dialogue_handle_event
     extern dialogue_update
@@ -2513,6 +2532,7 @@ section .text
     extern poem_win_appeal
     extern poem_winner
     extern poem_chapter
+    extern poem_winners
     extern poem_s_appeals
     extern poem_n_appeals
     extern poem_y_appeals
@@ -3027,6 +3047,8 @@ game_var_get:
     dec eax                         ; poemopinion (-1/0/1)
     ret
 .cread:
+    cmp edi, 28
+    je .var28
     cmp edi, 16
     jl .readflag
     cmp edi, 31
@@ -3045,6 +3067,13 @@ game_var_get:
     lea r11, [rel poem_y_appeals]
 .appeal_read:
     mov eax, [r11 + rcx*4]
+    ret
+.var28:
+    mov eax, [rel poem_winners + 4]
+    cmp eax, 1
+    jne .ret28
+    mov eax, 3
+.ret28:
     ret
 .readflag:
     cmp edi, 8
@@ -3626,8 +3655,19 @@ game_next_line:
 
 .menu_visible:
     mov eax, [rbp-28]
+    lea r11, [rel game_menu_buf]
+    mov ecx, eax
+    shl ecx, 8
+    add r11, rcx
+    mov [rbp-32], r11
+    mov rdi, r11
+    mov rsi, [rdx+16]
+    mov edx, 255
+    call dialogue_expand_text
+    mov rdx, [rbp-16]
     lea r11, [rel game_menu_labels]
-    mov rcx, [rdx+16]
+    mov eax, [rbp-28]
+    mov rcx, [rbp-32]
     mov [r11 + rax*8], rcx
     lea r11, [rel game_menu_targets]
     mov rcx, [rdx+8]
