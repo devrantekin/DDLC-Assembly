@@ -6073,3 +6073,1769 @@ ch2pr_end_shared_script:
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
+
+    ch2exs_000 db "[player], [player]!", 0
+    ch2exs_001 db "Sayori suddenly comes up to me.", 0
+    ch2exs_002 db "I'm gonna go get some supplies from another classroom.", 0
+    ch2exs_003 db "Want to come with me?", 0
+    ch2exs_004 db "Supplies?", 0
+    ch2exs_005 db "What for?", 0
+    ch2exs_006 db "Well, you know how the festival is coming up?", 0
+    ch2exs_007 db "Me and Monika were gonna make some posters and stuff.", 0
+    ch2exs_008 db "So I need to go find some crayons, and markers, and glue sticks...", 0
+    ch2exs_009 db "Ah, I see.", 0
+    ch2exs_010 db "Sure, I'll go with you.", 0
+    ch2exs_011 db "Yaay~", 0
+    ch2exs_012 db "Okay Monika, we'll be back soon!", 0
+    ch2exs_013 db "Ah, are you going with [player] to get the supplies?", 0
+    ch2exs_014 db "There's no need to trouble yourself.", 0
+    ch2exs_015 db "I'd be happy to go with him.", 0
+    ch2exs_016 db "Aw, but I wanted to go!", 0
+    ch2exs_017 db "It's so much fun exploring empty classrooms and stuff!", 0
+    ch2exs_018 db "Hehe, okay, okay.", 0
+    ch2exs_019 db "It was just a suggestion.", 0
+    ch2exs_020 db "See if you can find poster paper too, okay?", 0
+    ch2exs_021 db "Okaay~!", 0
+    ch2exs_022 db "Ready, [player]?", 0
+    ch2exs_023 db "Yep, let's go.", 0
+    ch2exs_024 db "Sayori and I exit the clubroom.", 0
+    ch2exs_025 db "I follow behind as Sayori hums and skips around the hallway.", 0
+    ch2exs_026 db "Honestly...", 0
+    ch2exs_027 db "It feels like I'm taking a kid to the mall or something.", 0
+    ch2exs_028 db "Sayori finds pleasure in the simplest things sometimes.", 0
+    ch2exs_029 db "Hey, Sayori...", 0
+    ch2exs_030 db "What exactly are we doing for the festival, anyway?", 0
+    ch2exs_031 db "I'm not sure how you would make an event out of literature...", 0
+    ch2exs_032 db "Ehehe!", 0
+    ch2exs_033 db "Me and Monika have it all planned out!", 0
+    ch2exs_034 db "Don't you worry~", 0
+    ch2exs_035 db "Is that so...?", 0
+    ch2exs_036 db "Yup!", 0
+    ch2exs_037 db "We're gonna do a poetry performance!", 0
+    ch2exs_038 db "A performance...?", 0
+    ch2exs_039 db "Of what kind?", 0
+    ch2exs_040 db "Well...", 0
+    ch2exs_041 db "Everyone is gonna take turns on stage...", 0
+    ch2exs_042 db "And recite their favorite poems!", 0
+    ch2exs_043 db "Ah...", 0
+    ch2exs_044 db "That sounds...", 0
+    ch2exs_045 db "...Kind of dull?", 0
+    ch2exs_046 db "[player]!", 0
+    ch2exs_047 db "You're not thinking about it the right way at all!", 0
+    ch2exs_048 db "It's not just about reading poems...", 0
+    ch2exs_049 db "It's about performing them!", 0
+    ch2exs_050 db "Like, you say the lines of the poem like...", 0
+    ch2exs_051 db "{i}Between my feet...{/i}", 0
+    ch2exs_052 db "{i}The last remaining flower beckons to me.{/i}", 0
+    ch2exs_053 db "{i}I twist the stem, freeing it from its clinging roots...{/i}", 0
+    ch2exs_054 db "{i}Caressing the final joyous moment between my fingers.{/i}", 0
+    ch2exs_055 db "{i}But to what ends have I summoned this joy?{/i}", 0
+    ch2exs_056 db "{i}For now when I look in every direction...{/i}", 0
+    ch2exs_057 db "{i}The once-prosperous field before me...{/i}", 0
+    ch2exs_058 db "{i}Is but a barren wasteland!{/i}", 0
+    ch2exs_059 db "...", 0
+    ch2exs_060 db "Like that!!", 0
+    ch2exs_061 db "Sayori...", 0
+    ch2exs_062 db "How do I put this...", 0
+    ch2exs_063 db "I'm sure it's just me, but it's impossible for me to take you seriously when you talk like that...", 0
+    ch2exs_064 db "Ehhh?", 0
+    ch2exs_065 db "You meanie!", 0
+    ch2exs_066 db "I'm working super hard on this, you know!", 0
+    ch2exs_067 db "Ah, I know, I know!", 0
+    ch2exs_068 db "I just meant that it's a pretty unordinary contrast to your cute self.", 0
+    ch2exs_069 db "Ahaha! Don't say that, it's embarrassing!", 0
+    ch2exs_070 db "But I guess that means I'm doing a good job~", 0
+    ch2exs_071 db "Yeah, I guess so...", 0
+    ch2exs_072 db "Aaah, I'm so excited!", 0
+    ch2exs_073 db "The festival is going to be so much fun~", 0
+    ch2exs_074 db "Sayori spins herself around in the hallway again.", 0
+    ch2exs_075 db "Hey, [player], this classroom over here is empty!", 0
+    ch2exs_076 db "Let's begin the mission!", 0
+    ch2exs_077 db "The mission, eh...?", 0
+    ch2exs_078 db "It's been a long time since I've spent time with Sayori like this.", 0
+    ch2exs_079 db "But in the end, she hasn't changed one bit.", 0
+    ch2exs_080 db "She's nothing but a ball of sunshine, drawing happy vibes from the world around her.", 0
+    ch2exs_081 db "It's a pretty nostalgic feeling for me.", 0
+    ch2exs_082 db "As the years went by, I began to hole myself up in my room more and more.", 0
+    ch2exs_083 db "So going adventuring with Sayori brings about a special sort of feeling I forgot I had in me.", 0
+    ch2exs_084 db "The two of us enter the classroom.", 0
+    ch2exs_085 db "Sayori heads straight to the closet, and I follow.", 0
+    ch2exs_086 db "Let's see what we have in here...", 0
+    ch2exs_087 db "...Crayons!!", 0
+    ch2exs_088 db "Sayori pulls a box full of crayons off the shelf.", 0
+    ch2exs_089 db "They're the best brand, too!", 0
+    ch2exs_090 db "They're kind of dirty, though...", 0
+    ch2exs_091 db "Sayori starts pulling various crayons out of the box, reading the color names.", 0
+    ch2exs_092 db "Alright, that's one down.", 0
+    ch2exs_093 db "Don't get distracted, we still need to find--", 0
+    ch2exs_094 db "Wait, I'm looking for my favorite color...", 0
+    ch2exs_095 db "Fine, fine...", 0
+    ch2exs_096 db "Then at least move aside so I can look for the poster paper.", 0
+    ch2exs_097 db "Ah, I dropped one by accident--", 0
+    ch2exs_098 db "{i}Smack!{/i}", 0
+    ch2exs_099 db "Kya--!", 0
+    ch2exs_100 db "Sayori bends over and smacks her forehead right into the shelf.", 0
+    ch2exs_101 db "She falls to the floor, and the crayons spill all over her lap.", 0
+    ch2exs_102 db "Owowowowow...", 0
+    ch2exs_103 db "You okay?", 0
+    ch2exs_104 db "My forehead...", 0
+    ch2exs_105 db "Sayori clutches her forehead.", 0
+    ch2exs_106 db "Jeez, Sayori...", 0
+    ch2exs_107 db "That's just like you, isn't it?", 0
+    ch2exs_108 db "C'mon, let me see.", 0
+    ch2exs_109 db "Since Sayori is sitting on the floor, I grab her by the waist and pull her out of the closet.", 0
+    ch2exs_110 db "You have to move your hands, Sayori...", 0
+    ch2exs_111 db "But it hurts...", 0
+    ch2exs_112 db "Just do it for a second.", 0
+    ch2exs_113 db "Sayori slowly releases her hands from her forehead.", 0
+    ch2exs_114 db "I gently brush her bangs to the side.", 0
+    ch2exs_115 db "Ow--!", 0
+    ch2exs_116 db "Sorry...", 0
+    ch2exs_117 db "There's a huge red mark on the center of her forehead.", 0
+    ch2exs_118 db "A bump is starting to form, as well.", 0
+    ch2exs_119 db "Man, that's gonna swell up.", 0
+    ch2exs_120 db "I should find you some ice...", 0
+    ch2exs_121 db "[player]...", 0
+    ch2exs_122 db "Where would I even find ice around this time...?", 0
+    ch2exs_123 db "Ah, I guess a cold drink would do...", 0
+    ch2exs_124 db "You don't have to--!", 0
+    ch2exs_125 db "I'm fine with--looking like a unicorn--", 0
+    ch2exs_126 db "Even wincing from the pain, Sayori makes a silly joke.", 0
+    ch2exs_127 db "Ahaha, what are you saying?", 0
+    ch2exs_128 db "I'll be right back, okay?", 0
+    ch2exs_129 db "O-Okay...", 0
+    ch2exs_130 db "I pat Sayori on the shoulder and run out into the hallway.", 0
+    ch2exs_131 db "I locate the nearest vending machine.", 0
+    ch2exs_132 db "What should I get...?", 0
+    ch2exs_133 db "It doesn't really matter, since it will be used as an ice pack, rather than to drink.", 0
+    ch2exs_134 db "But I know Sayori likes apple juice, so I purchase that one.", 0
+    ch2exs_135 db "In just a moment, I'm already returning to the classroom where I left Sayori.", 0
+    ch2exs_136 db "She has one palm on her forehead and is using the other hand to clumsily scoop crayons back into the box.", 0
+    ch2exs_137 db "At least they were already in the wrong spots before I spilled them...", 0
+    ch2exs_138 db "Sayori, here.", 0
+    ch2exs_139 db "I hand Sayori the bottle of apple juice.", 0
+    ch2exs_140 db "It's nice and cold...", 0
+    ch2exs_141 db "Sayori opens the cap and starts drinking from it.", 0
+    ch2exs_142 db "Sayori, what are you doing?!", 0
+    ch2exs_143 db "It's for your forehead, idiot!", 0
+    ch2exs_144 db "Ah--", 0
+    ch2exs_145 db "Sorry, I forgot~", 0
+    ch2exs_146 db "Ahahaha!", 0
+    ch2exs_147 db "How hard did you hit your head...?", 0
+    ch2exs_148 db "Sayori places the bottle against the bump on her head.", 0
+    ch2exs_149 db "It stings...", 0
+    ch2exs_150 db "Just bear with it, it'll feel better soon.", 0
+    ch2exs_151 db "Looks like you cleaned up most of the crayons, so that's good.", 0
+    ch2exs_152 db "Hey, [player]...", 0
+    ch2exs_153 db "This kind of reminds you of growing up, doesn't it...?", 0
+    ch2exs_154 db "Eh? What do you mean?", 0
+    ch2exs_155 db "You know how we used to play outside all the time...", 0
+    ch2exs_156 db "I would always try to keep up with you.", 0
+    ch2exs_157 db "You were kind of oblivious in some ways...", 0
+    ch2exs_158 db "Like I usually fell behind or had trouble climbing on the things you did...", 0
+    ch2exs_159 db "But sometimes when I tried to do things I couldn't, I would get myself hurt.", 0
+    ch2exs_160 db "I'd fall and scrape myself, or get a bump...", 0
+    ch2exs_161 db "And I would start crying really hard.", 0
+    ch2exs_162 db "Ahaha!", 0
+    ch2exs_163 db "And you would rush over as quick as you could.", 0
+    ch2exs_164 db "You would try really hard to get me to stop crying.", 0
+    ch2exs_165 db "It was almost like you blamed yourself and were afraid of getting in trouble if someone found out...", 0
+    ch2exs_166 db "Even though it really wasn't your fault at all, you know?", 0
+    ch2exs_167 db "Did I really do that...?", 0
+    ch2exs_168 db "Yeah...you don't remember?", 0
+    ch2exs_169 db "Come to think of it, maybe I do remember a bit...", 0
+    ch2exs_170 db "I guess I was always so focused on my games that I didn't pay enough attention to you.", 0
+    ch2exs_171 db "So in a way, it was my fault.", 0
+    ch2exs_172 db "Kind of like this time, too...", 0
+    ch2exs_173 db "If I wasn't rushing you out of the closet, you probably wouldn't have hit your head.", 0
+    ch2exs_174 db "[player]...", 0
+    ch2exs_175 db "I don't think you realize it, but you're always thinking about other people.", 0
+    ch2exs_176 db "Even after all these years...", 0
+    ch2exs_177 db "You're rushing to help me, even though I'm just being clumsy.", 0
+    ch2exs_178 db "You're really a sweetheart...", 0
+    ch2exs_179 db "D-Don't call me that!", 0
+    ch2exs_180 db "And I don't really do this kind of thing all the time...", 0
+    ch2exs_181 db "I guess when it comes to you, it just feels natural.", 0
+    ch2exs_182 db "Before I even know it, I'm treating you like that.", 0
+    ch2exs_183 db "I guess that's what happens when you've been friends for so long.", 0
+    ch2exs_184 db "Really...?", 0
+    ch2exs_185 db "Maybe you're right...", 0
+    ch2exs_186 db "[player]...", 0
+    ch2exs_187 db "I'm so glad that nothing's changed between us.", 0
+    ch2exs_188 db "Do you think it'll be like this forever?", 0
+    ch2exs_189 db "Forever...?", 0
+    ch2exs_190 db "If I'm honest to myself...", 0
+    ch2exs_191 db "There's no telling where we'll each end up for college, or after that.", 0
+    ch2exs_192 db "So it wouldn't be fair for me to make any promises.", 0
+    ch2exs_193 db "But...", 0
+    ch2exs_194 db "Well, I hope so.", 0
+    ch2exs_195 db "It's been this long already, right?", 0
+    ch2exs_196 db "I can't imagine you ever changing, so my hopes are up.", 0
+    ch2exs_197 db "I'm so happy...", 0
+    ch2exs_198 db "Sayori has a whimsical expression in her eyes.", 0
+    ch2exs_199 db "We remain silent for a moment.", 0
+    ch2exs_200 db "She's so silly and clumsy on the outside that when I see her deep in thought like this...", 0
+    ch2exs_201 db "It makes me not want to disturb her.", 0
+    ch2exs_202 db "I guess we should go back...", 0
+    ch2exs_203 db "I don't want to worry Monika, you know?", 0
+    ch2exs_204 db "Good luck with that.", 0
+    ch2exs_205 db "She's gonna see your forehead either way.", 0
+    ch2exs_206 db "Not if I hide it under my bangs~", 0
+    ch2exs_207 db "Sayori hops to her feet.", 0
+    ch2exs_208 db "A-Aaahh--!", 0
+    ch2exs_209 db "She clutches her forehead again.", 0
+    ch2exs_210 db "Don't stand up so fast after hurting yourself!", 0
+    ch2exs_211 db "Uuuu...", 0
+    ch2exs_212 db "Well, I guess it's too late now...", 0
+    ch2exs_213 db "Anyway, let's go.", 0
+    ch2exs_214 db "I follow Sayori out of the classroom.", 0
+    ch2exs_215 db "Sayori plays with her bangs to try to hide the bump, but without much success.", 0
+    ch2exs_216 db "In a moment, we make it back to the clubroom.", 0
+    ch2exs_217 db "Ah, you're back!", 0
+    ch2exs_218 db "Good timing, I was just about ready to start with sharing our poems.", 0
+    ch2exs_219 db "Eh? Sayori, your forehead...", 0
+    ch2exs_220 db "She's fine, don't worry about--", 0
+    ch2exs_221 db "I was playing with the crayons and smacked my forehead into the shelf!", 0
+    ch2exs_222 db "...", 0
+    ch2exs_223 db "...", 0
+    ch2exs_224 db "...Well, anyway!", 0
+    ch2exs_225 db "Were you able to find everything we needed?", 0
+    ch2exs_226 db "Uh-huh! I have it right--", 0
+    ch2exs_227 db "...Eh?", 0
+    ch2exs_228 db "Sayori frantically glances around herself.", 0
+    ch2exs_229 db "I...forgot all of the stuff!!", 0
+    ch2exs_230 db "Calm down, Sayori.", 0
+    ch2exs_231 db "I have it all right here.", 0
+    ch2exs_232 db "I found the poster paper, too.", 0
+    ch2exs_233 db "Ahaha!", 0
+    ch2exs_234 db "Sounds like you ended up doing all the work, [player].", 0
+    ch2exs_235 db "Ah, well, Sayori--", 0
+    ch2exs_236 db "I fail to come up with an excuse for Sayori.", 0
+    ch2exs_237 db "I made it an adventure!", 0
+    ch2exs_238 db "...Yeah, that.", 0
+    ch2exs_239 db "Ahaha, okay, okay.", 0
+    ch2exs_240 db "In any case, good work!", 0
+    ch2exs_241 db "I'll start working on the posters tonight.", 0
+    ch2exs_242 db "Me too!", 0
+    ch2exs_243 db "...Okay, everyone!", 0
+    ch2exs_244 db "Are you ready to share your poems?", 0
+    ch2exs_245 db "Guess I should grab mine...", 0
+    ch2exs_246 db "After making sure the crayon box is closed tightly, I return to my seat.", 0
+
+    ch2ex_sayori_2_script:
+        dq ENTRY_SCENE, 2, 3, -1, -1       ; scene bg club_day with wipeleft_scene
+        dq ENTRY_SAY, name_sayori, ch2exs_000, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_001, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 18,  0       ; show sayori 1x zorder 2 at t11
+        dq ENTRY_SAY, name_sayori, ch2exs_002, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_003, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_004, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_005, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_006, 85, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_007, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_008, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_009, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_010, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_011, 32, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_012, 23, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  9       ; show sayori zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, 35       ; show monika 1a zorder 3 at f21
+        dq ENTRY_SAY, name_monika, ch2exs_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch2exs_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch2exs_015, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 10       ; show monika zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  8, 47       ; show sayori 1h at s22
+        dq ENTRY_SAY, name_sayori, ch2exs_016, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_017, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 35       ; show monika zorder 3 at f21
+        dq ENTRY_SAY, name_monika, ch2exs_018, 168, -1
+        dq ENTRY_SAY, name_monika, ch2exs_019, 21, -1
+        dq ENTRY_SAY, name_monika, ch2exs_020, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 10       ; show monika zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 36       ; show sayori zorder 3 at f22
+        dq ENTRY_SAY, name_sayori, ch2exs_021, 44, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_022,  2, -1
+        dq ENTRY_SAY, name_mc, ch2exs_023, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 10,  0       ; show sayori 4a zorder 2 at t11
+        dq ENTRY_SCENE, 1, 3, -1, -1       ; scene bg corridor with wipeleft_scene
+        dq ENTRY_SAY, 0, ch2exs_024, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_025, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_026, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_027, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_028, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_029, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_030, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_031, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_032,  3, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_033, 18, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_034, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_035, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_036, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_037, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_038, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_039, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_040, 175, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_041, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_042, 18, -1
+        dq ENTRY_SAY, name_mc, ch2exs_043, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_044, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_045, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_046,  8, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_047, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_048, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_049, 18, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_050, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_051, 141, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_052, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_053, 175, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_054, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_055, 225, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_056, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_057, 137, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  2       ; show sayori at h11
+        dq ENTRY_SAY, name_sayori, ch2exs_058, 27, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_059, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_060, 44, -1
+        dq ENTRY_SAY, name_mc, ch2exs_061, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_062, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_063, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  1,  1       ; show sayori 5c at s11
+        dq ENTRY_SAY, name_sayori, ch2exs_064, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_065, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_066, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_067, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_068, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 202,  0       ; show sayori 4s zorder 2 at t11
+        dq ENTRY_SAY, name_sayori, ch2exs_069, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_070, 181, -1
+        dq ENTRY_SAY, name_mc, ch2exs_071, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  2       ; show sayori at h11
+        dq ENTRY_SAY, name_sayori, ch2exs_072, 29, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_073, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_074, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_075, 18, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_076, -1, -1
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0,  5       ; show sayori at thide; hide sayori
+        dq ENTRY_SAY, name_mc, ch2exs_077, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_078, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_079, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_080, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_081, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_082, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_083, -1, -1
+        dq ENTRY_SCENE, 3, 3, -1, -1       ; scene bg class_day with wipeleft_scene
+        dq ENTRY_SAY, 0, ch2exs_084, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_085, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 81,  0       ; show sayori 1b zorder 2 at t11
+        dq ENTRY_SAY, name_sayori, ch2exs_086, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_087, 23, -1
+        dq ENTRY_SAY, 0, ch2exs_088, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_089, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_090, 81, -1
+        dq ENTRY_SAY, 0, ch2exs_091, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_092, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_093, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_094,  2, -1
+        dq ENTRY_SAY, name_mc, ch2exs_095, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_096, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_097, 81, -1
+        dq ENTRY_FLASH, 250, 153, 1, -1       ; play sound smack + white flash
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 224,  2       ; show sayori 2p at h11
+        dq ENTRY_SAY, 0, ch2exs_098, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_099, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_100, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_101, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  0,  1       ; show sayori 4p at s11
+        dq ENTRY_SAY, name_sayori, ch2exs_102, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_103, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_104, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_105, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_106, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_107, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_108, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_109, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_110, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_111,  7, -1
+        dq ENTRY_SAY, name_mc, ch2exs_112, -1, -1
+        dq ENTRY_CG_SHOW, 12, 0, 1, -1       ; scene s_cg2_base1
+        dq ENTRY_CG_SHOW, 15, 0, 0, -1       ; show s_cg2_exp2
+        dq ENTRY_SAY, 0, ch2exs_113, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_114, -1, -1
+        dq ENTRY_CG_SHOW, 14, 0, 500, -1       ; show s_cg2_exp1 at cgfade
+        dq ENTRY_CG_SHOW, 16, 0, 500, -1       ; show s_cg2_exp3 at cgfade
+        dq ENTRY_SAY, name_sayori, ch2exs_115, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_116, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_117, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_118, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_119, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_120, -1, -1
+        dq ENTRY_CG_HIDE, 16, 0, 0, -1       ; hide s_cg2_exp3
+        dq ENTRY_CG_HIDE, 14, 0, 0, -1       ; hide s_cg2_exp1
+        dq ENTRY_SAY, name_sayori, ch2exs_121, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_122, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_123, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_124, -1, -1
+        dq ENTRY_CG_SHOW, 15, 0, 500, -1       ; show s_cg2_exp2 at cgfade
+        dq ENTRY_CG_HIDE, 15, 0, 0, -1       ; hide s_cg2_exp2
+        dq ENTRY_SAY, name_sayori, ch2exs_125, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_126, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_127, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_128, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_129, -1, -1
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
+        dq ENTRY_SCENE, 1, 3, -1, -1       ; scene bg corridor with wipeleft_scene
+        dq ENTRY_SAY, 0, ch2exs_130, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_131, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_132, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_133, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_134, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_135, -1, -1
+        dq ENTRY_CG_SHOW, 12, 0, 1, -1       ; scene s_cg2_base1
+        dq ENTRY_CG_SHOW, 15, 0, 0, -1       ; show s_cg2_exp2
+        dq ENTRY_MUSIC, 6, 0, -1, -1       ; play music t9
+        dq ENTRY_SAY, 0, ch2exs_136, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_137, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_138, -1, -1
+        dq ENTRY_CG_SHOW, 13, 0, 500, -1       ; show s_cg2_base2 behind s_cg2_exp2 at cgfade
+        dq ENTRY_SAY, 0, ch2exs_139, -1, -1
+        dq ENTRY_CG_SHOW, 15, 0, 500, -1       ; show s_cg2_exp2 at cgfade
+        dq ENTRY_CG_HIDE, 15, 0, 0, -1       ; hide s_cg2_exp2
+        dq ENTRY_SAY, name_sayori, ch2exs_140, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_141, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_142, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_143, -1, -1
+        dq ENTRY_CG_SHOW, 16, 0, 500, -1       ; show s_cg2_exp3 at cgfade
+        dq ENTRY_SAY, name_sayori, ch2exs_144, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_145, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_146, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_147, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_148, -1, -1
+        dq ENTRY_CG_SHOW, 14, 0, 500, -1       ; show s_cg2_exp1 at cgfade
+        dq ENTRY_SAY, name_sayori, ch2exs_149, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_150, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_151, -1, -1
+        dq ENTRY_CG_HIDE, 14, 0, 0, -1       ; hide s_cg2_exp1
+        dq ENTRY_CG_HIDE, 16, 0, 0, -1       ; hide s_cg2_exp3
+        dq ENTRY_SAY, name_sayori, ch2exs_152, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_153, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_154, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_155, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_156, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_157, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_158, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_159, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_160, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_161, -1, -1
+        dq ENTRY_CG_SHOW, 16, 0, 500, -1       ; show s_cg2_exp3 at cgfade
+        dq ENTRY_SAY, name_sayori, ch2exs_162, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_163, -1, -1
+        dq ENTRY_CG_HIDE, 16, 0, 0, -1       ; hide s_cg2_exp3
+        dq ENTRY_SAY, name_sayori, ch2exs_164, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_165, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_166, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_167, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_168, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_169, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_170, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_171, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_172, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_173, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_174, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_175, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_176, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_177, -1, -1
+        dq ENTRY_CG_SHOW, 16, 0, 500, -1       ; show s_cg2_exp3 at cgfade
+        dq ENTRY_SAY, name_sayori, ch2exs_178, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_179, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_180, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_181, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_182, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_183, -1, -1
+        dq ENTRY_CG_HIDE, 16, 0, 0, -1       ; hide s_cg2_exp3
+        dq ENTRY_SAY, name_sayori, ch2exs_184, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_185, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_186, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_187, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_188, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_189, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_190, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_191, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_192, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_193, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_194, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_195, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_196, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_197, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_198, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_199, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_200, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_201, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_202, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_203, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_204, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_205, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_206, -1, -1
+        dq ENTRY_MUSIC, 5, 0, -1, -1       ; play music t8
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  2, 44       ; show sayori 1a zorder 2 at i11
+        dq ENTRY_SCENE, 3, 1, -1, -1       ; scene bg class_day with dissolve_cg
+        dq ENTRY_SAY, 0, ch2exs_207, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  0,  1       ; show sayori 4p at s11
+        dq ENTRY_SAY, name_sayori, ch2exs_208, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_209, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_210, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_211, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_212, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_213, -1, -1
+        dq ENTRY_SCENE, 1, 3, -1, -1       ; scene bg corridor with wipeleft_scene
+        dq ENTRY_SAY, 0, ch2exs_214, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_215, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_216, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  2, 10       ; show sayori 1a zorder 2 at t21
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 41,  9       ; show monika 1b zorder 2 at t22
+        dq ENTRY_SCENE, 2, 3, -1, -1       ; scene bg club_day with wipeleft_scene
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 36       ; show monika zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch2exs_217, -1, -1
+        dq ENTRY_SAY, name_monika, ch2exs_218, -1, -1
+        dq ENTRY_SAY, name_monika, ch2exs_219, 46, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SAY, name_mc, ch2exs_220, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 29, 35       ; show sayori 4r zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, ch2exs_221, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 10       ; show sayori zorder 2 at t21
+        dq ENTRY_SAY, name_mc, ch2exs_222, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 223, 36       ; show monika 3m zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch2exs_223, -1, -1
+        dq ENTRY_SAY, name_monika, ch2exs_224, 92, -1
+        dq ENTRY_SAY, name_monika, ch2exs_225, 16, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 18, 35       ; show sayori 1x zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, ch2exs_226, -1, -1
+        dq ENTRY_SAY, name_sayori, ch2exs_227, 150, -1
+        dq ENTRY_SAY, 0, ch2exs_228, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 27, 48       ; show sayori 4m zorder 3 at hf21
+        dq ENTRY_SAY, name_sayori, ch2exs_229, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 10       ; show sayori zorder 2 at t21
+        dq ENTRY_SAY, name_mc, ch2exs_230, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_231, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_232, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 78, -1       ; show sayori 4b
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 42, 36       ; show monika 5a zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch2exs_233, -1, -1
+        dq ENTRY_SAY, name_monika, ch2exs_234, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SAY, name_mc, ch2exs_235, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_236, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  3, 35       ; show sayori 1q zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, ch2exs_237, -1, -1
+        dq ENTRY_SHOW, CHAR_SAYORI, 0,  2, 10       ; show sayori 1a zorder 2 at t21
+        dq ENTRY_SAY, name_mc, ch2exs_238, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 40, 36       ; show monika 1j zorder 3 at f22
+        dq ENTRY_SAY, name_monika, ch2exs_239, -1, -1
+        dq ENTRY_SAY, name_monika, ch2exs_240, 16, -1
+        dq ENTRY_SAY, name_monika, ch2exs_241, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  9       ; show monika zorder 2 at t22
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 23, 35       ; show sayori 4x zorder 3 at f21
+        dq ENTRY_SAY, name_sayori, ch2exs_242, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  0       ; show monika zorder 2 at t11
+        dq ENTRY_HIDE, CHAR_SAYORI, 0, 0,  5       ; show sayori at thide; hide sayori
+        dq ENTRY_SAY, name_monika, ch2exs_243, 117, -1
+        dq ENTRY_SAY, name_monika, ch2exs_244, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exs_245, -1, -1
+        dq ENTRY_SAY, 0, ch2exs_246, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch2exn_000 db "...", 0
+    ch2exn_001 db "It's not long before Natsuki comes up to me expectantly.", 0
+    ch2exn_002 db "Yeah, yeah.", 0
+    ch2exn_003 db "Don't worry, I kept my promise.", 0
+    ch2exn_004 db "I pull the first volume of Parfait Girls out from my bag.", 0
+    ch2exn_005 db "Natsuki takes it from my hands, then quickly turns it over, presumably to check for wrinkles.", 0
+    ch2exn_006 db "Hey, I'm not that careless...", 0
+    ch2exn_007 db "I handle manga all the time, you know.", 0
+    ch2exn_008 db "I just wanted to make sure!", 0
+    ch2exn_009 db "Can you blame me for being paranoid?", 0
+    ch2exn_010 db "I don't give people my manga every day, you know.", 0
+    ch2exn_011 db "That's true...", 0
+    ch2exn_012 db "I don't blame you.", 0
+    ch2exn_013 db "Well anyway, let me put this one back.", 0
+    ch2exn_014 db "I'm gonna get the next one, okay?", 0
+    ch2exn_015 db "Natsuki makes her way to the closet.", 0
+    ch2exn_016 db "I follow.", 0
+    ch2exn_017 db "So you're gonna tell me everything you thought, right??", 0
+    ch2exn_018 db "Where did this volume leave off again? I forget.", 0
+    ch2exn_019 db "Ah, the chapter ended when Minori and Alice found--", 0
+    ch2exn_020 db "{i}Monika!!{/i}", 0
+    ch2exn_021 db "Natsuki's voice resonates out from inside the closet.", 0
+    ch2exn_022 db "Eh...?", 0
+    ch2exn_023 db "I peer inside.", 0
+    ch2exn_024 db "All of Natsuki's books are lined up on the top shelf.", 0
+    ch2exn_025 db "Did you move my manga again?!", 0
+    ch2exn_026 db "Ah, sorry, sorry!", 0
+    ch2exn_027 db "The teacher got mad at me for taking up so much space in her closet...", 0
+    ch2exn_028 db "So I had to move some stuff around and clean up a little bit.", 0
+    ch2exn_029 db "It's all still there, I just had to organize it a bit!", 0
+    ch2exn_030 db "Ugh...", 0
+    ch2exn_031 db "The top shelf is far above Natsuki's head.", 0
+    ch2exn_032 db "She makes a futile hop, trying to figure out how to reach her manga.", 0
+    ch2exn_033 db "Jeez...!", 0
+    ch2exn_034 db "This is so inconvenient!", 0
+    ch2exn_035 db "I'm moving these all back down.", 0
+    ch2exn_036 db "There's plenty of room on these shelves.", 0
+    ch2exn_037 db "And besides...", 0
+    ch2exn_038 db "They're really pretty to look at when they're all lined up!", 0
+    ch2exn_039 db "Why would you waste that on the top shelf?", 0
+    ch2exn_040 db "Ah, Natsuki...", 0
+    ch2exn_041 db "There's a stool on the wall there.", 0
+    ch2exn_042 db "In the closet, there's a collapsible stool that's hanging on the wall.", 0
+    ch2exn_043 db "If you want, I can reach up there and hand them to you...", 0
+    ch2exn_044 db "I can get them myself!", 0
+    ch2exn_045 db "Natsuki grabs the stool from the wall and unfolds it.", 0
+    ch2exn_046 db "You think I'm too short or something?", 0
+    ch2exn_047 db "I mean--", 0
+    ch2exn_048 db "I {i}knew{/i} it!", 0
+    ch2exn_049 db "Well, you know what?", 0
+    ch2exn_050 db "Just watch me!", 0
+    ch2exn_051 db "Natsuki hops onto the stool, which ends up being a little wobbly because of its collapsible design.", 0
+    ch2exn_052 db "A-Ah...", 0
+    ch2exn_053 db "Careful...", 0
+    ch2exn_054 db "I know what I'm doing!!", 0
+    ch2exn_055 db "Standing on the stool, Natsuki's fingertips reach the top shelf.", 0
+    ch2exn_056 db "The stool would be enough for me to easily grab the books, but Natsuki is being stubborn as usual.", 0
+    ch2exn_057 db "U-Uuuh...", 0
+    ch2exn_058 db "Natsuki uses her fingers to scoot one of the smaller boxes to the edge of the shelf.", 0
+    ch2exn_059 db "See...?", 0
+    ch2exn_060 db "Kyah--!", 0
+    ch2exn_061 db "The box suddenly tips.", 0
+    ch2exn_062 db "Natsuki barely catches it before it falls to the floor.", 0
+    ch2exn_063 db "The stool wobbles.", 0
+    ch2exn_064 db "Wawaa--", 0
+    ch2exn_065 db "Losing balance, Natsuki hops off the stool.", 0
+    ch2exn_066 db "Thankfully, she was able to stay on her feet.", 0
+    ch2exn_067 db "She holds the box triumphantly.", 0
+    ch2exn_068 db "T-There!", 0
+    ch2exn_069 db "Having almost fell, Natsuki is a bit shaken up.", 0
+    ch2exn_070 db "Jeez...", 0
+    ch2exn_071 db "No need to prove yourself to me.", 0
+    ch2exn_072 db "There's no way you'll be able to get the bigger boxes like that.", 0
+    ch2exn_073 db "I can reach them, so just--", 0
+    ch2exn_074 db "I said I can do it!", 0
+    ch2exn_075 db "I don't want your help, okay?", 0
+    ch2exn_076 db "Sigh...", 0
+    ch2exn_077 db "I'm gonna get a chair, so just hang on.", 0
+    ch2exn_078 db "Natsuki forces her way past me out of the closet.", 0
+    ch2exn_079 db "Let's see...", 0
+    ch2exn_080 db "The classroom chairs have the desks attached, so they're too inconvenient to fit into the closet.", 0
+    ch2exn_081 db "Aha!", 0
+    ch2exn_082 db "Natsuki trots over to the teacher's desk, which has a computer chair behind it.", 0
+    ch2exn_083 db "She rolls it on its wheels back over to the closet.", 0
+    ch2exn_084 db "Ah--", 0
+    ch2exn_085 db "It's a little dangerous, since the chair swivels and rolls.", 0
+    ch2exn_086 db "But I've already learned my lesson, so I keep my mouth shut.", 0
+    ch2exn_087 db "Ush--", 0
+    ch2exn_088 db "Natsuki climbs onto the chair, then slowly balances onto her feet.", 0
+    ch2exn_089 db "Since she refuses my help, I take a seat with my back against the side of the doorway and simply watch.", 0
+    ch2exn_090 db "Aha! There we go!", 0
+    ch2exn_091 db "See? I can easily do it now.", 0
+    ch2exn_092 db "Natsuki grabs a stack of manga and bends down to put it on the shelf below.", 0
+    ch2exn_093 db "W-Wahh--", 0
+    ch2exn_094 db "The chair swivels.", 0
+    ch2exn_095 db "Natsuki catches herself on the shelf.", 0
+    ch2exn_096 db "What are you doing??", 0
+    ch2exn_097 db "Can you at least hold the chair steady instead of sitting and doing nothing?", 0
+    ch2exn_098 db "{i}(Who was it who told me not to help...?){/i}", 0
+    ch2exn_099 db "Yeah, yeah...I got you.", 0
+    ch2exn_100 db "I hold the chair while Natsuki reaches back up.", 0
+    ch2exn_101 db "--!", 0
+    ch2exn_102 db "I can...", 0
+    ch2exn_103 db "{i}I can almost see up her skirt?!{/i}", 0
+    ch2exn_104 db "Guh--", 0
+    ch2exn_105 db "I force myself to turn away.", 0
+    ch2exn_106 db "Natsuki seriously didn't think this through...!", 0
+    ch2exn_107 db "Once she realizes, I'll be dead!", 0
+    ch2exn_108 db "Hup--", 0
+    ch2exn_109 db "Natsuki wraps her arms around the Parfait Girls box set, easily the largest one on the shelf.", 0
+    ch2exn_110 db "Uu...heavy...", 0
+    ch2exn_111 db "Hey, [player]...", 0
+    ch2exn_112 db "I-I don't think I can bend down without falling...!", 0
+    ch2exn_113 db "Hurry and take this one...", 0
+    ch2exn_114 db "Eh?", 0
+    ch2exn_115 db "But then I have to let go of the chair...", 0
+    ch2exn_116 db "That's fine...!", 0
+    ch2exn_117 db "Just for a second!", 0
+    ch2exn_118 db "Hurry up...", 0
+    ch2exn_119 db "Alright...!", 0
+    ch2exn_120 db "Let me just stand up.", 0
+    ch2exn_121 db "I slowly release my grip from the chair.", 0
+    ch2exn_122 db "What do you mean 'stand up'?", 0
+    ch2exn_123 db "Natsuki looks down at me.", 0
+    ch2exn_124 db "Why are you all the way back--", 0
+    ch2exn_125 db "E-Eh...?", 0
+    ch2exn_126 db "Natsuki looks like she just realized something, but she'll lose her balance if she moves.", 0
+    ch2exn_127 db "Natsuki, the box--", 0
+    ch2exn_128 db "{i}W-What are you looking at?!{/i}", 0
+    ch2exn_129 db "--!", 0
+    ch2exn_130 db "You're trying to look at my...m-my...", 0
+    ch2exn_131 db "Natsuki's legs shake.", 0
+    ch2exn_132 db "I-I'm not! I was just--", 0
+    ch2exn_133 db "--Natsuki, don't try to move!", 0
+    ch2exn_134 db "Just give me the box!", 0
+    ch2exn_135 db "You...you perv!", 0
+    ch2exn_136 db "You set me up!!", 0
+    ch2exn_137 db "Go away!", 0
+    ch2exn_138 db "Get out!", 0
+    ch2exn_139 db "But--", 0
+    ch2exn_140 db "I'll do it myself!!", 0
+    ch2exn_141 db "A-Ah--", 0
+    ch2exn_142 db "The chair suddenly swivels beneath Natsuki's feet.", 0
+    ch2exn_143 db "Natsuki--!", 0
+    ch2exn_144 db "{i}Kyaaaaa!{/i}", 0
+    ch2exn_145 db "The scene turns to chaos in a split second.", 0
+    ch2exn_146 db "The chair flies from under Natsuki's feet.", 0
+    ch2exn_147 db "Frantically, I try to catch her.", 0
+    ch2exn_148 db "The box topples out of her hands, and the books go flying.", 0
+    ch2exn_149 db "I got you--", 0
+    ch2exn_150 db "{i}Crash!{/i}", 0
+    ch2exn_151 db "The full force of Natsuki's body against me throws me to the ground.", 0
+    ch2exn_152 db "A whole bunch of books pelt me in the face.", 0
+    ch2exn_153 db "Natsuki tries to shield herself with her own arms as her face lands straight on my chest.", 0
+    ch2exn_154 db "Ungh...", 0
+    ch2exn_155 db "My right arm and my back seriously felt the impact.", 0
+    ch2exn_156 db "U-Uu...", 0
+    ch2exn_157 db "Slowly, Natsuki comes to her senses.", 0
+    ch2exn_158 db "Ghk--!", 0
+    ch2exn_159 db "She presses her arms straight into me to prop herself up.", 0
+    ch2exn_160 db "Eh...?", 0
+    ch2exn_161 db "Natsuki seems to realize that it's not the floor that's beneath her.", 0
+    ch2exn_162 db "G-Guuuuu...!!", 0
+    ch2exn_163 db "Gross! Gross!", 0
+    ch2exn_164 db "Ghak--!", 0
+    ch2exn_165 db "A fist pounds into my chest.", 0
+    ch2exn_166 db "Natsuki then hoists herself to her feet.", 0
+    ch2exn_167 db "What were you thinking?!", 0
+    ch2exn_168 db "You sicko!", 0
+    ch2exn_169 db "Everything okay over there...?", 0
+    ch2exn_170 db "I heard a loud noise...", 0
+    ch2exn_171 db "Monika suddenly peers in.", 0
+    ch2exn_172 db "Monika!", 0
+    ch2exn_173 db "See what happens when you put the manga on the top shelf?!", 0
+    ch2exn_174 db "Are you trying to kill your club members or something?", 0
+    ch2exn_175 db "Jeez!", 0
+    ch2exn_176 db "S-Sorry, sorry!", 0
+    ch2exn_177 db "Ahaha...", 0
+    ch2exn_178 db "Oh, and one more thing.", 0
+    ch2exn_179 db "It seems like your most recent club member is a total pervert.", 0
+    ch2exn_180 db "So I hope you're happy.", 0
+    ch2exn_181 db "I didn't--!", 0
+    ch2exn_182 db "Somehow, it's impossible for me to explain this whole bizarre situation to Monika.", 0
+    ch2exn_183 db "I didn't do anything, I swear...!", 0
+    ch2exn_184 db "I know, I know, don't worry~", 0
+    ch2exn_185 db "Monika says that quietly to me.", 0
+    ch2exn_186 db "Looks like I'm off the hook...", 0
+    ch2exn_187 db "Oh no...!", 0
+    ch2exn_188 db "My...my...", 0
+    ch2exn_189 db "Eh?", 0
+    ch2exn_190 db "I look down.", 0
+    ch2exn_191 db "Natsuki is kneeling on the floor, holding one of the books that are scattered all over.", 0
+    ch2exn_192 db "There's a large diagonal crease along the page that she's desperately trying to smooth out.", 0
+    ch2exn_193 db "Ah, it must have landed on the page...", 0
+    ch2exn_194 db "Natsuki tries a bit more to fix the crease, but she can't get it out.", 0
+    ch2exn_195 db "Suddenly, she gives up and slams the book shut, then throws it to the floor.", 0
+    ch2exn_196 db "Instead of continuing to yell, she just lowers her head.", 0
+    ch2exn_197 db "{i}*Sob*{/i}", 0
+    ch2exn_198 db "...Natsuki, are you--", 0
+    ch2exn_199 db "No!", 0
+    ch2exn_200 db "Natsuki's voice squeaks.", 0
+    ch2exn_201 db "I see tears on her face.", 0
+    ch2exn_202 db "Ah...", 0
+    ch2exn_203 db "I'll help get the crease out, okay?", 0
+    ch2exn_204 db "It's partially my fault, so...", 0
+    ch2exn_205 db "Natsuki shakes her head, still looking down.", 0
+    ch2exn_206 db "No...", 0
+    ch2exn_207 db "I don't even care that much...", 0
+    ch2exn_208 db "I'm just...", 0
+    ch2exn_209 db "Having a really bad day today...", 0
+    ch2exn_210 db "Natsuki sobs again.", 0
+    ch2exn_211 db "I didn't mean to take it out on you...", 0
+    ch2exn_212 db "I really didn't mean to!", 0
+    ch2exn_213 db "It's...it's fine.", 0
+    ch2exn_214 db "...Is there anything you want to talk about?", 0
+    ch2exn_215 db "Natsuki shakes her head.", 0
+    ch2exn_216 db "Just...", 0
+    ch2exn_217 db "Every day...", 0
+    ch2exn_218 db "...is...so hard.", 0
+    ch2exn_219 db "I just want to...", 0
+    ch2exn_220 db "...come to the club and...", 0
+    ch2exn_221 db "...", 0
+    ch2exn_222 db "Natsuki falls silent again.", 0
+    ch2exn_223 db "I can't press her, so I can only do what I know how to do.", 0
+    ch2exn_224 db "Alright...", 0
+    ch2exn_225 db "Well, I'll help clean this up.", 0
+    ch2exn_226 db "And I'll move the rest of your manga for you.", 0
+    ch2exn_227 db "Ah.", 0
+    ch2exn_228 db "I pick up volume 2 of Parfait Girls.", 0
+    ch2exn_229 db "We'll set this one aside.", 0
+    ch2exn_230 db "This'll help cheer you up a bit, right?", 0
+    ch2exn_231 db "We can get started on it once I'm done here.", 0
+    ch2exn_232 db "Natsuki looks up with her glossy eyes.", 0
+    ch2exn_233 db "Her lip quivers.", 0
+    ch2exn_234 db "You're...", 0
+    ch2exn_235 db "You're really nice to me...", 0
+    ch2exn_236 db "Eh?", 0
+    ch2exn_237 db "That sounds really strange, coming from Natsuki.", 0
+    ch2exn_238 db "I didn't expect it at all.", 0
+    ch2exn_239 db "Well...", 0
+    ch2exn_240 db "I'm just treating you like a friend, you know?", 0
+    ch2exn_241 db "Nn...", 0
+    ch2exn_242 db "Natsuki lowers her head and stifles another sob.", 0
+    ch2exn_243 db "I'm not sure what happened to her today, but being nice is the least I could do.", 0
+    ch2exn_244 db "The next couple minutes are silent between us as I begin gathering the scattered books.", 0
+    ch2exn_245 db "I make sure to slip them into the box in their correct order.", 0
+    ch2exn_246 db "After a little bit, Natsuki starts helping.", 0
+    ch2exn_247 db "It isn't long before we're done, and I hoist the box onto the shelf where Natsuki wanted to put it.", 0
+    ch2exn_248 db "Then, I get on the stool and quickly finish moving the rest of her books from the top shelf.", 0
+    ch2exn_249 db "Alright--!", 0
+    ch2exn_250 db "That should do it.", 0
+    ch2exn_251 db "I hop off the stool.", 0
+    ch2exn_252 db "Natsuki averts her gaze.", 0
+    ch2exn_253 db "T-Thanks...", 0
+    ch2exn_254 db "Ahaha...", 0
+    ch2exn_255 db "It's nothing.", 0
+    ch2exn_256 db "Natsuki is holding the volume I set aside in her hands.", 0
+    ch2exn_257 db "Alright, I'm ready.", 0
+    ch2exn_258 db "Good.", 0
+    ch2exn_259 db "Even if you weren't, I'd make you anyway.", 0
+    ch2exn_260 db "You're taking responsibility for what you said.", 0
+    ch2exn_261 db "The thing about cheering me up.", 0
+    ch2exn_262 db "If you insist!", 0
+    ch2exn_263 db "We sit in the same spot as last time, and I open the second volume.", 0
+    ch2exn_264 db "Natsuki's mood quickly improves, laughing and pointing things out to me.", 0
+    ch2exn_265 db "She's surprisingly sharp, making note of a lot of subtle repeated jokes and background elements.", 0
+    ch2exn_266 db "In the end, I'm pretty impressed by how everything ties together in this manga.", 0
+    ch2exn_267 db "I guess Natsuki has good taste after all.", 0
+    ch2exn_268 db "After some time, Monika gets our attention as usual, and it's time to share poems again.", 0
+    ch2exn_269 db "Guess I'll be holding onto this for now.", 0
+    ch2exn_270 db "Yep!", 0
+    ch2exn_271 db "Even you sound more enthusiastic this time.", 0
+    ch2exn_272 db "Well, I'm starting to get into it, you know.", 0
+    ch2exn_273 db "Ehehe.", 0
+    ch2exn_274 db "Told you.", 0
+    ch2exn_275 db "Yeah, yeah...", 0
+    ch2exn_276 db "I return to my seat and slip the book into my bag.", 0
+
+    ch2ex_natsuki_2_script:
+        dq ENTRY_MUSIC, 4, 0, -1, -1       ; play music t6
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 13,  0       ; show natsuki 4c zorder 2 at t11
+        dq ENTRY_SCENE, 2, 3, -1, -1       ; scene bg club_day with wipeleft_scene
+        dq ENTRY_SAY, name_natsuki, ch2exn_000, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_001, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_002, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_003, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_004, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_005, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_006, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_007, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_008, 129, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_009, 33, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_010, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_011, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_012, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_013, 204, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_014, -1, -1
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0,  5       ; show natsuki at thide; hide natsuki
+        dq ENTRY_SAY, 0, ch2exn_015, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_016, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 231,  0       ; show natsuki 2l zorder 2 at t11
+        dq ENTRY_SAY, name_natsuki, ch2exn_017, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_018, 66, -1
+        dq ENTRY_SAY, name_mc, ch2exn_019, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 24,  2       ; show natsuki 1e at h11
+        dq ENTRY_SAY, name_natsuki, ch2exn_020, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_021, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_022, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_023, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_024, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_025, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 92, 43       ; show monika 3l at l31
+        dq ENTRY_SAY, name_monika, ch2exn_026, -1, -1
+        dq ENTRY_SAY, name_monika, ch2exn_027, -1, -1
+        dq ENTRY_SAY, name_monika, ch2exn_028, -1, -1
+        dq ENTRY_SAY, name_monika, ch2exn_029, 48, -1
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0,  5       ; show monika at thide; hide monika
+        dq ENTRY_SAY, name_natsuki, ch2exn_030, 59, -1
+        dq ENTRY_SAY, 0, ch2exn_031, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  2       ; show natsuki at h11
+        dq ENTRY_SAY, 0, ch2exn_032, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_033, 96, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_034, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_035, 33, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_036, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_037, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_038, 98, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_039, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_040, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_041, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_042, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_043, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_044, 94, -1
+        dq ENTRY_SAY, 0, ch2exn_045, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_046, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_047, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_048, 101, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_049, 160, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_050, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_051, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_052, 93, -1
+        dq ENTRY_SAY, name_mc, ch2exn_053, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_054, 59, -1
+        dq ENTRY_SAY, 0, ch2exn_055, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_056, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_057, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_058, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_059, 152, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_060, 60, -1
+        dq ENTRY_SAY, 0, ch2exn_061, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_062, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_063, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  2       ; show natsuki at h11
+        dq ENTRY_SAY, name_natsuki, ch2exn_064, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_065, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_066, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_067, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_068, 99, -1
+        dq ENTRY_SAY, 0, ch2exn_069, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_070, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_071, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_072, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_073, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_074, 97, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_075, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_076, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_077, -1, -1
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0,  5       ; show natsuki at thide; hide natsuki
+        dq ENTRY_SAY, 0, ch2exn_078, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_079, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_080, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_081, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_082, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_083, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 80,  0       ; show natsuki 4a zorder 2 at t11
+        dq ENTRY_SAY, name_mc, ch2exn_084, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_085, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_086, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_087, 226, -1
+        dq ENTRY_SAY, 0, ch2exn_088, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_089, -1, -1
+        dq ENTRY_CG_SHOW, 8, 0, 1, -1       ; scene n_cg2_bg
+        dq ENTRY_CG_SHOW, 9, 0, 0, -1       ; show n_cg2_base
+        dq ENTRY_SAY, name_natsuki, ch2exn_090, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_091, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_092, -1, -1
+        dq ENTRY_CG_SHOW, 9, 0, 0, -1       ; show n_cg2_base at n_cg2_wiggle
+        dq ENTRY_SAY, name_natsuki, ch2exn_093, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_094, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_095, -1, -1
+        dq ENTRY_CG_SHOW, 10, 0, 500, -1       ; show n_cg2_exp1 at cgfade
+        dq ENTRY_SAY, name_natsuki, ch2exn_096, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_097, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_098, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_099, -1, -1
+        dq ENTRY_CG_HIDE, 10, 0, 0, -1       ; hide n_cg2_exp1
+        dq ENTRY_SAY, 0, ch2exn_100, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_101, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_102, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_103, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_104, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_105, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_106, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_107, -1, -1
+        dq ENTRY_CG_SHOW, 9, 0, 0, -1       ; show n_cg2_base at n_cg2_wiggle
+        dq ENTRY_SAY, name_natsuki, ch2exn_108, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_109, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_110, -1, -1
+        dq ENTRY_CG_SHOW, 10, 0, 500, -1       ; show n_cg2_exp1 at cgfade
+        dq ENTRY_SAY, name_natsuki, ch2exn_111, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_112, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_113, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_114, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_115, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_116, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_117, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_118, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_119, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_120, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_121, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_122, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_123, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_124, -1, -1
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
+        dq ENTRY_SAY, name_natsuki, ch2exn_125, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_126, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_127, -1, -1
+        dq ENTRY_MUSIC, 3, 0, -1, -1       ; play music t7
+        dq ENTRY_CG_SHOW, 11, 0, 500, -1       ; show n_cg2_exp2 at cgfade
+        dq ENTRY_SAY, name_natsuki, ch2exn_128, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_129, -1, -1
+        dq ENTRY_CG_SHOW, 9, 0, 0, -1       ; show n_cg2_base at n_cg2_wiggle_loop
+        dq ENTRY_CG_SHOW, 10, 0, 0, -1       ; show n_cg2_exp1 at n_cg2_wiggle_loop
+        dq ENTRY_CG_SHOW, 11, 0, 0, -1       ; show n_cg2_exp2 at n_cg2_wiggle_loop
+        dq ENTRY_SAY, name_natsuki, ch2exn_130, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_131, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_132, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_133, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_134, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_135, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_136, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_137, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_138, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_139, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_140, -1, -1
+        dq ENTRY_CG_HIDE, 11, 0, 0, -1       ; hide n_cg2_exp2
+        dq ENTRY_SAY, name_natsuki, ch2exn_141, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_142, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_143, -1, -1
+        dq ENTRY_CG_SHOW, 9, 0, 0, -1       ; show n_cg2_base at n_cg2_wiggle_loop
+        dq ENTRY_CG_SHOW, 10, 0, 0, -1       ; show n_cg2_exp1 at n_cg2_wiggle_loop
+        dq ENTRY_CG_SHOW, 11, 0, 0, -1       ; show n_cg2_exp2 at n_cg2_wiggle_loop
+        dq ENTRY_SAY, name_natsuki, ch2exn_144, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_145, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_146, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_147, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_148, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_149, -1, -1
+        dq ENTRY_CG_SHOW, 9, 0, 0, -1       ; show n_cg2_base at n_cg2_zoom
+        dq ENTRY_CG_SHOW, 10, 0, 0, -1       ; show n_cg2_exp1 at n_cg2_zoom
+        dq ENTRY_CG_SHOW, 11, 0, 0, -1       ; show n_cg2_exp2 at n_cg2_zoom
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
+        dq ENTRY_SAY, 0, ch2exn_150, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_151, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_152, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_153, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_154, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_155, -1, -1
+        dq ENTRY_MUSIC, 5, 0, -1, -1       ; play music t8
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 60,  0       ; show natsuki 1v at face
+        dq ENTRY_SCENE, 5, 1, -1, -1       ; scene bg closet with dissolve_cg
+        dq ENTRY_SAY, name_natsuki, ch2exn_156, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_157, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_158, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_159, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_160, 95, -1
+        dq ENTRY_SAY, 0, ch2exn_161, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_162, 58, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_163, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_164, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_165, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_166, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 131,  0       ; show natsuki 1x zorder 2 at t11
+        dq ENTRY_SAY, name_natsuki, ch2exn_167, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_168, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 46, 14       ; show monika 1d zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2exn_169, -1, -1
+        dq ENTRY_SAY, name_monika, ch2exn_170, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_171, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  6       ; show natsuki zorder 3 at f11
+        dq ENTRY_SAY, name_natsuki, ch2exn_172, 24, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_173, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_174, 130, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_175, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  0       ; show natsuki zorder 2 at t11
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2exn_176, 42, -1
+        dq ENTRY_SAY, name_monika, ch2exn_177, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  6       ; show natsuki zorder 3 at f11
+        dq ENTRY_SAY, name_natsuki, ch2exn_178, 194, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_179, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_180, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  0       ; show natsuki zorder 2 at t11
+        dq ENTRY_SAY, name_mc, ch2exn_181, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_182, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_183, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2exn_184, 121, -1
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0,  5       ; show monika at thide; hide monika
+        dq ENTRY_SAY, 0, ch2exn_185, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_186, -1, -1
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
+        dq ENTRY_SAY, name_natsuki, ch2exn_187, 183, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_188, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 129, -1       ; show natsuki 1m
+        dq ENTRY_SAY, name_mc, ch2exn_189, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_190, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_191, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_192, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_193, -1, -1
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
+        dq ENTRY_SAY, 0, ch2exn_194, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 206, -1       ; show natsuki 12b
+        dq ENTRY_SAY, 0, ch2exn_195, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_196, -1, -1
+        dq ENTRY_MUSIC, 6, 0, -1, -1       ; play music t9
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 227,  1       ; show natsuki 12d at s11
+        dq ENTRY_SAY, name_natsuki, ch2exn_197, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_198, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1,  0       ; show natsuki zorder 2 at t11
+        dq ENTRY_SAY, name_natsuki, ch2exn_199, 228, -1
+        dq ENTRY_SAY, 0, ch2exn_200, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_201, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_202, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_203, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_204, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_205, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_206, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_207, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_208, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_209, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_210, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_211, 230, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_212, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_213, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_214, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 228, -1       ; show natsuki 12f
+        dq ENTRY_SAY, 0, ch2exn_215, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_216, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_217, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_218, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_219, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_220, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_221, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_222, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_223, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_224, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_225, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_226, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_227, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_228, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_229, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_230, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_231, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 229, -1       ; show natsuki 12h
+        dq ENTRY_SAY, 0, ch2exn_232, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_233, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_234, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_235, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_236, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_237, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_238, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_239, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_240, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_241, 228, -1
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0,  5       ; show natsuki at thide; hide natsuki
+        dq ENTRY_SAY, 0, ch2exn_242, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_243, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_244, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_245, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_246, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_247, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_248, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_249, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_250, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_251, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_252, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 233,  0       ; show natsuki 5u at t11
+        dq ENTRY_SAY, name_natsuki, ch2exn_253, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_254, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_255, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_256, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_257, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_258, 232, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_259, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_260, 187, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_261, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_262, -1, -1
+        dq ENTRY_MUSIC, 5, 0, -1, -1       ; play music t8
+        dq ENTRY_SCENE, 2, 3, -1, -1       ; scene bg club_day with wipeleft_scene
+        dq ENTRY_SAY, 0, ch2exn_263, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_264, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_265, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_266, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_267, -1, -1
+        dq ENTRY_SAY, 0, ch2exn_268, -1, -1
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, 204,  0       ; show natsuki 2j zorder 2 at t11
+        dq ENTRY_SAY, name_mc, ch2exn_269, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_270, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_271, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_272, -1, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_273, 26, -1
+        dq ENTRY_SAY, name_natsuki, ch2exn_274, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exn_275, -1, -1
+        dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0,  5       ; show natsuki at thide; hide natsuki
+        dq ENTRY_SAY, 0, ch2exn_276, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch2exy_000 db "Hey, Yuri.", 0
+    ch2exy_001 db "Eh?", 0
+    ch2exy_002 db "Ah...", 0
+    ch2exy_003 db "I suddenly notice that Yuri is reading a different book from the one we've been reading together.", 0
+    ch2exy_004 db "Sorry! I didn't mean to interrupt...", 0
+    ch2exy_005 db "Ah, no...", 0
+    ch2exy_006 db "I was kind of just waiting for you...", 0
+    ch2exy_007 db "Ah, if that's the case...", 0
+    ch2exy_008 db "Why don't we go ahead and get started?", 0
+    ch2exy_009 db "Yes, let's!", 0
+    ch2exy_010 db "Actually, I have a request...", 0
+    ch2exy_011 db "...Do you mind if I make some tea first?", 0
+    ch2exy_012 db "Not at all.", 0
+    ch2exy_013 db "Thanks very much.", 0
+    ch2exy_014 db "If there's one thing that can make my reading time here any better, it's a nice cup of tea.", 0
+    ch2exy_015 db "Not to mention for yourself, as well.", 0
+    ch2exy_016 db "Yuri stands up and makes her way to the closet.", 0
+    ch2exy_017 db "I follow and watch as she retrieves a small water pitcher from the shelf - the kind with a filter inside.", 0
+    ch2exy_018 db "Can you hold this for a second?", 0
+    ch2exy_019 db "Sure...", 0
+    ch2exy_020 db "Yuri hands me the water pitcher and also fetches an electric kettle.", 0
+    ch2exy_021 db "I'm going to plug this in at the teacher's desk, and then we'll go get some water.", 0
+    ch2exy_022 db "She walks past me and sets the kettle down on the teacher's desk.", 0
+    ch2exy_023 db "I simply watch her movements.", 0
+    ch2exy_024 db "To my surprise, the way she moves really contrasts her speaking mannerisms.", 0
+    ch2exy_025 db "Especially because of her long legs, Yuri appears elegant and methodical.", 0
+    ch2exy_026 db "Okay, may I have the water pitcher?", 0
+    ch2exy_027 db "Thanks. I'll be right back.", 0
+    ch2exy_028 db "Ah, I might as well walk with you...", 0
+    ch2exy_029 db "Yeah...why not?", 0
+    ch2exy_030 db "Shall we go, then?", 0
+    ch2exy_031 db "Yeah...", 0
+    ch2exy_032 db "Hm? Where are you two off to?", 0
+    ch2exy_033 db "Eh?", 0
+    ch2exy_034 db "We're just...Yuri was going to make some tea, so...", 0
+    ch2exy_035 db "I suddenly realize how weird it sounds to explain this to Monika.", 0
+    ch2exy_036 db "We're just filling the water pitcher...", 0
+    ch2exy_037 db "Ah, okay!", 0
+    ch2exy_038 db "Sorry, I was just a bit curious...", 0
+    ch2exy_039 db "That's kind of a one-person job, isn't it?", 0
+    ch2exy_040 db "That's--", 0
+    ch2exy_041 db "Monika, please mind your own business for once.", 0
+    ch2exy_042 db "Or do you want to tell me there's something wrong with helping involve [player] in club activities?", 0
+    ch2exy_043 db "E-Eh...?", 0
+    ch2exy_044 db "--!", 0
+    ch2exy_045 db "My mouth gapes.", 0
+    ch2exy_046 db "I...", 0
+    ch2exy_047 db "I suppose there's nothing wrong with that...", 0
+    ch2exy_048 db "Hmph...", 0
+    ch2exy_049 db "Then let's go, [player].", 0
+    ch2exy_050 db "Ah...", 0
+    ch2exy_051 db "Yuri quickly exits the room, and I follow.", 0
+    ch2exy_052 db "Once in the hallway, she suddenly puts her forehead against the wall.", 0
+    ch2exy_053 db "I spoke without thinking...", 0
+    ch2exy_054 db "How could I say something like that...?", 0
+    ch2exy_055 db "Yuri...", 0
+    ch2exy_056 db "I just...", 0
+    ch2exy_057 db "Something about the way she said that...", 0
+    ch2exy_058 db "It made me feel so...irritated.", 0
+    ch2exy_059 db "What's wrong with me...?", 0
+    ch2exy_060 db "No, Yuri.", 0
+    ch2exy_061 db "I think...you did the right thing!", 0
+    ch2exy_062 db "I wasn't expecting it, but...", 0
+    ch2exy_063 db "It's also not right for Monika to judge people like that.", 0
+    ch2exy_064 db "[player]...", 0
+    ch2exy_065 db "How come even when I do something bad...", 0
+    ch2exy_066 db "You're being nice to me?", 0
+    ch2exy_067 db "Because.", 0
+    ch2exy_068 db "Nothing that you do is as bad as you make it seem in your head.", 0
+    ch2exy_069 db "Nobody's perfect.", 0
+    ch2exy_070 db "We have emotions, and we can't always hide them away.", 0
+    ch2exy_071 db "But you always amplify things in your head...", 0
+    ch2exy_072 db "Your mind turns a light rain shower into a hurricane.", 0
+    ch2exy_073 db "Ah...", 0
+    ch2exy_074 db "N-No...", 0
+    ch2exy_075 db "Wouldn't you hate me for something as terrible as that...?", 0
+    ch2exy_076 db "Why would I hate you?", 0
+    ch2exy_077 db "I can't hate someone for having emotions...", 0
+    ch2exy_078 db "What kind of friend would do that?", 0
+    ch2exy_079 db "Friend...you say?", 0
+    ch2exy_080 db "Ah...um...", 0
+    ch2exy_081 db "Yuri lifts her head.", 0
+    ch2exy_082 db "[player]...", 0
+    ch2exy_083 db "I really like...being friends with you!", 0
+    ch2exy_084 db "Ahaha...", 0
+    ch2exy_085 db "Thanks, Yuri.", 0
+    ch2exy_086 db "I like being friends with you too...", 0
+    ch2exy_087 db "I feel kind of awkward saying something like that...", 0
+    ch2exy_088 db "But I'm doing my best to help Yuri feel better.", 0
+    ch2exy_089 db "Anyway...!", 0
+    ch2exy_090 db "Ah-- Yeah...", 0
+    ch2exy_091 db "Shall we go?", 0
+    ch2exy_092 db "Yeah.", 0
+    ch2exy_093 db "Yuri and I walk to the nearest water fountain.", 0
+    ch2exy_094 db "Once we fill up the water pitcher, we return to the classroom.", 0
+    ch2exy_095 db "[player], do you like oolong tea?", 0
+    ch2exy_096 db "Ah, yeah.", 0
+    ch2exy_097 db "Anything is fine.", 0
+    ch2exy_098 db "Very well.", 0
+    ch2exy_099 db "Yuri sets the temperature on the kettle to 200 degrees.", 0
+    ch2exy_100 db "Now it's time to get the teapot.", 0
+    ch2exy_101 db "You really do this properly, don't you?", 0
+    ch2exy_102 db "Of course...", 0
+    ch2exy_103 db "I shouldn't do any less when I'm making tea for others.", 0
+    ch2exy_104 db "Even if I'm not an expert on tea or anything...?", 0
+    ch2exy_105 db "Huhu.", 0
+    ch2exy_106 db "In that case, you'll only be even more impressed.", 0
+    ch2exy_107 db "Ah...perhaps I will!", 0
+    ch2exy_108 db "Yuri fetches the teapot and begins measuring the tea leaves.", 0
+    ch2exy_109 db "To my surprise, she even starts humming a little to herself.", 0
+    ch2exy_110 db "You must be in a good mood now...", 0
+    ch2exy_111 db "Is that so?", 0
+    ch2exy_112 db "I was letting it show...", 0
+    ch2exy_113 db "And you noticed.", 0
+    ch2exy_114 db "I was doing a bit of thinking...", 0
+    ch2exy_115 db "And I decided that I would try expressing myself a little bit more.", 0
+    ch2exy_116 db "It turns out it's not very hard for me to do...", 0
+    ch2exy_117 db "When it's you who's around, anyway.", 0
+    ch2exy_118 db "Ah...", 0
+    ch2exy_119 db "That's great, Yuri!", 0
+    ch2exy_120 db "Just don't push yourself too much.", 0
+    ch2exy_121 db "You're always worrying about me, [player]...", 0
+    ch2exy_122 db "It's very endearing.", 0
+    ch2exy_123 db "That's...", 0
+    ch2exy_124 db "Yuri wasn't kidding...", 0
+    ch2exy_125 db "I don't even know if I can keep up with this...!", 0
+    ch2exy_126 db "I watch Yuri pour a cup of tea for each of us.", 0
+    ch2exy_127 db "[player], I have another request.", 0
+    ch2exy_128 db "Do you mind if we sit on the floor today?", 0
+    ch2exy_129 db "Eh? Why's that?", 0
+    ch2exy_130 db "It's a little bit easier on my back...", 0
+    ch2exy_131 db "I can read with my back against the wall rather than bending over at my desk.", 0
+    ch2exy_132 db "Ah, sorry, I didn't realize.", 0
+    ch2exy_133 db "No worries.", 0
+    ch2exy_134 db "I just have back pain fairly regularly, so I do my best to manage it.", 0
+    ch2exy_135 db "Is that so?", 0
+    ch2exy_136 db "I wonder why that is...", 0
+    ch2exy_137 db "It's most likely because my--", 0
+    ch2exy_138 db "Ah--", 0
+    ch2exy_139 db "M-My...", 0
+    ch2exy_140 db "Your posture, right?", 0
+    ch2exy_141 db "Always hunched over like that while reading...", 0
+    ch2exy_142 db "Yes!", 0
+    ch2exy_143 db "I have terrible reading posture!", 0
+    ch2exy_144 db "So that's why we should sit on the floor.", 0
+    ch2exy_145 db "Fair enough.", 0
+    ch2exy_146 db "I'll go ahead and get the book.", 0
+    ch2exy_147 db "I retrieve the book from my bag.", 0
+    ch2exy_148 db "Ah, I have some chocolate as well...", 0
+    ch2exy_149 db "It's a bag of small chocolate candies that I kept hidden from Sayori's candy radar.", 0
+    ch2exy_150 db "I take it, since it'll go well with the tea.", 0
+    ch2exy_151 db "Yuri and I then sit against the wall, teacups at our sides.", 0
+    ch2exy_152 db "As if in sync, we assume the same reading position as last time, each holding one half of the book.", 0
+    ch2exy_153 db "Except this time...", 0
+    ch2exy_154 db "Our bodies are even closer to each other.", 0
+    ch2exy_155 db "I can't see too well...", 0
+    ch2exy_156 db "--!", 0
+    ch2exy_157 db "Yuri slides closer until our shoulders are touching.", 0
+    ch2exy_158 db "How am I supposed to focus on reading like this...?!", 0
+    ch2exy_159 db "Yuri was always kind of cute, but...", 0
+    ch2exy_160 db "When she's being less apprehensive, it's almost more than I can handle!", 0
+    ch2exy_161 db "Your teacup...", 0
+    ch2exy_162 db "Yuri hands me my teacup.", 0
+    ch2exy_163 db "Holding it with my hand that's not holding the book, I end up in a position that makes it even harder to focus.", 0
+    ch2exy_164 db "Because now I need to worry about making sure I don't accidentally touch her chest...!", 0
+    ch2exy_165 db "Meanwhile, Yuri hasn't noticed a single thing.", 0
+    ch2exy_166 db "She wears her intense reading expression, and I can only presume the world around her has faded away.", 0
+    ch2exy_167 db "I use all of my willpower to focus on reading.", 0
+    ch2exy_168 db "...", 0
+    ch2exy_169 db "After a few minutes, I finally manage to relax a little.", 0
+    ch2exy_170 db "I put the teacup between my legs and fumble with the chocolate wrapper.", 0
+    ch2exy_171 db "Ah, sorry...", 0
+    ch2exy_172 db "I briefly let go of the book to finish opening the wrapper.", 0
+    ch2exy_173 db "You can have as much as you want.", 0
+    ch2exy_174 db "Ah, that's...", 0
+    ch2exy_175 db "That's okay, I won't take any...", 0
+    ch2exy_176 db "Eh? Are you sure?", 0
+    ch2exy_177 db "Well...", 0
+    ch2exy_178 db "If I touch it, then it might get smudges on the pages...", 0
+    ch2exy_179 db "Ah, you're right...", 0
+    ch2exy_180 db "I didn't even think about that.", 0
+    ch2exy_181 db "My bad...", 0
+    ch2exy_182 db "No need to apologize.", 0
+    ch2exy_183 db "I'll hold the book, okay?", 0
+    ch2exy_184 db "Are you sure...?", 0
+    ch2exy_185 db "Of course.", 0
+    ch2exy_186 db "Yuri opens the book with both hands.", 0
+    ch2exy_187 db "She holds it so that I don't have any harder of a time reading from it.", 0
+    ch2exy_188 db "But as a result, her left arm is practically resting on top of my leg.", 0
+    ch2exy_189 db "Well, in that case...", 0
+    ch2exy_190 db "Yuri is already totally focused on reading again.", 0
+    ch2exy_191 db "I take a chocolate candy and pop it into my mouth.", 0
+    ch2exy_192 db "Then, I take another chocolate...", 0
+    ch2exy_193 db "And I hold it up to Yuri.", 0
+    ch2exy_194 db "She doesn't even look away from the book.", 0
+    ch2exy_195 db "She simply parts her lips, as if this situation was completely natural.", 0
+    ch2exy_196 db "But that means I can't stop here!", 0
+    ch2exy_197 db "I apprehensively place the chocolate in her mouth.", 0
+    ch2exy_198 db "Just like that, Yuri closes her lips over it.", 0
+    ch2exy_199 db "Eh...?", 0
+    ch2exy_200 db "Yuri's expression suddenly breaks.", 0
+    ch2exy_201 db "Did...", 0
+    ch2exy_202 db "Did I just...", 0
+    ch2exy_203 db "Yuri looks at me like she needs to confirm what just happened.", 0
+    ch2exy_204 db "U-Um...", 0
+    ch2exy_205 db "[player]...", 0
+    ch2exy_206 db "S-Sorry!", 0
+    ch2exy_207 db "I guess I shouldn't have done that...", 0
+    ch2exy_208 db "Ah, that's...", 0
+    ch2exy_209 db "Well...", 0
+    ch2exy_210 db "Y-You were just helping...", 0
+    ch2exy_211 db "That's something that...friends do...", 0
+    ch2exy_212 db "...Right?", 0
+    ch2exy_213 db "I mean...", 0
+    ch2exy_214 db "Not really in this kind of context, but...", 0
+    ch2exy_215 db "Yeah...", 0
+    ch2exy_216 db "...That's all it was.", 0
+    ch2exy_217 db "Yeah...", 0
+    ch2exy_218 db "Then...", 0
+    ch2exy_219 db "You don't need to stop or anything...", 0
+    ch2exy_220 db "I-I see...", 0
+    ch2exy_221 db "The situation has gotten really tense...", 0
+    ch2exy_222 db "Yuri tries to return to the book.", 0
+    ch2exy_223 db "But I can tell just by her expression that even she can't focus now.", 0
+    ch2exy_224 db "My heart is pounding...", 0
+    ch2exy_225 db "I nervously take another chocolate between my fingers.", 0
+    ch2exy_226 db "But this time, Yuri's eyes meet mine.", 0
+    ch2exy_227 db "...", 0
+    ch2exy_228 db "How did it even come to this...?", 0
+    ch2exy_229 db "Yuri doesn't avert her gaze.", 0
+    ch2exy_230 db "I notice her chest rising and falling to the rhythm of her breaths.", 0
+    ch2exy_231 db "I raise my arm...", 0
+    ch2exy_232 db "Ah...", 0
+    ch2exy_233 db "Like before, Yuri parts her lips.", 0
+    ch2exy_234 db "But...it's different this time.", 0
+    ch2exy_235 db "I take the chocolate and place it in her mouth.", 0
+    ch2exy_236 db "I feel her hot breath on my fingers.", 0
+    ch2exy_237 db "Okay, everyone!", 0
+    ch2exy_238 db "Uwa--", 0
+    ch2exy_239 db "A-Ah!", 0
+    ch2exy_240 db "Yuri jolts back.", 0
+    ch2exy_241 db "It's time to share poems!", 0
+    ch2exy_242 db "[player], you can help Yuri put away the tea stuff, right?", 0
+    ch2exy_243 db "Y-Yeah...of course.", 0
+    ch2exy_244 db "Okay, thanks!", 0
+    ch2exy_245 db "The spell is abruptly broken.", 0
+    ch2exy_246 db "I'll...", 0
+    ch2exy_247 db "I'll take care of the cups...", 0
+    ch2exy_248 db "Yeah...", 0
+    ch2exy_249 db "Yuri picks up the teacups from the floor.", 0
+    ch2exy_250 db "I pick up the bag of chocolates.", 0
+    ch2exy_251 db "In the end, we hastily clean up without so much as a word between us.", 0
+    ch2exy_252 db "I get the feeling this is something neither of us will have the courage to bring up...", 0
+
+    ch2ex_yuri_2_script:
+        dq ENTRY_MUSIC, 4, 0, -1, -1       ; play music t6
+        dq ENTRY_SCENE, 2, 3, -1, -1       ; scene bg club_day with wipeleft_scene
+        dq ENTRY_SAY, name_mc, ch2exy_000, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 61,  0       ; show yuri 2f zorder 2 at t11
+        dq ENTRY_SAY, name_yuri, ch2exy_001, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_002, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_003, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_004, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_005, 52, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_006, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 53, -1       ; show yuri 2a
+        dq ENTRY_SAY, name_mc, ch2exy_007, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_008, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_009, 197, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_010, 236, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_011, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_012, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_013, 195, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_014, 11, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_015, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  5       ; show yuri zorder 1 at thide
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0, -1       ; hide yuri
+        dq ENTRY_SAY, 0, ch2exy_016, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_017, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 54,  0       ; show yuri 1f zorder 2 at t11
+        dq ENTRY_SAY, name_yuri, ch2exy_018, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_019, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_020, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_021, -1, -1
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0,  5       ; show yuri at thide; hide yuri
+        dq ENTRY_SAY, 0, ch2exy_022, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_023, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_024, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_025, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 54,  0       ; show yuri 1f zorder 2 at t11
+        dq ENTRY_SAY, name_yuri, ch2exy_026, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_027, 11, -1
+        dq ENTRY_SAY, name_mc, ch2exy_028, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_029, 89, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_030, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_031, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 21, 43       ; show monika 2a at l31
+        dq ENTRY_SAY, name_monika, ch2exy_032, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 74, -1       ; show yuri 2e
+        dq ENTRY_SAY, name_mc, ch2exy_033, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_034, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_035, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_036, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2exy_037, -1, -1
+        dq ENTRY_SAY, name_monika, ch2exy_038, 234, -1
+        dq ENTRY_SAY, name_monika, ch2exy_039, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 36, 11       ; show monika 4a zorder 2 at t31
+        dq ENTRY_SAY, name_mc, ch2exy_040, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  6       ; show yuri zorder 3 at f11
+        dq ENTRY_SAY, name_yuri, ch2exy_041, 104, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_042, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  0       ; show yuri zorder 2 at t11
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2exy_043, 68, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SAY, name_mc, ch2exy_044, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_045, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2exy_046, 42, -1
+        dq ENTRY_SAY, name_monika, ch2exy_047, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  6       ; show yuri zorder 3 at f11
+        dq ENTRY_SAY, name_yuri, ch2exy_048, 12, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_049, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  0       ; show yuri zorder 2 at t11
+        dq ENTRY_SAY, name_mc, ch2exy_050, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_051, -1, -1
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
+        dq ENTRY_SHOW, CHAR_YURI, 0, 91,  0       ; show yuri 4c zorder 2 at t11
+        dq ENTRY_SCENE, 1, 3, -1, -1       ; scene bg corridor with wipeleft_scene
+        dq ENTRY_SAY, 0, ch2exy_052, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_053, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_054, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_055, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_056, 38, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_057, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_058, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_059, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_060, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_061, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_062, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_063, -1, -1
+        dq ENTRY_MUSIC, 6, 0, -1, -1       ; play music t9
+        dq ENTRY_SAY, name_yuri, ch2exy_064, 149, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_065, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_066, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_067, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_068, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_069, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_070, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_071, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_072, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_073, 147, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_074, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_075, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_076, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_077, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_078, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_079, 91, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_080, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_081, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_082, 116, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_083, 167, -1
+        dq ENTRY_SAY, name_mc, ch2exy_084, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_085, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_086, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_087, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_088, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_089, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_090, 50, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_091, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_092, -1, -1
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0,  5       ; show yuri at thide; hide yuri
+        dq ENTRY_SAY, 0, ch2exy_093, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_094, -1, -1
+        dq ENTRY_MUSIC, 4, 0, -1, -1       ; play music t6
+        dq ENTRY_SHOW, CHAR_YURI, 0, 11,  0       ; show yuri 1a zorder 2 at t11
+        dq ENTRY_SCENE, 2, 3, -1, -1       ; scene bg club_day with wipeleft_scene
+        dq ENTRY_SAY, name_yuri, ch2exy_095, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_096, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_097, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_098, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_099, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_100, 54, -1
+        dq ENTRY_SAY, name_mc, ch2exy_101, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_102, 90, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_103, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_104, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_105, 52, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_106, 53, -1
+        dq ENTRY_SAY, name_mc, ch2exy_107, -1, -1
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0,  5       ; show yuri at thide; hide yuri
+        dq ENTRY_SAY, 0, ch2exy_108, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_109, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 195,  0       ; show yuri 1c zorder 2 at t11
+        dq ENTRY_SAY, name_mc, ch2exy_110, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_111, 11, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_112, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_113, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_114, 39, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_115, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_116, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_117, 195, -1
+        dq ENTRY_SAY, name_mc, ch2exy_118, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_119, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_120, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_121, 50, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_122, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_123, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_124, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_125, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_126, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_127, 11, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_128, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_129, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_130, 235, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_131, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_132, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_133, 11, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_134, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_135, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_136, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_137, 54, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_138, 105, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_139, 106, -1
+        dq ENTRY_SAY, name_mc, ch2exy_140, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_141, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_142, 164, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_143, 165, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_144, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_145, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_146, -1, -1
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0,  5       ; show yuri at thide; hide yuri
+        dq ENTRY_SAY, 0, ch2exy_147, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_148, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_149, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_150, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_151, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_152, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_153, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_154, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 110,  0       ; show yuri 2h zorder 2 at t11
+        dq ENTRY_SAY, name_yuri, ch2exy_155, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_156, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 74,  3       ; show yuri 2e at d11
+        dq ENTRY_SAY, 0, ch2exy_157, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_158, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_159, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_160, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_161, 61, -1
+        dq ENTRY_SAY, 0, ch2exy_162, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_163, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_164, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_165, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_166, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_167, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_168, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_169, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_170, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_171, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_172, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_173, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_174, 144, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_175, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_176, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_177, 70, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_178, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_179, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_180, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_181, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_182, 53, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_183, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_184, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_185, -1, -1
+        dq ENTRY_CG_SHOW, 27, 0, 1, -1       ; scene y_cg2_bg
+        dq ENTRY_CG_SHOW, 18, 0, 0, -1       ; show y_cg2_base
+        dq ENTRY_CG_SHOW, 19, 0, 0, -1       ; show y_cg2_details
+        dq ENTRY_CG_SHOW, 26, 0, 0, -1       ; show y_cg2_nochoc
+        dq ENTRY_CG_SHOW, 20, 0, 0, -1       ; show y_cg2_dust1
+        dq ENTRY_CG_SHOW, 21, 0, 0, -1       ; show y_cg2_dust2
+        dq ENTRY_CG_SHOW, 22, 0, 0, -1       ; show y_cg2_dust3
+        dq ENTRY_CG_SHOW, 23, 0, 0, -1       ; show y_cg2_dust4
+        dq ENTRY_SAY, 0, ch2exy_186, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_187, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_188, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_189, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_190, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_191, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_192, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_193, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_194, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_195, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_196, -1, -1
+        dq ENTRY_CG_HIDE, 26, 0, 0, -1       ; hide y_cg2_nochoc
+        dq ENTRY_SAY, 0, ch2exy_197, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_198, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_199, -1, -1
+        dq ENTRY_CG_SHOW, 24, 0, 0, -1       ; show y_cg2_exp2
+        dq ENTRY_SAY, 0, ch2exy_200, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_201, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_202, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_203, -1, -1
+        dq ENTRY_CG_SHOW, 25, 0, 0, -1       ; show y_cg2_exp3
+        dq ENTRY_CG_SHOW, 26, 0, 0, -1       ; show y_cg2_nochoc:
+        dq ENTRY_CG_HIDE, 24, 0, 0, -1       ; hide y_cg2_exp2
+        dq ENTRY_SAY, name_yuri, ch2exy_204, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_205, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_206, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_207, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_208, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_209, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_210, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_211, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_212, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_213, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_214, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_215, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_216, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_217, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_218, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_219, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_220, -1, -1
+        dq ENTRY_CG_HIDE, 25, 0, 0, -1       ; hide y_cg2_exp3
+        dq ENTRY_SAY, 0, ch2exy_221, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_222, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_223, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_224, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_225, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_226, -1, -1
+        dq ENTRY_CG_SHOW, 25, 0, 0, -1       ; show y_cg2_exp3
+        dq ENTRY_SAY, name_yuri, ch2exy_227, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_228, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_229, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_230, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_231, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_232, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_233, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_234, -1, -1
+        dq ENTRY_CG_HIDE, 26, 0, 0, -1       ; hide y_cg2_nochoc
+        dq ENTRY_SAY, 0, ch2exy_235, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_236, -1, -1
+        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 117, 43       ; show monika 4b zorder 2 at l31
+        dq ENTRY_SAY, name_monika, ch2exy_237, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_238, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 115,  0       ; show yuri 3p zorder 2 at t11
+        dq ENTRY_SAY, name_yuri, ch2exy_239, -1, -1
+        dq ENTRY_MUSIC, 2, 0, -1, -1       ; play music t3
+        dq ENTRY_SAY, 0, ch2exy_240, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 37, -1       ; show yuri 3n
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2exy_241, -1, -1
+        dq ENTRY_SAY, name_monika, ch2exy_242, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
+        dq ENTRY_SAY, name_mc, ch2exy_243, -1, -1
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
+        dq ENTRY_SAY, name_monika, ch2exy_244, -1, -1
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0,  5       ; show monika at thide; hide monika
+        dq ENTRY_SAY, 0, ch2exy_245, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_246, 91, -1
+        dq ENTRY_SAY, name_yuri, ch2exy_247, -1, -1
+        dq ENTRY_SAY, name_mc, ch2exy_248, -1, -1
+        dq ENTRY_HIDE, CHAR_YURI, 0, 0,  5       ; show yuri at thide; hide yuri
+        dq ENTRY_SAY, 0, ch2exy_249, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_250, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_251, -1, -1
+        dq ENTRY_SAY, 0, ch2exy_252, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1

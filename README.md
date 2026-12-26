@@ -136,7 +136,9 @@ Proje şu an **ch0'ın tamamını oynatabilecek** seviyede.
 ### Henüz yok
 
 - ch3-ch4 hikâyesi
-- **ch2 exclusive sahneleri** (sayori/natsuki/yuri_exclusive_2) — şu an boş yer tutucu
+- **ch2 exclusive sahneleri:** Sayori, Natsuki ve Yuri için
+  `*_exclusive_2` sahneleri (CG'lerle) port edildi; CG katman sayısı 16'ya
+  çıkarıldı, CG fade-in/out etkinleştirildi, `smack` sesi ve `t9` müziği eklendi.
 - Şiir paylaşımında kelime bazlı tepkiler (itibar puanları hesaplanıyor ama
   henüz kullanılmıyor)
 - **Hızlı menü işlevleri:** History/Skip/Auto/Save/Load/Settings yalnızca

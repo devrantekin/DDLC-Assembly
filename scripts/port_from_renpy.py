@@ -28,9 +28,9 @@ NAME_SYM = {'sayori': 'name_sayori', 'yuri': 'name_yuri', 'natsuki': 'name_natsu
 SPEAKER = {'s': 'sayori', 'n': 'natsuki', 'y': 'yuri', 'm': 'monika', 'mc': 'mc', 'ny': 'ny'}
 BG = {'residential_day': 0, 'corridor': 1, 'club_day': 2, 'class_day': 3, 'black': 4, 'closet': 5}
 TRANS = {'wipeleft_scene': 3, 'wipeleft': 2, 'dissolve': 1, 'dissolve_scene_half': 4, 'open_eyes': 1, 'close_eyes': 1, 'dissolve_cg': 1}
-MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4, 't8': 5}
+MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4, 't8': 5, 't9': 6}
 COND_CHAR = {'s': 0, 'n': 1, 'y': 2, 'm': 3}
-TRANS_ALIAS = {'h32': 'h11', 'face': 't11', 'f41': 39, 'hf32': 46, 'l31': 43}
+TRANS_ALIAS = {'h32': 'h11', 'face': 't11', 'f41': 39, 'hf32': 46, 'l31': 43, 'f11': 6, 'd11': 3, 's22': 47, 'i11': 44, 'hf21': 48}
 
 # jump <etiket> -> hedef script sembolu
 JUMP_MAP = {
@@ -443,6 +443,20 @@ def main():
         if re.match(r'^stop music', s):
             entries.append('        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music')
             continue
+        m = re.match(r'^show (\w+):$', s)
+        if m:
+            if m.group(1) in cgmap:
+                entries.append('        dq ENTRY_CG_SHOW, %d, 0, 0, -1       ; %s' % (cgmap[m.group(1)], s))
+            else:
+                warnings.append('bloklu gorsel atlandi: ' + s)
+            while i < len(rng):
+                r2 = rng[i]
+                if r2.strip() and (len(r2) - len(r2.lstrip())) <= ind:
+                    break
+                i += 1
+            continue
+        if re.match(r'^window (hide|show|auto)', s):
+            continue
         m = re.match(r'^show (\w+)((?: [^ ]+)*)$', s)
         if m and m.group(1) == 'bg':
             warnings.append('show bg atlandi (arka plan zaten ekranda): ' + s)
@@ -500,10 +514,11 @@ def main():
         if re.match(r'^call expression nextscene$', s):
             entries.append('        dq ENTRY_CALL_WIN, %s, 0, 0, -1       ; call expression nextscene (exclusive)' % args.nextscene_table)
             continue
-        m = re.match(r'^play sound "sfx/slap\.ogg"$', s)
+        m = re.match(r'^play sound "sfx/(slap|smack)\.ogg"$', s)
         if m:
-            # show white: alpha 0.6 -> 0.0 (linear 0.25) + slap sesi.
-            entries.append('        dq ENTRY_FLASH, 250, 153, -1, -1       ; play sound slap + white flash')
+            sid = 0 if m.group(1) == 'slap' else 1
+            # show white: alpha 0.6 -> 0.0 (linear 0.25) + ses.
+            entries.append('        dq ENTRY_FLASH, 250, 153, %d, -1       ; play sound %s + white flash' % (sid, m.group(1)))
             continue
         if re.match(r'^show white zorder \d+:$', s):
             # Blok govdesini atla (alpha/linear satirlari).

@@ -546,12 +546,3 @@
         dq ch2ex_natsuki_2_script, ch2ex_natsuki_2_script, ch2ex_natsuki_2_script
         dq ch2ex_yuri_2_script, ch2ex_yuri_2_script, ch2ex_yuri_2_script
 
-    ch2ex_sayori_2_script:
-        dq ENTRY_RETURN, 0, 0, 0, -1
-        dq ENTRY_END, 0, 0, 0, -1
-    ch2ex_natsuki_2_script:
-        dq ENTRY_RETURN, 0, 0, 0, -1
-        dq ENTRY_END, 0, 0, 0, -1
-    ch2ex_yuri_2_script:
-        dq ENTRY_RETURN, 0, 0, 0, -1
-        dq ENTRY_END, 0, 0, 0, -1

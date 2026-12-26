@@ -44,6 +44,7 @@ default rel
 %define ENTRY_CG_HIDE 18
 %define ENTRY_POEM 19
 %define ENTRY_FLASH 20
+%define CG_MAX 16
 
 ; Bellekte tutulan en fazla kompozit ifade dokusu (her biri 960x960).
 %define EXPR_CACHE_MAX 40
@@ -114,10 +115,11 @@ section .rodata
     music_6 db "assets/bgm/6.wav", 0
     music_7 db "assets/bgm/7.wav", 0
     music_8 db "assets/bgm/8.wav", 0
+    music_9 db "assets/bgm/9.wav", 0
     music_paths:
-        dq music_1, music_2, music_3, music_7, music_6, music_8
+        dq music_1, music_2, music_3, music_7, music_6, music_8, music_9
     music_loops:
-        dd 22073, 4499, 4618, 2291, 10893, 9938
+        dd 22073, 4499, 4618, 2291, 10893, 9938, 3172
 
     name_sayori  db "Sayori", 0
     name_mc      db "MC", 0
@@ -1791,13 +1793,39 @@ section .rodata
     cg_y_cg1_base db "assets/images/cg/y_cg1_base.png", 0
     cg_y_cg1_exp1 db "assets/images/cg/y_cg1_exp1.png", 0
     cg_y_cg1_exp2 db "assets/images/cg/y_cg1_exp2.png", 0
+    cg_n_cg2_bg db "assets/images/cg/n_cg2_bg.png", 0
+    cg_n_cg2_base db "assets/images/cg/n_cg2_base.png", 0
+    cg_n_cg2_exp1 db "assets/images/cg/n_cg2_exp1.png", 0
+    cg_n_cg2_exp2 db "assets/images/cg/n_cg2_exp2.png", 0
+    cg_s_cg2_base1 db "assets/images/cg/s_cg2_base1.png", 0
+    cg_s_cg2_base2 db "assets/images/cg/s_cg2_base2.png", 0
+    cg_s_cg2_exp1 db "assets/images/cg/s_cg2_exp1.png", 0
+    cg_s_cg2_exp2 db "assets/images/cg/s_cg2_exp2.png", 0
+    cg_s_cg2_exp3 db "assets/images/cg/s_cg2_exp3.png", 0
+    cg_y_cg2_bg1 db "assets/images/cg/y_cg2_bg1.png", 0
+    cg_y_cg2_base db "assets/images/cg/y_cg2_base.png", 0
+    cg_y_cg2_details db "assets/images/cg/y_cg2_details.png", 0
+    cg_y_cg2_dust1 db "assets/images/cg/y_cg2_dust1.png", 0
+    cg_y_cg2_dust2 db "assets/images/cg/y_cg2_dust2.png", 0
+    cg_y_cg2_dust3 db "assets/images/cg/y_cg2_dust3.png", 0
+    cg_y_cg2_dust4 db "assets/images/cg/y_cg2_dust4.png", 0
+    cg_y_cg2_exp2 db "assets/images/cg/y_cg2_exp2.png", 0
+    cg_y_cg2_exp3 db "assets/images/cg/y_cg2_exp3.png", 0
+    cg_y_cg2_nochoc db "assets/images/cg/y_cg2_nochoc.png", 0
+    cg_y_cg2_bg db "assets/images/cg/y_cg2_bg.png", 0
     cg_paths:
         dq cg_n_cg1_bg, cg_n_cg1_base, cg_n_cg1_exp1, cg_n_cg1_exp2, cg_n_cg1_exp3
         dq cg_y_cg1_base, cg_y_cg1_exp1, cg_y_cg1_exp2
+        dq cg_n_cg2_bg, cg_n_cg2_base, cg_n_cg2_exp1, cg_n_cg2_exp2, cg_s_cg2_base1, cg_s_cg2_base2, cg_s_cg2_exp1, cg_s_cg2_exp2, cg_s_cg2_exp3, cg_y_cg2_bg1, cg_y_cg2_base, cg_y_cg2_details, cg_y_cg2_dust1, cg_y_cg2_dust2, cg_y_cg2_dust3, cg_y_cg2_dust4, cg_y_cg2_exp2, cg_y_cg2_exp3, cg_y_cg2_nochoc, cg_y_cg2_bg
 
     sf_s db "assets/images/sayori/s.png", 0
 
     nf_2ta db "assets/images/natsuki/2ta.png", 0
+    nf_1t  db "assets/images/natsuki/1t.png", 0
+    nf_2td db "assets/images/natsuki/2td.png", 0
+    nf_2tf db "assets/images/natsuki/2tf.png", 0
+    nf_2th db "assets/images/natsuki/2th.png", 0
+    nf_2ti db "assets/images/natsuki/2ti.png", 0
 
     nf_j db "assets/images/natsuki/j.png", 0
 
@@ -1853,6 +1881,7 @@ section .rodata
         dq nf_j
         dq nf_n
         dq mf_n
+        dq nf_1t, nf_2td, nf_2tf, nf_2th, nf_2ti
         dq 0                            ; tablo sonu
 
     ; Ifade -> 3 katman indexi + karakter. 32 baytlik girdiler.
@@ -2086,6 +2115,20 @@ section .rodata
         dq 18, 20, 78, CHAR_NATSUKI        ; natsuki 2x
         dq 19, 32, 21, CHAR_NATSUKI        ; natsuki 3c
         dq 19, 32, 40, CHAR_NATSUKI        ; natsuki 3h
+        dq 42, 23, 89, CHAR_MONIKA        ; monika 3m
+        dq 0, 3, 10, CHAR_SAYORI        ; sayori 2p
+        dq 2, 1, 7, CHAR_SAYORI        ; sayori 3g
+        dq 18, 32, 112, CHAR_NATSUKI        ; natsuki 1
+        dq 18, 32, 113, CHAR_NATSUKI        ; natsuki 12d
+        dq 18, 32, 114, CHAR_NATSUKI        ; natsuki 12f
+        dq 18, 32, 115, CHAR_NATSUKI        ; natsuki 12h
+        dq 18, 32, 116, CHAR_NATSUKI        ; natsuki 12i
+        dq 18, 20, 106, CHAR_NATSUKI        ; natsuki 2l
+        dq 18, 20, 110, CHAR_NATSUKI        ; natsuki 2n
+        dq 105, 29, -1, CHAR_NATSUKI        ; natsuki 5u
+        dq 42, 30, 48, CHAR_MONIKA        ; monika 4j
+        dq 13, 14, 84, CHAR_YURI        ; yuri 1h
+        dq 43, 16, 15, CHAR_YURI        ; yuri 3a
         dq 0, 1, 107, CHAR_SAYORI        ; sayori 1s
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
@@ -2312,6 +2355,20 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0        ; natsuki 2x
         dd 0, 0, 0, 0, 0, 0        ; natsuki 3c
         dd 0, 0, 0, 0, 0, 0        ; natsuki 3h
+        dd 0, 0, 0, 0, 0, 0        ; monika 3m
+        dd 0, 0, 0, 0, 0, 0        ; sayori 2p
+        dd 0, 0, 0, 0, 0, 0        ; sayori 3g
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 1
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 12d
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 12f
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 12h
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 12i
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2l
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 2n
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 5u
+        dd 0, 0, 0, 0, 0, 0        ; monika 4j
+        dd 0, 0, 0, 0, 0, 0        ; yuri 1h
+        dd 0, 0, 0, 0, 0, 0        ; yuri 3a
         dd 0, 0, 0, 0, 0, 0        ; sayori 1s
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
@@ -2364,6 +2421,8 @@ section .rodata
         dd ANIM_REPLACE, 640.0, 0.80     ; i11
         dd ANIM_LEFTIN,  400.0, 0.80     ; l21
         dd ANIM_HOP,     640.0, 0.84     ; hf32
+        dd ANIM_SINK,    880.0, 0.80     ; s22
+        dd ANIM_HOP,     400.0, 0.84     ; hf21
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
     f_half_g    dd 0.5
@@ -2408,13 +2467,13 @@ section .bss
     game_poem_active resd 1
     game_poem_done   resd 1
     game_poemview_active resd 1
-    cg_active resd 4
+    cg_active resd CG_MAX
     cg_id     resd 4
     cg_tex    resq 4
     cg_fade   resd 4
     cg_start  resq 4
-    cg_hiding resd 4
-    cg_hide_t resq 4
+    cg_hiding resd CG_MAX
+    cg_hide_t resq CG_MAX
 
     ; Secim menusu ve cagri yigini.
     game_menu_active resd 1
@@ -2495,6 +2554,9 @@ section .text
     global ch1_script
     global ch2_script
     global ch2_end_script
+    global ch2ex_sayori_2_script
+    global ch2ex_natsuki_2_script
+    global ch2ex_yuri_2_script
     global sprite_transforms
 
     extern dialogue_show
@@ -2557,6 +2619,7 @@ section .text
     extern SDL_SetRenderDrawColor
     extern SDL_SetRenderDrawBlendMode
     extern sfx_play_slap
+    extern sfx_play_smack
     extern cosf
 
 
@@ -2647,7 +2710,7 @@ game_init:
     mov dword [rel game_poemview_active], 0
     xor eax, eax
 .cg_init:
-    cmp eax, 4
+    cmp eax, CG_MAX
     jae .cg_init_done
     lea r11, [rel cg_active]
     mov dword [r11 + rax*4], 0
@@ -2752,7 +2815,7 @@ cg_show:
     ; Zaten aktif mi?
     xor eax, eax
 .same:
-    cmp eax, 4
+    cmp eax, CG_MAX
     jae .find
     lea r11, [rel cg_id]
     cmp [r11 + rax*4], edi
@@ -2768,7 +2831,7 @@ cg_show:
 .find:
     xor eax, eax
 .free:
-    cmp eax, 4
+    cmp eax, CG_MAX
     jae .done
     lea r11, [rel cg_active]
     cmp dword [r11 + rax*4], 0
@@ -2796,6 +2859,25 @@ cg_show:
     mov [r11 + rcx*4], edx
     lea r11, [rel cg_active]
     mov dword [r11 + rcx*4], 1
+    ; Fade suresi (0/1 = yok) ve baslangic zamani.
+    mov esi, [rbp-12]
+    cmp esi, 1
+    jbe .no_fade
+    lea r11, [rel cg_fade]
+    mov [r11 + rcx*4], esi
+    lea r11, [rel cg_hiding]
+    mov dword [r11 + rcx*4], 0
+    mov [rbp-16], ecx
+    call SDL_GetTicks wrt ..plt
+    mov ecx, [rbp-16]
+    lea r11, [rel cg_start]
+    mov [r11 + rcx*8], rax
+    jmp .done
+.no_fade:
+    lea r11, [rel cg_fade]
+    mov dword [r11 + rcx*4], 0
+    lea r11, [rel cg_hiding]
+    mov dword [r11 + rcx*4], 0
 
 .done:
     leave
@@ -2815,7 +2897,7 @@ cg_hide:
     mov [rbp-4], edi
     xor eax, eax
 .find:
-    cmp eax, 4
+    cmp eax, CG_MAX
     jae .done
     lea r11, [rel cg_active]
     cmp dword [r11 + rax*4], 0
@@ -2849,7 +2931,7 @@ cg_hide:
     ; Kalanlari bir yukari kaydir (sira korunur).
 .shift:
     mov eax, [rbp-8]
-    cmp eax, 3
+    cmp eax, CG_MAX-1
     jae .clear_last
     lea r11, [rel cg_tex]
     mov rdx, [r11 + rax*8 + 8]
@@ -2864,11 +2946,15 @@ cg_hide:
     jmp .shift
 .clear_last:
     lea r11, [rel cg_tex]
-    mov qword [r11 + 24], 0
+    mov qword [r11 + (CG_MAX-1)*8], 0
     lea r11, [rel cg_id]
-    mov dword [r11 + 12], 0
+    mov dword [r11 + (CG_MAX-1)*4], 0
     lea r11, [rel cg_active]
-    mov dword [r11 + 12], 0
+    mov dword [r11 + (CG_MAX-1)*4], 0
+    lea r11, [rel cg_fade]
+    mov dword [r11 + (CG_MAX-1)*4], 0
+    lea r11, [rel cg_hiding]
+    mov dword [r11 + (CG_MAX-1)*4], 0
 .done:
     leave
     ret
@@ -2886,7 +2972,7 @@ cg_clear_all:
     mov dword [rbp-4], 0
 .loop:
     mov eax, [rbp-4]
-    cmp eax, 4
+    cmp eax, CG_MAX
     jae .done
     lea r11, [rel cg_active]
     cmp dword [r11 + rax*4], 0
@@ -2924,7 +3010,7 @@ cg_render:
     mov dword [rbp-4], 0
 .loop:
     mov eax, [rbp-4]
-    cmp eax, 4
+    cmp eax, CG_MAX
     jae .done
     lea r11, [rel cg_active]
     cmp dword [r11 + rax*4], 0
@@ -3380,7 +3466,14 @@ game_next_line:
     mov [rel game_flash_dur], edi
     call SDL_GetTicks wrt ..plt
     mov [rel game_flash_start], rax
+    mov rdx, [rbp-8]
+    cmp dword [rdx+24], 1
+    je .flash_smack
     call sfx_play_slap
+    jmp .flash_snd_done
+.flash_smack:
+    call sfx_play_smack
+.flash_snd_done:
     mov rax, [rbp-8]
     add rax, ENTRY_SIZE
     mov [rel game_script_pos], rax
@@ -3416,13 +3509,19 @@ game_next_line:
 ; CG_SHOW: isim = CG id, ifade = 1 ise once hepsini temizle.
 .cg_show_entry:
     mov [rbp-8], rax
-    cmp dword [rax+24], 0
-    je .cg_no_clear
+    cmp dword [rax+24], 1
+    jne .cg_no_clear
     call cg_clear_all
 .cg_no_clear:
     mov rax, [rbp-8]
     mov edi, [rax+8]
     mov esi, [rax+24]
+    cmp esi, 1
+    jbe .cg_zero_fade
+    jmp .cg_do_show
+.cg_zero_fade:
+    xor esi, esi
+.cg_do_show:
     call cg_show
     mov rax, [rbp-8]
     add rax, ENTRY_SIZE
