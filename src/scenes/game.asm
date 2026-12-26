@@ -121,10 +121,11 @@ section .rodata
     music_8 db "assets/bgm/8.wav", 0
     music_9 db "assets/bgm/9.wav", 0
     music_10 db "assets/bgm/10.wav", 0
+    music_d db "assets/bgm/d.wav", 0
     music_paths:
-        dq music_1, music_2, music_3, music_7, music_6, music_8, music_9, music_10
+        dq music_1, music_2, music_3, music_7, music_6, music_8, music_9, music_10, music_d
     music_loops:
-        dd 22073, 4499, 4618, 2291, 10893, 9938, 3172, 5861
+        dd 22073, 4499, 4618, 2291, 10893, 9938, 3172, 5861, 36782
 
     name_sayori  db "Sayori", 0
     name_mc      db "MC", 0
@@ -1668,6 +1669,8 @@ section .rodata
         dq ENTRY_CALL, ch3_end_script, 0, 0, -1 ; ch3_end
         dq ENTRY_SET, 6, 4, -1, -1        ; chapter = 4
         dq ENTRY_CALL, ch4_main_script, 0, 0, -1 ; ch4_main
+        dq ENTRY_SET, 6, 5, -1, -1        ; chapter = 5
+        dq ENTRY_CALL, ch5_main_script, 0, 0, -1 ; ch5_main
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Karaktere ozel ch1_end dallari (uretilmis).
@@ -1676,6 +1679,7 @@ section .rodata
     %include "src/data/ch3_story.inc"
     %include "src/data/ch3_reactions.inc"
     %include "src/data/ch4_story.inc"
+    %include "src/data/ch5_story.inc"
 
     ; Katman dosyalari (index ile).
     sf_1l db "assets/images/sayori/1l.png", 0
@@ -1834,11 +1838,16 @@ section .rodata
     cg_y_cg3_base db "assets/images/cg/y_cg3_base.png", 0
     cg_y_cg3_exp1 db "assets/images/cg/y_cg3_exp1.png", 0
     cg_s_cg3 db "assets/images/cg/s_cg3.png", 0
+    cg_s_kill_bg db "assets/images/cg/s_kill_bg.png", 0
+    cg_s_kill_bg2 db "assets/images/cg/s_kill_bg2.png", 0
+    cg_s_kill db "assets/images/cg/s_kill.png", 0
+    cg_s_kill2 db "assets/images/cg/s_kill2.png", 0
     cg_paths:
         dq cg_n_cg1_bg, cg_n_cg1_base, cg_n_cg1_exp1, cg_n_cg1_exp2, cg_n_cg1_exp3
         dq cg_y_cg1_base, cg_y_cg1_exp1, cg_y_cg1_exp2
         dq cg_n_cg2_bg, cg_n_cg2_base, cg_n_cg2_exp1, cg_n_cg2_exp2, cg_s_cg2_base1, cg_s_cg2_base2, cg_s_cg2_exp1, cg_s_cg2_exp2, cg_s_cg2_exp3, cg_y_cg2_bg1, cg_y_cg2_base, cg_y_cg2_details, cg_y_cg2_dust1, cg_y_cg2_dust2, cg_y_cg2_dust3, cg_y_cg2_dust4, cg_y_cg2_exp2, cg_y_cg2_exp3, cg_y_cg2_nochoc, cg_y_cg2_bg
         dq cg_n_cg3_base, cg_n_cg3_cake, cg_n_cg3_exp1, cg_n_cg3_exp2, cg_y_cg3_base, cg_y_cg3_exp1, cg_s_cg3
+        dq cg_s_kill_bg, cg_s_kill_bg2, cg_s_kill, cg_s_kill2
 
     sf_s db "assets/images/sayori/s.png", 0
 
@@ -2859,12 +2868,14 @@ section .text
     global cur_alpha
     global game_trans_kind
     global game_menu_active
+    global game_poemview_active
     global game_active
     global game_ch1_choice
     global game_chapter
     global game_unfairto_idx
     global game_ch4_scene
     global game_currentname
+    global game_sayori_confess
     global game_script_pos
     global game_next_line
     global game_ret_sp
@@ -2888,6 +2899,7 @@ section .text
     global ch3pr_m_start_script
     global ch4_main_script
     global ch4_end_script
+    global ch5_main_script
     global ch4ex_natsuki_script
     global ch4ex_yuri_script
     global ch4end_yes_script

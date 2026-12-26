@@ -29,7 +29,7 @@ SPEAKER = {'s': 'sayori', 'n': 'natsuki', 'y': 'yuri', 'm': 'monika', 'mc': 'mc'
 BG = {'residential_day': 0, 'corridor': 1, 'club_day': 2, 'class_day': 3, 'black': 4, 'closet': 5,
       'house': 6, 'kitchen': 7, 'bedroom': 8, 'sayori_bedroom': 9}
 TRANS = {'dissolve_scene_full': 4, 'wipeleft_scene': 3, 'wipeleft': 2, 'dissolve': 1, 'dissolve_scene_half': 4, 'open_eyes': 1, 'close_eyes': 1, 'dissolve_cg': 1}
-MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4, 't8': 5, 't9': 6, 't10': 7}
+MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4, 't8': 5, 't9': 6, 't10': 7, 'td': 8}
 COND_CHAR = {'s': 0, 'n': 1, 'y': 2, 'm': 3}
 TRANS_ALIAS = {'h32': 'h11', 'face': 't11', 'f41': 39, 'hf32': 46, 'l31': 43, 'f11': 6, 'd11': 3, 's22': 47, 'i11': 44, 'hf21': 48, 'l21': 45, 'face(y=600)': 6}
 
@@ -124,6 +124,8 @@ def cond_term(t):
     t = t.strip()
     if t == 'n_poemappeal[2] > y_poemappeal[2]':
         return (44, 2, 1)
+    if t == 'sayori_confess':
+        return (45, 2, 1)
     m = re.match(r'^ch4_scene == "(natsuki|yuri)"$', t)
     if m:
         return (40, 2, 1 if m.group(1) == 'natsuki' else 2)
@@ -488,6 +490,10 @@ def main():
         m = re.match(r'^play music (\w+)(?: fadeout [\d.]+)?$', s)
         if m:
             entries.append('        dq ENTRY_MUSIC, %d, 0, -1, -1       ; play music %s' % (MUSIC.get(m.group(1), -1), m.group(1)))
+            continue
+        if re.match(r'^stop sound', s):
+            continue
+        if re.match(r'^pause\b', s):
             continue
         if re.match(r'^stop music', s):
             entries.append('        dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music')

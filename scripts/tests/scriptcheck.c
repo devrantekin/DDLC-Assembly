@@ -9,6 +9,7 @@ extern long ch3_main_script[];
 extern long ch3_end_script[];
 extern long ch4_main_script[];
 extern long ch4_end_script[];
+extern long ch5_main_script[];
 
 static int check(const char *name, long *script, int expr_count, int trans_count){
     int fails=0, i=0;
@@ -21,7 +22,7 @@ static int check(const char *name, long *script, int expr_count, int trans_count
             if (e[1] < 1 || e[1] > 4) { printf("%s girdi %d: gecersiz karakter %ld\n", name, i, e[1]); fails++; }
         }
         if (type == 5) {                     /* MUSIC */
-            if (e[1] < -1 || e[1] > 7) { printf("%s girdi %d: gecersiz parca %ld\n", name, i, e[1]); fails++; }
+            if (e[1] < -1 || e[1] > 8) { printf("%s girdi %d: gecersiz parca %ld\n", name, i, e[1]); fails++; }
         }
         if (type == 4) {                     /* SCENE */
             if (e[1] < 0 || e[1] > 9) { printf("%s girdi %d: gecersiz bg %ld\n", name, i, e[1]); fails++; }
@@ -62,5 +63,6 @@ int main(void){
     fails += check("ch3_end", ch3_end_script, expr_count, trans_count);
     fails += check("ch4_main", ch4_main_script, expr_count, trans_count);
     fails += check("ch4_end", ch4_end_script, expr_count, trans_count);
+    fails += check("ch5_main", ch5_main_script, expr_count, trans_count);
     return fails;
 }
