@@ -37,7 +37,10 @@ JUMP_MAP = {
     'ch2_s_shared': 'ch2pr_s_shared_script',
     'ch2_s_med_shared': 'ch2pr_s_med_shared_script',
     'ch2_n_med_shared': 'ch2pr_n_med_shared_script',
+    'ch2_y_shared': 'ch2pr_y_shared_script',
+    'ch2_y_good_shared': 'ch2pr_y_good_shared_script',
 }
+SHOWPOEM = {'s1': 0, 'n1': 1, 'y1': 2, 'm1': 3, 's2': 4, 'n2': 5, 'y2': 6, 'm2': 7}
 
 
 def parse_game_asm(src):
@@ -508,8 +511,13 @@ def main():
             continue
         if re.match(r'^hide white$', s):
             continue
-        if re.match(r'^call showpoem', s):
-            warnings.append('showpoem atlandi: ' + s)
+        m = re.match(r'^call showpoem \(poem_(\w+?)(?:,|$|\))', s)
+        if m:
+            idx = SHOWPOEM.get(m.group(1))
+            if idx is None:
+                warnings.append('showpoem eslenemedi: ' + s)
+            else:
+                entries.append('        dq ENTRY_SHOWPOEM, %d, -1, -1, -1       ; %s' % (idx, s))
             continue
         m = re.match(r'^\$ unfairto = "(Yuri|Sayori)"$', s)
         if m:
@@ -518,6 +526,9 @@ def main():
             continue
         if re.match(r'^\$ n_poemearly = True$', s):
             entries.append('        dq ENTRY_SET, 12, 1, -1, -1       ; $ n_poemearly = True')
+            continue
+        if re.match(r'^\$ n_poemearly = False$', s):
+            entries.append('        dq ENTRY_SET, 12, 0, -1, -1       ; $ n_poemearly = False')
             continue
         if re.match(r'^\$ skip_poem = True$', s):
             entries.append('        dq ENTRY_SET, 5, 1, -1, -1       ; $ skip_poem = True')

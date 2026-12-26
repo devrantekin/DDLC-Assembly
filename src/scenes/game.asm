@@ -2076,6 +2076,7 @@ section .rodata
         dq 19, 32, 60, CHAR_NATSUKI        ; natsuki 3k
         dq 19, 32, 98, CHAR_NATSUKI        ; natsuki 3t
         dq 19, 32, 35, CHAR_NATSUKI        ; natsuki 3z
+        dq 43, 16, 17, CHAR_YURI        ; yuri 3l
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
         dd 0, 0, 0, 0, 0, 0
@@ -2295,6 +2296,7 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0        ; natsuki 3k
         dd 0, 0, 0, 0, 0, 0        ; natsuki 3t
         dd 0, 0, 0, 0, 0, 0        ; natsuki 3z
+        dd 0, 0, 0, 0, 0, 0        ; yuri 3l
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:

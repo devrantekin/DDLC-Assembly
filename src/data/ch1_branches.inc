@@ -1080,6 +1080,7 @@
     ch1_pr_script:
     ch1_pr_menu:
         dq ENTRY_SCENE, 2, 3, -1, -1
+        dq ENTRY_SET, 5, 0, -1, -1
         dq ENTRY_IF, ch1_pr_menu2, 4, 5, 0
         dq ENTRY_MENU, 4, ch1pr_caption1, -1, -1
         dq ENTRY_OPTION, ch1pr_sayori_dispatch, ch1pr_sayori, 0, -1
@@ -1464,11 +1465,25 @@ ch1x_end_002:
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
 
+    ch2pr_y_table:
+        dq ch2pr_y_bad_script, ch2pr_y_med_script, ch2pr_y_good_script
+
     ch1pr_yuri_dispatch:
         dq ENTRY_SCENE, 2, 3, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, 11, 6
+        dq ENTRY_IF, ch1pr_y_c2, 6, 2, 2
         dq ENTRY_CALL_INDEX, ch1pr_y_table, 2, -1, -1
+        dq ENTRY_JUMP, ch1pr_y_after, 0, 0, -1
+    ch1pr_y_c2:
+        dq ENTRY_CALL_INDEX, ch2pr_y_table, 2, -1, -1
+    ch1pr_y_after:
+        dq ENTRY_IF, ch1pr_y_e2, 6, 2, 2
         dq ENTRY_CALL, ch1pr_y_end_script, 0, 0, -1
+        dq ENTRY_JUMP, ch1pr_y_done, 0, 0, -1
+    ch1pr_y_e2:
+        dq ENTRY_IF, ch1pr_y_done, 5, 2, 1
+        dq ENTRY_CALL, ch2pr_y_end_script, 0, 0, -1
+    ch1pr_y_done:
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
     ch1ma_000 db "Hi, [player]!", 0
@@ -1779,11 +1794,27 @@ ch1x_end_002:
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
 
+    ch2pr_m_table:
+        dq ch2pr_m_sayori_1_script, ch2pr_m_sayori_1_script, ch2pr_m_sayori_1_script
+        dq ch2pr_m_natsuki_1_script, ch2pr_m_natsuki_1_script, ch2pr_m_natsuki_1_script
+        dq ch2pr_m_yuri_1_script, ch2pr_m_yuri_1_script, ch2pr_m_yuri_1_script
+
     ch1pr_monika_dispatch:
         dq ENTRY_SCENE, 2, 3, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, 6
+        dq ENTRY_IF, ch1pr_m_c2, 6, 2, 2
         dq ENTRY_CALL, ch1pr_m_start_script, 0, 0, -1
+        dq ENTRY_JUMP, ch1pr_m_after, 0, 0, -1
+    ch1pr_m_c2:
+        dq ENTRY_CALL, ch2pr_m_start_script, 0, 0, -1
+    ch1pr_m_after:
+        dq ENTRY_IF, ch1pr_m_done, 5, 2, 1
+        dq ENTRY_IF, ch1pr_m_e2, 6, 2, 2
         dq ENTRY_CALL, ch1pr_m_end2_script, 0, 0, -1
+        dq ENTRY_JUMP, ch1pr_m_done, 0, 0, -1
+    ch1pr_m_e2:
+        dq ENTRY_CALL, ch2pr_m_end_script, 0, 0, -1
+    ch1pr_m_done:
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
 
@@ -4309,6 +4340,761 @@ ch2pr_n_end_script_ch1x_else_004:
         dq ENTRY_SAY, name_natsuki, ch2ne_061, 189, -1
         dq ENTRY_SAY, name_natsuki, ch2ne_062, -1, -1
 ch2pr_n_end_script_ch1x_end_005:
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch2yb_000 db "...", 0
+    ch2yb_001 db "Um...", 0
+    ch2yb_002 db "...Are you still mad at me?", 0
+    ch2yb_003 db "Eh?!", 0
+    ch2yb_004 db "For disrespecting Natsuki yesterday...", 0
+    ch2yb_005 db "Because reading this poem...", 0
+    ch2yb_006 db "Now I know why you got mad at me.", 0
+    ch2yb_007 db "Because you...", 0
+    ch2yb_008 db "You prefer her writing over mine!", 0
+    ch2yb_009 db "That's not really true...!", 0
+    ch2yb_010 db "Meaning when I disrespected her...", 0
+    ch2yb_011 db "I disrespected you too...didn't I?", 0
+    ch2yb_012 db "Oh no...", 0
+    ch2yb_013 db "Yuri...", 0
+    ch2yb_014 db "You might be reading into this a little too much...", 0
+    ch2yb_015 db "How could I be so stupid...?", 0
+    ch2yb_016 db "I always let these things happen...", 0
+    ch2yb_017 db "Whenever I think before I speak, I just come off as awkward and unlikable.", 0
+    ch2yb_018 db "But if I speak without thinking, the things I want to keep inside come out and make people hate me.", 0
+    ch2yb_019 db "So...please don't force yourself to be around me.", 0
+    ch2yb_020 db "I know this is what Monika wants.", 0
+    ch2yb_021 db "But it's not fair to you when you could be enjoying your time with Natsuki and Sayori.", 0
+    ch2yb_022 db "Yuri--", 0
+    ch2yb_023 db "Please...", 0
+    ch2yb_024 db "It makes it easier for me if you don't express any concern.", 0
+    ch2yb_025 db "Besides...", 0
+    ch2yb_026 db "I have my books with me.", 0
+    ch2yb_027 db "That's...all I need.", 0
+    ch2yb_028 db "...", 0
+    ch2yb_029 db "Yuri smiles sadly and puts her head down on her desk.", 0
+    ch2yb_030 db "I'm frustrated.", 0
+    ch2yb_031 db "I don't hate her, but it's as if she's not capable of listening to me over her own thoughts.", 0
+    ch2yb_032 db "I sigh to myself.", 0
+    ch2yb_033 db "All I can do is accept that that's how she is.", 0
+    ch2yb_034 db "If she wants to be left alone, then I have no choice but to abide to that request.", 0
+    ch2yb_035 db "Ah, is it my turn?", 0
+    ch2yb_036 db "Let's see how it compares to yesterday's...", 0
+    ch2yb_037 db "Mm...", 0
+    ch2yb_038 db "I see...", 0
+    ch2yb_039 db "It's a bit different.", 0
+    ch2yb_040 db "I respect you for trying different things, [player].", 0
+    ch2yb_041 db "Were you inspired by Natsuki's poem?", 0
+    ch2yb_042 db "Or Sayori's, perhaps?", 0
+    ch2yb_043 db "Well...", 0
+    ch2yb_044 db "I guess you could say that...", 0
+    ch2yb_045 db "I thought so.", 0
+    ch2yb_046 db "I'm happy for you.", 0
+    ch2yb_047 db "You don't need to find inspiration in my poems.", 0
+    ch2yb_048 db "I write them for myself...", 0
+    ch2yb_049 db "...Not for anyone else.", 0
+    ch2yb_050 db "So I don't really...need for people to like them or anything.", 0
+    ch2yb_051 db "Yuri!", 0
+    ch2yb_052 db "E-Eh?", 0
+    ch2yb_053 db "I'm sorry for being blunt, but you're overthinking this a little.", 0
+    ch2yb_054 db "Just because our styles are different doesn't mean I dislike your poems...", 0
+    ch2yb_055 db "In fact, if I tried to do something in your style, I would probably just do a terrible job.", 0
+    ch2yb_056 db "I...I see...", 0
+    ch2yb_057 db "I'm sorry...", 0
+    ch2yb_058 db "My stupid mind...it likes to do that sometimes.", 0
+    ch2yb_059 db "Anyway...", 0
+    ch2yb_060 db "You don't need to be afraid to be a little more daring...", 0
+    ch2yb_061 db "Metaphors can go a long way.", 0
+    ch2yb_062 db "Don't feel like you need to work your brain like turning a bunch of gears.", 0
+    ch2yb_063 db "Try letting your mind wander through your feelings...", 0
+    ch2yb_064 db "And write down the things you see and hear.", 0
+    ch2yb_065 db "That's one way to truly enable your reader to see into your mind.", 0
+    ch2yb_066 db "It's a very intimate exercise...", 0
+    ch2yb_067 db "I see.", 0
+    ch2yb_068 db "That's a certainly interesting technique.", 0
+    ch2yb_069 db "Thanks for sharing.", 0
+    ch2yb_070 db "I have, um...", 0
+    ch2yb_071 db "...Well, an example of that, if you'd like to read it...", 0
+    ch2yb_072 db "Of course.", 0
+    ch2yb_073 db "Is this the poem you wrote for today?", 0
+    ch2yb_074 db "Yuri nods, and timidly hands me her poem.", 0
+
+    ch2pr_y_bad_script:
+        dq ENTRY_IF, ch2_y_bad_script_ch1x_else_001, 24, 4, 0
+        dq ENTRY_SAY, name_yuri, ch2yb_000, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_001, 110, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_002, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yb_003, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_004, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_005, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_006, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_007, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_008, 67, -1
+        dq ENTRY_SAY, name_mc, ch2yb_009, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_010, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_011, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_012, 91, -1
+        dq ENTRY_SAY, name_mc, ch2yb_013, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yb_014, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_015, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_016, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_017, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_018, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_019, 70, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_020, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_021, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yb_022, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_023, 38, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_024, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_025, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_026, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_027, 50, -1
+        dq ENTRY_SAY, name_mc, ch2yb_028, -1, -1
+        dq ENTRY_SAY, 0, ch2yb_029, -1, -1
+        dq ENTRY_SAY, 0, ch2yb_030, -1, -1
+        dq ENTRY_SAY, 0, ch2yb_031, -1, -1
+        dq ENTRY_SAY, 0, ch2yb_032, -1, -1
+        dq ENTRY_SAY, 0, ch2yb_033, -1, -1
+        dq ENTRY_SAY, 0, ch2yb_034, -1, -1
+        dq ENTRY_SET, 5, 1, -1, -1       ; $ skip_poem = True
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_JUMP, ch2_y_bad_script_ch1x_end_002, 0, 0, -1
+ch2_y_bad_script_ch1x_else_001:
+        dq ENTRY_SAY, name_yuri, ch2yb_035, 53, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_036, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_037, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_038, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_039, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_040, 11, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_041, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_042, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yb_043, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yb_044, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_045, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_046, 39, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_047, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_048, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_049, 38, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_050, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yb_051, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_052, 167, -1
+        dq ENTRY_SAY, name_mc, ch2yb_053, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yb_054, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yb_055, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_056, 149, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_057, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_058, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_059, -1, -1
+ch2pr_y_shared_script:
+        dq ENTRY_SAY, name_yuri, ch2yb_060, 110, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_061, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_062, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_063, 79, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_064, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_065, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_066, 39, -1
+        dq ENTRY_SAY, name_mc, ch2yb_067, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yb_068, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yb_069, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_070, 70, -1
+        dq ENTRY_SAY, name_yuri, ch2yb_071, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yb_072, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yb_073, -1, -1
+        dq ENTRY_SAY, 0, ch2yb_074, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+ch2_y_bad_script_ch1x_end_002:
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch2ym_000 db "Let's see what you've written for today.", 0
+    ch2ym_001 db "...", 0
+    ch2ym_002 db "Mm...", 0
+    ch2ym_003 db "Well done, [player].", 0
+    ch2ym_004 db "Your skills are already improving.", 0
+    ch2ym_005 db "Really?", 0
+    ch2ym_006 db "Thanks, Yuri.", 0
+    ch2ym_007 db "Coming from you, that means a lot.", 0
+    ch2ym_008 db "Eh?", 0
+    ch2ym_009 db "I-It's nothing!", 0
+    ch2ym_010 db "I'm just happy to help inspire fellow writers...", 0
+    ch2ym_011 db "I know you're new to this, so don't worry so much if it seems like you can't get your poem to feel perfect.", 0
+    ch2ym_012 db "Let's see what you've written for today.", 0
+    ch2ym_013 db "...", 0
+    ch2ym_014 db "Mm...", 0
+    ch2ym_015 db "This is pretty good, [player].", 0
+    ch2ym_016 db "Were you influenced by seeing everyone's writing styles yesterday?", 0
+    ch2ym_017 db "I guess you could say that...", 0
+    ch2ym_018 db "I was also a bit surprised by how differently everyone writes.", 0
+    ch2ym_019 db "So I respect you for trying new things.", 0
+
+    ch2pr_y_med_script:
+        dq ENTRY_IF, ch2_y_med_script_ch1x_else_001, 24, 5, 0
+        dq ENTRY_SAY, name_yuri, ch2ym_000, 11, -1
+        dq ENTRY_SAY, name_yuri, ch2ym_001, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ym_002, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ym_003, 195, -1
+        dq ENTRY_SAY, name_yuri, ch2ym_004, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ym_005, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ym_006, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ym_007, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ym_008, 76, -1
+        dq ENTRY_SAY, name_yuri, ch2ym_009, 67, -1
+        dq ENTRY_SAY, name_yuri, ch2ym_010, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ym_011, -1, -1
+        dq ENTRY_JUMP, ch2pr_y_shared_script, 0, 0, -1       ; jump ch2_y_shared
+        dq ENTRY_JUMP, ch2_y_med_script_ch1x_end_002, 0, 0, -1
+ch2_y_med_script_ch1x_else_001:
+        dq ENTRY_SAY, name_yuri, ch2ym_012, 11, -1
+        dq ENTRY_SAY, name_yuri, ch2ym_013, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ym_014, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ym_015, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ym_016, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ym_017, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ym_018, 79, -1
+        dq ENTRY_SAY, name_yuri, ch2ym_019, -1, -1
+        dq ENTRY_JUMP, ch2pr_y_shared_script, 0, 0, -1       ; jump ch2_y_shared
+ch2_y_med_script_ch1x_end_002:
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch2yg_000 db "Let's see what you've written for today.", 0
+    ch2yg_001 db "...", 0
+    ch2yg_002 db "......", 0
+    ch2yg_003 db "Yuri stares at the poem with a surprised expression on her face.", 0
+    ch2yg_004 db "Do you...like it?", 0
+    ch2yg_005 db "[player]...", 0
+    ch2yg_006 db "...How did you pick up on this so quickly?", 0
+    ch2yg_007 db "Just yesterday, I was telling you the kind of techniques worth practicing...", 0
+    ch2yg_008 db "Maybe that's why...", 0
+    ch2yg_009 db "You did a good job explaining.", 0
+    ch2yg_010 db "I really wanted to try giving it more imagery.", 0
+    ch2yg_011 db "Yuri visibly swallows.", 0
+    ch2yg_012 db "Even her hands appear sweaty.", 0
+    ch2yg_013 db "I'm not...used to this...", 0
+    ch2yg_014 db "Used to what?", 0
+    ch2yg_015 db "I don't know...!", 0
+    ch2yg_016 db "It's fine, take your time...", 0
+    ch2yg_017 db "Yuri breathes and collects her thoughts.", 0
+    ch2yg_018 db "I know that Yuri likes to think before she speaks, so I offer that patience to her.", 0
+    ch2yg_019 db "Yeah...", 0
+    ch2yg_020 db "Just...being appreciated like this...I guess.", 0
+    ch2yg_021 db "It probably sounds really stupid...", 0
+    ch2yg_022 db "But seeing someone motivated by my writing...", 0
+    ch2yg_023 db "It just makes me...", 0
+    ch2yg_024 db "Really happy...", 0
+    ch2yg_025 db "Are you saying you've never shared your writing before?", 0
+    ch2yg_026 db "Yuri nods.", 0
+    ch2yg_027 db "Really? I don't believe it.", 0
+    ch2yg_028 db "I really only write for myself...", 0
+    ch2yg_029 db "And besides...", 0
+    ch2yg_030 db "...People would just laugh at me!", 0
+    ch2yg_031 db "Do you really think that...?", 0
+    ch2yg_032 db "Again, Yuri nods.", 0
+    ch2yg_033 db "Huh...", 0
+    ch2yg_034 db "Even your close friends?", 0
+    ch2yg_035 db "...", 0
+    ch2yg_036 db "Yuri doesn't respond to that.", 0
+    ch2yg_037 db "I wonder why...", 0
+    ch2yg_038 db "Anyway...", 0
+    ch2yg_039 db "Do you want to share the poem you wrote today?", 0
+    ch2yg_040 db "...Yeah.", 0
+    ch2yg_041 db "I do!", 0
+    ch2yg_042 db "If it's with you...", 0
+    ch2yg_043 db "Let's see what you've written for today.", 0
+    ch2yg_044 db "...", 0
+    ch2yg_045 db "......", 0
+    ch2yg_046 db "Yuri stares at the poem with a surprised expression on her face.", 0
+    ch2yg_047 db "Do you...like it?", 0
+    ch2yg_048 db "[player]...", 0
+    ch2yg_049 db "This one might even be better than yesterday's...", 0
+    ch2yg_050 db "...How did you even pick up on this so quickly?", 0
+
+    ch2pr_y_good_script:
+        dq ENTRY_IF, ch2_y_good_script_ch1x_else_001, 24, 4, 1
+        dq ENTRY_SAY, name_yuri, ch2yg_000, 11, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_001, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_002, 74, -1
+        dq ENTRY_SAY, 0, ch2yg_003, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yg_004, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_005, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_006, -1, -1
+ch2pr_y_good_shared_script:
+        dq ENTRY_SAY, name_yuri, ch2yg_007, 70, -1
+        dq ENTRY_SAY, name_mc, ch2yg_008, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yg_009, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yg_010, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, 38,  0       ; show yuri 4b zorder 2 at t11
+        dq ENTRY_SAY, 0, ch2yg_011, -1, -1
+        dq ENTRY_SAY, 0, ch2yg_012, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_013, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yg_014, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_015, 63, -1
+        dq ENTRY_SAY, name_mc, ch2yg_016, -1, -1
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  0       ; show yuri 3l at t11
+        dq ENTRY_SAY, 0, ch2yg_017, -1, -1
+        dq ENTRY_SAY, 0, ch2yg_018, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_019, 149, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_020, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_021, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_022, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_023, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_024, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yg_025, -1, -1
+        dq ENTRY_SAY, 0, ch2yg_026, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yg_027, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_028, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_029, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_030, 116, -1
+        dq ENTRY_SAY, name_mc, ch2yg_031, -1, -1
+        dq ENTRY_SAY, 0, ch2yg_032, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yg_033, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yg_034, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_035, 70, -1
+        dq ENTRY_SAY, 0, ch2yg_036, -1, -1
+        dq ENTRY_SAY, 0, ch2yg_037, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yg_038, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yg_039, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_040, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_041, 167, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_042, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_JUMP, ch2_y_good_script_ch1x_end_002, 0, 0, -1
+ch2_y_good_script_ch1x_else_001:
+        dq ENTRY_SAY, name_yuri, ch2yg_043, 11, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_044, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_045, 74, -1
+        dq ENTRY_SAY, 0, ch2yg_046, -1, -1
+        dq ENTRY_SAY, name_mc, ch2yg_047, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_048, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_049, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2yg_050, -1, -1
+        dq ENTRY_JUMP, ch2pr_y_good_shared_script, 0, 0, -1       ; jump ch2_y_good_shared
+ch2_y_good_script_ch1x_end_002:
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch2ye_000 db "Um...", 0
+    ch2ye_001 db "I was a little more daring with this one than yesterday's...", 0
+    ch2ye_002 db "I can see that.", 0
+    ch2ye_003 db "It's a lot more metaphorical...", 0
+    ch2ye_004 db "I don't know if it's my fault, but I can't begin to imagine what this poem is about.", 0
+    ch2ye_005 db "That's right.", 0
+    ch2ye_006 db "It's a bit closer to my preferred writing style...", 0
+    ch2ye_007 db "Using the poem as a canvas to express vivid imagery, and conveying emotions through them.", 0
+    ch2ye_008 db "Yeah, if I take it at face value, then I can't even figure out what it's supposed to mean...", 0
+    ch2ye_009 db "Well...", 0
+    ch2ye_010 db "I think it's something that different people can relate to in their own way.", 0
+    ch2ye_011 db "I wanted to express the way it feels for me to indulge in my more unusual hobbies...", 0
+    ch2ye_012 db "It's those sorts of things I'm usually forced to keep to myself.", 0
+    ch2ye_013 db "So, I sometimes enjoy writing about them.", 0
+    ch2ye_014 db "Huh, that's funny...", 0
+    ch2ye_015 db "...?", 0
+    ch2ye_016 db "Didn't Natsuki also write something about that?", 0
+    ch2ye_017 db "About someone being ridiculed for a strange interest?", 0
+    ch2ye_018 db "Eh?", 0
+    ch2ye_019 db "She...she did?", 0
+    ch2ye_020 db "Yeah...", 0
+    ch2ye_021 db "She was talking about how it doesn't matter what you're into as long as you're not hurting anybody.", 0
+    ch2ye_022 db "She--She's right!", 0
+    ch2ye_023 db "Ah--I mean...", 0
+    ch2ye_024 db "Does she really feel that way...?", 0
+    ch2ye_025 db "Yeah.", 0
+    ch2ye_026 db "Sounds like you two have that in common...", 0
+    ch2ye_027 db "That's...well, that's interesting...", 0
+    ch2ye_028 db "To me, she seemed like the kind of person who would make fun of my hobbies...", 0
+    ch2ye_029 db "But I suppose that's my fault for judging, isn't it...?", 0
+    ch2ye_030 db "Ah-- Please don't tell her I said that!", 0
+    ch2ye_031 db "Ahaha. Don't worry, I have no reason to.", 0
+    ch2ye_032 db "Okay...", 0
+    ch2ye_033 db "Well, thank you for sharing it with me.", 0
+    ch2ye_034 db "Why do you keep them to yourself?", 0
+    ch2ye_035 db "Be...Because...", 0
+    ch2ye_036 db "They're embarrassing...", 0
+    ch2ye_037 db "And people would make fun of me.", 0
+    ch2ye_038 db "Don't you have anything like that, [player]?", 0
+    ch2ye_039 db "Well...", 0
+    ch2ye_040 db "Yeah, I guess I do...", 0
+    ch2ye_041 db "I feel like everyone has a little something like that.", 0
+    ch2ye_042 db "The best we can do is respect each other and our individualities.", 0
+    ch2ye_043 db "Even if it's difficult sometimes, and some things make us uncomfortable...", 0
+    ch2ye_044 db "After all, if I hadn't learned to embrace my own weirdness, I would probably hate myself.", 0
+    ch2ye_045 db "I-I might be ranting a little bit now...", 0
+    ch2ye_046 db "...But I'm glad that you're a good listener.", 0
+    ch2ye_047 db "You're good at a lot of things...", 0
+    ch2ye_048 db "Writing, listening...", 0
+    ch2ye_049 db "There really aren't many people like you, [player]...", 0
+    ch2ye_050 db "Th-That's exaggerating a little bit...", 0
+    ch2ye_051 db "It's just...how I feel.", 0
+    ch2ye_052 db "I never thought I would feel so comfortable sharing my writing...", 0
+    ch2ye_053 db "But now, I almost feel like I look forward to it...", 0
+    ch2ye_054 db "It's just...a really nice feeling.", 0
+    ch2ye_055 db "And you're to thank for that.", 0
+    ch2ye_056 db "It's...it's nothing, really...", 0
+    ch2ye_057 db "Yuri smiles sincerely at me.", 0
+    ch2ye_058 db "For just a moment, her timidness seems to disappear.", 0
+
+    ch2pr_y_end_script:
+        dq ENTRY_SHOWPOEM, 6, -1, -1, -1       ; call showpoem (poem_y2)
+        dq ENTRY_SAY, name_yuri, ch2ye_000, 52, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_001, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ye_002, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ye_003, -1, -1
+        dq ENTRY_SAY, 0, ch2ye_004, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_005, 11, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_006, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_007, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ye_008, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_009, 61, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_010, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_011, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_012, 70, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_013, -1, -1
+        dq ENTRY_IF, ch2_y_end_script_ch1x_else_001, 9, 3, 1
+        dq ENTRY_IF, ch2_y_end_script_ch1x_cont_002, 20, 4, 0
+        dq ENTRY_IF, ch2_y_end_script_ch1x_cont_002, 21, 4, 0
+        dq ENTRY_JUMP, ch2_y_end_script_ch1x_else_001, 0, 0, -1
+ch2_y_end_script_ch1x_cont_002:
+        dq ENTRY_SAY, name_mc, ch2ye_014, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_015, 74, -1
+        dq ENTRY_SAY, name_mc, ch2ye_016, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ye_017, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_018, 110, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_019, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ye_020, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ye_021, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_022, 148, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_023, 63, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_024, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ye_025, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ye_026, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_027, 114, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_028, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_029, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_030, 115, -1
+        dq ENTRY_SAY, name_mc, ch2ye_031, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_032, 51, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_033, 11, -1
+        dq ENTRY_JUMP, ch2_y_end_script_ch1x_end_003, 0, 0, -1
+ch2_y_end_script_ch1x_else_001:
+        dq ENTRY_SAY, name_mc, ch2ye_034, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_035, 67, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_036, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_037, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_038, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ye_039, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ye_040, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_041, 110, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_042, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_043, -1, -1
+ch2_y_end_script_ch1x_end_003:
+        dq ENTRY_SAY, name_yuri, ch2ye_044, 11, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_045, 39, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_046, -1, -1
+        dq ENTRY_IF, ch2_y_end_script_ch1x_else_004, 2, 0, 2
+        dq ENTRY_SAY, name_yuri, ch2ye_047, 144, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_048, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_049, 39, -1
+        dq ENTRY_SAY, name_mc, ch2ye_050, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_051, 70, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_052, -1, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_053, 144, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_054, 52, -1
+        dq ENTRY_SAY, name_yuri, ch2ye_055, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ye_056, -1, -1
+        dq ENTRY_SAY, 0, ch2ye_057, -1, -1
+        dq ENTRY_SAY, 0, ch2ye_058, -1, -1
+ch2_y_end_script_ch1x_else_004:
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch2ms_000 db "Hi again, [player]!", 0
+    ch2ms_001 db "That was kind of silly with Natsuki earlier, wasn't it?", 0
+    ch2ms_002 db "I'm glad the two of you have been getting along so well.", 0
+    ch2ms_003 db "...", 0
+    ch2ms_004 db "That's one way of putting it...", 0
+    ch2ms_005 db "Anyway, I already read your poem, but you can go ahead and read mine now.", 0
+    ch2ms_006 db "I like the way this one turned out, so I hope you do too~", 0
+    ch2ms_007 db "How's the writing going?", 0
+    ch2ms_008 db "Alright, I guess...", 0
+    ch2ms_009 db "I'll take that.", 0
+    ch2ms_010 db "As long as it's not going bad!", 0
+    ch2ms_011 db "I'm happy that you're applying yourself.", 0
+    ch2ms_012 db "Maybe soon you'll come up with a masterpiece!", 0
+    ch2ms_013 db "Ahaha, I wouldn't count on that...", 0
+    ch2ms_014 db "You never know!", 0
+    ch2ms_015 db "Want to share what you wrote for today?", 0
+    ch2ms_016 db "Sure... Here you go.", 0
+    ch2ms_017 db "I give my poem to Monika.", 0
+    ch2ms_018 db "...", 0
+    ch2ms_019 db "...Alright!", 0
+    ch2ms_020 db "But anyway...", 0
+    ch2ms_021 db "You want to read my poem now?", 0
+    ch2ms_022 db "I like the way this one turned out, so I hope you do too~", 0
+    ch2ms_023 db "Alright, let's take a look.", 0
+
+    ch2pr_m_start_script:
+        dq ENTRY_SAY, name_monika, ch2ms_000, 41, -1
+        dq ENTRY_IF, ch2_m_start_script_ch1x_else_001, 12, 3, 1
+        dq ENTRY_SET, 12, 0, -1, -1       ; $ n_poemearly = False
+        dq ENTRY_SAY, name_monika, ch2ms_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms_002, 40, -1
+        dq ENTRY_SAY, name_mc, ch2ms_003, -1, -1
+        dq ENTRY_SAY, 0, ch2ms_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms_005, 21, -1
+        dq ENTRY_SAY, name_monika, ch2ms_006, 16, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_JUMP, ch2_m_start_script_ch1x_end_002, 0, 0, -1
+ch2_m_start_script_ch1x_else_001:
+        dq ENTRY_SAY, name_monika, ch2ms_007, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ms_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms_009, 49, -1
+        dq ENTRY_SAY, name_monika, ch2ms_010, 30, -1
+        dq ENTRY_SAY, name_monika, ch2ms_011, 21, -1
+        dq ENTRY_SAY, name_monika, ch2ms_012, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ms_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms_014, 21, -1
+        dq ENTRY_SAY, name_monika, ch2ms_015, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ms_016, -1, -1
+        dq ENTRY_SAY, 0, ch2ms_017, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms_018, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms_019, -1, -1
+        dq ENTRY_CALL_WIN, ch2pr_m_table, 0, 0, -1       ; call expression nextscene (exclusive)
+        dq ENTRY_SAY, name_monika, ch2ms_020, 16, -1
+        dq ENTRY_SAY, name_monika, ch2ms_021, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms_022, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ms_023, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+ch2_m_start_script_ch1x_end_002:
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch2mn1_000 db "I like it, [player]!", 0
+    ch2mn1_001 db "Really...?", 0
+    ch2mn1_002 db "It's a lot cuter than I expected.", 0
+    ch2mn1_003 db "Ahahaha!", 0
+    ch2mn1_004 db "Oh jeez...", 0
+    ch2mn1_005 db "No, no!", 0
+    ch2mn1_006 db "It kind of makes me think of something Natsuki would write.", 0
+    ch2mn1_007 db "And she's a good writer, too.", 0
+    ch2mn1_008 db "So take that as a compliment!", 0
+    ch2mn1_009 db "Ahaha...", 0
+    ch2mn1_010 db "If you say so.", 0
+    ch2mn1_011 db "Yep!", 0
+    ch2mn1_012 db "By any chance have you read anything by Shel Silverstein?", 0
+    ch2mn1_013 db "Eh?", 0
+    ch2mn1_014 db "Maybe a long time ago...", 0
+    ch2mn1_015 db "He's famous for telling all kinds of stories in just a few simple words.", 0
+    ch2mn1_016 db "His poems can be funny, endearing, or even sad...", 0
+    ch2mn1_017 db "And sometimes they're only a few lines long.", 0
+    ch2mn1_018 db "They might even feel like they're written for kids, but if you think about them...", 0
+    ch2mn1_019 db "They can express views of the world that would apply to anybody.", 0
+    ch2mn1_020 db "I see...", 0
+    ch2mn1_021 db "So you're saying that Natsuki is kind of like that?", 0
+    ch2mn1_022 db "Sort of.", 0
+    ch2mn1_023 db "Maybe she's not an expert...", 0
+    ch2mn1_024 db "But you probably won't find much filler in her poems.", 0
+    ch2mn1_025 db "They might be easy to write, but they're super challenging to get the meaning through.", 0
+    ch2mn1_026 db "So I can see why it would be your kind of poem to explore!", 0
+
+    ch2pr_m_natsuki_1_script:
+        dq ENTRY_SAY, name_monika, ch2mn1_000, 30, -1
+        dq ENTRY_SAY, name_mc, ch2mn1_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_002, 47, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_003, 49, -1
+        dq ENTRY_SAY, name_mc, ch2mn1_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_005, 41, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_008, 42, -1
+        dq ENTRY_SAY, name_mc, ch2mn1_009, -1, -1
+        dq ENTRY_SAY, name_mc, ch2mn1_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_012, 16, -1
+        dq ENTRY_SAY, name_mc, ch2mn1_013, -1, -1
+        dq ENTRY_SAY, name_mc, ch2mn1_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_017, 170, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_018, -1, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_019, -1, -1
+        dq ENTRY_SAY, name_mc, ch2mn1_020, -1, -1
+        dq ENTRY_SAY, name_mc, ch2mn1_021, -1, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_022, 21, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_023, -1, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_024, -1, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_025, -1, -1
+        dq ENTRY_SAY, name_monika, ch2mn1_026, 30, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch2ms1_000 db "I like this one!", 0
+    ch2ms1_001 db "It makes me think of something Sayori would like.", 0
+    ch2ms1_002 db "Is that so?", 0
+    ch2ms1_003 db "You and Sayori are really good friends, right?", 0
+    ch2ms1_004 db "I wouldn't be surprised if you had those sorts of things in common.", 0
+    ch2ms1_005 db "Ah, well...", 0
+    ch2ms1_006 db "We may be good friends, but Sayori and I are actually really different.", 0
+    ch2ms1_007 db "Hmm...", 0
+    ch2ms1_008 db "Well, that may be the case.", 0
+    ch2ms1_009 db "But maybe there are also some similarities that you wouldn't expect.", 0
+    ch2ms1_010 db "The way she talks about you...", 0
+    ch2ms1_011 db "It sounds like the two of you really care about each other's well-being.", 0
+    ch2ms1_012 db "Even if you show it in different ways, it ends up being more similar than you'd think.", 0
+    ch2ms1_013 db "So I think that's the kind of vibe I get when reading your poem.", 0
+    ch2ms1_014 db "Hmm...", 0
+    ch2ms1_015 db "You sure you're not reading into it too much?", 0
+    ch2ms1_016 db "Ahaha! I could be!", 0
+    ch2ms1_017 db "Oh gosh, I sound like Yuri...", 0
+    ch2ms1_018 db "...But in any case, Sayori's writing has kind of a gentle feel to it.", 0
+    ch2ms1_019 db "I can tell that she likes exploring with emotions, like happiness and sadness.", 0
+    ch2ms1_020 db "Who knew that someone so happy would enjoy sad things, too?", 0
+    ch2ms1_021 db "Yeah... That's totally unexpected.", 0
+    ch2ms1_022 db "Well, to each their own~", 0
+    ch2ms1_023 db "And you shouldn't be afraid to experiment a little bit, either.", 0
+
+    ch2pr_m_sayori_1_script:
+        dq ENTRY_SAY, name_monika, ch2ms1_000, 21, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_001, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ms1_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_003, 28, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_004, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ms1_005, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ms1_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_009, 169, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_013, 16, -1
+        dq ENTRY_SAY, name_mc, ch2ms1_014, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ms1_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_016, 42, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_017, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_018, 21, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_019, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_020, -1, -1
+        dq ENTRY_SAY, name_mc, ch2ms1_021, -1, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_022, 168, -1
+        dq ENTRY_SAY, name_monika, ch2ms1_023, 21, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch2my1_000 db "Great job, [player]!", 0
+    ch2my1_001 db "I was going 'Ooh' in my head while reading it.", 0
+    ch2my1_002 db "It's really metaphorical!", 0
+    ch2my1_003 db "I'm not sure why, but I didn't expect you to go for something so deep.", 0
+    ch2my1_004 db "I guess I underestimated you!", 0
+    ch2my1_005 db "It's easiest for me to keep everyone's expectations low.", 0
+    ch2my1_006 db "That way, it always counts when I put in some effort.", 0
+    ch2my1_007 db "Ahaha! That's not very fair!", 0
+    ch2my1_008 db "Well, I guess it worked, anyway.", 0
+    ch2my1_009 db "You know that Yuri likes this kind of writing, right?", 0
+    ch2my1_010 db "Writing that's full of imagery and symbolism.", 0
+    ch2my1_011 db "Unlike Sayori, who likes using simple and direct words to describe happiness and sadness...", 0
+    ch2my1_012 db "Yuri likes it when readers are left to derive their own meaning out of it.", 0
+    ch2my1_013 db "It's very challenging to write like that effectively.", 0
+    ch2my1_014 db "Both allowing people to get something out of it just by feel...", 0
+    ch2my1_015 db "Or letting them deeply analyze all of the nuances.", 0
+    ch2my1_016 db "It can take years of practice, which I'm assuming Yuri has at this point.", 0
+    ch2my1_017 db "I never really asked, though...", 0
+    ch2my1_018 db "I'm sure I'm nowhere near her level yet.", 0
+    ch2my1_019 db "Don't worry so much about that!", 0
+    ch2my1_020 db "You do your own thing.", 0
+    ch2my1_021 db "Just keep exploring, and learn by trying new things!", 0
+
+    ch2pr_m_yuri_1_script:
+        dq ENTRY_SAY, name_monika, ch2my1_000, 16, -1
+        dq ENTRY_SAY, name_monika, ch2my1_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch2my1_002, 40, -1
+        dq ENTRY_SAY, name_monika, ch2my1_003, 16, -1
+        dq ENTRY_SAY, name_monika, ch2my1_004, 48, -1
+        dq ENTRY_SAY, name_mc, ch2my1_005, -1, -1
+        dq ENTRY_SAY, name_mc, ch2my1_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch2my1_007, 42, -1
+        dq ENTRY_SAY, name_monika, ch2my1_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch2my1_009, 21, -1
+        dq ENTRY_SAY, name_monika, ch2my1_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch2my1_011, 28, -1
+        dq ENTRY_SAY, name_monika, ch2my1_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch2my1_013, 172, -1
+        dq ENTRY_SAY, name_monika, ch2my1_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch2my1_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch2my1_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch2my1_017, 75, -1
+        dq ENTRY_SAY, name_mc, ch2my1_018, -1, -1
+        dq ENTRY_SAY, name_monika, ch2my1_019, 30, -1
+        dq ENTRY_SAY, name_monika, ch2my1_020, -1, -1
+        dq ENTRY_SAY, name_monika, ch2my1_021, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch2me_000 db "Hm...", 0
+    ch2me_001 db "It's even more abstract than your last one, huh?", 0
+    ch2me_002 db "Ahaha...", 0
+    ch2me_003 db "I guess it's just the way I write...", 0
+    ch2me_004 db "I'm sorry if you don't like it.", 0
+    ch2me_005 db "No, I never said that.", 0
+    ch2me_006 db "It's just a kind of thing I've never really seen before, I guess.", 0
+    ch2me_007 db "I kind of like playing with my space on the paper...", 0
+    ch2me_008 db "Choosing where and how to space your words can totally change the mood of the poem.", 0
+    ch2me_009 db "It's almost like magic.", 0
+    ch2me_010 db "The way I wrote the lines really short makes it feel like they're trying to speak over the noise.", 0
+    ch2me_011 db "I see...", 0
+    ch2me_012 db "It's still hard for me to tell what it's about, though.", 0
+    ch2me_013 db "Ahaha.", 0
+    ch2me_014 db "Sometimes asking what a poem is about isn't the right question.", 0
+    ch2me_015 db "A poem can be as abstract as a physical expression of a feeling.", 0
+    ch2me_016 db "Or a conversation with the reader.", 0
+    ch2me_017 db "So putting it that way, not every poem is {i}about{/i} something.", 0
+    ch2me_018 db "Anyway...", 0
+    ch2me_019 db "Here's Monika's Writing Tip of the Day!", 0
+    ch2me_020 db "Sometimes you'll find yourself facing a difficult decision...", 0
+    ch2me_021 db "When that happens, don't forget to save your game!", 0
+    ch2me_022 db "You never know when you might change your mind...", 0
+    ch2me_023 db "...or when something unexpected may happen!", 0
+    ch2me_024 db "Wait...is this tip even about writing?", 0
+    ch2me_025 db "What am I even talking about?", 0
+    ch2me_026 db "Ahaha!", 0
+    ch2me_027 db "...That's my advice for today!", 0
+    ch2me_028 db "Thanks for listening~", 0
+
+    ch2pr_m_end_script:
+        dq ENTRY_SHOWPOEM, 7, -1, -1, -1       ; call showpoem (poem_m2)
+        dq ENTRY_SAY, name_mc, ch2me_000, -1, -1
+        dq ENTRY_SAY, name_mc, ch2me_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch2me_002, 42, -1
+        dq ENTRY_SAY, name_monika, ch2me_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch2me_004, -1, -1
+        dq ENTRY_SAY, name_mc, ch2me_005, -1, -1
+        dq ENTRY_SAY, name_mc, ch2me_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch2me_007, 21, -1
+        dq ENTRY_SAY, name_monika, ch2me_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch2me_009, 30, -1
+        dq ENTRY_SAY, name_monika, ch2me_010, -1, -1
+        dq ENTRY_SAY, name_mc, ch2me_011, -1, -1
+        dq ENTRY_SAY, name_mc, ch2me_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch2me_013, 49, -1
+        dq ENTRY_SAY, name_monika, ch2me_014, 36, -1
+        dq ENTRY_SAY, name_monika, ch2me_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch2me_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch2me_017, -1, -1
+        dq ENTRY_SAY, name_monika, ch2me_018, -1, -1
+        dq ENTRY_SAY, name_monika, ch2me_019, 48, -1
+        dq ENTRY_SAY, name_monika, ch2me_020, -1, -1
+        dq ENTRY_SAY, name_monika, ch2me_021, -1, -1
+        dq ENTRY_SAY, name_monika, ch2me_022, -1, -1
+        dq ENTRY_SAY, name_monika, ch2me_023, -1, -1
+        dq ENTRY_SAY, name_monika, ch2me_024, 170, -1
+        dq ENTRY_SAY, name_monika, ch2me_025, 171, -1
+        dq ENTRY_SAY, name_monika, ch2me_026, -1, -1
+        dq ENTRY_SAY, name_monika, ch2me_027, 48, -1
+        dq ENTRY_SAY, name_monika, ch2me_028, -1, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1

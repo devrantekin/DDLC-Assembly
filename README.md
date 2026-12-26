@@ -132,7 +132,7 @@ Proje şu an **ch0'ın tamamını oynatabilecek** seviyede.
 
 ### Henüz yok
 
-- **ch2'nin geri kalanı** (Yuri/Monika şiir tepkileri, ch2_end), ch3-ch4 hikâyesi
+- **ch2_end** ve ch3-ch4 hikâyesi
 - **ch2 exclusive sahneleri** (sayori/natsuki/yuri_exclusive_2) — şu an boş yer tutucu
 - Şiir paylaşımında kelime bazlı tepkiler (itibar puanları hesaplanıyor ama
   henüz kullanılmıyor)
