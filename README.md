@@ -125,11 +125,15 @@ Proje şu an **ch0'ın tamamını oynatabilecek** seviyede.
 - **Hikâye:** ch0 tamamen port edildi. Resmî DDLC 1.1.1 senaryosundaki 345
   konuşma satırının tamamı sırası ve konuşanlarıyla eşleşiyor. ch1'in giriş
   bölümü (`ch1_main`: kulüp günü, karakter atışmaları, şiir değişimi) de port
-  edildi. Akış: ch0 -> şiir mini-oyunu -> ch1.
+  edildi. Akış: ch0 -> şiir mini-oyunu -> ch1 -> ch2_main (ikinci kulüp günü).
+- **ch2_main:** 211 konuşma satırıyla birebir port edildi; beyaz ekran
+  parlaması + slap sesi (`play sound`/`show white`) ve `f41`/`hf32`
+  transformları eklendi.
 
 ### Henüz yok
 
-- **ch1'in geri kalanı** (menü, dallı sahneler) ve ch2-ch4 hikâyesi
+- **ch2'nin geri kalanı** (Yuri/Monika şiir tepkileri, ch2_end), ch3-ch4 hikâyesi
+- **ch2 exclusive sahneleri** (sayori/natsuki/yuri_exclusive_2) — şu an boş yer tutucu
 - Şiir paylaşımında kelime bazlı tepkiler (itibar puanları hesaplanıyor ama
   henüz kullanılmıyor)
 - **Hızlı menü işlevleri:** History/Skip/Auto/Save/Load/Settings yalnızca

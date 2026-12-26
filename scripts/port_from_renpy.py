@@ -30,7 +30,7 @@ BG = {'residential_day': 0, 'corridor': 1, 'club_day': 2, 'class_day': 3, 'black
 TRANS = {'wipeleft_scene': 3, 'wipeleft': 2, 'dissolve': 1, 'dissolve_scene_half': 4, 'open_eyes': 1, 'close_eyes': 1, 'dissolve_cg': 1}
 MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4}
 COND_CHAR = {'s': 0, 'n': 1, 'y': 2, 'm': 3}
-TRANS_ALIAS = {'h32': 'h11', 'face': 't11'}
+TRANS_ALIAS = {'h32': 'h11', 'face': 't11', 'f41': 39, 'hf32': 46}
 
 # jump <etiket> -> hedef script sembolu
 JUMP_MAP = {
@@ -220,6 +220,7 @@ def main():
     ap.add_argument('--print-tables', action='store_true')
     ap.add_argument('--exprs', nargs='*', default=None,
                     help='Sadece bu ifadeler icin tablo eklerini yazdir (orn: "natsuki 2s")')
+    ap.add_argument('--nextscene-table', default='ch1ex_table')
     ap.add_argument('--head', default='')
     ap.add_argument('--tail', default='')
     args = ap.parse_args()
@@ -488,6 +489,24 @@ def main():
         m = re.match(r'^(?:(\w+)(?: ([0-9]\w*))? )?"(.*)"$', s)
         if m and (m.group(1) is None or m.group(1) in SPEAKER):
             add_say(SPEAKER.get(m.group(1)) if m.group(1) else None, m.group(2), m.group(3))
+            continue
+        if re.match(r'^call expression nextscene$', s):
+            entries.append('        dq ENTRY_CALL_WIN, %s, 0, 0, -1       ; call expression nextscene (exclusive)' % args.nextscene_table)
+            continue
+        m = re.match(r'^play sound "sfx/slap\.ogg"$', s)
+        if m:
+            # show white: alpha 0.6 -> 0.0 (linear 0.25) + slap sesi.
+            entries.append('        dq ENTRY_FLASH, 250, 153, -1, -1       ; play sound slap + white flash')
+            continue
+        if re.match(r'^show white zorder \d+:$', s):
+            # Blok govdesini atla (alpha/linear satirlari).
+            while i < len(rng):
+                r2 = rng[i]
+                if r2.strip() and (len(r2) - len(r2.lstrip())) <= ind:
+                    break
+                i += 1
+            continue
+        if re.match(r'^hide white$', s):
             continue
         if re.match(r'^call showpoem', s):
             warnings.append('showpoem atlandi: ' + s)

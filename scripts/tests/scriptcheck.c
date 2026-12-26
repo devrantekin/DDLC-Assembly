@@ -4,6 +4,7 @@ extern long sprite_exprs[];
 extern int sprite_transforms[];
 extern long ch0_script[];
 extern long ch1_script[];
+extern long ch2_script[];
 
 static int check(const char *name, long *script, int expr_count, int trans_count){
     int fails=0, i=0;
@@ -11,7 +12,7 @@ static int check(const char *name, long *script, int expr_count, int trans_count
         long *e = script + i*5;
         long type = e[0];
         if (type == 1) break;                 /* END */
-        if (type < 0 || type > 19) { printf("%s girdi %d: gecersiz tip %ld\n", name, i, type); fails++; break; }
+        if (type < 0 || type > 20) { printf("%s girdi %d: gecersiz tip %ld\n", name, i, type); fails++; break; }
         if (type == 2 || type == 3) {         /* SHOW/HIDE */
             if (e[1] < 1 || e[1] > 4) { printf("%s girdi %d: gecersiz karakter %ld\n", name, i, e[1]); fails++; }
         }
@@ -52,5 +53,6 @@ int main(void){
 
     int fails = check("ch0", ch0_script, expr_count, trans_count);
     fails += check("ch1", ch1_script, expr_count, trans_count);
+    fails += check("ch2", ch2_script, expr_count, trans_count);
     return fails;
 }

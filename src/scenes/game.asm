@@ -43,6 +43,7 @@ default rel
 %define ENTRY_CG_SHOW 17
 %define ENTRY_CG_HIDE 18
 %define ENTRY_POEM 19
+%define ENTRY_FLASH 20
 
 ; Bellekte tutulan en fazla kompozit ifade dokusu (her biri 960x960).
 %define EXPR_CACHE_MAX 40
@@ -1650,11 +1651,13 @@ section .rodata
         dq ENTRY_SAY, 0, ch1eb_057, -1, -1
         dq ENTRY_SAY, 0, ch1eb_058, -1, -1
         dq ENTRY_POEM, 0, 0, 0, -1       ; ikinci siir
+        dq ENTRY_CALL, ch2_script, 0, 0, -1     ; ch2_main
         dq ENTRY_CALL, ch1_pr_script, 0, 0, -1  ; ikinci poemresponse
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Karaktere ozel ch1_end dallari (uretilmis).
     %include "src/data/ch1_branches.inc"
+    %include "src/data/ch2_main.inc"
 
     ; Katman dosyalari (index ile).
     sf_1l db "assets/images/sayori/1l.png", 0
@@ -2067,6 +2070,12 @@ section .rodata
         dq 18, 32, 105, CHAR_NATSUKI        ; natsuki 1u
         dq 19, 20, 98, CHAR_NATSUKI        ; natsuki 4t
         dq 18, 20, 66, CHAR_NATSUKI        ; natsuki 2g
+        dq 2, 1, 26, CHAR_SAYORI        ; sayori 3x
+        dq 19, 32, 67, CHAR_NATSUKI        ; natsuki 3a
+        dq 19, 32, 39, CHAR_NATSUKI        ; natsuki 3d
+        dq 19, 32, 60, CHAR_NATSUKI        ; natsuki 3k
+        dq 19, 32, 98, CHAR_NATSUKI        ; natsuki 3t
+        dq 19, 32, 35, CHAR_NATSUKI        ; natsuki 3z
     ; Ifade katman ofsetleri: her ifade icin 3 x (x, y) dword.
     expr_offsets:
         dd 0, 0, 0, 0, 0, 0
@@ -2280,6 +2289,12 @@ section .rodata
         dd 0, 0, 0, 0, 0, 0        ; natsuki 1u
         dd 0, 0, 0, 0, 0, 0        ; natsuki 4t
         dd 0, 0, 0, 0, 0, 0        ; natsuki 2g
+        dd 0, 0, 0, 0, 0, 0        ; sayori 3x
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 3a
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 3d
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 3k
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 3t
+        dd 0, 0, 0, 0, 0, 0        ; natsuki 3z
         dd 0xDEADBEEF, 0xDEADBEEF  ; tablo sonu
 
     sprite_transforms:
@@ -2330,6 +2345,7 @@ section .rodata
         dd ANIM_LEFTIN,  240.0, 0.80     ; l31
         dd ANIM_REPLACE, 640.0, 0.80     ; i11
         dd ANIM_LEFTIN,  400.0, 0.80     ; l21
+        dd ANIM_HOP,     640.0, 0.84     ; hf32
     f_zero_g    dd 0.0
     f_one_g     dd 1.0
     f_half_g    dd 0.5
@@ -2411,6 +2427,9 @@ section .bss
     game_trans_kind  resd 1
     game_trans_start resq 1
     game_trans_wait  resd 1
+    game_flash_start resq 1
+    game_flash_dur   resd 1
+    game_flash_alpha resd 1
 
     ; Animasyon durumu.
     game_last_slot   resd 1
@@ -2446,6 +2465,7 @@ section .text
     global game_chapter
     global game_unfairto_idx
     global game_script_pos
+    global game_next_line
     global ch1_pr_script
     global game_bg_index
     global sprite_slots
@@ -2454,6 +2474,7 @@ section .text
     global expr_offsets
     global ch0_script
     global ch1_script
+    global ch2_script
     global sprite_transforms
 
     extern dialogue_show
@@ -2512,6 +2533,8 @@ section .text
     extern IMG_Load
     extern SDL_RenderFillRect
     extern SDL_SetRenderDrawColor
+    extern SDL_SetRenderDrawBlendMode
+    extern sfx_play_slap
     extern cosf
 
 
@@ -2591,6 +2614,9 @@ game_init:
     mov dword [rel game_trans_kind], TRANS_NONE
     mov qword [rel game_trans_start], 0
     mov dword [rel game_trans_wait], 0
+    mov qword [rel game_flash_start], 0
+    mov dword [rel game_flash_dur], 0
+    mov dword [rel game_flash_alpha], 0
     mov dword [rel game_active], 0
     mov dword [rel game_last_slot], 0
     mov dword [rel game_z_counter], 0
@@ -3136,6 +3162,8 @@ game_next_line:
     je .cg_hide_entry
     cmp rcx, ENTRY_POEM
     je .poem_entry
+    cmp rcx, ENTRY_FLASH
+    je .flash_entry
 
     ; SAY
     mov [rbp-8], rax                  ; entry
@@ -3311,6 +3339,21 @@ game_next_line:
     mov dword [rel game_poemview_active], 1
     leave
     ret
+
+; FLASH: beyaz ekran parlamasi + slap sesi.
+.flash_entry:
+    mov [rbp-8], rax
+    mov edi, [rax+16]
+    mov [rel game_flash_alpha], edi
+    mov edi, [rax+8]
+    mov [rel game_flash_dur], edi
+    call SDL_GetTicks wrt ..plt
+    mov [rel game_flash_start], rax
+    call sfx_play_slap
+    mov rax, [rbp-8]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    jmp .next
 
 ; POEM: siir sahnesini baslatir; bitince sonraki girdiden devam eder.
 .poem_entry:
@@ -4398,6 +4441,70 @@ game_draw_tex_src:
 
 
 ; =========================================
+; game_draw_flash
+; Beyaz ekran parlamasi (alpha 0.6 -> 0, 0.25 sn).
+; =========================================
+
+game_draw_flash:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    mov rax, [rel game_flash_start]
+    test rax, rax
+    jz .done
+    mov ecx, [rel game_flash_dur]
+    test ecx, ecx
+    jle .done
+    mov [rbp-24], rcx
+    call SDL_GetTicks wrt ..plt
+    sub rax, [rel game_flash_start]
+    mov rcx, [rbp-24]
+    cmp rax, rcx
+    jae .expired
+
+    cvtsi2ss xmm0, rax
+    cvtsi2ss xmm1, ecx
+    divss xmm0, xmm1
+    movss xmm1, [rel f_one_g]
+    subss xmm1, xmm0
+    cvtsi2ss xmm0, dword [rel game_flash_alpha]
+    mulss xmm0, xmm1
+    cvttss2si r8d, xmm0
+    test r8d, r8d
+    jz .done
+    mov [rbp-28], r8d
+
+    mov rdi, [rel game_renderer]
+    mov esi, 1
+    call SDL_SetRenderDrawBlendMode wrt ..plt
+    mov rdi, [rel game_renderer]
+    mov esi, 255
+    mov edx, 255
+    mov ecx, 255
+    mov r8d, [rbp-28]
+    call SDL_SetRenderDrawColor wrt ..plt
+
+    mov dword [rbp-20], 0
+    mov dword [rbp-16], 0
+    movss xmm0, [rel f_1280_g]
+    movss [rbp-12], xmm0
+    movss xmm0, [rel f_720_g]
+    movss [rbp-8], xmm0
+
+    mov rdi, [rel game_renderer]
+    lea rsi, [rbp-20]
+    call SDL_RenderFillRect wrt ..plt
+    jmp .done
+
+.expired:
+    mov qword [rel game_flash_start], 0
+.done:
+    leave
+    ret
+
+
+; =========================================
 ; game_fill_black_full
 ; =========================================
 
@@ -5248,6 +5355,9 @@ game_render:
 .no_auto:
 
 .ui_done:
+    ; Beyaz flash (show white zorder 4) spritelerin uzerinde.
+    call game_draw_flash
+
     ; Gecmis ekrani en ustte.
     mov rdi, [rbp-8]
     call history_render
