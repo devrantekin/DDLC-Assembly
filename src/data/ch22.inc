@@ -398,7 +398,24 @@ ch22_main2:
         dq ENTRY_IF, ch22_main_script_ch1x_else_003, 21, 3, 1
 ch22_main_script_ch1x_else_003:
         dq ENTRY_SHOW, CHAR_YURI, 0, 236, 44       ; show yuri 3a at i11
+        dq ENTRY_MENU, 2, ch22_special_confirm, -1, -1
+        dq ENTRY_OPTION, ch22_special_yes, ch22_special_yes_txt, -1, -1
+        dq ENTRY_OPTION, ch22_special_no, ch22_special_no_txt, -1, -1
+        dq ENTRY_JUMP, ch22_special_no, 0, 0, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch22_special_confirm db "You have unlocked a special poem.", 10, "Would you like to read it?", 0
+    ch22_special_yes_txt db "Yes", 0
+    ch22_special_no_txt  db "No", 0
+
+    ch22_special_yes:
+        dq ENTRY_SHOWPOEM, 101, -1, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch22_special_no:
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
 

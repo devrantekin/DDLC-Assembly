@@ -719,7 +719,24 @@
         dq ENTRY_SAY, 0, ch20_293, -1, -1
         dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
         dq ENTRY_SCENE, 4, 4, -1, -1       ; scene bg black with dissolve_scene_full
+        dq ENTRY_MENU, 2, ch20_special_confirm, -1, -1
+        dq ENTRY_OPTION, ch20_special_yes, ch20_special_yes_txt, -1, -1
+        dq ENTRY_OPTION, ch20_special_no, ch20_special_no_txt, -1, -1
+        dq ENTRY_JUMP, ch20_special_no, 0, 0, -1
         dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch20_special_confirm db "You have unlocked a special poem.", 10, "Would you like to read it?", 0
+    ch20_special_yes_txt db "Yes", 0
+    ch20_special_no_txt  db "No", 0
+
+    ch20_special_yes:
+        dq ENTRY_SHOWPOEM, 100, -1, -1, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch20_special_no:
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
 

@@ -113,6 +113,29 @@ section .rodata
         dq pv_music_s, pv_music_n, pv_music_y, pv_music_m
         dq pv_music_s, pv_music_n, pv_music_y, pv_music_m
         dq pv_music_y, pv_music_n
+    pv_sp1 db "assets/images/poem_special/poem_special1.png", 0
+    pv_sp2 db "assets/images/poem_special/poem_special2.png", 0
+    pv_sp3 db "assets/images/poem_special/poem_special3.png", 0
+    pv_sp4 db "assets/images/poem_special/poem_special4.png", 0
+    pv_sp5 db "assets/images/poem_special/poem_special5a.png", 0
+    pv_sp6 db "assets/images/poem_special/poem_special6.png", 0
+    pv_sp7 db "assets/images/poem_special/poem_special7a.png", 0
+    pv_sp8 db "assets/images/poem_special/poem_special8.png", 0
+    pv_sp9 db "assets/images/poem_special/poem_special9.png", 0
+    pv_sp10 db "assets/images/poem_special/poem_special10.png", 0
+    pv_sp11 db "assets/images/poem_special/poem_special11.png", 0
+    pv_special_paths:
+        dq pv_sp1
+        dq pv_sp2
+        dq pv_sp3
+        dq pv_sp4
+        dq pv_sp5
+        dq pv_sp6
+        dq pv_sp7
+        dq pv_sp8
+        dq pv_sp9
+        dq pv_sp10
+        dq pv_sp11
     dlg_font_y_path db "assets/fonts/y1.ttf", 0
     dlg_font_y2_path db "assets/fonts/y2.ttf", 0
     dlg_font_y3_path db "assets/fonts/y3.ttf", 0
@@ -294,6 +317,8 @@ section .bss
     pv_phase_t     resq 1
     pv_first_poem  resd 1
     pv_tex         resq 1
+    pv_special_tex resq 1
+    pv_special_mode resd 1
     pv_h           resd 1
     pv_scroll      resd 1
     pv_max         resd 1
@@ -492,6 +517,8 @@ dialogue_init:
     mov dword [rel pv_scroll], 0
     mov dword [rel pv_h], 0
     mov qword [rel pv_tex], 0
+    mov qword [rel pv_special_tex], 0
+    mov dword [rel pv_special_mode], 0
     mov qword [rel pv_paper_tex], 0
     mov qword [rel pv_dismiss_tex], 0
     mov dword [rel ch_active], 0
@@ -2378,6 +2405,13 @@ poemview_close:
     call text_destroy_texture
     mov qword [rel pv_tex], 0
 .none:
+    mov rdi, [rel pv_special_tex]
+    test rdi, rdi
+    jz .sp_none
+    call image_destroy
+    mov qword [rel pv_special_tex], 0
+.sp_none:
+    mov dword [rel pv_special_mode], 0
     mov dword [rel pv_active], 0
     mov dword [rel pv_phase], 0
     mov qword [rel pv_phase_t], 0
@@ -2422,6 +2456,36 @@ poemview_open:
 
     mov [rbp-4], edi
     call poemview_close
+
+    ; Ozel siir (100..110): tam ekran resim, muzik yok.
+    cmp dword [rbp-4], 100
+    jl .normal_open
+    mov eax, [rbp-4]
+    sub eax, 100
+    cmp eax, 0
+    jl .sp_fail
+    cmp eax, 10
+    jg .sp_fail
+    lea rcx, [rel pv_special_paths]
+    mov rsi, [rcx + rax*8]
+    mov rdi, [rel dlg_renderer]
+    call image_load
+    test rax, rax
+    jz .sp_fail
+    mov [rel pv_special_tex], rax
+    mov dword [rel pv_special_mode], 1
+    mov dword [rel pv_active], 1
+    mov dword [rel pv_phase], 1
+    call SDL_GetTicks wrt ..plt
+    mov [rel pv_phase_t], rax
+    mov eax, 1
+    leave
+    ret
+.sp_fail:
+    xor eax, eax
+    leave
+    ret
+.normal_open:
     call sfx_play_page
 
     ; Yazar muzigi (t5_X, loop 4.444 sn).
@@ -2604,6 +2668,43 @@ poemview_render:
     mov dword [rbp-16], 0
 .alpha_full:
 
+    cmp dword [rel pv_special_mode], 0
+    je .normal_paper
+    ; Siyah zemin + tam ekran ozel siir resmi.
+    mov rdi, [rbp-8]
+    mov esi, 1
+    call SDL_SetRenderDrawBlendMode wrt ..plt
+    mov rdi, [rbp-8]
+    xor esi, esi
+    xor edx, edx
+    xor ecx, ecx
+    mov r8d, 255
+    call SDL_SetRenderDrawColor wrt ..plt
+    xorps xmm0, xmm0
+    movss [rbp-48], xmm0
+    movss [rbp-44], xmm0
+    mov eax, 1280
+    cvtsi2ss xmm0, eax
+    movss [rbp-40], xmm0
+    mov eax, 720
+    cvtsi2ss xmm0, eax
+    movss [rbp-36], xmm0
+    mov rdi, [rbp-8]
+    lea rsi, [rbp-48]
+    call SDL_RenderFillRect wrt ..plt
+    mov rdi, [rel pv_special_tex]
+    mov esi, [rbp-16]
+    call SDL_SetTextureAlphaMod
+    mov rdi, [rbp-8]
+    mov rsi, [rel pv_special_tex]
+    xor edx, edx
+    xor ecx, ecx
+    mov r8d, 1280
+    mov r9d, 720
+    call image_draw
+    jmp .done
+
+.normal_paper:
     ; Beyaz kagit zemini (tam ekran).
     mov rdi, [rbp-8]
     mov esi, 1
@@ -2762,6 +2863,29 @@ poemview_handle_event:
     test rdi, rdi
     jz .no
 
+    cmp dword [rel pv_special_mode], 0
+    je .normal_event
+    mov eax, [rdi]
+    cmp eax, 0x300
+    je .sp_key
+    cmp eax, 0x401
+    je .sp_click
+    jmp .no
+.sp_key:
+    mov eax, [rdi+28]
+    cmp eax, 0x1B
+    je .close
+    cmp eax, 0x0D
+    je .close
+    cmp eax, 0x20
+    je .close
+    jmp .no
+.sp_click:
+    cmp byte [rdi+24], 1
+    je .close
+    jmp .no
+
+.normal_event:
     mov eax, [rdi]
     cmp eax, 0x403                    ; tekerlek
     je .wheel
@@ -2903,6 +3027,8 @@ poemview_handle_event:
     mov dword [rel pv_phase], 2          ; 0.5 sn Dissolve kapanis
     call SDL_GetTicks wrt ..plt
     mov [rel pv_phase_t], rax
+    cmp dword [rel pv_special_mode], 0
+    jne .no
     lea rdi, [rel pv_music_base]
     mov esi, 4444
     call music_play_track

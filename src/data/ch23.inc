@@ -286,6 +286,14 @@ ch23_main_script_ch1x_else_002:
 
     ch23_end_script:
         dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
+        dq ENTRY_MENU, 2, ch23_special_confirm, -1, -1
+        dq ENTRY_OPTION, ch23_special_yes, ch23_special_yes_txt, -1, -1
+        dq ENTRY_OPTION, ch23_special_yes, ch23_special_no_txt, -1, -1
+        dq ENTRY_JUMP, ch23_special_yes, 0, 0, -1
+    ch23_special_yes:
+        dq ENTRY_SHOWPOEM, 102, -1, -1, -1
+        dq ENTRY_SCENE, 4, 4, -1, -1
+        dq ENTRY_MUSIC, -1, 0, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, 117, 12       ; show monika 4b zorder 2 at t32
         dq ENTRY_MUSIC, 2, 0, -1, -1       ; play music t3
         dq ENTRY_SAY, name_monika, ch23e_000, -1, -1
@@ -589,3 +597,6 @@ ch23_end_script_ch1x_else_002:
     ch23_choice_n db "Natsuki.", 0
     ch23_choice_y db "Yuri.", 0
     ch23_choice_m db "Monika.", 0
+    ch23_special_confirm db "", 0
+    ch23_special_yes_txt db "Yes", 0
+    ch23_special_no_txt  db "No", 0

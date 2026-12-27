@@ -139,9 +139,11 @@ saklanır ve diyaloglarda `[player]` yerine kullanılır.
   rotaları tamamlandı; Act 3'ün rastgele konu/efekt içeriği kısmen sade.
 - **Kredi sekansı:** Monika kredi şiiri, 10 kredi sayfası, sticker ve konsol
   animasyonları, final kartı ve kredi sonrası hata ekranı.
-- **Kaydetme/yükleme:** 6 yuvalı kayıt ekranı (`save1.dat` .. `save6.dat`),
-  ana menü + oyun içi + geçmiş menüsü erişimi, fare ve klavye kullanımı,
-  F9/F10 hızlı kayıt/yükleme ve toast bildirimleri.
+- **Kaydetme/yükleme:** orijinal DDLC `file_slots` düzeni (menü arka planı,
+  sol navigasyon, 3x2 yuva, `slot_idle/hover_background.png`, 276x206 yuva),
+  kayıt sırasında 256x144 ekran görüntüsü (`saveN.bmp`) ve `Page 1` etiketi;
+  `save1.dat` .. `save6.dat`, ana menü + oyun içi + geçmiş menüsü erişimi,
+  fare ve klavye kullanımı, F9/F10 hızlı kayıt/yükleme ve toast bildirimleri.
 - **Ayarlar:** metin hızı, otomatik ilerleme gecikmesi, müzik sesi, tam ekran;
   `settings.cfg` kalıcılığı, F11 tam ekran, fare/klavye kullanımı.
 - **Yardım ekranı:** ana menü ve geçmiş menüsünden erişim.
@@ -150,8 +152,10 @@ saklanır ve diyaloglarda `[player]` yerine kullanılır.
 
 ### Henüz yok
 
-- **Act 2 cilası:** özel şiir ekranı, ch23 rigged-choice ve kanlı yuri_kill
-  animasyonları sadeleştirildi; ch21 sonundaki 9 tıklamalı glitch menü döngüsü eklendi.
+- **Act 2 cilası:** özel şiir onay ekranları (Yes/No) ve tam ekran özel şiir
+  görüntüleyici (poem_special1..11) eklendi; ch23 rigged-choice ve kanlı
+  yuri_kill animasyonları sadeleştirildi; ch21 sonundaki 9 tıklamalı glitch
+  menü döngüsü eklendi.
 - **Act 3'ün tamamı:** ch30 girişi, itiraf ve Monika'nın şiiri eklendi; orijinal
   56 rastgele konu, glitch efektleri ve `monika.chr` silme mekaniği yerine
   orijinaldeki tüm 54 konu (9 sayfalı menü) + "Delete monika.chr" menüsü kullanılıyor.
