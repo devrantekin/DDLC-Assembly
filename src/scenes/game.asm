@@ -139,6 +139,7 @@ section .rodata
     bg_residential db "assets/images/bg/residential.png", 0
     bg_corridor    db "assets/images/bg/corridor.png", 0
     bg_club        db "assets/images/bg/club.png", 0
+    bg_club_day2   db "assets/images/bg/club_day2.png", 0
     bg_class       db "assets/images/bg/class_day.png", 0
     bg_black       db "assets/images/bg/black.png", 0
     bg_closet      db "assets/images/bg/closet.png", 0
@@ -148,7 +149,7 @@ section .rodata
     bg_sayori_bed  db "assets/images/bg/sayori_bedroom.png", 0
 
     bg_paths:
-        dq bg_residential, bg_corridor, bg_club, bg_class, bg_black, bg_closet, bg_house, bg_kitchen, bg_bedroom, bg_sayori_bed
+        dq bg_residential, bg_corridor, bg_club, bg_class, bg_black, bg_closet, bg_house, bg_kitchen, bg_bedroom, bg_sayori_bed, bg_club_day2
 
     music_1 db "assets/bgm/1.wav", 0
     music_2 db "assets/bgm/2.wav", 0
@@ -1755,6 +1756,7 @@ section .rodata
         dq ENTRY_SET, 6, 5, -1, -1        ; chapter = 5
         dq ENTRY_CALL, ch5_main_script, 0, 0, -1 ; ch5_main
         dq ENTRY_CALL, ch10_main_script, 0, 0, -1 ; ch10 glitch girisi
+        dq ENTRY_CALL, ch20_main_script, 0, 0, -1 ; ch20 (Act 2 ilk gun)
         dq ENTRY_CALL, endgame_script, 0, 0, -1 ; endgame
         dq ENTRY_CALL, credits_script, 0, 0, -1 ; credits
         dq ENTRY_END, 0,           0,      0,  -1
@@ -1770,6 +1772,7 @@ section .rodata
     %include "src/data/credits.inc"
     %include "src/data/ch0_kill.inc"
     %include "src/data/ch10.inc"
+    %include "src/data/ch20.inc"
 
     ; Katman dosyalari (index ile).
     sf_1l db "assets/images/sayori/1l.png", 0
@@ -3069,6 +3072,7 @@ section .text
     global endgame_script
     global ch0_kill_script
     global ch10_main_script
+    global ch20_main_script
     global credits_script
     global ch4ex_natsuki_script
     global ch4ex_yuri_script
@@ -7488,7 +7492,7 @@ game_load_slot:
     lea r11, [rel bg_paths]
     cmp edi, 0
     jl .bg_ok
-    cmp edi, 10
+    cmp edi, 11
     jge .bg_ok
     xor esi, esi
     call game_start_scene

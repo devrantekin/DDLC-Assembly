@@ -27,7 +27,7 @@ NAME_SYM = {'sayori': 'name_sayori', 'yuri': 'name_yuri', 'natsuki': 'name_natsu
             'monika': 'name_monika', 'mc': 'name_mc', 'ny': 'name_ny'}
 SPEAKER = {'s': 'sayori', 'n': 'natsuki', 'y': 'yuri', 'm': 'monika', 'mc': 'mc', 'ny': 'ny'}
 BG = {'residential_day': 0, 'corridor': 1, 'club_day': 2, 'class_day': 3, 'black': 4, 'closet': 5,
-      'house': 6, 'kitchen': 7, 'bedroom': 8, 'sayori_bedroom': 9}
+      'house': 6, 'kitchen': 7, 'bedroom': 8, 'sayori_bedroom': 9, 'club_day2': 10}
 TRANS = {'dissolve_scene_full': 4, 'wipeleft_scene': 3, 'wipeleft': 2, 'dissolve': 1, 'dissolve_scene_half': 4, 'open_eyes': 1, 'close_eyes': 1, 'dissolve_cg': 1}
 MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4, 't8': 5, 't9': 6, 't10': 7, 'td': 8}
 COND_CHAR = {'s': 0, 'n': 1, 'y': 2, 'm': 3}
