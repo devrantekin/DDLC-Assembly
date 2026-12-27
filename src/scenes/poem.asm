@@ -198,6 +198,7 @@ section .text
     extern music_fade_start
     extern music_update
     extern sfx_play_select
+    extern sfx_play_hover
 
     extern dialogue_set_quick_menu
     extern dialogue_set_allow_skip
@@ -1168,7 +1169,8 @@ poem_finish:
     ; Kazanma sayaci (m_* dallari icin).
     mov edx, [rel poem_winner]
     dec edx
-    inc dword [rel poem_win_appeal + rdx*4]
+    lea r11, [rel poem_win_appeal]
+    inc dword [r11 + rdx*4]
 
     ; Bolum dizilerine yaz.
     mov ecx, [rel poem_chapter]
@@ -1355,6 +1357,7 @@ poem_hover_update:
     mov esi, 1
     call poem_word_texture
     mov [rel pw_hover_tex], rax
+    call sfx_play_hover
 
 .done:
     leave

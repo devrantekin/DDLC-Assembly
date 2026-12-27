@@ -114,6 +114,8 @@ section .rodata
         dq pv_music_s, pv_music_n, pv_music_y, pv_music_m
         dq pv_music_y, pv_music_n
     dlg_font_y_path db "assets/fonts/y1.ttf", 0
+    dlg_font_y2_path db "assets/fonts/y2.ttf", 0
+    dlg_font_y3_path db "assets/fonts/y3.ttf", 0
     dlg_font_s_path db "assets/fonts/s1.ttf", 0
     dlg_font_n_path db "assets/fonts/n1.ttf", 0
     dlg_font_m_path db "assets/fonts/m1.TTF", 0
@@ -129,13 +131,13 @@ section .rodata
         dq pv_m1_title, pv_m1_text, 3
         dq pv_s2_title, pv_s2_text, 0
         dq pv_n2_title, pv_n2_text, 1
-        dq pv_y2_title, pv_y2_text, 2
+        dq pv_y2_title, pv_y2_text, 4
         dq pv_m2_title, pv_m2_text, 3
         dq pv_s3_title, pv_s3_text, 0
         dq pv_n3_title, pv_n3_text, 1
-        dq pv_y3_title, pv_y3_text, 2
+        dq pv_y3_title, pv_y3_text, 5
         dq pv_m3_title, pv_m3_text, 3
-        dq pv_y3b_title, pv_y3b_text, 2
+        dq pv_y3b_title, pv_y3b_text, 5
         dq pv_n3b_title, pv_n3b_text, 1
 
     ; Secim menusu (screen choice).
@@ -266,6 +268,7 @@ section .bss
     hist_nav_hover_tex  resq 7
     hist_nav_w          resd 7
     hist_nav_hover      resd 1
+    hist_bar_drag       resd 1
     hist_return_tex     resq 1
     hist_return_hover_tex resq 1
     hist_return_w       resd 1
@@ -282,6 +285,10 @@ section .bss
 
     ; Siir goruntuleme durumu.
     pv_active      resd 1
+    pv_drag_active resd 1
+    pv_drag_y      resd 1
+    pv_drag_moved  resd 1
+    pv_bar_drag    resd 1
     pv_phase       resd 1
     pv_phase_t     resq 1
     pv_first_poem  resd 1
@@ -291,7 +298,7 @@ section .bss
     pv_max         resd 1
     pv_paper_tex   resq 1
     pv_dismiss_tex resq 1
-    pv_fonts       resq 4
+    pv_fonts       resq 6
     pv_buf         resb 4096
 
     ; Secim menusu durumu.
@@ -360,6 +367,11 @@ section .text
     global choice_handle_event
 
     extern image_load
+    extern saveui_open
+    extern settings_open
+    extern helppanel_open
+    extern settings_cps
+    extern settings_auto_rate
     extern image_draw
     extern image_draw_9grid
     extern image_destroy
@@ -379,6 +391,9 @@ section .text
     extern sfx_play_hover
 
     extern SDL_GetTicks
+    extern SDL_SetRenderDrawBlendMode
+    extern SDL_SetRenderDrawColor
+    extern SDL_RenderFillRect
     extern SDL_GetTextureSize
     extern SDL_GetMouseState
     extern SDL_SetRenderClipRect
@@ -442,6 +457,7 @@ dialogue_init:
     mov qword [rel hist_bar_idle_tex], 0
     mov qword [rel hist_thumb_idle_tex], 0
     mov dword [rel hist_nav_hover], -1
+    mov dword [rel hist_bar_drag], 0
     mov qword [rel hist_return_tex], 0
     mov qword [rel hist_return_hover_tex], 0
     mov qword [rel dlg_hist_font], 0
@@ -465,6 +481,10 @@ dialogue_init:
     mov dword [rel quick_top_y], QUICK_TOP_Y
     mov dword [rel quick_y], QUICK_TEXT_Y
     mov dword [rel pv_active], 0
+    mov dword [rel pv_drag_active], 0
+    mov dword [rel pv_drag_y], 0
+    mov dword [rel pv_drag_moved], 0
+    mov dword [rel pv_bar_drag], 0
     mov dword [rel pv_phase], 0
     mov qword [rel pv_phase_t], 0
     mov dword [rel pv_first_poem], 1
@@ -617,6 +637,20 @@ dialogue_init:
     test rax, rax
     jz .failed
     mov [rel pv_fonts+24], rax
+
+    lea rdi, [rel dlg_font_y2_path]
+    mov esi, 40
+    call text_load_font
+    test rax, rax
+    jz .failed
+    mov [rel pv_fonts+32], rax
+
+    lea rdi, [rel dlg_font_y3_path]
+    mov esi, 18
+    call text_load_font
+    test rax, rax
+    jz .failed
+    mov [rel pv_fonts+40], rax
 
     ; Secim menusu arka planlari.
     mov rdi, [rbp-8]
@@ -1531,9 +1565,24 @@ dialogue_shown_chars:
 
     call SDL_GetTicks wrt ..plt
     sub rax, [rel dlg_reveal_start]
+    mov r9, rax
 
+    ; Karakter basina ms = 1000 / ayarlanan cps.
+    mov eax, 1000
     xor edx, edx
-    mov ecx, 20                       ; 1000 ms / 50 cps
+    mov ecx, [rel settings_cps]
+    test ecx, ecx
+    jnz .cps_ok
+    mov ecx, 50
+.cps_ok:
+    div ecx
+    test eax, eax
+    jnz .ms_ok
+    mov eax, 1
+.ms_ok:
+    mov ecx, eax
+    mov rax, r9
+    xor edx, edx
     div ecx
 
     cmp eax, [rel dlg_total_chars]
@@ -1897,8 +1946,28 @@ dialogue_handle_event:
 
 .qa_auto:
     cmp eax, 3                       ; Auto
-    jne .no
+    jne .qa_save
     call dialogue_toggle_auto
+    jmp .no
+
+.qa_save:
+    cmp eax, 4                       ; Save
+    jne .qa_load
+    xor edi, edi
+    call saveui_open
+    jmp .no
+
+.qa_load:
+    cmp eax, 5                       ; Load
+    jne .qa_settings
+    mov edi, 1
+    call saveui_open
+    jmp .no
+
+.qa_settings:
+    cmp eax, 6                       ; Settings
+    jne .no
+    call settings_open
     jmp .no
 
 .advance:
@@ -2087,7 +2156,7 @@ dialogue_update:
     ; varsayilanlar: 10, 250, 15 -> ms = (10 + karakter) * 60
     mov eax, [rel dlg_total_chars]
     add eax, 10
-    imul eax, eax, 60
+    imul eax, [rel settings_auto_rate]
     mov [rbp-4], eax
 
     call SDL_GetTicks wrt ..plt
@@ -2534,18 +2603,28 @@ poemview_render:
     mov dword [rbp-16], 0
 .alpha_full:
 
-    ; Kagit.
-    mov rdi, [rel pv_paper_tex]
-    mov esi, [rbp-16]
-    call SDL_SetTextureAlphaMod
-
+    ; Beyaz kagit zemini (tam ekran).
     mov rdi, [rbp-8]
-    mov rsi, [rel pv_paper_tex]
-    xor edx, edx
-    xor ecx, ecx
-    mov r8d, 1280
-    mov r9d, 720
-    call image_draw
+    mov esi, 1
+    call SDL_SetRenderDrawBlendMode wrt ..plt
+    mov rdi, [rbp-8]
+    mov esi, 255
+    mov edx, 255
+    mov ecx, 255
+    mov r8d, [rbp-16]
+    call SDL_SetRenderDrawColor wrt ..plt
+    xorps xmm0, xmm0
+    movss [rbp-48], xmm0
+    movss [rbp-44], xmm0
+    mov eax, 1280
+    cvtsi2ss xmm0, eax
+    movss [rbp-40], xmm0
+    mov eax, 720
+    cvtsi2ss xmm0, eax
+    movss [rbp-36], xmm0
+    mov rdi, [rbp-8]
+    lea rsi, [rbp-48]
+    call SDL_RenderFillRect wrt ..plt
 
     ; Metin alanini kirp (280,0,720,620) ve kaydirilmis metni ciz.
     mov dword [rbp-32], 280
@@ -2640,6 +2719,33 @@ poemview_render:
 
 
 ; -----------------------------------------
+; poemview_bar_set
+; EDI = fare y -> kaydirma cubuguna gore kaydirma
+; -----------------------------------------
+poemview_bar_set:
+    push rbp
+    mov rbp, rsp
+
+    mov eax, edi
+    sub eax, 60
+    cmp eax, 0
+    jge .lo_ok
+    xor eax, eax
+.lo_ok:
+    cmp eax, 600
+    jle .hi_ok
+    mov eax, 600
+.hi_ok:
+    imul eax, [rel pv_max]
+    xor edx, edx
+    mov ecx, 600
+    div ecx
+    mov [rel pv_scroll], eax
+    leave
+    ret
+
+
+; -----------------------------------------
 ; poemview_handle_event
 ; RDI = SDL_Event*
 ; EAX = 1 ise ekran kapandi
@@ -2660,8 +2766,12 @@ poemview_handle_event:
     je .wheel
     cmp eax, 0x300                    ; tus
     je .key
+    cmp eax, 0x400                    ; fare hareketi (surukleme)
+    je .motion
     cmp eax, 0x401                    ; tik
     je .click
+    cmp eax, 0x402                    ; tus birakma
+    je .mouseup
     jmp .no
 
 .wheel:
@@ -2676,6 +2786,14 @@ poemview_handle_event:
     je .up
     cmp eax, 0x40000051               ; asagi
     je .down
+    cmp eax, 0x4000004B               ; PageUp
+    je .pgup
+    cmp eax, 0x4000004E               ; PageDown
+    je .pgdown
+    cmp eax, 0x4000004A               ; Home
+    je .home
+    cmp eax, 0x4000004D               ; End
+    je .end
     cmp eax, 0x1B                     ; ESC
     je .close
     cmp eax, 0x0D                     ; Return
@@ -2691,10 +2809,93 @@ poemview_handle_event:
     mov edi, 60
     call poemview_scroll_by
     jmp .no
+.pgup:
+    mov edi, -400
+    call poemview_scroll_by
+    jmp .no
+.pgdown:
+    mov edi, 400
+    call poemview_scroll_by
+    jmp .no
+.home:
+    mov edi, -100000
+    call poemview_scroll_by
+    jmp .no
+.end:
+    mov edi, 100000
+    call poemview_scroll_by
+    jmp .no
+
+.motion:
+    cmp dword [rel pv_bar_drag], 0
+    je .motion_text
+    cvttss2si edi, dword [rdi+32]
+    call poemview_bar_set
+    jmp .no
+.motion_text:
+    cmp dword [rel pv_drag_active], 0
+    je .no
+    cvttss2si edx, dword [rdi+32]
+    mov eax, [rel pv_drag_y]
+    sub edx, eax
+    mov eax, [rel pv_drag_y]
+    add eax, edx
+    mov [rel pv_drag_y], eax
+    mov eax, edx
+    test eax, eax
+    jge .m_abs
+    neg eax
+.m_abs:
+    cmp eax, 2
+    jl .m_scroll
+    mov dword [rel pv_drag_moved], 1
+.m_scroll:
+    mov edi, edx
+    neg edi
+    call poemview_scroll_by
+    jmp .no
+
+.mouseup:
+    cmp byte [rdi+24], 1
+    jne .no
+    mov dword [rel pv_drag_active], 0
+    mov dword [rel pv_bar_drag], 0
+    jmp .no
 
 .click:
     cmp byte [rdi+24], 1
     jne .no
+    cvttss2si ecx, dword [rdi+28]
+    cvttss2si edx, dword [rdi+32]
+    ; Kaydirma cubugu (x 1000..1040, y 40..680).
+    cmp ecx, 1000
+    jl .not_bar
+    cmp ecx, 1040
+    jg .not_bar
+    cmp edx, 40
+    jl .not_bar
+    cmp edx, 680
+    jg .not_bar
+    mov dword [rel pv_bar_drag], 1
+    mov edi, edx
+    call poemview_bar_set
+    jmp .no
+.not_bar:
+    ; Siir alani disina tiklandiysa kapat.
+    cmp ecx, 280
+    jl .close
+    cmp ecx, 1000
+    jge .close
+    cmp edx, 0
+    jl .close
+    cmp edx, 620
+    jge .close
+    ; Alan icinde: surukleyerek kaydirma baslat.
+    mov dword [rel pv_drag_active], 1
+    mov [rel pv_drag_y], edx
+    mov dword [rel pv_drag_moved], 0
+    jmp .no
+
 .close:
     cmp dword [rel pv_phase], 2
     je .no
@@ -3295,6 +3496,38 @@ history_render:
 
 
 ; -----------------------------------------
+; history_bar_set
+; EDI = fare y -> kaydirma cubugu konumu
+; -----------------------------------------
+history_bar_set:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov eax, edi
+    sub eax, HIST_VIEW_Y
+    cmp eax, 0
+    jge .lo_ok
+    xor eax, eax
+.lo_ok:
+    cmp eax, HIST_VIEW_H
+    jle .hi_ok
+    mov eax, HIST_VIEW_H
+.hi_ok:
+    mov [rbp-4], eax
+    call history_max_scroll
+    mov ecx, eax
+    mov eax, [rbp-4]
+    imul eax, ecx
+    xor edx, edx
+    mov ecx, HIST_VIEW_H
+    div ecx
+    mov [rel hist_scroll], eax
+    leave
+    ret
+
+
+; -----------------------------------------
 ; history_handle_event
 ; RDI = SDL_Event*
 ; EAX = 1 tuketildi, 2 ana menuye don
@@ -3317,6 +3550,10 @@ history_handle_event:
     je .key
     cmp eax, 0x403                    ; tekerlek
     je .wheel
+    cmp eax, 0x400                    ; fare hareketi
+    je .motion
+    cmp eax, 0x402                    ; fare birakma
+    je .mouseup
     cmp eax, 0x401                    ; fare basimi
     je .click
     jmp .handled
@@ -3329,6 +3566,14 @@ history_handle_event:
     je .up
     cmp eax, 0x40000051               ; asagi
     je .down
+    cmp eax, 0x4000004B               ; PageUp
+    je .pgup
+    cmp eax, 0x4000004E               ; PageDown
+    je .pgdown
+    cmp eax, 0x4000004A               ; Home
+    je .home
+    cmp eax, 0x4000004D               ; End
+    je .end
     jmp .handled
 .up:
     mov edi, -40
@@ -3338,11 +3583,40 @@ history_handle_event:
     mov edi, 40
     call history_scroll_by
     jmp .handled
+.pgup:
+    mov edi, -400
+    call history_scroll_by
+    jmp .handled
+.pgdown:
+    mov edi, 400
+    call history_scroll_by
+    jmp .handled
+.home:
+    mov edi, -100000
+    call history_scroll_by
+    jmp .handled
+.end:
+    mov edi, 100000
+    call history_scroll_by
+    jmp .handled
 
 .wheel:
     cvttss2si edi, dword [rdi+28]
     imul edi, edi, -60
     call history_scroll_by
+    jmp .handled
+
+.motion:
+    cmp dword [rel hist_bar_drag], 0
+    je .handled
+    cvttss2si edi, dword [rdi+32]
+    call history_bar_set
+    jmp .handled
+
+.mouseup:
+    cmp byte [rdi+24], 1
+    jne .handled
+    mov dword [rel hist_bar_drag], 0
     jmp .handled
 
 .click:
@@ -3353,13 +3627,65 @@ history_handle_event:
     mov rax, [rbp-8]
     cvttss2si edi, dword [rax+28]
     cvttss2si esi, dword [rax+32]
+    ; Kaydirma cubugu (x 1224..1244, y 130..690).
+    cmp edi, HIST_BAR_X - 4
+    jl .not_bar
+    cmp edi, HIST_BAR_X + 16
+    jg .not_bar
+    cmp esi, HIST_VIEW_Y
+    jl .not_bar
+    cmp esi, HIST_VIEW_Y + HIST_VIEW_H
+    jg .not_bar
+    mov dword [rel hist_bar_drag], 1
+    mov edi, esi
+    call history_bar_set
+    jmp .handled
+.not_bar:
+    mov rax, [rbp-8]
+    cvttss2si edi, dword [rax+28]
+    cvttss2si esi, dword [rax+32]
     call history_nav_hit
+    cmp eax, -1
+    je .handled
+    mov [rbp-12], eax
+    call sfx_play_select
+    mov eax, [rbp-12]
     cmp eax, 7                       ; Return
     je .close
+    cmp eax, 1                       ; Save Game
+    je .nav_save
+    cmp eax, 2                       ; Load Game
+    je .nav_load
     cmp eax, 3                       ; Main Menu
     je .main_menu
+    cmp eax, 4                       ; Settings
+    je .nav_settings
+    cmp eax, 5                       ; Help
+    je .nav_help
     cmp eax, 6                       ; Quit
     je .quit
+    jmp .handled
+
+.nav_settings:
+    call history_close
+    call settings_open
+    jmp .handled
+
+.nav_help:
+    call history_close
+    call helppanel_open
+    jmp .handled
+
+.nav_save:
+    call history_close
+    xor edi, edi
+    call saveui_open
+    jmp .handled
+
+.nav_load:
+    call history_close
+    mov edi, 1
+    call saveui_open
     jmp .handled
 
 .quit:
@@ -4202,7 +4528,7 @@ dialogue_destroy:
     mov dword [rbp-4], 0
 .pv_font_loop:
     mov eax, [rbp-4]
-    cmp eax, 4
+    cmp eax, 6
     jae .pv_font_done
     lea rcx, [rel pv_fonts]
     mov rdi, [rcx + rax*8]

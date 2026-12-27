@@ -31,6 +31,7 @@ section .text
 
     extern window_create
     extern window_destroy
+    extern settings_toggle_fullscreen
 
     extern renderer_create
     extern renderer_begin_frame
@@ -63,6 +64,9 @@ section .text
 
     extern dialogue_init
     extern dialogue_destroy
+    extern settings_init
+    extern saveui_take_pending
+    extern game_load_slot
 
     extern SDL_PollEvent
     extern SDL_Delay
@@ -251,6 +255,9 @@ app_run:
     test eax, eax
     jz .fail_dialogue
 
+    ; Ayarlari yukle (metin hizi, ses).
+    call settings_init
+
     ; Font yukle.
     lea rdi, [rel font_path]
     mov esi, 32
@@ -288,6 +295,15 @@ app_run:
     cmp eax, 0x210                      ; SDL_EVENT_WINDOW_CLOSE_REQUESTED
     je .quit
 
+    ; F11: tam ekran / pencere gecisi (tum sahnelerde).
+    cmp eax, 0x300                      ; tus basimi
+    jne .not_f11
+    cmp dword [rbp-192+28], 0x40000044  ; SDLK_F11
+    jne .not_f11
+    call settings_toggle_fullscreen
+    jmp .event_loop
+.not_f11:
+
     ; Olayi aktif sahneye ilet.
     lea rdi, [rbp-192]
     mov eax, [rbp-56]
@@ -299,6 +315,8 @@ app_run:
     ; Menu olayi.
     call menu_handle_event
     cmp eax, 2
+    je .start_game
+    cmp eax, 3
     je .start_game
     test eax, eax
     jz .event_loop
@@ -324,6 +342,14 @@ app_run:
     test eax, eax
     jz .fail_game
     mov dword [rbp-56], 2
+
+    ; Ana menuden yukleme secildiyse ilgili yuvayi uygula.
+    call saveui_take_pending
+    test eax, eax
+    jz .event_loop
+    dec eax
+    mov edi, eax
+    call game_load_slot
     jmp .event_loop
 
 

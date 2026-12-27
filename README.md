@@ -55,7 +55,7 @@ wine build/win64/ddlc-assembly.exe
 ```
 
 Testler SDL penceresi gerektirmez (`SDL_VIDEODRIVER=offscreen`,
-`SDL_AUDIODRIVER=dummy`) ve üç şeyi denetler:
+`SDL_AUDIODRIVER=dummy`) ve şunları denetler:
 
 - **exprcheck** - ifade tablosundaki her katman indeksinin geçerli bir dosyaya
   işaret ettiğini ve karakter alanının tutarlı olduğunu.
@@ -63,6 +63,13 @@ Testler SDL penceresi gerektirmez (`SDL_VIDEODRIVER=offscreen`,
   arka plan ve müzik indekslerinin geçerli olduğunu.
 - **allcomp** - her ifadenin gerçekten boş olmayan bir texture'a derlendiğini
   (tüm katmanları yükleyip piksel sayarak).
+- **savecheck** - kaydetme/yükleme dosyasının ve kaydetme ekranının durumu
+  (bölüm, değişkenler, senaryo konumu) geri yüklediğini.
+- **settingscheck** - ayarlar ekranındaki metin hızı, otomatik ilerleme, ses ve
+  tam ekran düğmelerinin değerleri değiştirip `settings.cfg` dosyasına
+  kaydettiğini; yardım ekranının açılıp kapandığını.
+- **menucheck** - 4 seçenekli menüde tüm seçeneklerin aynı anda göründüğünü ve
+  tıklanan seçeneğin doğru hedefe gittiğini.
 
 Ek olarak geliştirme sırasında tüm ch0 senaryosunu headless baştan sona
 oynatan bir duman testi kullanıldı; çökme olmadan tamamlanıyor.
@@ -72,12 +79,16 @@ oynatan bir duman testi kullanıldı; çökme olmadan tamamlanıyor.
 | Tuş | İşlev |
 | --- | --- |
 | Sol tık / Enter | Diyalogu ilerlet |
-| ESC | Menüde: çıkış. Oyun sahnesinde: ana menüye dön |
+| Ana menü ↑/↓ + Enter | Menüde klavyeyle gezinme ve seçme |
+| ESC | Ana menüde: çıkış. Oyun sahnesinde: oyun menüsünü aç. Açık ekranlarda: kapat |
+| Hızlı menü | History, Skip, Auto, Save, Load (6 yuvalı kaydet/yükle ekranı) |
 | F1-F8 | (Oyun sahnesi, demo) sprite efektleri: belirme, sink, hop, dip, panic, kaybolma, soldan girme, sola çıkma |
+| F9 / F10 | Hızlı kaydet / hızlı yükle (Slot 1) |
+| F11 | Tam ekran / pencere geçişi |
 
-İsim ekranında yalnızca harfler kabul edilir, en fazla 12 karakter; boş isim
-onaylanmaz. Girilen isim `playername` dosyasında saklanır ve diyaloglarda
-`[player]` yerine kullanılır.
+İsim ekranında yalnızca harfler kabul edilir (Türkçe/UTF-8 karakterler dahil),
+en fazla 12 bayt; boş isim onaylanmaz. Girilen isim `playername` dosyasında
+saklanır ve diyaloglarda `[player]` yerine kullanılır.
 
 ## Mimari
 
@@ -104,61 +115,43 @@ onaylanmaz. Girilen isim `playername` dosyasında saklanır ve diyaloglarda
 
 ## Durum
 
-Proje şu an **ch0'ın tamamını oynatabilecek** seviyede.
-
 ### Hazır
 
-- **Açılış, ana menü, isim girişi:** orijinal yerleşim ve animasyonlarla;
-  projenin kendi ölçümlerine göre orijinalle piksel düzeyinde eşleşiyor.
-- **Diyalog sistemi:** kelime sarma (744 px), 50 cps daktilo efekti, isim
-  kutusu, CTC animasyonu, hızlı menü, `{i}` italik etiketi ve `[player]`
-  yer tutucusu.
-- **Oyun sahnesi:** aynı anda 5 sprite slotu, z-sıralaması, 72 katman
-  görselinden 85 ifade, 35 transform (`t/s/h/f/l`, `dip`, `panic`, `thide`,
-  `lhide`), `dissolve`/`wipeleft`/`wipeleft_scene` geçişleri ve sahne bazlı
-  müzik (orijinal döngü noktalarıyla).
-- **Şiir mini-oyunu:** defter sahnesi, 228 kelimelik havuz (orijinal
-  `poemwords.txt` puanlarıyla), 2x5 kelime ızgarası, fare ile seçim, ilerleme
-  göstergesi ve karakter tepkileri. 20 kelime sonunda kazanan ve itibar
-  puanları (-1/0/+1) orijinal eşiklerle hesaplanır. Sticker'ların sürekli
-  salınımı ve glitch varyantları henüz yok.
-- **Hikâye:** ch0 tamamen port edildi. Resmî DDLC 1.1.1 senaryosundaki 345
-  konuşma satırının tamamı sırası ve konuşanlarıyla eşleşiyor. ch1'in giriş
-  bölümü (`ch1_main`: kulüp günü, karakter atışmaları, şiir değişimi) de port
-  edildi. Akış: ch0 -> şiir mini-oyunu -> ch1 -> ch2_main (ikinci kulüp günü).
-- **ch2_main:** 211 konuşma satırıyla birebir port edildi; beyaz ekran
-  parlaması + slap sesi (`play sound`/`show white`) ve `f41`/`hf32`
-  transformları eklendi.
-- **ch2_end:** festival hazırlığı ve eve dönüş sahnesi (310 satır + son
-  seçim ve Natsuki/Yuri/Sayori dalları) port edildi. `[ch2_winner]` yer
-  tutucusu, menü seçeneklerinde yer tutucu genişletme ve `t8` müziği eklendi.
+- **Açılış, ana menü, isim girişi:** orijinal yerleşim ve animasyonlarla.
+  Ana menüde fare ve klavye (↑/↓/Enter) ile gezinme, hover/select sesleri.
+- **Diyalog sistemi:** kelime sarma (744 px), ayarlanabilir daktilo hızı,
+  isim kutusu, CTC animasyonu, hızlı menü, `{i}` italik etiketi, `[player]`
+  ve diğer yer tutucular.
+- **Şiir görüntüleme:** tam beyaz zemin, yazara özel fontlar (Yuri'nin 2. ve
+  3. şiirleri için `y2`/`y3`), tekerlek/ok tuşları, alan içi sürükleme ve
+  tıklanabilir/sürüklenebilir kaydırma çubuğu.
+- **Oyun sahnesi:** 5 sprite slotu, z-sıralaması, 371 ifade, 49 transform,
+  `dissolve`/`wipeleft`/`wipeleft_scene` geçişleri, CG katmanları, flash/tear/
+  exception efektleri ve sahne bazlı müzik.
+- **Şiir mini-oyunu:** defter sahnesi, 228 kelimelik havuz, 2x5 ızgara, fare ile
+  seçim, hover sesi, ilerleme göstergesi, sticker salınımı/zıplaması ve
+  itibar puanı hesabı.
+- **Hikâye akışı:** ch0 → şiir → ch1 → ch2 → ch3 → ch4 → ch5 → endgame →
+  credits. ch0–ch5, karaktere özel sahneler, şiir tepkileri, menüler, dallar,
+  `ch0_kill` anti-tamper dalı ve tüm yan içerikler port edildi.
+- **Kredi sekansı:** Monika kredi şiiri, 10 kredi sayfası, sticker ve konsol
+  animasyonları, final kartı ve kredi sonrası hata ekranı.
+- **Kaydetme/yükleme:** 6 yuvalı kayıt ekranı (`save1.dat` .. `save6.dat`),
+  ana menü + oyun içi + geçmiş menüsü erişimi, fare ve klavye kullanımı,
+  F9/F10 hızlı kayıt/yükleme ve toast bildirimleri.
+- **Ayarlar:** metin hızı, otomatik ilerleme gecikmesi, müzik sesi, tam ekran;
+  `settings.cfg` kalıcılığı, F11 tam ekran, fare/klavye kullanımı.
+- **Yardım ekranı:** ana menü ve geçmiş menüsünden erişim.
+- **Oyun menüsü:** ESC ile açılan geçmiş + gezinme ekranı (Return, Save/Load,
+  Settings, Help, Main Menu, Quit).
 
 ### Henüz yok
 
-- **credits** (basitleştirilmiş): 10 kredi sayfası (CG + başlık/isim), `end-voice`
-  ve `credits` müzikleri, final kartı. Orijinaldeki kayan yazılar, `mcredits`
-  katmanları ve `credits2` animasyonları (kaynakta görselleri olmadığı için) yok.
-- **screen tear** efekti yaklaşık olarak renkli yatay bozulma bantlarıyla çiziliyor.
-- **ch5:** Festival günü ve Sayori'nin odası sahnesi (`ch5_main`) port
-  edildi; `sayori_confess` dalları, `s_kill_*` CG'leri ve `td` müziği.
-  `ENTRY_WAIT` ile `pause` tabanlı zamanlamalar, sahte Ren'Py hata ekranı
-  (`ENTRY_EXCEPTION`), noise/vignette/splash glitch katmanları ve endgame
-  ekranı (`endgame_script`) eklendi.
-- **ch4:** Pazar günü (`ch4_main`), Natsuki ve Yuri'ye özel ev sahneleri
-  (`ch4_exclusive_*`, CG'lerle), `ch4_end` ve itiraf/arkadaşlık sonları
-  (`ch4_end_yes`/`ch4_end_no`) port edildi. Yeni arka planlar, 371 ifade.
-- **ch3:** `ch3_main` (başlangıç dalları ve exclusive çağrıları), üçüncü şiir
-  metinleri (s3/n3/y3/m3 + y3b/n3b), ch3 şiir tepkileri (Sayori/Natsuki/Yuri/
-  Monika) ve `ch3_end` (menüler ve dört karakter dalı) port edildi.
-  `[ch4_name]`, `[currentname]` yer tutucuları; `help_sayori`/`help_monika`,
-  `ch4_scene`, `*_exclusivewatched`, `*_read3` değişkenleri eklendi.
-- **ch2 exclusive sahneleri:** Sayori, Natsuki ve Yuri için
-  `*_exclusive_2` sahneleri (CG'lerle) port edildi; CG katman sayısı 16'ya
-  çıkarıldı, CG fade-in/out etkinleştirildi, `smack` sesi ve `t9` müziği eklendi.
-- Şiir paylaşımında kelime bazlı tepkiler (itibar puanları hesaplanıyor ama
-  henüz kullanılmıyor)
-- **Hızlı menü işlevleri:** History/Skip/Auto/Save/Load/Settings yalnızca
-  çiziliyor, tıklamaları işlenmiyor
-- **Kaydetme/yükleme sistemi**
-- **`ch0_kill` anti-tamper dalı:** orijinalde `characters/monika.chr` yoksa
-  tetiklenir; portta .chr mekanizması olmadığı için bu dal yok
+- **Act 3 (Monika oda sahnesi, `script-ch30.rpy`) ve `script-ch40.rpy`
+  epiloğu:** ilgili Monika oda görselleri ve uzun özel mantık nedeniyle henüz
+  port edilmedi.
+- **Şiir sticker glitch varyantları** (kırık/glitch sticker görselleri).
+- **Screen tear** efekti yaklaşık olarak renkli yatay bozulma bantlarıyla
+  çiziliyor.
+- **Kredi ekranı:** orijinaldeki iki sütunlu CG kaydırma ve tam `credits2`
+  düzeni yerine sadeleştirilmiş tam ekran sayfalar kullanılıyor.

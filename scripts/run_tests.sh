@@ -8,12 +8,12 @@ cd "$(dirname "$0")/.."
 
 CFLAGS=$(pkg-config --cflags sdl3 sdl3-ttf sdl3-image)
 LIBS=$(pkg-config --libs sdl3 sdl3-ttf sdl3-image)
-OBJS="build/game.o build/poem.o build/dialogue.o build/name_input.o build/text.o build/image.o build/splash.o"
+OBJS="build/game.o build/poem.o build/dialogue.o build/name_input.o build/text.o build/image.o build/splash.o build/saveui.o build/settings.o build/helppanel.o build/window.o"
 OUT=build/tests
 mkdir -p "$OUT"
 
 fail=0
-for t in exprcheck scriptcheck allcomp; do
+for t in exprcheck scriptcheck allcomp savecheck settingscheck menucheck; do
     echo "== $t"
     # shellcheck disable=SC2086
     gcc -no-pie -g -o "$OUT/$t" "scripts/tests/$t.c" $OBJS $CFLAGS $LIBS -lm

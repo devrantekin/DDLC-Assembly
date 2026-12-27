@@ -100,6 +100,7 @@ section .bss
     menu_start_ms   resq 1
     menu_now        resd 1
     menu_hover      resd 1
+    menu_kb_mode    resd 1
 
     menu_bg_tex     resq 1
     menu_logo_tex   resq 1
@@ -142,6 +143,21 @@ section .text
     extern name_input_handle_event
     extern name_input_has_name
     extern name_input_destroy
+    extern settings_is_open
+    extern settings_handle_event
+    extern settings_render
+    extern settings_open
+    extern saveui_is_open
+    extern saveui_handle_event
+    extern saveui_open
+    extern saveui_has_pending
+    extern saveui_render
+    extern helppanel_is_open
+    extern helppanel_handle_event
+    extern helppanel_render
+    extern helppanel_open
+    extern sfx_play_hover
+    extern sfx_play_select
 
     extern SDL_GetTicks
     extern SDL_GetMouseState
@@ -173,6 +189,7 @@ menu_init:
     mov qword [rel menu_nav_tex], 0
     mov qword [rel menu_font], 0
     mov dword [rel menu_hover], -1
+    mov dword [rel menu_kb_mode], 0
 
     xor eax, eax
 .zloop:
@@ -411,7 +428,10 @@ menu_render:
     sub rax, [rel menu_start_ms]
     mov [rel menu_now], eax
 
+    cmp dword [rel menu_kb_mode], 0
+    jne .hover_ready
     call menu_update_hover
+.hover_ready:
 
     call menu_draw_bg
 
@@ -439,6 +459,18 @@ menu_render:
     call name_input_render
 .no_modal:
 
+    ; Kaydet/Yukle ekrani.
+    mov rdi, [rel menu_renderer]
+    call saveui_render
+
+    ; Ayarlar ekrani.
+    mov rdi, [rel menu_renderer]
+    call settings_render
+
+    ; Yardim ekrani en ustte.
+    mov rdi, [rel menu_renderer]
+    call helppanel_render
+
     mov eax, 1
     leave
     ret
@@ -457,6 +489,46 @@ menu_handle_event:
 
     mov [rbp-8], rdi
 
+    ; Yardim ekrani acikken tum olaylar oraya.
+    call helppanel_is_open
+    test eax, eax
+    jz .help_closed
+    mov rdi, [rbp-8]
+    call helppanel_handle_event
+    xor eax, eax
+    leave
+    ret
+.help_closed:
+
+    ; Ayarlar ekrani acikken tum olaylar oraya.
+    call settings_is_open
+    test eax, eax
+    jz .settings_closed
+    mov rdi, [rbp-8]
+    call settings_handle_event
+    xor eax, eax
+    leave
+    ret
+.settings_closed:
+
+    ; Kaydet/Yukle ekrani acikken tum olaylar oraya.
+    call saveui_is_open
+    test eax, eax
+    jz .saveui_closed
+    mov rdi, [rbp-8]
+    call saveui_handle_event
+    call saveui_has_pending
+    test eax, eax
+    jz .saveui_consume
+    mov eax, 3                        ; oyunu baslat ve kaydi yukle
+    leave
+    ret
+.saveui_consume:
+    xor eax, eax
+    leave
+    ret
+.saveui_closed:
+
     ; Isim girme ekrani modal: tum olaylar once oraya.
     call name_input_is_active
     test eax, eax
@@ -471,25 +543,139 @@ menu_handle_event:
     mov rdi, [rbp-8]
     mov eax, [rdi]
 
-    ; ESC tusu cikis.
+    ; Klavye tuslari.
     cmp eax, 0x300
     jne .mouse
-    cmp dword [rdi+28], 0x1B
-    jne .no
+    mov ecx, [rdi+28]
+    cmp ecx, 0x1B                    ; ESC
+    jne .key_nav
     mov eax, 1
     leave
     ret
 
+.key_nav:
+    mov dword [rel menu_kb_mode], 1
+    cmp ecx, 0x40000052               ; yukari
+    je .key_up
+    cmp ecx, 0x40000051               ; asagi
+    je .key_down
+    cmp ecx, 0x0D                     ; Enter
+    je .key_enter
+    cmp ecx, 0x20                     ; Space
+    je .key_enter
+    xor eax, eax
+    leave
+    ret
+
+.key_up:
+    mov eax, [rel menu_hover]
+    cmp eax, -1
+    jne .ku_dec
+    xor eax, eax
+    jmp .ku_set
+.ku_dec:
+    dec eax
+    cmp eax, 0
+    jge .ku_set
+    mov eax, NAV_COUNT - 1
+.ku_set:
+    mov [rel menu_hover], eax
+    call sfx_play_hover
+    xor eax, eax
+    leave
+    ret
+
+.key_down:
+    mov eax, [rel menu_hover]
+    cmp eax, -1
+    jne .kd_inc
+    mov eax, 0
+    jmp .kd_set
+.kd_inc:
+    inc eax
+    cmp eax, NAV_COUNT
+    jl .kd_set
+    xor eax, eax
+.kd_set:
+    mov [rel menu_hover], eax
+    call sfx_play_hover
+    xor eax, eax
+    leave
+    ret
+
+.key_enter:
+    mov eax, [rel menu_hover]
+    cmp eax, -1
+    jne .ke_have
+    xor eax, eax
+.ke_have:
+    mov [rel menu_hover], eax
+    call sfx_play_select
+    mov eax, [rel menu_hover]
+    cmp eax, 4
+    jne .ke_not_quit
+    mov eax, 1
+    leave
+    ret
+.ke_not_quit:
+    cmp eax, 2
+    jne .ke_not_settings
+    call settings_open
+    xor eax, eax
+    leave
+    ret
+.ke_not_settings:
+    cmp eax, 1
+    jne .ke_not_load
+    mov edi, 2
+    call saveui_open
+    xor eax, eax
+    leave
+    ret
+.ke_not_load:
+    cmp eax, 3
+    jne .ke_new
+    call helppanel_open
+    xor eax, eax
+    leave
+    ret
+.ke_new:
+    call name_input_has_name
+    test eax, eax
+    jnz .ke_start
+    call name_input_show
+    xor eax, eax
+    leave
+    ret
+.ke_start:
+    mov eax, 2
+    leave
+    ret
+
 .mouse:
+    cmp eax, 0x400                    ; fare hareketi -> klavye modundan cik
+    jne .mouse_click
+    mov dword [rel menu_kb_mode], 0
+    xor eax, eax
+    leave
+    ret
+.mouse_click:
     cmp eax, 0x401
     jne .no
     cmp byte [rdi+24], 1
     jne .no
 
+    mov dword [rel menu_kb_mode], 0
     ; Tiklama anindaki gercek fare konumuna gore hover'i tazele.
     call menu_update_hover
 
     mov eax, [rel menu_hover]
+    cmp eax, -1
+    je .no
+    mov [rbp-12], eax
+    call sfx_play_select
+    mov eax, [rbp-12]
+
     cmp eax, 4                        ; "Quit"
     jne .not_quit
     mov eax, 1
@@ -497,6 +683,31 @@ menu_handle_event:
     ret
 
 .not_quit:
+    cmp eax, 2                        ; "Settings"
+    jne .not_settings
+    call settings_open
+    xor eax, eax
+    leave
+    ret
+
+.not_settings:
+    cmp eax, 1                        ; "Load Game"
+    jne .not_load
+    mov edi, 2                        ; menu yukleme modu
+    call saveui_open
+    xor eax, eax
+    leave
+    ret
+
+.not_load:
+    cmp eax, 3                        ; "Help"
+    jne .not_help
+    call helppanel_open
+    xor eax, eax
+    leave
+    ret
+
+.not_help:
     cmp eax, 0                        ; "New Game"
     jne .no
 
@@ -540,6 +751,9 @@ menu_update_hover:
     mov rbp, rsp
     sub rsp, 16
 
+    mov eax, [rel menu_hover]
+    mov [rbp-12], eax                 ; eski hover
+
     lea rdi, [rbp-4]
     lea rsi, [rbp-8]
     call SDL_GetMouseState wrt ..plt
@@ -582,6 +796,13 @@ menu_update_hover:
     inc edx
     jmp .loop
 .done:
+    mov eax, [rel menu_hover]
+    cmp eax, [rbp-12]
+    je .no_sound
+    cmp eax, -1
+    je .no_sound
+    call sfx_play_hover
+.no_sound:
     leave
     ret
 

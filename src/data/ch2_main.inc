@@ -271,7 +271,7 @@
         dq ENTRY_SAY, name_yuri, ch2m_049, -1, -1
         dq ENTRY_SAY, name_yuri, ch2m_050, -1, -1
         dq ENTRY_SAY, name_yuri, ch2m_051, 63, -1
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 15       ; show sayori zorder 3 at f32
         dq ENTRY_SAY, name_sayori, ch2m_052,  8, -1
         dq ENTRY_SAY, name_sayori, ch2m_053, -1, -1
         dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
@@ -289,7 +289,7 @@
         dq ENTRY_SAY, name_yuri, ch2m_063, -1, -1
         dq ENTRY_SAY, name_yuri, ch2m_064, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 15       ; show sayori zorder 3 at f32
         dq ENTRY_SAY, name_sayori, ch2m_065, 44, -1
         dq ENTRY_SAY, name_sayori, ch2m_066, 211, -1
         dq ENTRY_SAY, name_sayori, ch2m_067, -1, -1
@@ -298,33 +298,33 @@
         dq ENTRY_SAY, name_yuri, ch2m_068, 67, -1
         dq ENTRY_SAY, name_yuri, ch2m_069, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 15       ; show sayori zorder 3 at f32
         dq ENTRY_SAY, name_sayori, ch2m_070, 18, -1
         dq ENTRY_SAY, name_sayori, ch2m_071, -1, -1
         dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 16       ; show yuri zorder 3 at f33
         dq ENTRY_SAY, name_yuri, ch2m_072, 114, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 15       ; show sayori zorder 3 at f32
         dq ENTRY_SAY, name_sayori, ch2m_073, 177, -1
         dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 16       ; show yuri zorder 3 at f33
         dq ENTRY_SAY, name_yuri, ch2m_074, -1, -1
         dq ENTRY_SAY, name_yuri, ch2m_075, 11, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 15       ; show sayori zorder 3 at f32
         dq ENTRY_SAY, name_sayori, ch2m_076,  3, -1
         dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
         dq ENTRY_SAY, name_mc, ch2m_077, -1, -1
         dq ENTRY_SAY, name_mc, ch2m_078, -1, -1
         dq ENTRY_SAY, name_mc, ch2m_079, -1, -1
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 15       ; show sayori zorder 3 at f32
         dq ENTRY_SAY, name_sayori, ch2m_080,  8, -1
         dq ENTRY_SAY, name_sayori, ch2m_081, -1, -1
         dq ENTRY_SAY, name_sayori, ch2m_082, -1, -1
         dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
         dq ENTRY_SAY, name_mc, ch2m_083, -1, -1
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 15       ; show sayori zorder 3 at f32
         dq ENTRY_SAY, name_sayori, ch2m_084, 177, -1
         dq ENTRY_FLASH, 250, 153, -1, -1       ; play sound slap + white flash
         dq ENTRY_SHOW, CHAR_SAYORI, 0,  0, 46       ; show sayori 4p zorder 3 at hf32
@@ -351,7 +351,7 @@
         dq ENTRY_SAY, name_natsuki, ch2m_100, 213, -1
         dq ENTRY_SAY, name_natsuki, ch2m_101, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 15       ; show sayori zorder 3 at f32
         dq ENTRY_SAY, name_sayori, ch2m_102, 27, -1
         dq ENTRY_SAY, name_sayori, ch2m_103, -1, -1
         dq ENTRY_SAY, name_sayori, ch2m_104, 202, -1
@@ -359,7 +359,7 @@
         dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
         dq ENTRY_SAY, name_mc, ch2m_106, -1, -1
         dq ENTRY_SAY, 0, ch2m_107, -1, -1
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 15       ; show sayori zorder 3 at f32
         dq ENTRY_SAY, name_sayori, ch2m_108, 32, -1
         dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 46       ; show sayori zorder 3 at hf32
         dq ENTRY_SAY, name_sayori, ch2m_109, 201, -1
@@ -371,7 +371,7 @@
         dq ENTRY_SAY, name_natsuki, ch2m_113, -1, -1
         dq ENTRY_SAY, 0, ch2m_114, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 15       ; show sayori zorder 3 at f32
         dq ENTRY_SAY, name_sayori, ch2m_115, 175, -1
         dq ENTRY_SAY, name_sayori, ch2m_116, -1, -1
         dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
@@ -379,13 +379,13 @@
         dq ENTRY_SAY, name_natsuki, ch2m_117, 87, -1
         dq ENTRY_SAY, name_natsuki, ch2m_118, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 15       ; show sayori zorder 3 at f32
         dq ENTRY_SAY, name_sayori, ch2m_119,  8, -1
         dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 14       ; show natsuki zorder 3 at f31
         dq ENTRY_SAY, name_natsuki, ch2m_120, 13, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 15       ; show sayori zorder 3 at f32
         dq ENTRY_SAY, name_sayori, ch2m_121, 72, -1
         dq ENTRY_SAY, name_sayori, ch2m_122,  3, -1
         dq ENTRY_SAY, name_sayori, ch2m_123, -1, -1
@@ -418,7 +418,7 @@
         dq ENTRY_SHOW, CHAR_YURI, 0, 61, 16       ; show yuri 2f zorder 3 at f33
         dq ENTRY_SAY, name_yuri, ch2m_142, -1, -1
         dq ENTRY_SAY, name_yuri, ch2m_143, -1, -1
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, 81,  6       ; show sayori 1b zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 81, 15       ; show sayori 1b zorder 3 at f32
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
         dq ENTRY_SAY, name_sayori, ch2m_144, -1, -1
         dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
@@ -427,7 +427,7 @@
         dq ENTRY_SAY, name_yuri, ch2m_146, 12, -1
         dq ENTRY_SAY, name_yuri, ch2m_147, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1,  6       ; show sayori zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 15       ; show sayori zorder 3 at f32
         dq ENTRY_SAY, name_sayori, ch2m_148, 72, -1
         dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 214, 14       ; show natsuki 3k zorder 3 at f31
@@ -435,7 +435,7 @@
         dq ENTRY_SAY, name_natsuki, ch2m_150, -1, -1
         dq ENTRY_SAY, name_natsuki, ch2m_151, 215, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, 27,  6       ; show sayori 4m zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 27, 15       ; show sayori 4m zorder 3 at f32
         dq ENTRY_SAY, name_sayori, ch2m_152, -1, -1
         dq ENTRY_SAY, name_sayori, ch2m_153, -1, -1
         dq ENTRY_SAY, name_sayori, ch2m_154, -1, -1
@@ -444,7 +444,7 @@
         dq ENTRY_SAY, name_yuri, ch2m_155, -1, -1
         dq ENTRY_SAY, name_yuri, ch2m_156, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_SAYORI, 0, 44,  6       ; show sayori 1r zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_SAYORI, 0, 44, 15       ; show sayori 1r zorder 3 at f32
         dq ENTRY_SAY, name_sayori, ch2m_157, -1, -1
         dq ENTRY_SHOW, CHAR_SAYORI, 0, -1, 12       ; show sayori zorder 2 at t32
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 183, 14       ; show natsuki 1p zorder 3 at f31

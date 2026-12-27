@@ -602,19 +602,68 @@ name_input_handle_event:
     test edi, edi
     jz .no
 
+    cmp edi, 0x80
+    jae .tmulti
+
+    ; ASCII: sadece A-Z / a-z.
     cmp edi, 'A'
     jb .tlow
     cmp edi, 'Z'
-    jbe .tok
+    jbe .tsingle
 .tlow:
     cmp edi, 'a'
-    jb .tnext
+    jb .tnext1
     cmp edi, 'z'
-    ja .tnext
-.tok:
+    ja .tnext1
+.tsingle:
     call ni_insert_char
-.tnext:
+.tnext1:
     inc dword [rbp-20]
+    jmp .tloop
+
+.tmulti:
+    ; UTF-8 dizi uzunlugu (2..4 bayt).
+    mov esi, 2
+    cmp edi, 0xC0
+    jb .tnext1                         ; gecersiz devam baytı
+    cmp edi, 0xE0
+    jb .thave_len
+    mov esi, 3
+    cmp edi, 0xF0
+    jb .thave_len
+    mov esi, 4
+    cmp edi, 0xF8
+    jb .thave_len
+    jmp .tnext1
+.thave_len:
+    mov [rbp-24], esi                  ; uzunluk
+    ; Dizinin tamami mevcut ve devam baytlari gecerli mi?
+    xor edx, edx
+.tcheck:
+    cmp edx, [rbp-24]
+    jae .tinsert
+    mov eax, [rbp-20]
+    add eax, edx
+    mov rcx, [rbp-16]
+    movzx ecx, byte [rcx + rax]
+    test ecx, ecx
+    jz .tnext1
+    test edx, edx
+    jz .tcheck_ok
+    and ecx, 0xC0
+    cmp ecx, 0x80
+    jne .tnext1
+.tcheck_ok:
+    inc edx
+    jmp .tcheck
+.tinsert:
+    mov eax, [rbp-20]
+    mov rcx, [rbp-16]
+    lea rsi, [rcx + rax]
+    mov edi, [rbp-24]
+    call ni_insert_utf8
+    mov eax, [rbp-24]
+    add [rbp-20], eax
     jmp .tloop
 
 .click:
@@ -666,6 +715,35 @@ ni_confirm:
 ; Metin duzenleme
 ; =========================================
 
+; EDI = uzunluk, RSI = UTF-8 bayt dizisi
+ni_insert_utf8:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    mov [rbp-4], edi
+    mov [rbp-16], rsi
+    lea rdi, [rel ni_buf]
+    call ni_strlen
+    add eax, [rbp-4]
+    cmp eax, NI_MAX
+    ja .done
+
+    mov dword [rbp-20], 0
+.loop:
+    mov ecx, [rbp-20]
+    cmp ecx, [rbp-4]
+    jae .done
+    mov rsi, [rbp-16]
+    movzx edi, byte [rsi + rcx]
+    call ni_insert_char
+    inc dword [rbp-20]
+    jmp .loop
+.done:
+    leave
+    ret
+
+
 ; EDI = eklenecek bayt (A-Z/a-z)
 ni_insert_char:
     push rbp
@@ -714,16 +792,29 @@ ni_backspace:
     jz .done
 
     lea rdi, [rel ni_buf]
-    mov ecx, eax
+    dec eax                          ; silinecek son bayt
+.cont_loop:
+    test eax, eax
+    jz .found
+    mov dl, [rdi + rax]
+    and dl, 0xC0
+    cmp dl, 0x80
+    jne .found
+    dec eax
+    jmp .cont_loop
+.found:
+    mov r8d, eax                     ; codepoint basi
+    mov ecx, [rel ni_caret_pos]
 .shift:
     mov dl, [rdi + rcx]
-    mov [rdi + rcx - 1], dl
+    mov [rdi + rax], dl
     test dl, dl
     jz .shift_done
     inc ecx
+    inc eax
     jmp .shift
 .shift_done:
-    dec dword [rel ni_caret_pos]
+    mov [rel ni_caret_pos], r8d
     call ni_update_texture
 
 .done:
@@ -740,12 +831,22 @@ ni_delete:
     je .done
 
     mov ecx, eax
+    inc ecx                          ; codepoint sonu
+.del_cont:
+    mov dl, [rdi + rcx]
+    mov r8b, dl
+    and r8b, 0xC0
+    cmp r8b, 0x80
+    jne .shift
+    inc ecx
+    jmp .del_cont
 .shift:
-    mov dl, [rdi + rcx + 1]
-    mov [rdi + rcx], dl
+    mov dl, [rdi + rcx]
+    mov [rdi + rax], dl
     test dl, dl
     jz .shift_done
     inc ecx
+    inc eax
     jmp .shift
 .shift_done:
     call ni_update_texture
@@ -757,9 +858,22 @@ ni_delete:
 ni_move_left:
     push rbp
     mov rbp, rsp
-    cmp dword [rel ni_caret_pos], 0
-    je .done
-    dec dword [rel ni_caret_pos]
+    mov eax, [rel ni_caret_pos]
+    test eax, eax
+    jz .done
+    lea rdi, [rel ni_buf]
+    dec eax
+.ml_cont:
+    test eax, eax
+    jz .ml_set
+    mov dl, [rdi + rax]
+    and dl, 0xC0
+    cmp dl, 0x80
+    jne .ml_set
+    dec eax
+    jmp .ml_cont
+.ml_set:
+    mov [rel ni_caret_pos], eax
     call ni_update_texture
 .done:
     leave
@@ -772,7 +886,17 @@ ni_move_right:
     lea rdi, [rel ni_buf]
     cmp byte [rdi + rax], 0
     je .done
-    inc dword [rel ni_caret_pos]
+    inc eax
+.mr_cont:
+    mov dl, [rdi + rax]
+    mov r8b, dl
+    and r8b, 0xC0
+    cmp r8b, 0x80
+    jne .mr_set
+    inc eax
+    jmp .mr_cont
+.mr_set:
+    mov [rel ni_caret_pos], eax
     call ni_update_texture
 .done:
     leave

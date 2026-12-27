@@ -18,6 +18,7 @@
 %define SDL_DestroyWindow SDL_DestroyWindow_sysv
 %define SDL_FillSurfaceRect SDL_FillSurfaceRect_sysv
 %define SDL_GetBasePath SDL_GetBasePath_sysv
+%define SDL_GetWindowFlags SDL_GetWindowFlags_sysv
 %define SDL_GetError SDL_GetError_sysv
 %define SDL_GetMouseState SDL_GetMouseState_sysv
 %define SDL_GetRenderWindow SDL_GetRenderWindow_sysv
@@ -42,6 +43,8 @@
 %define SDL_SetRenderDrawColor SDL_SetRenderDrawColor_sysv
 %define SDL_SetSurfaceColorMod SDL_SetSurfaceColorMod_sysv
 %define SDL_SetTextureAlphaMod SDL_SetTextureAlphaMod_sysv
+%define SDL_SetWindowFullscreen SDL_SetWindowFullscreen_sysv
+%define SDL_SetWindowIcon SDL_SetWindowIcon_sysv
 %define SDL_SetTextureScaleMode SDL_SetTextureScaleMode_sysv
 %define SDL_StartTextInput SDL_StartTextInput_sysv
 %define SDL_StopTextInput SDL_StopTextInput_sysv

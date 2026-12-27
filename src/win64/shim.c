@@ -144,6 +144,15 @@ SYSV int SDL_SetRenderDrawColor_sysv(SDL_Renderer *r, Uint8 red, Uint8 g, Uint8 
 SYSV int SDL_SetSurfaceColorMod_sysv(SDL_Surface *s, Uint8 red, Uint8 g, Uint8 b) {
     return SDL_SetSurfaceColorMod(s, red, g, b) ? 1 : 0;
 }
+SYSV Uint64 SDL_GetWindowFlags_sysv(SDL_Window *w) {
+    return SDL_GetWindowFlags(w);
+}
+SYSV int SDL_SetWindowFullscreen_sysv(SDL_Window *w, int fullscreen) {
+    return SDL_SetWindowFullscreen(w, fullscreen ? true : false) ? 1 : 0;
+}
+SYSV int SDL_SetWindowIcon_sysv(SDL_Window *w, SDL_Surface *icon) {
+    return SDL_SetWindowIcon(w, icon) ? 1 : 0;
+}
 SYSV int SDL_SetTextureAlphaMod_sysv(SDL_Texture *t, Uint8 a) {
     return SDL_SetTextureAlphaMod(t, a) ? 1 : 0;
 }

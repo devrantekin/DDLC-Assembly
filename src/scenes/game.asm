@@ -48,7 +48,41 @@ default rel
 %define ENTRY_EXCEPTION 22
 %define ENTRY_TEAR 23
 %define ENTRY_CREDIT 24
+%define ENTRY_QUIT 25
+%define ENTRY_MCREDIT 26
+%define ENTRY_POSTCREDITS 27
 %define CG_MAX 16
+
+; Kayit dosyasi yerlesimi (1280 bayt).
+%define SAVE_SIZE        1280
+%define SV_MAGIC         0
+%define SV_VERSION       8
+%define SV_CHAPTER       12
+%define SV_LINE_ENTRY    16
+%define SV_SCRIPT_NEXT   20
+%define SV_BG_INDEX      24
+%define SV_MUSIC_INDEX   28
+%define SV_ZCOUNTER      32
+%define SV_LAST_SLOT     36
+%define SV_RET_SP        40
+%define SV_LAST_DISPATCH 44
+%define SV_POEM_WIN_APPEAL 48
+%define SV_POEM_S_APPEAL   52
+%define SV_POEM_N_APPEAL   56
+%define SV_POEM_Y_APPEAL   60
+%define SV_POEM_WINNER     64
+%define SV_POEM_PREV       68
+%define SV_POEM_WINNERS    72
+%define SV_POEM_S_APPEALS  88
+%define SV_POEM_N_APPEALS  104
+%define SV_POEM_Y_APPEALS  120
+%define SV_FLAGS           136
+%define SV_VARS            184
+%define SV_RET_STACK       232
+%define SV_SPRITES         264
+%define SV_CG_ACTIVE       904
+%define SV_CG_ID           968
+%define SV_PREVIEW         1032
 
 ; Bellekte tutulan en fazla kompozit ifade dokusu (her biri 960x960).
 %define EXPR_CACHE_MAX 40
@@ -132,6 +166,43 @@ section .rodata
         dq music_1, music_2, music_3, music_7, music_6, music_8, music_9, music_10, music_d, music_endvoice, music_credits
     music_loops:
         dd 22073, 4499, 4618, 2291, 10893, 9938, 3172, 5861, 36782, 41048, 181720
+
+    save_mode_wb db "wb", 0
+    save_mode_rb db "rb", 0
+    save_magic   dq 0x31565341434C4444    ; "DDLCASV1"
+    save_lbl_chapter db "Chapter ", 0
+    monika_chr_path db "characters/monika.chr", 0
+    gc_monika_font_path db "assets/fonts/m1.TTF", 0
+    pc_font_path db "assets/fonts/Aller_Rg.ttf", 0
+    pc_message db "Error: Script file is missing or corrupt.", 10, "Please reinstall the game.", 0
+    toast_font_path db "assets/fonts/Aller_Rg.ttf", 0
+    toast_saved db "Game saved (Slot 1)", 0
+    toast_save_fail db "Save failed", 0
+    toast_loaded db "Game loaded (Slot 1)", 0
+    toast_load_fail db "No save in Slot 1", 0
+    pc_f_white dd 1.0
+    cr_st_s_path db "assets/images/gui/poemgame/s_sticker_1.png", 0
+    cr_st_n_path db "assets/images/gui/poemgame/n_sticker_1.png", 0
+    cr_st_y_path db "assets/images/gui/poemgame/y_sticker_1.png", 0
+    cr_st_paths:
+        dq cr_st_s_path, cr_st_n_path, cr_st_y_path
+    cr_con_font_path db "assets/fonts/Vera.ttf", 0
+    cr_con_prefix db "os.remove(", 34, "images/cg/", 0
+    cr_con_mid    db 34, ")", 10, 0
+    cr_con_suffix db " deleted successfully.", 0
+    cr_dn0 db "n_cg1.png", 0
+    cr_dn1 db "n_cg2.png", 0
+    cr_dn2 db "y_cg1.png", 0
+    cr_dn3 db "y_cg2.png", 0
+    cr_dn4 db "n_cg3.png", 0
+    cr_dn5 db "y_cg3.png", 0
+    cr_dn6 db "s_cg1.png", 0
+    cr_dn7 db "s_cg2.png", 0
+    cr_dn8 db "s_cg3.png", 0
+    cr_dn9 db "m_cg1.png", 0
+    cr_dn_tbl:
+        dq cr_dn0, cr_dn1, cr_dn2, cr_dn3, cr_dn4
+        dq cr_dn5, cr_dn6, cr_dn7, cr_dn8, cr_dn9
 
     gc_font_path db "assets/fonts/Aller_Rg.ttf", 0
     ge_font_path db "assets/fonts/Aller_Rg.ttf", 0
@@ -866,7 +937,7 @@ section .rodata
         dq ENTRY_SAY, 0,           line35, -1, -1
         dq ENTRY_HIDE, CHAR_MONIKA, 0, 0,  5            ; hide monika (thide)
         dq ENTRY_HIDE, CHAR_YURI,  0, 0,  5             ; hide yuri (thide)
-        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 6           ; show natsuki at f32 (yakinlasma yok)
+        dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 15           ; show natsuki at f32 (yakinlasma yok)
         dq ENTRY_SAY, name_natsuki, line36, 14, -1      ; 2c
         dq ENTRY_SAY, name_natsuki, line37, -1, -1
         dq ENTRY_SAY, name_mc,     line38, -1, -1
@@ -1255,7 +1326,7 @@ section .rodata
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 2            ; show monika 5 at hop
         dq ENTRY_SAY, name_monika, line293, -1, -1
         dq ENTRY_SAY, name_mc,     line294, -1, -1
-
+        dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, 5             ; show monika zorder 1 at thide; hide monika
         dq ENTRY_SAY, 0,           line295, -1, -1
         dq ENTRY_SAY, 0,           line296, -1, -1
         dq ENTRY_SAY, 0,           line297, -1, -1
@@ -1550,7 +1621,7 @@ section .rodata
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  7       ; show monika 3l behind yuri, natsuki at l41
         dq ENTRY_SAY, name_monika, ch1e_071, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 32       ; show monika at h41
-        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  6       ; show yuri 3p zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 15       ; show yuri 3p zorder 3 at f32
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 24, 16       ; show natsuki 1e zorder 3 at f33
         dq ENTRY_SAY, name_ny, ch1e_072, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  8       ; show monika at lhide
@@ -1696,6 +1767,7 @@ section .rodata
     %include "src/data/ch5_story.inc"
     %include "src/data/endgame.inc"
     %include "src/data/credits.inc"
+    %include "src/data/ch0_kill.inc"
 
     ; Katman dosyalari (index ile).
     sf_1l db "assets/images/sayori/1l.png", 0
@@ -2813,6 +2885,7 @@ section .rodata
     f_1400_g    dd 1400.0
     f_1250_g    dd 1250.0
     f_750_g     dd 750.0
+    f_800_g     dd 800.0
     f_3000_g    dd 3000.0
     f_2000_g    dd 2000.0
     f_1000_g    dd 1000.0
@@ -2823,6 +2896,9 @@ section .bss
     game_renderer   resq 1
     game_script_pos resq 1
     game_script_next resq 1
+    game_line_entry resq 1
+    game_line_text  resq 1
+    game_music_index resd 1
     game_poem_active resd 1
     game_poem_done   resd 1
     game_poemview_active resd 1
@@ -2880,6 +2956,8 @@ section .bss
     game_exception_active resd 1
     game_tear_active resd 1
     game_credit_active resd 1
+    game_credit_start  resq 1
+    game_credit_side   resd 1
     gc_header resq 1
     gc_body resq 1
     gc_font1 resq 1
@@ -2888,6 +2966,24 @@ section .bss
     gc_btex resq 1
     gc_last_h resq 1
     gc_last_b resq 1
+    game_mcredit_tex resq 1
+    game_mcredit_font resq 1
+    game_mcredit_start resq 1
+    game_mcredit_active resd 1
+    game_credits_t0 resq 1
+    game_cr_st_tex resq 3
+    game_postcredits_active resd 1
+    pc_font resq 1
+    pc_tex resq 1
+    game_credit_page resd 1
+    gc_con_font resq 1
+    gc_con_tex resq 1
+    gc_con_last resd 1
+    gc_con_buf resb 256
+    game_toast_tex resq 1
+    game_toast_font resq 1
+    game_toast_start resq 1
+    game_toast_active resd 1
     ge_font resq 1
     ge_tex1 resq 1
     ge_tex2 resq 1
@@ -2907,6 +3003,10 @@ section .bss
     cur_y      resd 1
     cur_w      resd 1
 
+    save_buf      resb SAVE_SIZE
+    save_path_buf resb 32
+    game_quit_event resb 128
+
 section .text
 
     global game_init
@@ -2922,6 +3022,7 @@ section .text
     global cur_alpha
     global game_trans_kind
     global game_menu_active
+    global game_menu_n
     global game_poemview_active
     global game_wait_until
     global game_exception_active
@@ -2934,6 +3035,12 @@ section .text
     global game_currentname
     global game_sayori_confess
     global game_script_pos
+    global game_music_index
+    global game_save_slot
+    global game_load_slot
+    global game_save_info
+    global game_get_renderer
+    global game_vars
     global game_next_line
     global game_ret_sp
     global game_ret_stack
@@ -2958,6 +3065,7 @@ section .text
     global ch4_end_script
     global ch5_main_script
     global endgame_script
+    global ch0_kill_script
     global credits_script
     global ch4ex_natsuki_script
     global ch4ex_yuri_script
@@ -2983,8 +3091,19 @@ section .text
     extern dialogue_update
     extern dialogue_set_allow_skip
     extern history_is_open
+    extern history_open
     extern history_handle_event
     extern history_render
+    extern saveui_is_open
+    extern saveui_handle_event
+    extern saveui_render
+    extern saveui_close
+    extern settings_is_open
+    extern settings_handle_event
+    extern settings_render
+    extern helppanel_is_open
+    extern helppanel_handle_event
+    extern helppanel_render
     extern dialogue_destroy
 
     extern image_load
@@ -3004,6 +3123,7 @@ section .text
     extern poem_s_appeals
     extern poem_n_appeals
     extern poem_y_appeals
+    extern poem_prev_winner
     extern poem_s_appeal
     extern poem_n_appeal
     extern poem_y_appeal
@@ -3032,6 +3152,13 @@ section .text
     extern text_destroy_texture
     extern text_destroy_font
     extern cosf
+    extern fopen
+    extern fwrite
+    extern fread
+    extern fclose
+    extern access
+    extern SDL_PushEvent
+    extern SDL_GetTextureSize
 
 
 ; =========================================
@@ -3117,7 +3244,24 @@ game_init:
     mov dword [rel game_exception_active], 0
     mov dword [rel game_tear_active], 0
     mov dword [rel game_credit_active], 0
+    mov qword [rel game_credit_start], 0
+    mov dword [rel game_credit_side], 0
+    mov dword [rel game_credit_page], -1
+    mov qword [rel gc_con_tex], 0
+    mov dword [rel gc_con_last], -1
+    mov qword [rel game_toast_tex], 0
+    mov qword [rel game_toast_start], 0
+    mov dword [rel game_toast_active], 0
     mov qword [rel gc_header], 0
+    mov qword [rel game_mcredit_tex], 0
+    mov qword [rel game_mcredit_start], 0
+    mov dword [rel game_mcredit_active], 0
+    mov qword [rel game_credits_t0], 0
+    mov dword [rel game_postcredits_active], 0
+    mov qword [rel pc_tex], 0
+    mov qword [rel game_cr_st_tex], 0
+    mov qword [rel game_cr_st_tex + 8], 0
+    mov qword [rel game_cr_st_tex + 16], 0
     mov qword [rel gc_body], 0
     mov dword [rel game_active], 0
     mov dword [rel game_last_slot], 0
@@ -3141,6 +3285,9 @@ game_init:
     mov dword [rel game_menu_n], 0
     mov dword [rel game_read_flags], 0
     mov dword [rel game_chapter], 0
+    mov dword [rel game_credit_active], 0
+    mov qword [rel game_credit_start], 0
+    mov dword [rel game_credit_side], 0
     mov dword [rel game_ch1_choice], 0
     mov dword [rel game_unfairto_idx], 0
     mov dword [rel game_n_excl], 0
@@ -3200,8 +3347,18 @@ game_init:
     jz .failed
     mov [rel game_bg_tex], rax
 
-    ; Senaryo baslangici.
+    ; Senaryo baslangici. Orijinal anti-tamper kontrolu:
+    ; characters/monika.chr yoksa ch0_kill dalina atla.
+    lea rdi, [rel monika_chr_path]
+    mov esi, 4                        ; R_OK
+    call access wrt ..plt
+    test eax, eax
+    jz .normal_ch0
+    lea rax, [rel ch0_kill_script]
+    jmp .script_chosen
+.normal_ch0:
     lea rax, [rel ch0_script]
+.script_chosen:
     mov [rel game_script_pos], rax
     ; Gecici: siir mini-oyunu eklenene kadar ch0 bitince ch1 baslar.
     lea rax, [rel ch1_script]
@@ -3792,7 +3949,7 @@ game_var_set:
 game_next_line:
     push rbp
     mov rbp, rsp
-    sub rsp, 32
+    sub rsp, 64
 
 .next:
     mov rax, [rel game_script_pos]
@@ -3847,6 +4004,12 @@ game_next_line:
     je .tear_entry
     cmp rcx, ENTRY_CREDIT
     je .credit_entry
+    cmp rcx, ENTRY_QUIT
+    je .quit_entry
+    cmp rcx, ENTRY_MCREDIT
+    je .mcredit_entry
+    cmp rcx, ENTRY_POSTCREDITS
+    je .postcredits_entry
 
     ; SAY
     mov [rbp-8], rax                  ; entry
@@ -3890,6 +4053,9 @@ game_next_line:
     mov rax, [rbp-8]
     mov rsi, [rax+16]                 ; metin
 
+    mov [rel game_line_entry], rax
+    mov rcx, [rax+16]
+    mov [rel game_line_text], rcx
     add rax, ENTRY_SIZE
     mov [rel game_script_pos], rax
 
@@ -3964,6 +4130,7 @@ game_next_line:
 .music:
     mov [rbp-8], rax
     mov eax, [rax+8]                  ; parca index
+    mov [rel game_music_index], eax
     test eax, eax
     js .music_stop
     lea rcx, [rel music_paths]
@@ -4031,19 +4198,118 @@ game_next_line:
     mov edi, [rax+8]
     cmp edi, -1
     je .ce_nocg
-    xor esi, esi
+    mov esi, 600                      ; CG yumusak belirme
     call cg_show
+    ; Konsol animasyonu icin sayfa indeksi.
+    mov eax, [rbp-8]
+    mov ecx, [rax+8]
+    sub ecx, 48
+    cmp ecx, 0
+    jge .ce_pg_lo
+    xor ecx, ecx
+.ce_pg_lo:
+    cmp ecx, 9
+    jle .ce_pg_ok
+    mov ecx, 9
+.ce_pg_ok:
+    mov [rel game_credit_page], ecx
+    jmp .ce_nocg
 .ce_nocg:
+    mov rax, [rbp-8]
+    cmp dword [rax+8], -1
+    jne .ce_pg_done
+    mov dword [rel game_credit_page], -1
+.ce_pg_done:
     mov rax, [rbp-8]
     mov rcx, [rax+16]
     mov [rel gc_header], rcx
     mov rcx, [rax+24]
     mov [rel gc_body], rcx
     mov dword [rel game_credit_active], 1
+    call SDL_GetTicks wrt ..plt
+    mov [rel game_credit_start], rax
+    cmp qword [rel game_credits_t0], 0
+    jne .ce_have_t0
+    mov [rel game_credits_t0], rax
+.ce_have_t0:
+    xor dword [rel game_credit_side], 1
     mov rax, [rbp-8]
     add rax, ENTRY_SIZE
     mov [rel game_script_pos], rax
     jmp .next
+
+.postcredits_entry:
+    mov [rbp-8], rax
+    call cg_clear_all
+    mov dword [rel game_credit_active], 0
+    mov dword [rel game_mcredit_active], 0
+    call music_stop
+    mov dword [rel game_postcredits_active], 1
+    mov rax, [rbp-8]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    mov dword [rel game_active], 0
+    leave
+    ret
+
+.mcredit_entry:
+    mov [rbp-8], rax
+    ; Onceki metni temizle.
+    mov rdi, [rel game_mcredit_tex]
+    test rdi, rdi
+    jz .mc_no_old
+    call text_destroy_texture
+    mov qword [rel game_mcredit_tex], 0
+.mc_no_old:
+    mov rax, [rbp-8]
+    mov rdx, [rax+8]
+    test rdx, rdx
+    jz .mc_clear
+    ; Monika fontu.
+    cmp qword [rel game_mcredit_font], 0
+    jne .mc_have_font
+    lea rdi, [rel gc_monika_font_path]
+    mov esi, 40
+    call text_load_font
+    mov [rel game_mcredit_font], rax
+.mc_have_font:
+    mov rax, [rbp-8]
+    mov rdx, [rax+8]
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel game_mcredit_font]
+    mov ecx, 0xFFFFFFFF
+    mov r8d, 1024
+    call text_create_texture_wrapped
+    mov [rel game_mcredit_tex], rax
+    mov dword [rel game_mcredit_active], 1
+    call SDL_GetTicks wrt ..plt
+    mov [rel game_mcredit_start], rax
+    jmp .mc_advance
+.mc_clear:
+    mov dword [rel game_mcredit_active], 0
+    mov qword [rel game_mcredit_start], 0
+.mc_advance:
+    mov rax, [rbp-8]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    jmp .next
+
+.quit_entry:
+    mov [rbp-8], rax
+    ; Uygulamaya cikis olayi gonder.
+    lea rdi, [rel game_quit_event]
+    xor eax, eax
+    mov ecx, 32
+    rep stosd
+    mov dword [rel game_quit_event], 0x100
+    lea rdi, [rel game_quit_event]
+    call SDL_PushEvent wrt ..plt
+    mov rax, [rbp-8]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    mov dword [rel game_active], 0
+    leave
+    ret
 
 .tear_entry:
     mov [rbp-8], rax
@@ -4189,7 +4455,8 @@ game_next_line:
     test edx, edx
     jz .cw_col0
     dec edx
-    mov eax, [rel poem_win_appeal + rdx*4]
+    lea r11, [rel poem_win_appeal]
+    mov eax, [r11 + rdx*4]
     dec eax
     cmp eax, 0
     jge .cw_lo
@@ -4385,7 +4652,7 @@ game_next_line:
     mov ecx, eax
     shl ecx, 8
     add r11, rcx
-    mov [rbp-32], r11
+    mov [rbp-40], r11
     mov rdi, r11
     mov rsi, [rdx+16]
     mov edx, 255
@@ -4393,7 +4660,7 @@ game_next_line:
     mov rdx, [rbp-16]
     lea r11, [rel game_menu_labels]
     mov eax, [rbp-28]
-    mov rcx, [rbp-32]
+    mov rcx, [rbp-40]
     mov [r11 + rax*8], rcx
     lea r11, [rel game_menu_targets]
     mov rcx, [rdx+8]
@@ -5232,10 +5499,416 @@ game_wait_update:
     ret
 
 
-game_draw_credits:
+; -----------------------------------------
+; game_show_toast
+; RSI = metin
+; -----------------------------------------
+game_show_toast:
     push rbp
     mov rbp, rsp
     sub rsp, 32
+
+    mov [rbp-8], rsi
+    mov rdi, [rel game_toast_tex]
+    test rdi, rdi
+    jz .no_old
+    call text_destroy_texture
+    mov qword [rel game_toast_tex], 0
+.no_old:
+    cmp qword [rel game_toast_font], 0
+    jne .have_font
+    lea rdi, [rel toast_font_path]
+    mov esi, 24
+    call text_load_font
+    mov [rel game_toast_font], rax
+.have_font:
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel game_toast_font]
+    mov rdx, [rbp-8]
+    mov ecx, 0xFFFFFFFF
+    mov r8d, 1024
+    call text_create_texture_wrapped
+    mov [rel game_toast_tex], rax
+    call SDL_GetTicks wrt ..plt
+    mov [rel game_toast_start], rax
+    mov dword [rel game_toast_active], 1
+    leave
+    ret
+
+
+game_draw_toast:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    cmp dword [rel game_toast_active], 0
+    je .done
+    mov rsi, [rel game_toast_tex]
+    test rsi, rsi
+    jz .done
+
+    call SDL_GetTicks wrt ..plt
+    sub rax, [rel game_toast_start]
+    cmp rax, 1800
+    jb .visible
+    mov dword [rel game_toast_active], 0
+    mov rdi, [rel game_toast_tex]
+    call text_destroy_texture
+    mov qword [rel game_toast_tex], 0
+    jmp .done
+.visible:
+    mov [rbp-4], eax
+    ; Son 300 ms'de solma.
+    mov ecx, 255
+    cmp eax, 1500
+    jbe .alpha_ok
+    mov edx, 1800
+    sub edx, eax
+    cvtsi2ss xmm0, edx
+    mov eax, 300
+    cvtsi2ss xmm1, eax
+    divss xmm0, xmm1
+    mov ecx, 255
+    cvtsi2ss xmm1, ecx
+    mulss xmm0, xmm1
+    cvttss2si ecx, xmm0
+.alpha_ok:
+    mov [rbp-8], ecx
+
+    ; Kutu.
+    mov rdi, [rel game_renderer]
+    mov esi, 1
+    call SDL_SetRenderDrawBlendMode wrt ..plt
+    mov rdi, [rel game_renderer]
+    xor esi, esi
+    xor edx, edx
+    xor ecx, ecx
+    mov r8d, 180
+    call SDL_SetRenderDrawColor wrt ..plt
+    mov eax, 420
+    cvtsi2ss xmm0, eax
+    movss [rbp-32], xmm0
+    mov eax, 16
+    cvtsi2ss xmm0, eax
+    movss [rbp-28], xmm0
+    mov eax, 440
+    cvtsi2ss xmm0, eax
+    movss [rbp-24], xmm0
+    mov eax, 52
+    cvtsi2ss xmm0, eax
+    movss [rbp-20], xmm0
+    mov rdi, [rel game_renderer]
+    lea rsi, [rbp-32]
+    call SDL_RenderFillRect wrt ..plt
+
+    ; Yazi ortala.
+    mov rdi, [rel game_toast_tex]
+    lea rsi, [rbp-12]
+    lea rdx, [rbp-16]
+    call SDL_GetTextureSize wrt ..plt
+    cvttss2si eax, dword [rbp-12]
+    mov ecx, 1280
+    sub ecx, eax
+    sar ecx, 1
+    mov [rbp-40], ecx
+    mov esi, [rbp-8]
+    mov rdi, [rel game_toast_tex]
+    call SDL_SetTextureAlphaMod wrt ..plt
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel game_toast_tex]
+    mov edx, [rbp-40]
+    mov ecx, 28
+    call text_draw_texture
+    mov rdi, [rel game_toast_tex]
+    mov esi, 255
+    call SDL_SetTextureAlphaMod wrt ..plt
+.done:
+    leave
+    ret
+
+
+game_draw_postcredits:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    cmp qword [rel pc_font], 0
+    jne .have_font
+    lea rdi, [rel pc_font_path]
+    mov esi, 28
+    call text_load_font
+    mov [rel pc_font], rax
+.have_font:
+    cmp qword [rel pc_tex], 0
+    jne .have_tex
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel pc_font]
+    lea rdx, [rel pc_message]
+    mov ecx, 0xFF000000
+    mov r8d, 900
+    call text_create_texture_wrapped
+    mov [rel pc_tex], rax
+.have_tex:
+
+    ; Tam ekran siyah.
+    mov rdi, [rel game_renderer]
+    mov esi, 1
+    call SDL_SetRenderDrawBlendMode wrt ..plt
+    mov rdi, [rel game_renderer]
+    xor esi, esi
+    xor edx, edx
+    xor ecx, ecx
+    mov r8d, 255
+    call SDL_SetRenderDrawColor wrt ..plt
+    xorps xmm0, xmm0
+    movss [rbp-32], xmm0
+    movss [rbp-28], xmm0
+    mov eax, 1280
+    cvtsi2ss xmm0, eax
+    movss [rbp-24], xmm0
+    mov eax, 720
+    cvtsi2ss xmm0, eax
+    movss [rbp-20], xmm0
+    mov rdi, [rel game_renderer]
+    lea rsi, [rbp-32]
+    call SDL_RenderFillRect wrt ..plt
+
+    ; Beyaz panel.
+    mov rdi, [rel game_renderer]
+    mov esi, 255
+    mov edx, 255
+    mov ecx, 255
+    mov r8d, 255
+    call SDL_SetRenderDrawColor wrt ..plt
+    mov eax, 260
+    cvtsi2ss xmm0, eax
+    movss [rbp-32], xmm0
+    mov eax, 230
+    cvtsi2ss xmm0, eax
+    movss [rbp-28], xmm0
+    mov eax, 760
+    cvtsi2ss xmm0, eax
+    movss [rbp-24], xmm0
+    mov eax, 240
+    cvtsi2ss xmm0, eax
+    movss [rbp-20], xmm0
+    mov rdi, [rel game_renderer]
+    lea rsi, [rbp-32]
+    call SDL_RenderFillRect wrt ..plt
+
+    mov rsi, [rel pc_tex]
+    test rsi, rsi
+    jz .done
+    mov rdi, [rel game_renderer]
+    mov edx, 320
+    mov ecx, 270
+    call text_draw_texture
+.done:
+    leave
+    ret
+
+
+game_draw_credit_console:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    mov eax, [rel game_credit_page]
+    cmp eax, 0
+    jl .done
+    mov [rbp-4], eax
+
+    cmp eax, [rel gc_con_last]
+    je .have_tex
+    ; Font.
+    cmp qword [rel gc_con_font], 0
+    jne .have_font
+    lea rdi, [rel cr_con_font_path]
+    mov esi, 16
+    call text_load_font
+    mov [rel gc_con_font], rax
+.have_font:
+    ; Eski texture sil.
+    mov rdi, [rel gc_con_tex]
+    test rdi, rdi
+    jz .no_old
+    call text_destroy_texture
+    mov qword [rel gc_con_tex], 0
+.no_old:
+    ; Metni olustur.
+    lea rdi, [rel gc_con_buf]
+    lea rsi, [rel cr_con_prefix]
+.cp1:
+    mov al, [rsi]
+    test al, al
+    jz .name1
+    mov [rdi], al
+    inc rdi
+    inc rsi
+    jmp .cp1
+.name1:
+    mov eax, [rbp-4]
+    lea rcx, [rel cr_dn_tbl]
+    mov rsi, [rcx + rax*8]
+.cp_n1:
+    mov al, [rsi]
+    test al, al
+    jz .mid
+    mov [rdi], al
+    inc rdi
+    inc rsi
+    jmp .cp_n1
+.mid:
+    lea rsi, [rel cr_con_mid]
+.cp_mid:
+    mov al, [rsi]
+    test al, al
+    jz .name2
+    mov [rdi], al
+    inc rdi
+    inc rsi
+    jmp .cp_mid
+.name2:
+    mov eax, [rbp-4]
+    lea rcx, [rel cr_dn_tbl]
+    mov rsi, [rcx + rax*8]
+.cp_n2:
+    mov al, [rsi]
+    test al, al
+    jz .suffix
+    mov [rdi], al
+    inc rdi
+    inc rsi
+    jmp .cp_n2
+.suffix:
+    lea rsi, [rel cr_con_suffix]
+.cp_suf:
+    mov al, [rsi]
+    test al, al
+    jz .end_str
+    mov [rdi], al
+    inc rdi
+    inc rsi
+    jmp .cp_suf
+.end_str:
+    mov byte [rdi], 0
+
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel gc_con_font]
+    lea rdx, [rel gc_con_buf]
+    mov ecx, 0xFFE8E8E8
+    mov r8d, 1024
+    call text_create_texture_wrapped
+    mov [rel gc_con_tex], rax
+    mov eax, [rbp-4]
+    mov [rel gc_con_last], eax
+.have_tex:
+    ; Konsol arka plani.
+    mov rdi, [rel game_renderer]
+    mov esi, 1
+    call SDL_SetRenderDrawBlendMode wrt ..plt
+    mov rdi, [rel game_renderer]
+    xor esi, esi
+    xor edx, edx
+    xor ecx, ecx
+    mov r8d, 190
+    call SDL_SetRenderDrawColor wrt ..plt
+    mov eax, 24
+    cvtsi2ss xmm0, eax
+    movss [rbp-32], xmm0
+    mov eax, 24
+    cvtsi2ss xmm0, eax
+    movss [rbp-28], xmm0
+    mov eax, 470
+    cvtsi2ss xmm0, eax
+    movss [rbp-24], xmm0
+    mov eax, 66
+    cvtsi2ss xmm0, eax
+    movss [rbp-20], xmm0
+    mov rdi, [rel game_renderer]
+    lea rsi, [rbp-32]
+    call SDL_RenderFillRect wrt ..plt
+
+    mov rsi, [rel gc_con_tex]
+    test rsi, rsi
+    jz .done
+    mov rdi, [rel game_renderer]
+    mov edx, 34
+    mov ecx, 30
+    call text_draw_texture
+.done:
+    leave
+    ret
+
+
+game_draw_mcredit:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    mov rsi, [rel game_mcredit_tex]
+    test rsi, rsi
+    jz .done
+
+    ; Alfa: 500ms giris, 2700ms tam, 800ms cikis (toplam 4000).
+    call SDL_GetTicks wrt ..plt
+    sub rax, [rel game_mcredit_start]
+    cmp rax, 500
+    jae .fade_in_done
+    cvtsi2ss xmm0, eax
+    divss xmm0, [rel f_500_g]
+    mulss xmm0, [rel f_255_g]
+    cvttss2si esi, xmm0
+    jmp .alpha_ready
+.fade_in_done:
+    mov esi, 255
+    cmp rax, 3200
+    jbe .alpha_ready
+    cmp rax, 4000
+    jae .alpha_zero
+    mov rcx, 4000
+    sub rcx, rax
+    cvtsi2ss xmm0, ecx
+    divss xmm0, [rel f_800_g]
+    mulss xmm0, [rel f_255_g]
+    cvttss2si esi, xmm0
+    jmp .alpha_ready
+.alpha_zero:
+    xor esi, esi
+.alpha_ready:
+    mov [rbp-4], esi
+    mov rdi, [rel game_mcredit_tex]
+    call SDL_SetTextureAlphaMod wrt ..plt
+
+    ; Yatay ortala.
+    mov rdi, [rel game_mcredit_tex]
+    lea rsi, [rbp-12]
+    lea rdx, [rbp-16]
+    call SDL_GetTextureSize wrt ..plt
+    cvttss2si eax, dword [rbp-12]
+    mov ecx, 1280
+    sub ecx, eax
+    sar ecx, 1
+    mov [rbp-8], ecx
+
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel game_mcredit_tex]
+    mov edx, [rbp-8]
+    mov ecx, 300
+    call text_draw_texture
+
+    mov rdi, [rel game_mcredit_tex]
+    mov esi, 255
+    call SDL_SetTextureAlphaMod wrt ..plt
+.done:
+    leave
+    ret
+
+
+game_draw_credits:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
 
     ; Fontlar.
     cmp qword [rel gc_font1], 0
@@ -5284,22 +5957,108 @@ game_draw_credits:
     call text_create_texture_wrapped
     mov [rel gc_btex], rax
 .b_ok:
+    ; Metin sayfa boyunca alttan yukari kayar; sayfalar sag/sol hizali.
+    mov ecx, 560
+    mov rdx, [rel game_credit_start]
+    test rdx, rdx
+    jz .no_scroll
+    call SDL_GetTicks wrt ..plt
+    sub rax, rdx
+    imul rax, rax, 120
+    xor edx, edx
+    mov r8d, 1000
+    div r8
+    mov ecx, 740
+    sub ecx, eax
+.no_scroll:
+    mov [rbp-8], ecx                  ; ust y
+    mov edx, 96
+    cmp dword [rel game_credit_side], 0
+    je .x_ready
+    mov edx, 660
+.x_ready:
+    mov [rbp-12], edx
+
     mov rsi, [rel gc_htex]
     test rsi, rsi
     jz .no_h
     mov rdi, [rel game_renderer]
-    mov edx, 96
-    mov ecx, 560
+    mov edx, [rbp-12]
+    mov ecx, [rbp-8]
     call text_draw_texture
 .no_h:
     mov rsi, [rel gc_btex]
     test rsi, rsi
     jz .no_b
     mov rdi, [rel game_renderer]
-    mov edx, 96
-    mov ecx, 626
+    mov edx, [rbp-12]
+    mov ecx, [rbp-8]
+    add ecx, 66
     call text_draw_texture
 .no_b:
+    ; Alt kosede yukari suzulen sticker'lar.
+    cmp qword [rel game_cr_st_tex], 0
+    jne .st_loaded
+    mov dword [rbp-16], 0
+.st_load:
+    cmp dword [rbp-16], 3
+    jae .st_loaded
+    mov eax, [rbp-16]
+    lea rcx, [rel cr_st_paths]
+    mov rsi, [rcx + rax*8]
+    mov rdi, [rel game_renderer]
+    call image_load
+    mov ecx, [rbp-16]
+    lea r11, [rel game_cr_st_tex]
+    mov [r11 + rcx*8], rax
+    inc dword [rbp-16]
+    jmp .st_load
+.st_loaded:
+    mov rdx, [rel game_credits_t0]
+    test rdx, rdx
+    jz .no_stickers
+    call SDL_GetTicks wrt ..plt
+    sub rax, rdx
+    imul rax, rax, 1120
+    xor edx, edx
+    mov ecx, 15000
+    div rcx
+    mov ecx, 940
+    sub ecx, eax
+    mov [rbp-20], ecx
+    cmp ecx, -300
+    jl .no_stickers
+
+    mov dword [rbp-16], 0
+.st_draw:
+    mov eax, [rbp-16]
+    cmp eax, 3
+    jae .no_stickers
+    lea r11, [rel game_cr_st_tex]
+    mov rdi, [r11 + rax*8]
+    test rdi, rdi
+    jz .st_next
+    lea rsi, [rbp-24]
+    lea rdx, [rbp-28]
+    call SDL_GetTextureSize wrt ..plt
+    mov eax, [rbp-16]
+    imul eax, eax, 153
+    add eax, 410
+    cvtsi2ss xmm0, eax
+    cvtsi2ss xmm1, dword [rbp-20]
+    subss xmm1, [rbp-28]
+    movss xmm2, [rbp-24]
+    movss xmm3, [rbp-28]
+    mov rdi, [rel game_renderer]
+    mov ecx, [rbp-16]
+    lea r11, [rel game_cr_st_tex]
+    mov rsi, [r11 + rcx*8]
+    call image_draw_f
+.st_next:
+    inc dword [rbp-16]
+    jmp .st_draw
+.no_stickers:
+    call game_draw_credit_console
     leave
     ret
 
@@ -6201,6 +6960,611 @@ game_anim_update:
     ret
 
 
+
+; =========================================
+; Kaydetme / yukleme
+; =========================================
+
+game_get_renderer:
+    mov rax, [rel game_renderer]
+    ret
+
+
+; EDI = slot (0..5) -> RAX = "saveN.dat" yolu
+game_slot_path:
+    lea rdx, [rel save_path_buf]
+    mov dword [rdx], 0x65766173       ; "save"
+    mov eax, edi
+    add eax, '1'
+    mov byte [rdx+4], al
+    mov word [rdx+5], 0x642E          ; ".d"
+    mov word [rdx+7], 0x7461          ; "at"
+    mov byte [rdx+9], 0
+    mov rax, rdx
+    ret
+
+
+; =========================================
+; game_save_slot
+; EDI = slot (0..5) -> EAX = 1 basarili
+; =========================================
+
+game_save_slot:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    mov [rbp-4], edi
+    call game_slot_path
+    mov rdi, rax
+    lea rsi, [rel save_mode_wb]
+    call fopen wrt ..plt
+    test rax, rax
+    jz .fail
+    mov [rbp-16], rax                 ; FILE*
+
+    ; Tamponu sifirla.
+    lea rdi, [rel save_buf]
+    xor eax, eax
+    mov ecx, SAVE_SIZE / 4
+    rep stosd
+
+    lea rdx, [rel save_buf]
+    mov rax, [rel save_magic]
+    mov [rdx + SV_MAGIC], rax
+    mov dword [rdx + SV_VERSION], 1
+
+    mov eax, [rel game_chapter]
+    mov [rdx + SV_CHAPTER], eax
+    mov eax, [rel game_bg_index]
+    mov [rdx + SV_BG_INDEX], eax
+    mov eax, [rel game_music_index]
+    mov [rdx + SV_MUSIC_INDEX], eax
+    mov eax, [rel game_z_counter]
+    mov [rdx + SV_ZCOUNTER], eax
+    mov eax, [rel game_last_slot]
+    mov [rdx + SV_LAST_SLOT], eax
+    mov eax, [rel game_ret_sp]
+    mov [rdx + SV_RET_SP], eax
+    mov eax, [rel game_last_dispatch]
+    mov [rdx + SV_LAST_DISPATCH], eax
+
+    ; Siir itibar durumu.
+    lea r10, [rel poem_win_appeal]
+    mov eax, [r10]
+    mov [rdx + SV_POEM_WIN_APPEAL], eax
+    lea r10, [rel poem_s_appeal]
+    mov eax, [r10]
+    mov [rdx + SV_POEM_S_APPEAL], eax
+    lea r10, [rel poem_n_appeal]
+    mov eax, [r10]
+    mov [rdx + SV_POEM_N_APPEAL], eax
+    lea r10, [rel poem_y_appeal]
+    mov eax, [r10]
+    mov [rdx + SV_POEM_Y_APPEAL], eax
+    lea r10, [rel poem_winner]
+    mov eax, [r10]
+    mov [rdx + SV_POEM_WINNER], eax
+    lea r10, [rel poem_prev_winner]
+    mov eax, [r10]
+    mov [rdx + SV_POEM_PREV], eax
+
+    xor ecx, ecx
+.pw_loop:
+    cmp ecx, 4
+    jae .pw_done
+    lea r11, [rel poem_winners]
+    mov eax, [r11 + rcx*4]
+    mov [rdx + SV_POEM_WINNERS + rcx*4], eax
+    lea r11, [rel poem_s_appeals]
+    mov eax, [r11 + rcx*4]
+    mov [rdx + SV_POEM_S_APPEALS + rcx*4], eax
+    lea r11, [rel poem_n_appeals]
+    mov eax, [r11 + rcx*4]
+    mov [rdx + SV_POEM_N_APPEALS + rcx*4], eax
+    lea r11, [rel poem_y_appeals]
+    mov eax, [r11 + rcx*4]
+    mov [rdx + SV_POEM_Y_APPEALS + rcx*4], eax
+    inc ecx
+    jmp .pw_loop
+.pw_done:
+
+    ; Bayraklar.
+    mov eax, [rel game_read_flags]
+    mov [rdx + SV_FLAGS + 0], eax
+    mov eax, [rel game_ch1_choice]
+    mov [rdx + SV_FLAGS + 4], eax
+    mov eax, [rel game_unfairto_idx]
+    mov [rdx + SV_FLAGS + 8], eax
+    mov eax, [rel game_n_excl]
+    mov [rdx + SV_FLAGS + 12], eax
+    mov eax, [rel game_y_excl]
+    mov [rdx + SV_FLAGS + 16], eax
+    mov eax, [rel game_help_sayori]
+    mov [rdx + SV_FLAGS + 20], eax
+    mov eax, [rel game_help_monika]
+    mov [rdx + SV_FLAGS + 24], eax
+    mov eax, [rel game_ch4_scene]
+    mov [rdx + SV_FLAGS + 28], eax
+    mov eax, [rel game_currentname]
+    mov [rdx + SV_FLAGS + 32], eax
+    mov eax, [rel game_y_read3]
+    mov [rdx + SV_FLAGS + 36], eax
+    mov eax, [rel game_n_read3]
+    mov [rdx + SV_FLAGS + 40], eax
+    mov eax, [rel game_sayori_confess]
+    mov [rdx + SV_FLAGS + 44], eax
+
+    ; game_vars.
+    xor ecx, ecx
+.vars_loop:
+    cmp ecx, 12
+    jae .vars_done
+    lea r11, [rel game_vars]
+    mov eax, [r11 + rcx*4]
+    mov [rdx + SV_VARS + rcx*4], eax
+    inc ecx
+    jmp .vars_loop
+.vars_done:
+
+    ; Pointer'lari ch0_script'e gore ofset olarak yaz.
+    lea r10, [rel ch0_script]
+    mov rax, [rel game_line_entry]
+    test rax, rax
+    jz .le_null
+    sub rax, r10
+    mov [rdx + SV_LINE_ENTRY], eax
+    jmp .le_done
+.le_null:
+    mov dword [rdx + SV_LINE_ENTRY], -1
+.le_done:
+    mov rax, [rel game_script_next]
+    test rax, rax
+    jz .sn_null
+    sub rax, r10
+    mov [rdx + SV_SCRIPT_NEXT], eax
+    jmp .sn_done
+.sn_null:
+    mov dword [rdx + SV_SCRIPT_NEXT], -1
+.sn_done:
+
+    xor ecx, ecx
+.rs_loop:
+    cmp ecx, 8
+    jae .rs_done
+    mov dword [rdx + SV_RET_STACK + rcx*4], -1
+    cmp ecx, [rel game_ret_sp]
+    jae .rs_next
+    lea r11, [rel game_ret_stack]
+    mov rax, [r11 + rcx*8]
+    test rax, rax
+    jz .rs_next
+    sub rax, r10
+    mov [rdx + SV_RET_STACK + rcx*4], eax
+.rs_next:
+    inc ecx
+    jmp .rs_loop
+.rs_done:
+
+    ; Sprite slotlari (640 bayt).
+    mov [rbp-24], rdx
+    lea rsi, [rel sprite_slots]
+    lea rdi, [rdx + SV_SPRITES]
+    mov ecx, (MAX_SLOTS * SLOT_SIZE) / 8
+    rep movsq
+
+    ; CG katmani.
+    lea rsi, [rel cg_active]
+    lea rdi, [rel save_buf + SV_CG_ACTIVE]
+    mov ecx, CG_MAX / 2
+    rep movsq
+    lea rsi, [rel cg_id]
+    lea rdi, [rel save_buf + SV_CG_ID]
+    mov ecx, CG_MAX / 2
+    rep movsq
+
+    ; Onizleme metni (en fazla 99 karakter).
+    lea rdi, [rel save_buf + SV_PREVIEW]
+    mov rsi, [rel game_line_text]
+    test rsi, rsi
+    jz .prev_done
+    xor ecx, ecx
+.prev_loop:
+    cmp ecx, 99
+    jae .prev_done
+    mov al, [rsi + rcx]
+    test al, al
+    jz .prev_done
+    mov [rdi + rcx], al
+    inc ecx
+    jmp .prev_loop
+.prev_done:
+
+    lea rdi, [rel save_buf]
+    mov esi, 1
+    mov edx, SAVE_SIZE
+    mov rcx, [rbp-16]
+    call fwrite wrt ..plt
+    mov rdi, [rbp-16]
+    call fclose wrt ..plt
+    mov eax, 1
+    leave
+    ret
+
+.fail:
+    xor eax, eax
+    leave
+    ret
+
+
+; =========================================
+; game_save_info
+; EDI = slot (0..5), RSI = cikti tamponu (>= 160 bayt)
+; EAX = 1 ise kayit var
+; =========================================
+
+game_save_info:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    mov [rbp-4], edi
+    mov [rbp-16], rsi               ; cikti tamponu
+    mov byte [rsi], 0
+
+    call game_slot_path
+    mov rdi, rax
+    lea rsi, [rel save_mode_rb]
+    call fopen wrt ..plt
+    test rax, rax
+    jz .none
+    mov [rbp-24], rax
+
+    lea rdi, [rel save_buf]
+    mov esi, 1
+    mov edx, SAVE_SIZE
+    mov rcx, rax
+    call fread wrt ..plt
+    mov [rbp-28], eax
+    mov rdi, [rbp-24]
+    call fclose wrt ..plt
+
+    cmp dword [rbp-28], SAVE_SIZE
+    jne .none
+
+    lea rdx, [rel save_buf]
+    mov rax, [rel save_magic]
+    cmp rax, [rdx + SV_MAGIC]
+    jne .none
+    cmp dword [rdx + SV_VERSION], 1
+    jne .none
+
+    ; "Chapter N\n" + onizleme metni.
+    mov rdi, [rbp-16]
+    lea rsi, [rel save_lbl_chapter]
+.ch_loop:
+    mov al, [rsi]
+    test al, al
+    jz .digits
+    mov [rdi], al
+    inc rdi
+    inc rsi
+    jmp .ch_loop
+.digits:
+    mov eax, [rel save_buf + SV_CHAPTER]
+    inc eax
+    xor edx, edx
+    mov ecx, 10
+    div ecx
+    test eax, eax
+    jz .one_digit
+    add al, '0'
+    mov [rdi], al
+    inc rdi
+.one_digit:
+    mov al, dl
+    add al, '0'
+    mov [rdi], al
+    inc rdi
+    mov byte [rdi], 10
+    inc rdi
+
+    lea rsi, [rel save_buf + SV_PREVIEW]
+    xor ecx, ecx
+.pv_loop:
+    cmp ecx, 90
+    jae .pv_done
+    mov al, [rsi + rcx]
+    test al, al
+    jz .pv_done
+    mov [rdi], al
+    inc rdi
+    inc ecx
+    jmp .pv_loop
+.pv_done:
+    mov byte [rdi], 0
+    mov eax, 1
+    leave
+    ret
+
+.none:
+    xor eax, eax
+    leave
+    ret
+
+
+; =========================================
+; game_load_slot
+; EDI = slot (0..5) -> EAX = 1 basarili
+; =========================================
+
+game_load_slot:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    mov [rbp-4], edi
+    call game_slot_path
+    mov rdi, rax
+    lea rsi, [rel save_mode_rb]
+    call fopen wrt ..plt
+    test rax, rax
+    jz .fail
+    mov [rbp-16], rax
+
+    lea rdi, [rel save_buf]
+    mov esi, 1
+    mov edx, SAVE_SIZE
+    mov rcx, rax
+    call fread wrt ..plt
+    mov [rbp-24], rax
+    mov rdi, [rbp-16]
+    call fclose wrt ..plt
+
+    cmp qword [rbp-24], SAVE_SIZE
+    jne .fail
+
+    lea rdx, [rel save_buf]
+    mov rax, [rel save_magic]
+    cmp rax, [rdx + SV_MAGIC]
+    jne .fail
+    cmp dword [rdx + SV_VERSION], 1
+    jne .fail
+
+    lea r10, [rel save_buf]
+
+    mov eax, [r10 + SV_CHAPTER]
+    mov [rel game_chapter], eax
+    mov eax, [r10 + SV_BG_INDEX]
+    mov [rel game_bg_index], eax
+    mov eax, [r10 + SV_MUSIC_INDEX]
+    mov [rel game_music_index], eax
+    mov eax, [r10 + SV_ZCOUNTER]
+    mov [rel game_z_counter], eax
+    mov eax, [r10 + SV_LAST_SLOT]
+    mov [rel game_last_slot], eax
+    mov eax, [r10 + SV_RET_SP]
+    mov [rel game_ret_sp], eax
+    mov eax, [r10 + SV_LAST_DISPATCH]
+    mov [rel game_last_dispatch], eax
+
+    mov eax, [r10 + SV_POEM_WIN_APPEAL]
+    mov [rel poem_win_appeal], eax
+    mov eax, [r10 + SV_POEM_S_APPEAL]
+    mov [rel poem_s_appeal], eax
+    mov eax, [r10 + SV_POEM_N_APPEAL]
+    mov [rel poem_n_appeal], eax
+    mov eax, [r10 + SV_POEM_Y_APPEAL]
+    mov [rel poem_y_appeal], eax
+    mov eax, [r10 + SV_POEM_WINNER]
+    mov [rel poem_winner], eax
+    mov eax, [r10 + SV_POEM_PREV]
+    mov [rel poem_prev_winner], eax
+
+    xor ecx, ecx
+.pw_loop:
+    cmp ecx, 4
+    jae .pw_done
+    mov eax, [r10 + SV_POEM_WINNERS + rcx*4]
+    lea r11, [rel poem_winners]
+    mov [r11 + rcx*4], eax
+    mov eax, [r10 + SV_POEM_S_APPEALS + rcx*4]
+    lea r11, [rel poem_s_appeals]
+    mov [r11 + rcx*4], eax
+    mov eax, [r10 + SV_POEM_N_APPEALS + rcx*4]
+    lea r11, [rel poem_n_appeals]
+    mov [r11 + rcx*4], eax
+    mov eax, [r10 + SV_POEM_Y_APPEALS + rcx*4]
+    lea r11, [rel poem_y_appeals]
+    mov [r11 + rcx*4], eax
+    inc ecx
+    jmp .pw_loop
+.pw_done:
+
+    mov eax, [r10 + SV_FLAGS + 0]
+    mov [rel game_read_flags], eax
+    mov eax, [r10 + SV_FLAGS + 4]
+    mov [rel game_ch1_choice], eax
+    mov eax, [r10 + SV_FLAGS + 8]
+    mov [rel game_unfairto_idx], eax
+    mov eax, [r10 + SV_FLAGS + 12]
+    mov [rel game_n_excl], eax
+    mov eax, [r10 + SV_FLAGS + 16]
+    mov [rel game_y_excl], eax
+    mov eax, [r10 + SV_FLAGS + 20]
+    mov [rel game_help_sayori], eax
+    mov eax, [r10 + SV_FLAGS + 24]
+    mov [rel game_help_monika], eax
+    mov eax, [r10 + SV_FLAGS + 28]
+    mov [rel game_ch4_scene], eax
+    mov eax, [r10 + SV_FLAGS + 32]
+    mov [rel game_currentname], eax
+    mov eax, [r10 + SV_FLAGS + 36]
+    mov [rel game_y_read3], eax
+    mov eax, [r10 + SV_FLAGS + 40]
+    mov [rel game_n_read3], eax
+    mov eax, [r10 + SV_FLAGS + 44]
+    mov [rel game_sayori_confess], eax
+
+    xor ecx, ecx
+.vars_loop:
+    cmp ecx, 12
+    jae .vars_done
+    mov eax, [r10 + SV_VARS + rcx*4]
+    lea r11, [rel game_vars]
+    mov [r11 + rcx*4], eax
+    inc ecx
+    jmp .vars_loop
+.vars_done:
+
+    ; Cagri yigini (ch0_script'e gore ofset).
+    lea rdi, [rel ch0_script]
+    xor ecx, ecx
+.rs_loop:
+    cmp ecx, 8
+    jae .rs_done
+    mov eax, [r10 + SV_RET_STACK + rcx*4]
+    cmp eax, -1
+    je .rs_null
+    movsxd rax, eax
+    add rax, rdi
+    jmp .rs_store
+.rs_null:
+    xor eax, eax
+.rs_store:
+    lea r11, [rel game_ret_stack]
+    mov [r11 + rcx*8], rax
+    inc ecx
+    jmp .rs_loop
+.rs_done:
+
+    ; Sprite slotlari.
+    lea rsi, [rel save_buf + SV_SPRITES]
+    lea rdi, [rel sprite_slots]
+    mov ecx, (MAX_SLOTS * SLOT_SIZE) / 8
+    rep movsq
+
+    xor eax, eax
+.slot_fix:
+    cmp eax, MAX_SLOTS
+    jae .slot_fixed
+    mov ecx, eax
+    shl ecx, 7
+    lea rdx, [rel sprite_slots]
+    mov dword [rdx + rcx + SLOT_ANIM_ID], 0
+    mov dword [rdx + rcx + SLOT_ANIM_T], 0
+    mov dword [rdx + rcx + SLOT_FROM_XC], 0
+    mov dword [rdx + rcx + SLOT_FROM_YP], 0
+    mov dword [rdx + rcx + SLOT_TGT_XC], 0
+    mov dword [rdx + rcx + SLOT_TGT_ZOOM], 0
+    inc eax
+    jmp .slot_fix
+.slot_fixed:
+
+    ; CG katmani.
+    call cg_clear_all
+    mov dword [rbp-32], 0
+.cg_loop:
+    mov eax, [rbp-32]
+    cmp eax, CG_MAX
+    jae .cg_done
+    lea r10, [rel save_buf]
+    cmp dword [r10 + SV_CG_ACTIVE + rax*4], 0
+    je .cg_next
+    mov edi, [r10 + SV_CG_ID + rax*4]
+    xor esi, esi
+    call cg_show
+.cg_next:
+    inc dword [rbp-32]
+    jmp .cg_loop
+.cg_done:
+
+    ; Arka plan.
+    lea r10, [rel save_buf]
+    mov edi, [r10 + SV_BG_INDEX]
+    lea r11, [rel bg_paths]
+    cmp edi, 0
+    jl .bg_ok
+    cmp edi, 10
+    jge .bg_ok
+    xor esi, esi
+    call game_start_scene
+.bg_ok:
+
+    ; Muzik.
+    lea r10, [rel save_buf]
+    mov eax, [r10 + SV_MUSIC_INDEX]
+    cmp eax, 0
+    jl .music_stop
+    cmp eax, 11
+    jge .music_stop
+    lea rcx, [rel music_paths]
+    mov rdi, [rcx + rax*8]
+    lea rcx, [rel music_loops]
+    mov esi, [rcx + rax*4]
+    call music_play_track
+    jmp .music_ok
+.music_stop:
+    call music_stop
+.music_ok:
+
+    ; Gecici durumlari sifirla.
+    mov dword [rel game_trans_kind], TRANS_NONE
+    mov dword [rel game_trans_wait], 0
+    mov qword [rel game_wait_until], 0
+    mov dword [rel game_exception_active], 0
+    mov dword [rel game_tear_active], 0
+    mov dword [rel game_credit_active], 0
+    mov dword [rel game_menu_active], 0
+    mov qword [rel game_menu_after], 0
+    mov dword [rel game_poem_active], 0
+    mov dword [rel game_poemview_active], 0
+    mov qword [rel game_script_next], 0
+
+    call dialogue_hide
+    mov edi, 1
+    call dialogue_set_quick_menu
+    mov edi, 1
+    call quick_menu_set_skip
+    mov edi, 1
+    call dialogue_set_allow_skip
+
+    ; script_next'i geri yukle.
+    lea r10, [rel save_buf]
+    mov eax, [r10 + SV_SCRIPT_NEXT]
+    cmp eax, -1
+    je .no_next
+    lea r11, [rel ch0_script]
+    movsxd rax, eax
+    add rax, r11
+    mov [rel game_script_next], rax
+.no_next:
+
+    ; Gosterilen satiri yeniden calistir.
+    lea r11, [rel ch0_script]
+    mov eax, [r10 + SV_LINE_ENTRY]
+    cmp eax, -1
+    je .bad_line
+    movsxd rax, eax
+    add rax, r11
+    mov [rel game_script_pos], rax
+    mov dword [rel game_active], 1
+    call game_next_line
+    mov eax, 1
+    leave
+    ret
+
+.bad_line:
+    xor eax, eax
+    leave
+    ret
+
+.fail:
+    xor eax, eax
+    leave
+    ret
+
+
 ; =========================================
 ; game_render
 ; RDI = SDL_Renderer*
@@ -6398,6 +7762,12 @@ game_render:
     call game_draw_credits
 .no_credits:
 
+    ; Monika kredi siiri (credits oncesi).
+    cmp dword [rel game_mcredit_active], 0
+    je .no_mcredit
+    call game_draw_mcredit
+.no_mcredit:
+
     ; Beyaz flash (show white zorder 4) spritelerin uzerinde.
     call game_draw_flash
 
@@ -6417,6 +7787,27 @@ game_render:
     mov rdi, [rbp-8]
     call history_render
 
+    ; Kaydet/Yukle ekrani en ustte.
+    mov rdi, [rbp-8]
+    call saveui_render
+
+    ; Ayarlar ekrani en ustte.
+    mov rdi, [rbp-8]
+    call settings_render
+
+    ; Yardim ekrani.
+    mov rdi, [rbp-8]
+    call helppanel_render
+
+    ; Kisa bildirim (toast).
+    call game_draw_toast
+
+    ; Kredi sonrasi hata ekrani.
+    cmp dword [rel game_postcredits_active], 0
+    je .no_postcredits
+    call game_draw_postcredits
+.no_postcredits:
+
     mov eax, 1
     leave
     ret
@@ -6433,23 +7824,155 @@ game_handle_event:
     mov rbp, rsp
     sub rsp, 16
 
+    mov [rbp-8], rdi
+
+    ; Kredi sonrasi hata ekrani: tik/Enter ile cikis.
+    cmp dword [rel game_postcredits_active], 0
+    je .no_postcredits_ev
+    test rdi, rdi
+    jz .no_postcredits_ev
+    mov eax, [rdi]
+    cmp eax, 0x401
+    je .postcredits_quit
+    cmp eax, 0x300
+    jne .postcredits_eat
+    cmp dword [rdi+28], 0x1B
+    je .postcredits_quit
+    cmp dword [rdi+28], 0x0D
+    je .postcredits_quit
+    cmp dword [rdi+28], 0x20
+    je .postcredits_quit
+.postcredits_eat:
+    xor eax, eax
+    leave
+    ret
+.postcredits_quit:
+    mov dword [rel game_postcredits_active], 0
+    lea rdi, [rel game_quit_event]
+    xor eax, eax
+    mov ecx, 32
+    rep stosd
+    mov dword [rel game_quit_event], 0x100
+    lea rdi, [rel game_quit_event]
+    call SDL_PushEvent wrt ..plt
+    xor eax, eax
+    leave
+    ret
+.no_postcredits_ev:
+
     cmp qword [rel game_wait_until], 0
     jne .wait_block
+
+    ; Yardim ekrani acikken tum olaylar oraya gider.
+    call helppanel_is_open
+    test eax, eax
+    jz .help_closed
+    mov rdi, [rbp-8]
+    call helppanel_handle_event
+    xor eax, eax
+    leave
+    ret
+.help_closed:
+
+    ; Ayarlar ekrani acikken tum olaylar oraya gider.
+    call settings_is_open
+    test eax, eax
+    jz .settings_closed
+    mov rdi, [rbp-8]
+    call settings_handle_event
+    xor eax, eax
+    leave
+    ret
+.settings_closed:
+
+    ; Kaydet/Yukle ekrani acikken tum olaylar oraya gider.
+    call saveui_is_open
+    test eax, eax
+    jz .saveui_closed
+    mov rdi, [rbp-8]
+    call saveui_handle_event
+    xor eax, eax
+    leave
+    ret
+.saveui_closed:
 
     ; Gecmis ekrani acikken tum olaylar oraya gider.
     call history_is_open
     test eax, eax
     jz .history_closed
+    mov rdi, [rbp-8]
     call history_handle_event
+    cmp eax, 2
+    je .hist_main_menu
     xor eax, eax
     leave
     ret
+.hist_main_menu:
+    mov eax, 2
+    leave
+    ret
 .history_closed:
+    mov rdi, [rbp-8]
 
     mov eax, [rdi]
     cmp eax, 0x300
     jne .dialogue
     mov ecx, [rdi+28]
+
+    ; F9: hizli kaydet (Slot 1), F10: hizli yukle (Slot 1).
+    cmp ecx, 0x40000042
+    je .quick_save
+    cmp ecx, 0x40000043
+    je .quick_load
+    jmp .not_quick_key
+
+.quick_save:
+    cmp dword [rel game_wait_until], 0
+    jne .no
+    cmp dword [rel game_menu_active], 0
+    jne .no
+    cmp dword [rel game_poem_active], 0
+    jne .no
+    cmp dword [rel game_poemview_active], 0
+    jne .no
+    cmp dword [rel game_credit_active], 0
+    jne .no
+    mov edi, 0
+    call game_save_slot
+    test eax, eax
+    jz .qs_fail
+    lea rsi, [rel toast_saved]
+    call game_show_toast
+    jmp .no
+.qs_fail:
+    lea rsi, [rel toast_save_fail]
+    call game_show_toast
+    jmp .no
+
+.quick_load:
+    cmp dword [rel game_wait_until], 0
+    jne .no
+    cmp dword [rel game_menu_active], 0
+    jne .no
+    cmp dword [rel game_poem_active], 0
+    jne .no
+    cmp dword [rel game_poemview_active], 0
+    jne .no
+    cmp dword [rel game_credit_active], 0
+    jne .no
+    mov edi, 0
+    call game_load_slot
+    test eax, eax
+    jz .ql_fail
+    lea rsi, [rel toast_loaded]
+    call game_show_toast
+    jmp .no
+.ql_fail:
+    lea rsi, [rel toast_load_fail]
+    call game_show_toast
+    jmp .no
+
+.not_quick_key:
 
     ; ESC: ana menuye don (EAX = 2).
     cmp ecx, 0x1B
@@ -6468,7 +7991,9 @@ game_handle_event:
     ret
 
 .esc:
-    mov eax, 2
+    ; ESC oyun menusunu (gecmis/baslik ekrani) acar.
+    call history_open
+    xor eax, eax
     leave
     ret
 
@@ -6571,6 +8096,7 @@ game_destroy:
     mov rbp, rsp
     sub rsp, 16
 
+    call saveui_close
     call dialogue_hide
 
     mov rdi, [rel game_bg_tex]
@@ -6610,6 +8136,9 @@ game_destroy:
     mov dword [rel game_trans_wait], 0
     mov qword [rel game_trans_start], 0
     mov qword [rel game_script_pos], 0
+    mov qword [rel game_line_entry], 0
+    mov qword [rel game_line_text], 0
+    mov dword [rel game_music_index], -1
     mov qword [rel game_start_ms], 0
     mov qword [rel game_renderer], 0
 
@@ -6634,6 +8163,60 @@ game_destroy:
     rep stosd
     mov dword [rel game_last_dispatch], 0
     mov dword [rel game_ret_sp], 0
+
+    ; Kredi/Monika kredi kaynaklari.
+    mov dword [rel game_credit_active], 0
+    mov qword [rel game_credit_start], 0
+    mov dword [rel game_credit_side], 0
+    mov qword [rel game_credits_t0], 0
+    mov dword [rel game_postcredits_active], 0
+    mov dword [rel game_toast_active], 0
+    mov qword [rel game_toast_start], 0
+    mov rdi, [rel game_toast_tex]
+    test rdi, rdi
+    jz .no_toast_tex
+    call text_destroy_texture
+    mov qword [rel game_toast_tex], 0
+.no_toast_tex:
+    mov dword [rel game_credit_page], -1
+    mov dword [rel gc_con_last], -1
+    mov rdi, [rel gc_con_tex]
+    test rdi, rdi
+    jz .no_con_tex
+    call text_destroy_texture
+    mov qword [rel gc_con_tex], 0
+.no_con_tex:
+    mov rdi, [rel pc_tex]
+    test rdi, rdi
+    jz .no_pc_tex
+    call text_destroy_texture
+    mov qword [rel pc_tex], 0
+.no_pc_tex:
+    mov dword [rel game_mcredit_active], 0
+    mov qword [rel game_mcredit_start], 0
+    mov rdi, [rel game_mcredit_tex]
+    test rdi, rdi
+    jz .no_mcredit_tex
+    call text_destroy_texture
+    mov qword [rel game_mcredit_tex], 0
+.no_mcredit_tex:
+    mov dword [rbp-4], 0
+.cr_st_loop:
+    cmp dword [rbp-4], 3
+    jae .cr_st_done
+    mov eax, [rbp-4]
+    lea rcx, [rel game_cr_st_tex]
+    mov rdi, [rcx + rax*8]
+    test rdi, rdi
+    jz .cr_st_next
+    call image_destroy
+    lea rcx, [rel game_cr_st_tex]
+    mov eax, [rbp-4]
+    mov qword [rcx + rax*8], 0
+.cr_st_next:
+    inc dword [rbp-4]
+    jmp .cr_st_loop
+.cr_st_done:
 
     leave
     ret

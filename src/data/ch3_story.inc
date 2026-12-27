@@ -155,14 +155,14 @@
         dq ENTRY_SAY, name_monika, ch3m_000, -1, -1
         dq ENTRY_SAY, name_monika, ch3m_001, -1, -1
         dq ENTRY_SAY, name_mc, ch3m_002, -1, -1
-        dq ENTRY_SHOW, CHAR_YURI, 0, 54,  6       ; show yuri 1f zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_YURI, 0, 54, 15       ; show yuri 1f zorder 3 at f32
         dq ENTRY_SAY, name_yuri, ch3m_003, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 12       ; show yuri zorder 2 at t32
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 14       ; show monika zorder 3 at f31
         dq ENTRY_SAY, name_monika, ch3m_004, 121, -1
         dq ENTRY_SAY, name_monika, ch3m_005, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 11       ; show monika zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_YURI, 0, -1,  6       ; show yuri zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_YURI, 0, -1, 15       ; show yuri zorder 3 at f32
         dq ENTRY_SAY, name_yuri, ch3m_006, 79, -1
         dq ENTRY_SAY, name_yuri, ch3m_007, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, 11, 12       ; show yuri 1a zorder 2 at t32
@@ -224,7 +224,7 @@
         dq ENTRY_SAY, name_natsuki, ch3m_038, -1, -1
         dq ENTRY_SAY, name_natsuki, ch3m_039, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 13       ; show natsuki zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_YURI, 0, 110,  6       ; show yuri 2h zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_YURI, 0, 110, 15       ; show yuri 2h zorder 3 at f32
         dq ENTRY_SAY, name_yuri, ch3m_040, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 12       ; show yuri zorder 2 at t32
         dq ENTRY_SAY, name_mc, ch3m_041, -1, -1
@@ -860,7 +860,7 @@ ch3_start_none_script:
         dq ENTRY_SAY, name_natsuki, ch3e_003, -1, -1
         dq ENTRY_SAY, name_natsuki, ch3e_004, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_005, 172, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_SHOW, CHAR_YURI, 0, 161, 16       ; show yuri 1e zorder 3 at f33
@@ -868,7 +868,7 @@ ch3_start_none_script:
         dq ENTRY_SAY, name_yuri, ch3e_007, -1, -1
         dq ENTRY_SAY, name_yuri, ch3e_008, 54, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 218,  6       ; show monika 1n zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 218, 15       ; show monika 1n zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_009, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_010, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
@@ -887,7 +887,7 @@ ch3_start_none_script:
         dq ENTRY_SAY, name_yuri, ch3e_018, -1, -1
         dq ENTRY_SAY, name_yuri, ch3e_019, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 174,  6       ; show monika 2r zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 174, 15       ; show monika 2r zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_020, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_021, 28, -1
         dq ENTRY_SAY, name_monika, ch3e_022, -1, -1
@@ -920,12 +920,12 @@ ch3_start_none_script:
         dq ENTRY_SAY, name_yuri, ch3e_037, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
         dq ENTRY_SAY, name_mc, ch3e_038, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 123,  6       ; show monika 1r zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 123, 15       ; show monika 1r zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_039, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_040, 46, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_SAY, name_mc, ch3e_041, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SHOW, CHAR_YURI, 0, 161, -1       ; show yuri 1e
         dq ENTRY_SAY, name_monika, ch3e_042, 16, -1
         dq ENTRY_SAY, name_monika, ch3e_043, -1, -1
@@ -933,7 +933,7 @@ ch3_start_none_script:
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 191, 14       ; show natsuki 4l zorder 3 at f31
         dq ENTRY_SAY, name_natsuki, ch3e_044, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 30,  6       ; show monika 2b zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 30, 15       ; show monika 2b zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_045, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_046, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_047, -1, -1
@@ -942,7 +942,7 @@ ch3_start_none_script:
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 14       ; show natsuki zorder 3 at f31
         dq ENTRY_SAY, name_natsuki, ch3e_049, 26, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 80, 11       ; show natsuki 4a zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_050, 16, -1
         dq ENTRY_SAY, name_monika, ch3e_051, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_052, -1, -1
@@ -954,7 +954,7 @@ ch3_start_none_script:
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 221, 14       ; show natsuki 3c zorder 3 at f31
         dq ENTRY_SAY, name_natsuki, ch3e_057, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 42,  6       ; show monika 5 zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 42, 15       ; show monika 5 zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_058, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_059, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
@@ -962,7 +962,7 @@ ch3_start_none_script:
         dq ENTRY_SAY, name_yuri, ch3e_060, -1, -1
         dq ENTRY_SAY, name_yuri, ch3e_061, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 68,  6       ; show monika 1g zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 68, 15       ; show monika 1g zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_062, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_063, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_064, -1, -1
@@ -970,12 +970,12 @@ ch3_start_none_script:
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 193, 14       ; show natsuki 5g zorder 3 at f31
         dq ENTRY_SAY, name_natsuki, ch3e_065, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_066, 68, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_SAY, name_mc, ch3e_067, -1, -1
         dq ENTRY_SAY, name_mc, ch3e_068, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_069, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_070, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_071, 120, -1
@@ -992,14 +992,14 @@ ch3_start_none_script:
         dq ENTRY_SAY, 0, ch3e_079, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
         dq ENTRY_SAY, name_mc, ch3e_080, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 30,  6       ; show monika 2b zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 30, 15       ; show monika 2b zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_081, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_082, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_083, 21, -1
         dq ENTRY_SAY, name_monika, ch3e_084, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_SAY, name_mc, ch3e_085, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 15,  6       ; show monika 1k zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 15, 15       ; show monika 1k zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_086, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_087, 41, -1
         dq ENTRY_SAY, name_monika, ch3e_088, -1, -1
@@ -1041,7 +1041,7 @@ ch3_start_none_script:
         dq ENTRY_SAY, name_natsuki, ch3e_112, -1, -1
         dq ENTRY_SAY, name_natsuki, ch3e_113, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 205,  6       ; show monika 2g zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 205, 15       ; show monika 2g zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_114, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_115, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_116, 28, -1
@@ -1055,7 +1055,7 @@ ch3_start_none_script:
         dq ENTRY_SHOW, CHAR_YURI, 0, 110, 16       ; show yuri 2h zorder 3 at f33
         dq ENTRY_SAY, name_yuri, ch3e_121, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 121,  6       ; show monika 1l zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 121, 15       ; show monika 1l zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_122, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_123, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
@@ -1063,7 +1063,7 @@ ch3_start_none_script:
         dq ENTRY_SAY, name_natsuki, ch3e_124, -1, -1
         dq ENTRY_SAY, name_natsuki, ch3e_125, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 75,  6       ; show monika 1e zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 75, 15       ; show monika 1e zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_126, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_127, -1, -1
         dq ENTRY_SAY, name_monika, ch3e_128, 16, -1
@@ -1076,7 +1076,7 @@ ch3_start_none_script:
         dq ENTRY_SHOW, CHAR_YURI, 0, 54, 16       ; show yuri 1f zorder 3 at f33
         dq ENTRY_SAY, name_yuri, ch3e_132, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16,  6       ; show monika 1a zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, 15       ; show monika 1a zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3e_133, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_SAY, 0, ch3e_134, -1, -1
@@ -1180,7 +1180,7 @@ ch3end_sayori_script:
         dq ENTRY_SAY, name_natsuki, ch3es_006, 190, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
         dq ENTRY_SAY, name_mc, ch3es_007, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 75,  6       ; show monika 1e zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 75, 15       ; show monika 1e zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3es_008, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_MENU, 3, ch3emm_005, -1, -1
@@ -1242,7 +1242,7 @@ ch3send_done:
 ch3end_monika_script:
         dq ENTRY_SET, 39, 1, -1, -1       ; $ help_monika = True
         dq ENTRY_SAY, name_mc, ch3em_000, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 42,  6       ; show monika 5 zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 42, 15       ; show monika 5 zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3em_001, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 258, 14       ; show natsuki 3e zorder 3 at f31
@@ -1256,7 +1256,7 @@ ch3end_monika_script:
         dq ENTRY_MUSIC, 3, 0, -1, -1       ; play music t7
         dq ENTRY_SAY, name_natsuki, ch3em_004, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 46,  6       ; show monika 1d zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 46, 15       ; show monika 1d zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3em_005, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_SHOW, CHAR_YURI, 0, 235, 16       ; show yuri 1h zorder 3 at f33
@@ -1264,7 +1264,7 @@ ch3end_monika_script:
         dq ENTRY_SAY, name_yuri, ch3em_007, 51, -1
         dq ENTRY_SAY, name_yuri, ch3em_008, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3em_009, 69, -1
         dq ENTRY_SAY, name_monika, ch3em_010, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
@@ -1277,7 +1277,7 @@ ch3end_monika_script:
         dq ENTRY_SHOW, CHAR_YURI, 0, 61, 16       ; show yuri 2f zorder 3 at f33
         dq ENTRY_SAY, name_yuri, ch3em_015, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 124,  6       ; show monika 2i zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 124, 15       ; show monika 2i zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3em_016, -1, -1
         dq ENTRY_SAY, name_monika, ch3em_017, -1, -1
         dq ENTRY_SAY, name_monika, ch3em_018, -1, -1
@@ -1285,7 +1285,7 @@ ch3end_monika_script:
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 131, 14       ; show natsuki 1x zorder 3 at f31
         dq ENTRY_SAY, name_natsuki, ch3em_019, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3em_020, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_SHOW, CHAR_YURI, 0, 148, 16       ; show yuri 3r zorder 3 at f33
@@ -1296,21 +1296,21 @@ ch3end_monika_script:
         dq ENTRY_SAY, name_natsuki, ch3em_023, -1, -1
         dq ENTRY_SAY, name_natsuki, ch3em_024, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 69,  6       ; show monika 1p zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 69, 15       ; show monika 1p zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3em_025, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_SHOW, CHAR_YURI, 0, 12, 16       ; show yuri 2l zorder 3 at f33
         dq ENTRY_SAY, name_yuri, ch3em_026, -1, -1
         dq ENTRY_SAY, name_yuri, ch3em_027, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 257,  6       ; show monika 3n zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 257, 15       ; show monika 3n zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3em_028, -1, -1
         dq ENTRY_SAY, name_monika, ch3em_029, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 159, 14       ; show natsuki 4x zorder 3 at f31
         dq ENTRY_SAY, name_natsuki, ch3em_030, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 69,  6       ; show monika 1p zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 69, 15       ; show monika 1p zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3em_031, -1, -1
         dq ENTRY_SAY, name_monika, ch3em_032, -1, -1
         dq ENTRY_MUSIC, -1, 0, -1, -1       ; stop music
@@ -1485,7 +1485,7 @@ ch3end_natsuki_script:
         dq ENTRY_SAY, name_natsuki, ch3en_003, -1, -1
         dq ENTRY_SAY, name_natsuki, ch3en_004, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 46,  6       ; show monika 1d zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 46, 15       ; show monika 1d zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3en_005, -1, -1
         dq ENTRY_SAY, name_monika, ch3en_006, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
@@ -1494,7 +1494,7 @@ ch3end_natsuki_script:
         dq ENTRY_SAY, name_natsuki, ch3en_008, -1, -1
         dq ENTRY_SAY, name_natsuki, ch3en_009, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 21,  6       ; show monika 2a zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 21, 15       ; show monika 2a zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3en_010, -1, -1
         dq ENTRY_SAY, name_monika, ch3en_011, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
@@ -1502,11 +1502,11 @@ ch3end_natsuki_script:
         dq ENTRY_SAY, name_yuri, ch3en_012, -1, -1
         dq ENTRY_SAY, name_yuri, ch3en_013, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, 162, 13       ; show yuri 1g zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 75,  6       ; show monika 1e zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 75, 15       ; show monika 1e zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3en_014, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_SAY, name_mc, ch3en_015, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3en_016, 218, -1
         dq ENTRY_SAY, 0, ch3en_017, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, 122, 12       ; show monika 1m zorder 2 at t32
@@ -1514,7 +1514,7 @@ ch3end_natsuki_script:
         dq ENTRY_SAY, name_natsuki, ch3en_018, -1, -1
         dq ENTRY_SAY, name_natsuki, ch3en_019, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16,  6       ; show monika 1a zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, 15       ; show monika 1a zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3en_020, -1, -1
         dq ENTRY_SAY, name_monika, ch3en_021, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
@@ -1523,12 +1523,12 @@ ch3end_natsuki_script:
         dq ENTRY_SAY, name_natsuki, ch3en_023, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, 260, 11       ; show natsuki 1a zorder 2 at t31
         dq ENTRY_SAY, name_mc, ch3en_024, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3en_025, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_SAY, name_mc, ch3en_026, -1, -1
         dq ENTRY_SAY, name_mc, ch3en_027, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 30,  6       ; show monika 2b zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 30, 15       ; show monika 2b zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3en_028, -1, -1
         dq ENTRY_SAY, name_monika, ch3en_029, -1, -1
         dq ENTRY_SAY, name_monika, ch3en_030, 28, -1
@@ -1593,7 +1593,7 @@ ch3end_natsuki_script:
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 14       ; show natsuki zorder 3 at f31
         dq ENTRY_SAY, name_natsuki, ch3en_071, 262, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 49,  6       ; show monika 2k zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 49, 15       ; show monika 2k zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3en_072, -1, -1
         dq ENTRY_SAY, name_monika, ch3en_073, 30, -1
         dq ENTRY_SAY, name_monika, ch3en_074, -1, -1
@@ -1604,7 +1604,7 @@ ch3end_natsuki_script:
         dq ENTRY_SAY, name_natsuki, ch3en_077, -1, -1
         dq ENTRY_SAY, name_natsuki, ch3en_078, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, 21,  6       ; show monika 2a zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, 21, 15       ; show monika 2a zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3en_079, -1, -1
         dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, -1       ; hide natsuki
         dq ENTRY_HIDE, CHAR_MONIKA, 0, 0, -1       ; hide monika
@@ -1816,7 +1816,7 @@ ch3end_yuri_script:
         dq ENTRY_SAY, name_natsuki, ch3ey_002, 87, -1
         dq ENTRY_SAY, name_natsuki, ch3ey_003, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3ey_004, 120, -1
         dq ENTRY_SAY, name_monika, ch3ey_005, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
@@ -1825,7 +1825,7 @@ ch3end_yuri_script:
         dq ENTRY_SAY, name_natsuki, ch3ey_007, -1, -1
         dq ENTRY_SAY, name_natsuki, ch3ey_008, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3ey_009, 21, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_SAY, name_mc, ch3ey_010, -1, -1
@@ -1835,7 +1835,7 @@ ch3end_yuri_script:
         dq ENTRY_SAY, name_yuri, ch3ey_013, -1, -1
         dq ENTRY_SAY, name_yuri, ch3ey_014, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3ey_015, -1, -1
         dq ENTRY_SAY, name_monika, ch3ey_016, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
@@ -1843,12 +1843,12 @@ ch3end_yuri_script:
         dq ENTRY_SAY, name_natsuki, ch3ey_017, 263, -1
         dq ENTRY_SAY, name_natsuki, ch3ey_018, -1, -1
         dq ENTRY_SHOW, CHAR_NATSUKI, 0, -1, 11       ; show natsuki zorder 2 at t31
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3ey_019, 120, -1
         dq ENTRY_SAY, 0, ch3ey_020, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_SAY, name_mc, ch3ey_021, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3ey_022, 16, -1
         dq ENTRY_SAY, name_monika, ch3ey_023, 21, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
@@ -1856,12 +1856,12 @@ ch3end_yuri_script:
         dq ENTRY_SAY, name_yuri, ch3ey_024, 103, -1
         dq ENTRY_SAY, name_yuri, ch3ey_025, -1, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3ey_026, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_SAY, name_mc, ch3ey_027, -1, -1
         dq ENTRY_SAY, name_mc, ch3ey_028, -1, -1
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3ey_029, 30, -1
         dq ENTRY_SAY, name_monika, ch3ey_030, 21, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
@@ -1929,7 +1929,7 @@ ch3end_yuri_script:
         dq ENTRY_SAY, name_yuri, ch3ey_069, 61, -1
         dq ENTRY_SAY, name_yuri, ch3ey_070, 89, -1
         dq ENTRY_SHOW, CHAR_YURI, 0, -1, 13       ; show yuri zorder 2 at t33
-        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1,  6       ; show monika zorder 3 at f32
+        dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch3ey_071, 30, -1
         dq ENTRY_SAY, name_monika, ch3ey_072, -1, -1
         dq ENTRY_SAY, name_monika, ch3ey_073, -1, -1

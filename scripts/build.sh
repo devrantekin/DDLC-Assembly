@@ -42,6 +42,9 @@ SOURCES=(
     src/ui/name_input.asm
     src/scenes/game.asm
     src/scenes/poem.asm
+    src/ui/saveui.asm
+    src/ui/settings.asm
+    src/ui/helppanel.asm
 )
 
 OBJECTS=()

@@ -58,6 +58,7 @@ section .rodata
     sfx_smack_path  db "assets/gui/sfx/smack.wav", 0
 
     f_sp_one        dd 1.0
+    f_sp_100        dd 100.0
 
     splash_message_default db "This game is not suitable for children", 10, "or those who are easily disturbed.", 0
 
@@ -135,6 +136,7 @@ section .text
     global music_fade_start
     global music_update
     global sfx_init
+    global music_set_volume
     global sfx_play_select
     global sfx_play_hover
     global sfx_play_page
@@ -177,6 +179,7 @@ section .text
     extern SDL_PutAudioStreamData
     extern SDL_SetAudioStreamGain
     extern SDL_free
+    extern settings_music_volume
 
     extern fopen
     extern fread
@@ -740,10 +743,12 @@ music_play_track:
     test rdi, rdi
     jz .done
 
-    ; Devam eden fade'i iptal et ve sesi tam ac.
+    ; Devam eden fade'i iptal et ve sesi ayarlanan seviyeye getir.
     mov dword [rel music_fading], 0
+    mov eax, [rel settings_music_volume]
+    cvtsi2ss xmm0, eax
+    divss xmm0, [rel f_sp_100]
     mov rdi, [rel audio_stream]
-    movss xmm0, [rel f_sp_one]
     call SDL_SetAudioStreamGain wrt ..plt
 
     ; Ses iplerini durdur (veri degisirken yaris olmasin).
@@ -783,6 +788,37 @@ music_play_track:
     mov rdi, [rel audio_stream]
     call SDL_ResumeAudioStreamDevice wrt ..plt
 
+.done:
+    leave
+    ret
+
+
+; -----------------------------------------
+; music_set_volume
+; EDI = ses seviyesi (0..100)
+; -----------------------------------------
+music_set_volume:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov [rbp-4], edi
+    mov rdi, [rel audio_stream]
+    test rdi, rdi
+    jz .done
+    mov eax, [rbp-4]
+    cmp eax, 0
+    jge .lo_ok
+    xor eax, eax
+.lo_ok:
+    cmp eax, 100
+    jle .hi_ok
+    mov eax, 100
+.hi_ok:
+    cvtsi2ss xmm0, eax
+    divss xmm0, [rel f_sp_100]
+    mov rdi, [rel audio_stream]
+    call SDL_SetAudioStreamGain wrt ..plt
 .done:
     leave
     ret

@@ -22,10 +22,44 @@
     ch_cr_hf db "made with love by", 0
     ch_cr_bf db "Team Salvato", 0
 
+    mc_line00 db "Every day,", 0
+    mc_line01 db "I imagine a future where", 0
+    mc_line02 db "I can be with you", 0
+    mc_line03 db "In my hand", 0
+    mc_line04 db "is a pen that will write a poem", 0
+    mc_line05 db "of me and you", 0
+    mc_line06 db "The ink flows down into a dark puddle", 0
+    mc_line07 db "Just move your hand -- write the way into his heart!", 0
+    mc_line08 db "But in this world of infinite choices", 0
+    mc_line09 db "What will it take", 0
+    mc_line10 db "just to find that special day?", 0
+
     credits_script:
         dq ENTRY_SCENE, 4, 0, -1, -1
         dq ENTRY_MUSIC, 9, 0, -1, -1       ; end-voice
-        dq ENTRY_WAIT, 2500, 0, 0, -1
+        dq ENTRY_MCREDIT, mc_line00, 0, 0, -1
+        dq ENTRY_WAIT, 4000, 0, 0, -1
+        dq ENTRY_MCREDIT, mc_line01, 0, 0, -1
+        dq ENTRY_WAIT, 4000, 0, 0, -1
+        dq ENTRY_MCREDIT, mc_line02, 0, 0, -1
+        dq ENTRY_WAIT, 4000, 0, 0, -1
+        dq ENTRY_MCREDIT, mc_line03, 0, 0, -1
+        dq ENTRY_WAIT, 4000, 0, 0, -1
+        dq ENTRY_MCREDIT, mc_line04, 0, 0, -1
+        dq ENTRY_WAIT, 4000, 0, 0, -1
+        dq ENTRY_MCREDIT, mc_line05, 0, 0, -1
+        dq ENTRY_WAIT, 4000, 0, 0, -1
+        dq ENTRY_MCREDIT, mc_line06, 0, 0, -1
+        dq ENTRY_WAIT, 4000, 0, 0, -1
+        dq ENTRY_MCREDIT, mc_line07, 0, 0, -1
+        dq ENTRY_WAIT, 4000, 0, 0, -1
+        dq ENTRY_MCREDIT, mc_line08, 0, 0, -1
+        dq ENTRY_WAIT, 4000, 0, 0, -1
+        dq ENTRY_MCREDIT, mc_line09, 0, 0, -1
+        dq ENTRY_WAIT, 4000, 0, 0, -1
+        dq ENTRY_MCREDIT, mc_line10, 0, 0, -1
+        dq ENTRY_WAIT, 4000, 0, 0, -1
+        dq ENTRY_MCREDIT, 0, 0, 0, -1
         dq ENTRY_MUSIC, 10, 0, -1, -1      ; credits
         dq ENTRY_CREDIT, 48, ch_cr_h0, ch_cr_b0, -1
         dq ENTRY_WAIT, 7000, 0, 0, -1
@@ -50,5 +84,5 @@
         dq ENTRY_CREDIT, -1, ch_cr_hf, ch_cr_bf, -1
         dq ENTRY_WAIT, 6000, 0, 0, -1
         dq ENTRY_MUSIC, -1, 0, -1, -1
-        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_POSTCREDITS, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
