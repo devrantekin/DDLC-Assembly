@@ -63,6 +63,7 @@ window_create:
     call SDL_DestroySurface wrt ..plt
     mov qword [rel window_icon_surf], 0
 .no_icon:
+    mov rax, [rel window_handle]
     leave
     ret
 
