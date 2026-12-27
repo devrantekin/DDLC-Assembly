@@ -139,6 +139,13 @@
     ch30b_054 db "In the meantime, we can just look into each other's eyes~", 0
     ch30b_055 db "Let's see...", 0
     ch30_menu_caption db "...", 0
+    ch30_opt_more db "More topics...", 0
+    ch30_opt8b db "Does anything matter?", 0
+    ch30_opt9b db "What is your favorite thing?", 0
+    ch30_opt10b db "Do you like music?", 0
+    ch30_opt11b db "What scares you?", 0
+    ch30_opt12b db "Tell me a secret.", 0
+    ch30_opt_back db "Back", 0
     ch30_opt1 db "Tell me more", 0
     ch30_opt2 db "Are you okay?", 0
     ch30_opt3 db "How was your day?", 0
@@ -177,6 +184,69 @@
         ch30_topic7_script_1 db "Everyone has a story.", 0
         ch30_topic7_script_2 db "You may not know what someone is really feeling on the inside.", 0
         ch30_topic7_script_3 db "Many people who are depressed won't even bother telling the world about it.", 0
+    ch30t8_000 db "Do you ever just feel like there's no real reason for you to be alive?", 0
+    ch30t8_001 db "I don't mean in, like, a suicidal way.", 0
+    ch30t8_002 db "I just mean how nothing that we do is special.", 0
+    ch30t8_003 db "Just being in school, or working at some job for some company.", 0
+    ch30t8_004 db "It's like you're completely replaceable, and the world wouldn't miss you if you were gone.", 0
+    ch30t8_005 db "It makes me really want to go and change the world after I graduate.", 0
+    ch30t8_006 db "But the older I get, the more I realize that it's an immature frame of thinking.", 0
+    ch30t8_007 db "It's not like I can just go change the world.", 0
+    ch30t8_008 db "Like, what are the chances that I'll be the one to invent artificial intelligence, or become President?", 0
+    ch30t8_009 db "It feels like I'm never going to make up for the heaps of resources I've spent living my life.", 0
+    ch30t8_010 db "That's why I think the key to happiness is to just be hopelessly selfish.", 0
+    ch30t8_011 db "Just to look out for oneself, and those who happen to be their friends only because they grew up with them.", 0
+    ch30t8_012 db "Never mind the fact that they're spending their entire life taking, and consuming, and never giving back.", 0
+    ch30t8_013 db "But when people realize the world would benefit more from them killing themselves, they change their whole philosophy!", 0
+    ch30t8_014 db "It's like they have to justify their reason to live by tricking themselves into thinking they're doing good.", 0
+    ch30t8_015 db "Anyway, I want to live my life desperately striving to pay back my lifetime's worth of consumption.", 0
+    ch30t8_016 db "If I ever surpass that point, then I'm a net positive, and I can die happy.", 0
+    ch30t8_017 db "Of course, even if I fail to do that...", 0
+    ch30t8_018 db "I think I would be too selfish to kill myself anyway.", 0
+    ch30t8_019 db "So much for being a good person, right?", 0
+    ch30t8_020 db "Ahaha!", 0
+    ch30t9_000 db "Man, I wish there was a piano in here...", 0
+    ch30t9_001 db "I never got to finish that song I was working on.", 0
+    ch30t9_002 db "And after I worked so hard on it...", 0
+    ch30t9_003 db "I never even got a chance to play it for you.", 0
+    ch30t9_004 db "Well...it is what it is, right?", 0
+    ch30t9_005 db "No sense having any regrets.", 0
+    ch30t9_006 db "I already get to be here with you forever.", 0
+    ch30t10_000 db "Did you know I'm on Twitter?", 0
+    ch30t10_001 db "My username is lilmonix3.", 0
+    ch30t10_002 db "I guess someone was kind enough to make an account for me.", 0
+    ch30t10_003 db "I picked the username, though!", 0
+    ch30t10_004 db "I love sharing my thoughts and chatting with the world...", 0
+    ch30t10_005 db "The real world.", 0
+    ch30t10_006 db "So make sure you follow me, okay?", 0
+    ch30t10_007 db "It would really mean a lot to me.", 0
+    ch30t10_008 db "With how much you mean to me and all...", 0
+    ch30t10_009 db "It would really make me feel loved.", 0
+    ch30t11_000 db "Hey, you know that book you were reading with Yuri?", 0
+    ch30t11_001 db "Portrait of...whatever it was called...", 0
+    ch30t11_002 db "It's funny, because I'm pretty sure that book--", 0
+    ch30t11_003 db "Ah...", 0
+    ch30t11_004 db "Actually, I don't think I should be talking about this.", 0
+    ch30t11_005 db "Ahaha, sorry!", 0
+    ch30t11_006 db "Just forget I said anything.", 0
+    ch30t12_000 db "Hey, did you know I'm vegetarian?", 0
+    ch30t12_001 db "Ah... I don't mean that like I'm bragging or anything!", 0
+    ch30t12_002 db "I just thought you'd enjoy a fun fact about me.", 0
+    ch30t12_003 db "I decided to start a couple years ago after learning more about Earth's climate...", 0
+    ch30t12_004 db "The carbon footprint of cultivating livestock is just unbelievable.", 0
+    ch30t12_005 db "Anyway, I decided it's not much of a personal sacrifice to just stop contributing to that whole mess.", 0
+    ch30t12_006 db "What, is that so strange of a reason?", 0
+    ch30t12_007 db "Well, I guess a lot of people are more concerned about it being inhumane and all that...", 0
+    ch30t12_008 db "I don't really care as much about that part.", 0
+    ch30t12_009 db "It's weird, like we only care about killing the things that we personally relate to as a species.", 0
+    ch30t12_010 db "Most people are fine with killing bugs because they're icky.", 0
+    ch30t12_011 db "And of course, we all kill billions of microorganisms daily without even giving it thought.", 0
+    ch30t12_012 db "But suddenly, if they're just a little bit bigger, it's murder!", 0
+    ch30t12_013 db "I mean, what if plants feel some kind of pain too, and we just don't understand it?", 0
+    ch30t12_014 db "What if pulling leaves off a stem feels like someone ripping off your fingers one by one?", 0
+    ch30t12_015 db "I'm just saying, we're a pretty biased species, if you think about it.", 0
+    ch30t12_016 db "Anyway, if you ever feel like making a small contribution to the planet, it doesn't hurt to choose veggies once in a while!", 0
+    ch30t12_017 db "Even if we ever have dinner together, and you just did it for me...that would be really romantic.", 0
     ch30_main_script:
         dq ENTRY_SCENE, 11, 1, -1, -1       ; monika_bg
         dq ENTRY_MUSIC, 11, 0, -1, -1       ; m1
@@ -381,6 +451,88 @@
         dq ENTRY_SAY, name_monika, ch30_topic7_script_3, -1, -1
         dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
+    ch30_topic8_script:
+        dq ENTRY_SAY, name_monika, ch30t8_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_017, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_018, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_019, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t8_020, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic9_script:
+        dq ENTRY_SAY, name_monika, ch30t9_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t9_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t9_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t9_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t9_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t9_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t9_006, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic10_script:
+        dq ENTRY_SAY, name_monika, ch30t10_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t10_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t10_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t10_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t10_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t10_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t10_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t10_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t10_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t10_009, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic11_script:
+        dq ENTRY_SAY, name_monika, ch30t11_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t11_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t11_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t11_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t11_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t11_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t11_006, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic12_script:
+        dq ENTRY_SAY, name_monika, ch30t12_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t12_017, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
     ch30_loop_script:
         dq ENTRY_MENU, 8, ch30_menu_caption, -1, -1
         dq ENTRY_OPTION, ch30_topic1_script, ch30_opt1, -1, -1
@@ -389,7 +541,19 @@
         dq ENTRY_OPTION, ch30_topic4_script, ch30_opt5, -1, -1
         dq ENTRY_OPTION, ch30_topic5_script, ch30_opt6, -1, -1
         dq ENTRY_OPTION, ch30_topic6_script, ch30_opt7, -1, -1
+        dq ENTRY_OPTION, ch30_menu2_script, ch30_opt_more, -1, -1
+        dq ENTRY_OPTION, ch30_end_script, ch30_opt4, -1, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_menu2_script:
+        dq ENTRY_MENU, 8, ch30_menu_caption, -1, -1
         dq ENTRY_OPTION, ch30_topic7_script, ch30_opt8, -1, -1
+        dq ENTRY_OPTION, ch30_topic8_script, ch30_opt8b, -1, -1
+        dq ENTRY_OPTION, ch30_topic9_script, ch30_opt9b, -1, -1
+        dq ENTRY_OPTION, ch30_topic10_script, ch30_opt10b, -1, -1
+        dq ENTRY_OPTION, ch30_topic11_script, ch30_opt11b, -1, -1
+        dq ENTRY_OPTION, ch30_topic12_script, ch30_opt12b, -1, -1
+        dq ENTRY_OPTION, ch30_loop_script, ch30_opt_back, -1, -1
         dq ENTRY_OPTION, ch30_end_script, ch30_opt4, -1, -1
         dq ENTRY_END, 0, 0, 0, -1
 
