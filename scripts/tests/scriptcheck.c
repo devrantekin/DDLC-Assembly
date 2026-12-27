@@ -26,6 +26,10 @@ extern long ch30_loop_script[];
 extern long ch30_topic1_script[];
 extern long ch30_topic2_script[];
 extern long ch30_topic3_script[];
+extern long ch30_topic4_script[];
+extern long ch30_topic5_script[];
+extern long ch30_topic6_script[];
+extern long ch30_topic7_script[];
 extern long ch30_end_script[];
 extern long ch40_main_script[];
 

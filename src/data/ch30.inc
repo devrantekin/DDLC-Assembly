@@ -142,6 +142,10 @@
     ch30_opt1 db "Tell me more", 0
     ch30_opt2 db "Are you okay?", 0
     ch30_opt3 db "How was your day?", 0
+    ch30_opt5 db "Do you get good sleep?", 0
+    ch30_opt6 db "Do you think about Sayori?", 0
+    ch30_opt7 db "Where does this story take place?", 0
+    ch30_opt8 db "Why does everything hurt?", 0
     ch30_opt4 db "Delete monika.chr", 0
     ch30_end_0 db "What's happening...?", 0
     ch30_end_1 db "It hurts--", 0
@@ -158,6 +162,21 @@
         ch30_topic3_script_1 db "Just remember that the sun will shine again tomorrow.", 0
         ch30_topic3_script_2 db "I think you're wonderful and I will always love you.", 0
         ch30_topic3_script_3 db "I hope, if nothing else, that knowing that helps you feel just a tiny bit better about yourself.", 0
+        ch30_topic4_script_0 db "[player], do you get good sleep?", 0
+        ch30_topic4_script_1 db "It can be really hard to get enough sleep nowadays.", 0
+        ch30_topic4_script_2 db "Especially in high school, when you're forced to wake up so early every day...", 0
+        ch30_topic4_script_3 db "It seems like mental functions, health, and even lifespan can be dramatically impacted by it.", 0
+        ch30_topic5_script_0 db "I was thinking about Sayori earlier...", 0
+        ch30_topic5_script_1 db "I still wish I could have handled that whole thing a little more tactfully.", 0
+        ch30_topic5_script_2 db "I know how much you cared about her, so it only feels right for me to share her last moments with you.", 0
+        ch30_topic6_script_0 db "By the way, there's something that's been bothering me...", 0
+        ch30_topic6_script_1 db "You know how this takes place in Japan?", 0
+        ch30_topic6_script_2 db "I don't think you're actually told at any point where this takes place...", 0
+        ch30_topic6_script_3 db "Is this even really Japan?", 0
+        ch30_topic7_script_0 db "You know, high school is a really turbulent time in a lot of people's lives.", 0
+        ch30_topic7_script_1 db "Everyone has a story.", 0
+        ch30_topic7_script_2 db "You may not know what someone is really feeling on the inside.", 0
+        ch30_topic7_script_3 db "Many people who are depressed won't even bother telling the world about it.", 0
     ch30_main_script:
         dq ENTRY_SCENE, 11, 1, -1, -1       ; monika_bg
         dq ENTRY_MUSIC, 11, 0, -1, -1       ; m1
@@ -332,11 +351,45 @@
         dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
 
+    ch30_topic4_script:
+        dq ENTRY_SAY, name_monika, ch30_topic4_script_0, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic4_script_1, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic4_script_2, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic4_script_3, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic5_script:
+        dq ENTRY_SAY, name_monika, ch30_topic5_script_0, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic5_script_1, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic5_script_2, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic6_script:
+        dq ENTRY_SAY, name_monika, ch30_topic6_script_0, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic6_script_1, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic6_script_2, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic6_script_3, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic7_script:
+        dq ENTRY_SAY, name_monika, ch30_topic7_script_0, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic7_script_1, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic7_script_2, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic7_script_3, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
     ch30_loop_script:
-        dq ENTRY_MENU, 4, ch30_menu_caption, -1, -1
+        dq ENTRY_MENU, 8, ch30_menu_caption, -1, -1
         dq ENTRY_OPTION, ch30_topic1_script, ch30_opt1, -1, -1
         dq ENTRY_OPTION, ch30_topic2_script, ch30_opt2, -1, -1
         dq ENTRY_OPTION, ch30_topic3_script, ch30_opt3, -1, -1
+        dq ENTRY_OPTION, ch30_topic4_script, ch30_opt5, -1, -1
+        dq ENTRY_OPTION, ch30_topic5_script, ch30_opt6, -1, -1
+        dq ENTRY_OPTION, ch30_topic6_script, ch30_opt7, -1, -1
+        dq ENTRY_OPTION, ch30_topic7_script, ch30_opt8, -1, -1
         dq ENTRY_OPTION, ch30_end_script, ch30_opt4, -1, -1
         dq ENTRY_END, 0, 0, 0, -1
 
