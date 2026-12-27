@@ -1757,6 +1757,8 @@ section .rodata
         dq ENTRY_CALL, ch5_main_script, 0, 0, -1 ; ch5_main
         dq ENTRY_CALL, ch10_main_script, 0, 0, -1 ; ch10 glitch girisi
         dq ENTRY_CALL, ch20_main_script, 0, 0, -1 ; ch20 (Act 2 ilk gun)
+        dq ENTRY_CALL, ch21_main_script, 0, 0, -1 ; ch21 (Act 2 ikinci gun)
+        dq ENTRY_CALL, ch21_end_script, 0, 0, -1 ; ch21_end (kavga + Monika)
         dq ENTRY_CALL, endgame_script, 0, 0, -1 ; endgame
         dq ENTRY_CALL, credits_script, 0, 0, -1 ; credits
         dq ENTRY_END, 0,           0,      0,  -1
@@ -1773,6 +1775,7 @@ section .rodata
     %include "src/data/ch0_kill.inc"
     %include "src/data/ch10.inc"
     %include "src/data/ch20.inc"
+    %include "src/data/ch21.inc"
 
     ; Katman dosyalari (index ile).
     sf_1l db "assets/images/sayori/1l.png", 0
@@ -3073,6 +3076,8 @@ section .text
     global ch0_kill_script
     global ch10_main_script
     global ch20_main_script
+    global ch21_main_script
+    global ch21_end_script
     global credits_script
     global ch4ex_natsuki_script
     global ch4ex_yuri_script
