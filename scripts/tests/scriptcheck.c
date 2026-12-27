@@ -38,6 +38,7 @@ extern long ch30_menu5_script[];
 extern long ch30_menu6_script[];
 extern long ch30_menu7_script[];
 extern long ch30_menu8_script[];
+extern long ch30_menu9_script[];
 extern long ch40_main_script[];
 
 static int check(const char *name, long *script, int expr_count, int trans_count){
@@ -113,6 +114,7 @@ int main(void){
     fails += check("ch30_menu6", ch30_menu6_script, expr_count, trans_count);
     fails += check("ch30_menu7", ch30_menu7_script, expr_count, trans_count);
     fails += check("ch30_menu8", ch30_menu8_script, expr_count, trans_count);
+    fails += check("ch30_menu9", ch30_menu9_script, expr_count, trans_count);
     fails += check("ch30_end", ch30_end_script, expr_count, trans_count);
     fails += check("ch40", ch40_main_script, expr_count, trans_count);
     return fails;
