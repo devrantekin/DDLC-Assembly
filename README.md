@@ -150,8 +150,8 @@ saklanır ve diyaloglarda `[player]` yerine kullanılır.
 
 ### Henüz yok
 
-- **Act 2 cilası:** özel şiir ekranı, ch21 sonundaki 9 tıklamalı glitch menü
-  döngüsü, ch23 rigged-choice ve kanlı yuri_kill animasyonları sadeleştirildi.
+- **Act 2 cilası:** özel şiir ekranı, ch23 rigged-choice ve kanlı yuri_kill
+  animasyonları sadeleştirildi; ch21 sonundaki 9 tıklamalı glitch menü döngüsü eklendi.
 - **Act 3'ün tamamı:** ch30 girişi, itiraf ve Monika'nın şiiri eklendi; orijinal
   56 rastgele konu, glitch efektleri ve `monika.chr` silme mekaniği yerine
   orijinaldeki tüm 54 konu (9 sayfalı menü) + "Delete monika.chr" menüsü kullanılıyor.

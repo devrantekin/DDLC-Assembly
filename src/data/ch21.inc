@@ -480,6 +480,9 @@
         dq ENTRY_SAY, 0, ch21e_097, -1, -1
         dq ENTRY_SAY, 0, ch21e_098, -1, -1
         dq ENTRY_SAY, 0, ch21e_099, -1, -1
+        dq ENTRY_SET, 15, 0, -1, -1
+        dq ENTRY_JUMP, ch21_glitch_menu, 0, 0, -1
+    ch21_after_menu:
         dq ENTRY_SAY, name_monika, ch21e_100, -1, -1
         dq ENTRY_SHOW, CHAR_MONIKA, 0, 16, 44       ; show monika 1a at i11
         dq ENTRY_SAY, name_monika, ch21e_101, -1, -1
@@ -586,3 +589,21 @@
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
 
+
+    ; ch21 sonundaki 9 tiklamali glitch menusu.
+    ch21_g_caption db "...", 0
+    ch21_g_opt1 db "Natsuki.", 0
+    ch21_g_opt2 db "Yuri.", 0
+    ch21_glitch_menu:
+        dq ENTRY_MENU, 2, ch21_g_caption, -1, -1
+        dq ENTRY_OPTION, ch21_glitch_click, ch21_g_opt1, -1, -1
+        dq ENTRY_OPTION, ch21_glitch_click, ch21_g_opt2, -1, -1
+        dq ENTRY_END, 0, 0, 0, -1
+    ch21_glitch_click:
+        dq ENTRY_ADD, 15, 1, -1, -1
+        dq ENTRY_TEAR, 1, 0, 0, -1
+        dq ENTRY_WAIT, 250, 0, 0, -1
+        dq ENTRY_TEAR, 0, 0, 0, -1
+        dq ENTRY_IF, ch21_after_menu, 15, 4, 9
+        dq ENTRY_JUMP, ch21_glitch_menu, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
