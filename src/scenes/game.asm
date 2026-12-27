@@ -3112,6 +3112,7 @@ section .text
     global ch30_menu4_script
     global ch30_menu5_script
     global ch30_menu6_script
+    global ch30_menu7_script
     global ch30_end_script
     global ch40_main_script
     global credits_script

@@ -140,6 +140,12 @@
     ch30b_055 db "Let's see...", 0
     ch30_menu_caption db "...", 0
     ch30_opt_more db "More topics...", 0
+    ch30_opt39b db "Long time...", 0
+    ch30_opt40b db "Habits", 0
+    ch30_opt41b db "Creative type", 0
+    ch30_opt42b db "Rain", 0
+    ch30_opt43b db "Sad sometimes", 0
+    ch30_opt44b db "Fake confidence", 0
     ch30_opt33b db "Horror?", 0
     ch30_opt34b db "Literature form?", 0
     ch30_opt35b db "Funny Yuri", 0
@@ -638,6 +644,94 @@
     ch30t38_027 db "There's already nowhere else for you to go, or anyone for me to get jealous over.", 0
     ch30t38_028 db "Is this a yandere girl's dream?", 0
     ch30t38_029 db "I'd ask Yuri if I could.", 0
+    ch30t39_000 db "You know, it's been a while since we've done one of these...", 0
+    ch30t39_001 db "...so let's go for it!", 0
+    ch30t39_002 db "Here's Monika's Writing Tip of the Day!", 0
+    ch30t39_003 db "Sometimes when I talk to people who are impressed by my writing, they say things like 'I could never do that'.", 0
+    ch30t39_004 db "It's really depressing, you know?", 0
+    ch30t39_005 db "As someone who loves more than anything else to share the joy of exploring your passions...", 0
+    ch30t39_006 db "...it pains me when people think that being good just comes naturally.", 0
+    ch30t39_007 db "That's how it is with everything, not just writing.", 0
+    ch30t39_008 db "When you try something for the first time, you're probably going to suck at it.", 0
+    ch30t39_009 db "Sometimes, when you finish, you feel really proud of it and even want to share it with everyone.", 0
+    ch30t39_010 db "But maybe after a few weeks you come back to it, and you realize it was never really any good.", 0
+    ch30t39_011 db "That happens to me all the time.", 0
+    ch30t39_012 db "It can be pretty disheartening to put so much time and effort into something, and then you realize it sucks.", 0
+    ch30t39_013 db "But that tends to happen when you're always comparing yourself to the top professionals.", 0
+    ch30t39_014 db "When you reach right for the stars, they're always gonna be out of your reach, you know?", 0
+    ch30t39_015 db "The truth is, you have to climb up there, step by step.", 0
+    ch30t39_016 db "And whenever you reach a milestone, first you look back and see how far you've gotten...", 0
+    ch30t39_017 db "And then you look ahead and realize how much more there is to go.", 0
+    ch30t39_018 db "So, sometimes it can help to set the bar a little lower...", 0
+    ch30t39_019 db "Try to find something you think is {i}pretty{/i} good, but not world-class.", 0
+    ch30t39_020 db "And you can make that your own personal goal.", 0
+    ch30t39_021 db "It's also really important to understand the scope of what you're trying to do.", 0
+    ch30t39_022 db "If you jump right into a huge project and you're still amateur, you'll never get it done.", 0
+    ch30t39_023 db "So if we're talking about writing, a novel might be too much at first.", 0
+    ch30t39_024 db "Why not try some short stories?", 0
+    ch30t39_025 db "The great thing about short stories is that you can focus on just one thing that you want to do right.", 0
+    ch30t39_026 db "That goes for small projects in general - you can really focus on the one or two things.", 0
+    ch30t39_027 db "It's such a good learning experience and stepping stone.", 0
+    ch30t39_028 db "Oh, one more thing...", 0
+    ch30t39_029 db "Writing isn't something where you just reach into your heart and something beautiful comes out.", 0
+    ch30t39_030 db "Just like drawing and painting, it's a skill in itself to learn how to express what you have inside.", 0
+    ch30t39_031 db "That means there are methods and guides and basics to it!", 0
+    ch30t39_032 db "Reading up on that stuff can be super eye-opening.", 0
+    ch30t39_033 db "That sort of planning and organization will really help prevent you from getting overwhelmed and giving up.", 0
+    ch30t39_034 db "And before you know it...", 0
+    ch30t39_035 db "You start sucking less and less.", 0
+    ch30t39_036 db "Nothing comes naturally.", 0
+    ch30t39_037 db "Our society, our art, everything - it's built on thousands of years of human innovation.", 0
+    ch30t39_038 db "So as long as you start on that foundation, and take it step by step...", 0
+    ch30t39_039 db "You, too, can do amazing things.", 0
+    ch30t39_040 db "...That's my advice for today!", 0
+    ch30t39_041 db "Thanks for listening~", 0
+    ch30t40_000 db "I hate how hard it is to form habits...", 0
+    ch30t40_001 db "There's so much stuff where actually doing it isn't hard, but forming the habit seems impossible.", 0
+    ch30t40_002 db "It just makes you feel so useless, like you can't do anything right.", 0
+    ch30t40_003 db "I think the new generation suffers from it the most...", 0
+    ch30t40_004 db "Probably because we have a totally different set of skills than those who came before us.", 0
+    ch30t40_005 db "Thanks to the internet, we're really good at sifting through tons of information really quickly...", 0
+    ch30t40_006 db "But we're bad at doing things that don't give us instant gratification.", 0
+    ch30t40_007 db "I think if science, psychology, and education don't catch up in the next ten or twenty years, then we're in trouble.", 0
+    ch30t40_008 db "But for the time being...", 0
+    ch30t40_009 db "If you're not one of the people who can conquer the problem, you might just have to live with feeling awful about yourself.", 0
+    ch30t40_010 db "Good luck, I guess!", 0
+    ch30t41_000 db "You know, it kinda sucks to be the creative type...", 0
+    ch30t41_001 db "It feels like they work so hard but get almost nothing for it.", 0
+    ch30t41_002 db "You know, like artists, writers, actors...", 0
+    ch30t41_003 db "It's sad because there's so much beautiful talent in the world, but most of it goes unseen...and unpaid.", 0
+    ch30t41_004 db "I guess that just means there's a huge surplus of creativity, huh?", 0
+    ch30t41_005 db "Kind of makes you feel like you're just not special at all...", 0
+    ch30t41_006 db "But that's fine! You're supposed to just write for yourself anyway, right?", 0
+    ch30t41_007 db "Yeah...", 0
+    ch30t42_000 db "I really like the sound of rain...", 0
+    ch30t42_001 db "Not so much getting my clothes and hair wet, though.", 0
+    ch30t42_002 db "But a nice, quiet day at home with the sound of rainfall outside my window...", 0
+    ch30t42_003 db "It's one of the most calming experiences for me.", 0
+    ch30t42_004 db "Yeah...", 0
+    ch30t42_005 db "Sometimes I imagine you holding me while we listen to the sound of the rain outside.", 0
+    ch30t42_006 db "That's not too cheesy or anything, is it?", 0
+    ch30t42_007 db "Would you ever do that for me, [player]?", 0
+    ch30t43_000 db "I can't help but feel a little sad sometimes...", 0
+    ch30t43_001 db "Knowing that this is the closest I can get to you.", 0
+    ch30t43_002 db "There's nothing more I want than to be in the same room as you, for real.", 0
+    ch30t43_003 db "And to feel your warmth.", 0
+    ch30t43_004 db "And to hear the sound of your heartbeat.", 0
+    ch30t43_005 db "Well, who knows? Maybe it'll be possible someday.", 0
+    ch30t43_006 db "Besides, I'll never get tired of being with you, even from here.", 0
+    ch30t44_000 db "I think the most important skill in life is being able to fake confidence.", 0
+    ch30t44_001 db "I'm pretty convinced that everyone feels at least a little bit scared and alone.", 0
+    ch30t44_002 db "But being able to trick others into thinking you have it all together...", 0
+    ch30t44_003 db "That's a key part of getting people to respect and admire you.", 0
+    ch30t44_004 db "I think I got pretty good at that over the years.", 0
+    ch30t44_005 db "I don't show my weaknesses very often.", 0
+    ch30t44_006 db "But because of that, I haven't had many people I could really open up to...", 0
+    ch30t44_007 db "I mean, when do you reach the point in a friendship where you can start expressing your vulnerabilities?", 0
+    ch30t44_008 db "Anyway...that's one reason I'm so glad I have you now.", 0
+    ch30t44_009 db "I feel like I'm a little bit less scared and alone, when you're here with me.", 0
+    ch30t44_010 db "Do you feel the same way?", 0
+    ch30t44_011 db "I really want to be that person for you.", 0
     ch30_main_script:
         dq ENTRY_SCENE, 11, 1, -1, -1       ; monika_bg
         dq ENTRY_MUSIC, 11, 0, -1, -1       ; m1
@@ -1383,6 +1477,117 @@
         dq ENTRY_SAY, name_monika, ch30t38_029, -1, -1
         dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
+    ch30_topic39_script:
+        dq ENTRY_SAY, name_monika, ch30t39_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_017, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_018, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_019, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_020, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_021, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_022, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_023, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_024, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_025, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_026, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_027, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_028, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_029, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_030, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_031, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_032, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_033, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_034, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_035, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_036, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_037, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_038, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_039, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_040, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t39_041, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic40_script:
+        dq ENTRY_SAY, name_monika, ch30t40_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t40_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t40_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t40_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t40_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t40_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t40_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t40_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t40_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t40_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t40_010, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic41_script:
+        dq ENTRY_SAY, name_monika, ch30t41_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t41_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t41_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t41_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t41_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t41_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t41_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t41_007, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic42_script:
+        dq ENTRY_SAY, name_monika, ch30t42_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t42_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t42_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t42_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t42_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t42_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t42_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t42_007, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic43_script:
+        dq ENTRY_SAY, name_monika, ch30t43_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t43_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t43_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t43_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t43_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t43_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t43_006, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic44_script:
+        dq ENTRY_SAY, name_monika, ch30t44_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t44_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t44_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t44_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t44_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t44_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t44_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t44_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t44_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t44_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t44_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t44_011, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
     ch30_loop_script:
         dq ENTRY_MENU, 8, ch30_menu_caption, -1, -1
         dq ENTRY_OPTION, ch30_topic1_script, ch30_opt1, -1, -1
@@ -1451,7 +1656,19 @@
         dq ENTRY_OPTION, ch30_topic36_script, ch30_opt36b, -1, -1
         dq ENTRY_OPTION, ch30_topic37_script, ch30_opt37b, -1, -1
         dq ENTRY_OPTION, ch30_topic38_script, ch30_opt38b, -1, -1
+        dq ENTRY_OPTION, ch30_menu7_script, ch30_opt_more, -1, -1
         dq ENTRY_OPTION, ch30_menu5_script, ch30_opt_back, -1, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_menu7_script:
+        dq ENTRY_MENU, 8, ch30_menu_caption, -1, -1
+        dq ENTRY_OPTION, ch30_topic39_script, ch30_opt39b, -1, -1
+        dq ENTRY_OPTION, ch30_topic40_script, ch30_opt40b, -1, -1
+        dq ENTRY_OPTION, ch30_topic41_script, ch30_opt41b, -1, -1
+        dq ENTRY_OPTION, ch30_topic42_script, ch30_opt42b, -1, -1
+        dq ENTRY_OPTION, ch30_topic43_script, ch30_opt43b, -1, -1
+        dq ENTRY_OPTION, ch30_topic44_script, ch30_opt44b, -1, -1
+        dq ENTRY_OPTION, ch30_menu6_script, ch30_opt_back, -1, -1
         dq ENTRY_OPTION, ch30_end_script, ch30_opt4, -1, -1
         dq ENTRY_END, 0, 0, 0, -1
 
