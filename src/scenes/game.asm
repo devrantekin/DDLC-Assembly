@@ -44,6 +44,8 @@ default rel
 %define ENTRY_CG_HIDE 18
 %define ENTRY_POEM 19
 %define ENTRY_FLASH 20
+%define ENTRY_WAIT 21
+%define ENTRY_EXCEPTION 22
 %define CG_MAX 16
 
 ; Bellekte tutulan en fazla kompozit ifade dokusu (her biri 960x960).
@@ -127,6 +129,11 @@ section .rodata
     music_loops:
         dd 22073, 4499, 4618, 2291, 10893, 9938, 3172, 5861, 36782
 
+    ge_font_path db "assets/fonts/Aller_Rg.ttf", 0
+    ge_font_small_path db "assets/fonts/Aller_Rg.ttf", 0
+    ge_line1 db "An exception has occurred.", 0
+    ge_line2 db "File ", 34, "game/script-ch5.rpy", 34, ", line 307", 10, "See traceback.txt for details.", 0
+    ge_line3 db "Oh jeez...I didn't break anything, did I? Hold on a sec, I can probably fix this...I think...", 10, "Actually, you know what? This would probably be a lot easier if I just deleted her. She's the one who's making this so difficult. Ahaha! Well, here goes nothing.", 0
     name_sayori  db "Sayori", 0
     name_mc      db "MC", 0
     name_yuri    db "Yuri", 0
@@ -1671,6 +1678,7 @@ section .rodata
         dq ENTRY_CALL, ch4_main_script, 0, 0, -1 ; ch4_main
         dq ENTRY_SET, 6, 5, -1, -1        ; chapter = 5
         dq ENTRY_CALL, ch5_main_script, 0, 0, -1 ; ch5_main
+        dq ENTRY_CALL, endgame_script, 0, 0, -1 ; endgame
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Karaktere ozel ch1_end dallari (uretilmis).
@@ -1680,6 +1688,7 @@ section .rodata
     %include "src/data/ch3_reactions.inc"
     %include "src/data/ch4_story.inc"
     %include "src/data/ch5_story.inc"
+    %include "src/data/endgame.inc"
 
     ; Katman dosyalari (index ile).
     sf_1l db "assets/images/sayori/1l.png", 0
@@ -1842,12 +1851,22 @@ section .rodata
     cg_s_kill_bg2 db "assets/images/cg/s_kill_bg2.png", 0
     cg_s_kill db "assets/images/cg/s_kill.png", 0
     cg_s_kill2 db "assets/images/cg/s_kill2.png", 0
+    cg_white db "assets/images/cg/white.png", 0
+    cg_noise db "assets/images/cg/noise.jpg", 0
+    cg_vignette db "assets/images/cg/vignette.png", 0
+    cg_splash_glitch db "assets/images/cg/splash_glitch.png", 0
+    cg_splash_glitch2 db "assets/images/cg/splash_glitch2.png", 0
+    cg_splash_glitch_m db "assets/images/cg/splash_glitch_m.png", 0
+    cg_splash_glitch_n db "assets/images/cg/splash_glitch_n.png", 0
+    cg_splash_glitch_y db "assets/images/cg/splash_glitch_y.png", 0
     cg_paths:
         dq cg_n_cg1_bg, cg_n_cg1_base, cg_n_cg1_exp1, cg_n_cg1_exp2, cg_n_cg1_exp3
         dq cg_y_cg1_base, cg_y_cg1_exp1, cg_y_cg1_exp2
         dq cg_n_cg2_bg, cg_n_cg2_base, cg_n_cg2_exp1, cg_n_cg2_exp2, cg_s_cg2_base1, cg_s_cg2_base2, cg_s_cg2_exp1, cg_s_cg2_exp2, cg_s_cg2_exp3, cg_y_cg2_bg1, cg_y_cg2_base, cg_y_cg2_details, cg_y_cg2_dust1, cg_y_cg2_dust2, cg_y_cg2_dust3, cg_y_cg2_dust4, cg_y_cg2_exp2, cg_y_cg2_exp3, cg_y_cg2_nochoc, cg_y_cg2_bg
         dq cg_n_cg3_base, cg_n_cg3_cake, cg_n_cg3_exp1, cg_n_cg3_exp2, cg_y_cg3_base, cg_y_cg3_exp1, cg_s_cg3
         dq cg_s_kill_bg, cg_s_kill_bg2, cg_s_kill, cg_s_kill2
+        dq cg_white, cg_noise, cg_vignette, cg_splash_glitch, cg_splash_glitch2, cg_splash_glitch_m, cg_splash_glitch_n, cg_splash_glitch_y
+        dq cg_end
 
     sf_s db "assets/images/sayori/s.png", 0
 
@@ -2838,6 +2857,12 @@ section .bss
     game_flash_start resq 1
     game_flash_dur   resd 1
     game_flash_alpha resd 1
+    game_wait_until  resq 1
+    game_exception_active resd 1
+    ge_font resq 1
+    ge_tex1 resq 1
+    ge_tex2 resq 1
+    ge_tex3 resq 1
 
     ; Animasyon durumu.
     game_last_slot   resd 1
@@ -2869,6 +2894,8 @@ section .text
     global game_trans_kind
     global game_menu_active
     global game_poemview_active
+    global game_wait_until
+    global game_exception_active
     global game_active
     global game_ch1_choice
     global game_chapter
@@ -2900,6 +2927,7 @@ section .text
     global ch4_main_script
     global ch4_end_script
     global ch5_main_script
+    global endgame_script
     global ch4ex_natsuki_script
     global ch4ex_yuri_script
     global ch4end_yes_script
@@ -2967,6 +2995,11 @@ section .text
     extern SDL_SetRenderDrawBlendMode
     extern sfx_play_slap
     extern sfx_play_smack
+    extern text_load_font
+    extern text_create_texture_wrapped
+    extern text_draw_texture
+    extern text_destroy_texture
+    extern text_destroy_font
     extern cosf
 
 
@@ -3049,6 +3082,8 @@ game_init:
     mov qword [rel game_flash_start], 0
     mov dword [rel game_flash_dur], 0
     mov dword [rel game_flash_alpha], 0
+    mov qword [rel game_wait_until], 0
+    mov dword [rel game_exception_active], 0
     mov dword [rel game_active], 0
     mov dword [rel game_last_slot], 0
     mov dword [rel game_z_counter], 0
@@ -3769,6 +3804,10 @@ game_next_line:
     je .poem_entry
     cmp rcx, ENTRY_FLASH
     je .flash_entry
+    cmp rcx, ENTRY_WAIT
+    je .wait_entry
+    cmp rcx, ENTRY_EXCEPTION
+    je .exception_entry
 
     ; SAY
     mov [rbp-8], rax                  ; entry
@@ -3946,6 +3985,37 @@ game_next_line:
     ret
 
 ; FLASH: beyaz ekran parlamasi + slap sesi.
+.wait_entry:
+    mov [rbp-8], rax
+    mov edi, [rax+8]
+    call SDL_GetTicks wrt ..plt
+    mov ecx, [rbp-8]
+    mov ecx, [rcx+8]
+    add rax, rcx
+    mov [rel game_wait_until], rax
+    mov rax, [rbp-8]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    mov dword [rel game_active], 0
+    leave
+    ret
+
+.exception_entry:
+    mov [rbp-8], rax
+    mov dword [rel game_exception_active], 1
+    mov edi, [rax+8]
+    call SDL_GetTicks wrt ..plt
+    mov ecx, [rbp-8]
+    mov ecx, [rcx+8]
+    add rax, rcx
+    mov [rel game_wait_until], rax
+    mov rax, [rbp-8]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    mov dword [rel game_active], 0
+    leave
+    ret
+
 .flash_entry:
     mov [rbp-8], rax
     mov edi, [rax+16]
@@ -5074,6 +5144,102 @@ game_draw_tex_src:
 ; Beyaz ekran parlamasi (alpha 0.6 -> 0, 0.25 sn).
 ; =========================================
 
+game_wait_update:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov rax, [rel game_wait_until]
+    test rax, rax
+    jz .done
+    call SDL_GetTicks wrt ..plt
+    cmp rax, [rel game_wait_until]
+    jb .done
+    mov qword [rel game_wait_until], 0
+    mov dword [rel game_exception_active], 0
+    call game_next_line
+.done:
+    leave
+    ret
+
+
+game_draw_exception:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    mov rdi, [rel game_renderer]
+    mov esi, 218
+    mov edx, 218
+    mov ecx, 218
+    mov r8d, 255
+    call SDL_SetRenderDrawColor wrt ..plt
+    mov dword [rbp-20], 0
+    mov dword [rbp-16], 0
+    movss xmm0, [rel f_1280_g]
+    movss [rbp-12], xmm0
+    movss xmm0, [rel f_720_g]
+    movss [rbp-8], xmm0
+    mov rdi, [rel game_renderer]
+    lea rsi, [rbp-20]
+    call SDL_RenderFillRect wrt ..plt
+
+    cmp qword [rel ge_font], 0
+    jne .have_assets
+    lea rdi, [rel ge_font_path]
+    mov esi, 40
+    call text_load_font
+    mov [rel ge_font], rax
+    test rax, rax
+    jz .done
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel ge_font]
+    lea rdx, [rel ge_line1]
+    mov ecx, 0xFF282828
+    xor r8d, r8d
+    call text_create_texture_wrapped
+    mov [rel ge_tex1], rax
+    lea rdi, [rel ge_font_small_path]
+    mov esi, 20
+    call text_load_font
+    mov [rbp-24], rax
+    test rax, rax
+    jz .done
+    mov rdi, [rel game_renderer]
+    mov rsi, [rbp-24]
+    lea rdx, [rel ge_line2]
+    mov ecx, 0xFF282828
+    xor r8d, r8d
+    call text_create_texture_wrapped
+    mov [rel ge_tex2], rax
+    mov rdi, [rel game_renderer]
+    mov rsi, [rbp-24]
+    lea rdx, [rel ge_line3]
+    mov ecx, 0xFF282828
+    mov r8d, 1024
+    call text_create_texture_wrapped
+    mov [rel ge_tex3], rax
+.have_assets:
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel ge_tex1]
+    mov edx, 128
+    mov ecx, 36
+    call text_draw_texture
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel ge_tex2]
+    mov edx, 128
+    mov ecx, 108
+    call text_draw_texture
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel ge_tex3]
+    mov edx, 128
+    mov ecx, 210
+    call text_draw_texture
+.done:
+    leave
+    ret
+
+
 game_draw_flash:
     push rbp
     mov rbp, rsp
@@ -5827,6 +5993,9 @@ game_render:
     ; Sahne gecisi (bittiyse senaryoyu surdurur).
     call game_transition_update
 
+    ; Bekleme (pause) bittiyse senaryoyu surdurur.
+    call game_wait_update
+
     ; Animasyon degerleri.
     call game_anim_update
 
@@ -5987,6 +6156,12 @@ game_render:
     ; Beyaz flash (show white zorder 4) spritelerin uzerinde.
     call game_draw_flash
 
+    ; Sahte hata ekrani en ustte.
+    cmp dword [rel game_exception_active], 0
+    je .no_exception
+    call game_draw_exception
+.no_exception:
+
     ; Gecmis ekrani en ustte.
     mov rdi, [rbp-8]
     call history_render
@@ -6006,6 +6181,9 @@ game_handle_event:
     push rbp
     mov rbp, rsp
     sub rsp, 16
+
+    cmp qword [rel game_wait_until], 0
+    jne .wait_block
 
     ; Gecmis ekrani acikken tum olaylar oraya gider.
     call history_is_open
@@ -6126,6 +6304,11 @@ game_handle_event:
     xor eax, eax
     leave
     ret
+.wait_block:
+    xor eax, eax
+    leave
+    ret
+
 
 
 ; =========================================

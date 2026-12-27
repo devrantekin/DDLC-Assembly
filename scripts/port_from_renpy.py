@@ -278,6 +278,11 @@ def main():
     defs = parse_definitions()
     names = build_expr_map(exprs, files, pathmap, defs)
 
+    CG_ALIAS = {'s_kill_bg_zoom': 's_kill_bg', 's_kill_bg2_zoom': 's_kill_bg2',
+                's_kill_zoom': 's_kill', 's_kill2_zoom': 's_kill2'}
+    for al, tgt in CG_ALIAS.items():
+        if tgt in cgmap:
+            cgmap[al] = cgmap[tgt]
     for alias, target in TRANS_ALIAS.items():
         if isinstance(target, int):
             trans[alias] = target
@@ -464,6 +469,9 @@ def main():
                 top['else'] = None
             continue
 
+        if s == 'show exception_bg zorder 2':
+            entries.append('        dq ENTRY_EXCEPTION, 0, 0, 0, -1       ; fake exception')
+            continue
         m = re.match(r'^scene (?:bg )?(\w+)$', s)
         if m:
             if m.group(1) in cgmap:
@@ -634,6 +642,14 @@ def main():
             continue
         if re.match(r'^\$ skip_poem = True$', s):
             entries.append('        dq ENTRY_SET, 5, 1, -1, -1       ; $ skip_poem = True')
+            continue
+        m = re.match(r'^\$ pause\(([\d.]+)\)$', s)
+        if m:
+            entries.append('        dq ENTRY_WAIT, %d, 0, 0, -1       ; pause %s' % (int(round(float(m.group(1))*1000)), m.group(1)))
+            continue
+        m = re.match(r'^pause ([\d.]+)$', s)
+        if m:
+            entries.append('        dq ENTRY_WAIT, %d, 0, 0, -1       ; pause %s' % (int(round(float(m.group(1))*1000)), m.group(1)))
             continue
         if re.match(r'^\$ ', s):
             warnings.append('atlandi ($): ' + s)

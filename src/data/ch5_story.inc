@@ -303,11 +303,41 @@ ch5_main_script_ch1x_end_006:
         dq ENTRY_CG_SHOW, 38, 0, 0, -1       ; show s_kill2
         dq ENTRY_CG_SHOW, 35, 0, 0, -1       ; show s_kill_bg as s_kill_bg at s_kill_bg_start
         dq ENTRY_CG_SHOW, 37, 0, 0, -1       ; show s_kill as s_kill at s_kill_start
+        dq ENTRY_WAIT, 3750, 0, 0, -1       ; pause 3.75
         dq ENTRY_CG_SHOW, 36, 0, 0, -1       ; show s_kill_bg2 as s_kill_bg
         dq ENTRY_CG_SHOW, 38, 0, 0, -1       ; show s_kill2 as s_kill
+        dq ENTRY_WAIT, 10, 0, 0, -1       ; pause 0.01
+        dq ENTRY_WAIT, 250, 0, 0, -1       ; pause 0.25
         dq ENTRY_CG_HIDE, 35, 0, 0, -1       ; hide s_kill_bg
         dq ENTRY_CG_HIDE, 37, 0, 0, -1       ; hide s_kill
+        dq ENTRY_CG_SHOW, 35, 0, 0, -1       ; show s_kill_bg_zoom zorder 1
+        dq ENTRY_CG_SHOW, 36, 0, 0, -1       ; show s_kill_bg2_zoom zorder 1
+        dq ENTRY_CG_SHOW, 37, 0, 0, -1       ; show s_kill_zoom zorder 3
+        dq ENTRY_CG_SHOW, 38, 0, 0, -1       ; show s_kill2_zoom zorder 3
         dq ENTRY_CG_SHOW, 37, 0, 0, -1       ; show s_kill as s_kill_zoom_trans zorder 3:
+        dq ENTRY_WAIT, 2000, 0, 0, -1       ; pause 2.0
+        dq ENTRY_CG_SHOW, 40, 0, 0, -1       ; show noise zorder 3:
+        dq ENTRY_CG_SHOW, 41, 0, 0, -1       ; show vignette zorder 3:
+        dq ENTRY_WAIT, 1500, 0, 0, -1       ; pause 1.5
+        dq ENTRY_CG_SHOW, 39, 0, 0, -1       ; show white zorder 2
+        dq ENTRY_CG_SHOW, 42, 0, 0, -1       ; show splash_glitch zorder 2
+        dq ENTRY_WAIT, 1500, 0, 0, -1       ; pause 1.5
+        dq ENTRY_WAIT, 200, 0, 0, -1       ; pause 0.2
+        dq ENTRY_WAIT, 4000, 0, 0, -1       ; pause 4.0
+        dq ENTRY_WAIT, 200, 0, 0, -1       ; pause 0.2
+        dq ENTRY_CG_HIDE, 42, 0, 0, -1       ; hide splash_glitch
+        dq ENTRY_CG_SHOW, 43, 0, 0, -1       ; show splash_glitch2 zorder 2
+        dq ENTRY_CG_SHOW, 44, 0, 0, -1       ; show splash_glitch_m zorder 2
+        dq ENTRY_CG_SHOW, 45, 0, 0, -1       ; show splash_glitch_n zorder 2
+        dq ENTRY_CG_SHOW, 46, 0, 0, -1       ; show splash_glitch_y zorder 2
+        dq ENTRY_WAIT, 750, 0, 0, -1       ; pause 0.75
+        dq ENTRY_CG_HIDE, 39, 0, 0, -1       ; hide white
+        dq ENTRY_CG_HIDE, 43, 0, 0, -1       ; hide splash_glitch2
+        dq ENTRY_CG_HIDE, 44, 0, 0, -1       ; hide splash_glitch_m
+        dq ENTRY_CG_HIDE, 45, 0, 0, -1       ; hide splash_glitch_n
+        dq ENTRY_CG_HIDE, 46, 0, 0, -1       ; hide splash_glitch_y
+        dq ENTRY_EXCEPTION, 0, 0, 0, -1       ; fake exception
+        dq ENTRY_WAIT, 6000, 0, 0, -1       ; pause 6.0
         dq ENTRY_SAY, 0, ch5m_110, -1, -1
         dq ENTRY_SAY, 0, ch5m_111, -1, -1
         dq ENTRY_SAY, 0, ch5m_112, -1, -1

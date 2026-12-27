@@ -135,11 +135,12 @@ Proje şu an **ch0'ın tamamını oynatabilecek** seviyede.
 
 ### Henüz yok
 
-- ch5 görsel glitch efektleri (screen tear, fake exception, splash glitch) ve endgame/credits
+- screen tear/glitch animasyonları ve credits sekansı (credits.rpy) hâlâ eksik
 - **ch5:** Festival günü ve Sayori'nin odası sahnesi (`ch5_main`) port
   edildi; `sayori_confess` dalları, `s_kill_*` CG'leri ve `td` müziği.
-  Glitch/tear/exception ekranları ve gecikmeli efektler şimdilik
-  basitleştirilmiş durumda.
+  `ENTRY_WAIT` ile `pause` tabanlı zamanlamalar, sahte Ren'Py hata ekranı
+  (`ENTRY_EXCEPTION`), noise/vignette/splash glitch katmanları ve endgame
+  ekranı (`endgame_script`) eklendi.
 - **ch4:** Pazar günü (`ch4_main`), Natsuki ve Yuri'ye özel ev sahneleri
   (`ch4_exclusive_*`, CG'lerle), `ch4_end` ve itiraf/arkadaşlık sonları
   (`ch4_end_yes`/`ch4_end_no`) port edildi. Yeni arka planlar, 371 ifade.
