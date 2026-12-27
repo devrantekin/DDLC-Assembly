@@ -37,8 +37,11 @@
 %define SDL_RenderFillRect SDL_RenderFillRect_sysv
 %define SDL_RenderPresent SDL_RenderPresent_sysv
 %define SDL_RenderTexture SDL_RenderTexture_sysv
+%define SDL_RenderReadPixels SDL_RenderReadPixels_sysv
 %define SDL_RenderTexture9Grid SDL_RenderTexture9Grid_sysv
 %define SDL_ResumeAudioStreamDevice SDL_ResumeAudioStreamDevice_sysv
+%define SDL_SaveBMP SDL_SaveBMP_sysv
+%define SDL_ScaleSurface SDL_ScaleSurface_sysv
 %define SDL_SetRenderDrawBlendMode SDL_SetRenderDrawBlendMode_sysv
 %define SDL_SetRenderDrawColor SDL_SetRenderDrawColor_sysv
 %define SDL_SetSurfaceColorMod SDL_SetSurfaceColorMod_sysv

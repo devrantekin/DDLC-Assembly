@@ -27,7 +27,7 @@ extern void *game_script_pos;
 static int fail(const char *msg)
 {
     printf("KAYDETME TESTI BASARISIZ: %s\n", msg);
-    unlink("save1.dat");
+    unlink("save1.dat"); unlink("save1.bmp");
     return 1;
 }
 
@@ -44,7 +44,7 @@ static void click(float x, float y)
 
 int main(void)
 {
-    unlink("save1.dat");
+    unlink("save1.dat"); unlink("save1.bmp");
     SDL_Init(SDL_INIT_VIDEO);
     SDL_Window *w = NULL;
     SDL_Renderer *r = NULL;
@@ -74,7 +74,7 @@ int main(void)
     /* Kaydetme ekrani: ac, ciz, 1. yuvaya tikla, ESC ile kapat. */
     saveui_open(0);
     game_render(r);
-    click(200, 200);
+    click(504, 293);
     game_render(r);
     SDL_Event k;
     SDL_zero(k);
@@ -87,7 +87,7 @@ int main(void)
     /* Yukleme ekrani: 1. yuvaya tiklayinca durum geri gelmeli. */
     game_chapter = 1;
     saveui_open(1);
-    click(200, 200);
+    click(504, 293);
     if (saveui_is_open() || game_chapter != 3 || game_vars[0] != 77 ||
         game_script_pos != pos)
         return fail("arayuzden yuklenemedi");
@@ -99,7 +99,7 @@ int main(void)
     game_chapter = 0;
     game_vars[0] = 0;
     saveui_open(2);
-    click(200, 200);
+    click(504, 293);
     if (saveui_is_open() || saveui_has_pending() != 1)
         return fail("menuden yukleme secimi kaydedilmedi");
     int pending = saveui_take_pending();
@@ -126,7 +126,7 @@ int main(void)
     if (game_chapter != 4 || game_vars[0] != 123)
         return fail("F9/F10 hizli kayit calismadi");
 
-    unlink("save1.dat");
+    unlink("save1.dat"); unlink("save1.bmp");
     printf("KAYDETME/YUKLEME TUTARLI\n");
     return 0;
 }

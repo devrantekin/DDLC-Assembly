@@ -3210,6 +3210,10 @@ section .text
     extern access
     extern SDL_PushEvent
     extern SDL_GetTextureSize
+    extern SDL_RenderReadPixels
+    extern SDL_ScaleSurface
+    extern SDL_SaveBMP
+    extern SDL_DestroySurface
 
 
 ; =========================================
@@ -7244,12 +7248,65 @@ game_save_slot:
     call fwrite wrt ..plt
     mov rdi, [rbp-16]
     call fclose wrt ..plt
+
+    ; Ekran goruntusu (saveN.bmp) - basarisiz olursa sessizce devam.
+    mov edi, [rbp-4]
+    call game_save_thumbnail
+
     mov eax, 1
     leave
     ret
 
 .fail:
     xor eax, eax
+    leave
+    ret
+
+
+; =========================================
+; game_save_thumbnail
+; EDI = slot -> saveN.bmp (256x144)
+; =========================================
+game_save_thumbnail:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    mov [rbp-4], edi
+    mov rdi, [rel game_renderer]
+    test rdi, rdi
+    jz .done
+    xor esi, esi
+    call SDL_RenderReadPixels wrt ..plt
+    test rax, rax
+    jz .done
+    mov [rbp-16], rax
+
+    mov rdi, rax
+    mov esi, 256
+    mov edx, 144
+    mov ecx, 1                        ; SDL_SCALEMODE_LINEAR
+    call SDL_ScaleSurface wrt ..plt
+    test rax, rax
+    jz .free_src
+    mov [rbp-24], rax
+
+    mov edi, [rbp-4]
+    call game_slot_path
+    ; "saveN.dat" -> "saveN.bmp"
+    mov byte [rax+6], 'b'
+    mov byte [rax+7], 'm'
+    mov byte [rax+8], 'p'
+    mov rdi, [rbp-24]
+    mov rsi, rax
+    call SDL_SaveBMP wrt ..plt
+
+    mov rdi, [rbp-24]
+    call SDL_DestroySurface wrt ..plt
+.free_src:
+    mov rdi, [rbp-16]
+    call SDL_DestroySurface wrt ..plt
+.done:
     leave
     ret
 

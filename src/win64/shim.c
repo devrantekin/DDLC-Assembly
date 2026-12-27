@@ -150,6 +150,15 @@ SYSV Uint64 SDL_GetWindowFlags_sysv(SDL_Window *w) {
 SYSV int SDL_SetWindowFullscreen_sysv(SDL_Window *w, int fullscreen) {
     return SDL_SetWindowFullscreen(w, fullscreen ? true : false) ? 1 : 0;
 }
+SYSV SDL_Surface *SDL_RenderReadPixels_sysv(SDL_Renderer *r, const SDL_Rect *rect) {
+    return SDL_RenderReadPixels(r, rect);
+}
+SYSV SDL_Surface *SDL_ScaleSurface_sysv(SDL_Surface *s, int w, int h, SDL_ScaleMode m) {
+    return SDL_ScaleSurface(s, w, h, m);
+}
+SYSV int SDL_SaveBMP_sysv(SDL_Surface *s, const char *file) {
+    return SDL_SaveBMP(s, file) ? 1 : 0;
+}
 SYSV int SDL_SetWindowIcon_sysv(SDL_Window *w, SDL_Surface *icon) {
     return SDL_SetWindowIcon(w, icon) ? 1 : 0;
 }
