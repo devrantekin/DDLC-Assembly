@@ -134,9 +134,9 @@ saklanır ve diyaloglarda `[player]` yerine kullanılır.
 - **Hikâye akışı:** ch0 → şiir → ch1 → ch2 → ch3 → ch4 → ch5 → ch10 (Act 2
   glitch girişi) → ch20 → ch21_main → ch21_end → endgame → credits. ch0–ch5,
   ch10, ch20, ch21, ch22, ch23, ch30 (Act 3 Monika odası ana girişi, itiraf,
-  Monika'nın Happy End şiiri ve sadeleştirilmiş konu döngüsü) port edildi.
-  Act 2 ana rotası ve Act 3 girişi tamamlandı. ch40 epiloğu ve Act 3'ün tüm
-  rastgele konu/efekt içeriği henüz yok.
+  Monika'nın Happy End şiiri ve sadeleştirilmiş konu döngüsü) ve ch40 (Act 4
+  epiloğu, sadeleştirilmiş clearnormal sonu) port edildi. Act 2 ve Act 4 ana
+  rotaları tamamlandı; Act 3'ün rastgele konu/efekt içeriği kısmen sade.
 - **Kredi sekansı:** Monika kredi şiiri, 10 kredi sayfası, sticker ve konsol
   animasyonları, final kartı ve kredi sonrası hata ekranı.
 - **Kaydetme/yükleme:** 6 yuvalı kayıt ekranı (`save1.dat` .. `save6.dat`),
@@ -155,7 +155,8 @@ saklanır ve diyaloglarda `[player]` yerine kullanılır.
 - **Act 3'ün tamamı:** ch30 girişi, itiraf ve Monika'nın şiiri eklendi; orijinal
   56 rastgele konu, glitch efektleri ve `monika.chr` silme mekaniği yerine
   sadeleştirilmiş 3 konu + "Delete monika.chr" menüsü kullanılıyor.
-- **`script-ch40.rpy` epiloğu:** henüz port edilmedi.
+- **`script-ch40.rpy` epiloğu:** ana akış ve sadeleştirilmiş `clearnormal`
+  sonu eklendi; `clearall` özel sonu ve glitch görselleri/efektleri yok.
 - **Şiir sticker glitch varyantları** (kırık/glitch sticker görselleri).
 - **Screen tear** efekti yaklaşık olarak renkli yatay bozulma bantlarıyla
   çiziliyor.

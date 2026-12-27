@@ -1768,6 +1768,7 @@ section .rodata
         dq ENTRY_CALL, ch23_main_script, 0, 0, -1 ; ch23 (Act 2 dorduncu gun)
         dq ENTRY_CALL, ch23_end_script, 0, 0, -1 ; ch23_end (festival + Yuri)
         dq ENTRY_CALL, ch30_main_script, 0, 0, -1 ; ch30 (Act 3 Monika odasi)
+        dq ENTRY_CALL, ch40_main_script, 0, 0, -1 ; ch40 (Act 4 epilog)
         dq ENTRY_CALL, endgame_script, 0, 0, -1 ; endgame
         dq ENTRY_CALL, credits_script, 0, 0, -1 ; credits
         dq ENTRY_END, 0,           0,      0,  -1
@@ -1788,6 +1789,7 @@ section .rodata
     %include "src/data/ch22.inc"
     %include "src/data/ch23.inc"
     %include "src/data/ch30.inc"
+    %include "src/data/ch40.inc"
 
     ; Katman dosyalari (index ile).
     sf_1l db "assets/images/sayori/1l.png", 0
@@ -3102,6 +3104,7 @@ section .text
     global ch30_topic2_script
     global ch30_topic3_script
     global ch30_end_script
+    global ch40_main_script
     global credits_script
     global ch4ex_natsuki_script
     global ch4ex_yuri_script
