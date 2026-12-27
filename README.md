@@ -154,7 +154,7 @@ saklanır ve diyaloglarda `[player]` yerine kullanılır.
   döngüsü, ch23 rigged-choice ve kanlı yuri_kill animasyonları sadeleştirildi.
 - **Act 3'ün tamamı:** ch30 girişi, itiraf ve Monika'nın şiiri eklendi; orijinal
   56 rastgele konu, glitch efektleri ve `monika.chr` silme mekaniği yerine
-  sadeleştirilmiş 42 konu (7 sayfalı menü) + "Delete monika.chr" menüsü kullanılıyor.
+  sadeleştirilmiş 48 konu (8 sayfalı menü) + "Delete monika.chr" menüsü kullanılıyor.
 - **`script-ch40.rpy` epiloğu:** ana akış ve sadeleştirilmiş `clearnormal`
   sonu eklendi; `clearall` özel sonu ve glitch görselleri/efektleri yok.
 - **Şiir sticker glitch varyantları** (kırık/glitch sticker görselleri).

@@ -140,6 +140,12 @@
     ch30b_055 db "Let's see...", 0
     ch30_menu_caption db "...", 0
     ch30_opt_more db "More topics...", 0
+    ch30_opt45b db "Away from me", 0
+    ch30_opt46b db "Arguing", 0
+    ch30_opt47b db "Internet", 0
+    ch30_opt48b db "Do nothing", 0
+    ch30_opt49b db "Ignorant", 0
+    ch30_opt50b db "Reading?", 0
     ch30_opt39b db "Long time...", 0
     ch30_opt40b db "Habits", 0
     ch30_opt41b db "Creative type", 0
@@ -732,6 +738,82 @@
     ch30t44_009 db "I feel like I'm a little bit less scared and alone, when you're here with me.", 0
     ch30t44_010 db "Do you feel the same way?", 0
     ch30t44_011 db "I really want to be that person for you.", 0
+    ch30t45_000 db "I know there are times you won't always be able to be here with me...", 0
+    ch30t45_001 db "Like if you need to go out, or take care of other things.", 0
+    ch30t45_002 db "But I'll always have you in my thoughts, patiently waiting for you to come back.", 0
+    ch30t45_003 db "Come to think of it...", 0
+    ch30t45_004 db "If you copy my character file onto a flash drive or something, you can always keep a part of me with you.", 0
+    ch30t45_005 db "I guess it's kind of unorthodox, but I find it really romantic for some reason...", 0
+    ch30t45_006 db "Ahaha. Sorry, that's such a silly idea.", 0
+    ch30t45_007 db "I don't mean to be too needy or anything, but it's kind of hard when I'm so in love with you.", 0
+    ch30t46_000 db "Back in my debate club days, I learned a whole lot about arguing...", 0
+    ch30t46_001 db "The problem with arguing is that each person sees their opinion as the superior one.", 0
+    ch30t46_002 db "That's kind of stating the obvious, but it affects the way they try to get their point across.", 0
+    ch30t46_003 db "Let's say you really like a certain movie, right?", 0
+    ch30t46_004 db "If someone comes along and tells you the movie sucks, because it did X and Y wrong...", 0
+    ch30t46_005 db "Doesn't that make you feel kind of personally attacked?", 0
+    ch30t46_006 db "It's because by saying that, it's like they're implying that you have bad taste.", 0
+    ch30t46_007 db "And once emotions enter the picture, it's almost guaranteed that both people will be left sour.", 0
+    ch30t46_008 db "But it's all about language!", 0
+    ch30t46_009 db "If you make everything as subjective-sounding as possible, then people will listen to you without feeling attacked.", 0
+    ch30t46_010 db "You could say 'I'm personally not a fan of it' and 'I felt that I'd like it more if it did X and Y'...things like that.", 0
+    ch30t46_011 db "It even works when you're citing facts about things.", 0
+    ch30t46_012 db "If you say 'I read on this website that it works like this'...", 0
+    ch30t46_013 db "Or if you admit that you're not an expert on it...", 0
+    ch30t46_014 db "Then it's much more like you're putting your knowledge on the table, rather than forcing it onto them.", 0
+    ch30t46_015 db "If you put in an active effort to keep the discussion mutual and level, they usually follow suit.", 0
+    ch30t46_016 db "Then, you can share your opinions without anyone getting upset just from a disagreement.", 0
+    ch30t46_017 db "Plus, people will start seeing you as open-minded and a good listener!", 0
+    ch30t46_018 db "It's a win-win, you know?", 0
+    ch30t46_019 db "...Well, I guess that would be Monika's Debate Tip of the Day!", 0
+    ch30t46_020 db "Ahaha! That sounds a little silly. Thanks for listening, though.", 0
+    ch30t47_000 db "Do you ever feel like you waste too much time on the internet?", 0
+    ch30t47_001 db "Social media can practically be like a prison.", 0
+    ch30t47_002 db "It's like whenever you have a few seconds of spare time, you want to check on your favorite websites...", 0
+    ch30t47_003 db "And before you know it, hours have gone by, and you've gotten nothing out of it.", 0
+    ch30t47_004 db "Anyway, it's really easy to blame yourself for being lazy...", 0
+    ch30t47_005 db "But it's not really even your fault.", 0
+    ch30t47_006 db "Addiction isn't usually something you can just make disappear with your own willpower.", 0
+    ch30t47_007 db "You have to learn techniques to avoid it, and try different things.", 0
+    ch30t47_008 db "For example, there are apps that let you block websites for intervals of time...", 0
+    ch30t47_009 db "Or you can set a timer to have a more concrete reminder of when it's time to work versus play...", 0
+    ch30t47_010 db "Or you can separate your work and play environments, which helps your brain get into the right mode.", 0
+    ch30t47_011 db "Even if you make a new user account on your computer to use for work, that's enough to help.", 0
+    ch30t47_012 db "Putting any kind of wedge like that between you and your bad habits will help you stay away.", 0
+    ch30t47_013 db "Just remember not to blame yourself too hard if you're having trouble.", 0
+    ch30t47_014 db "If it's really impacting your life, then you should take it seriously.", 0
+    ch30t47_015 db "I just want to see you be the best person you can be.", 0
+    ch30t47_016 db "Will you do something today to make me proud of you?", 0
+    ch30t47_017 db "I'm always rooting for you, [player].", 0
+    ch30t48_000 db "After a long day, I usually just want to sit around and do nothing.", 0
+    ch30t48_001 db "I get so burnt out, having to put on smiles and be full of energy the whole day.", 0
+    ch30t48_002 db "Sometimes I just want to get right into my pajamas and watch TV on the couch while eating junk food...", 0
+    ch30t48_003 db "It feels so unbelievably good to do that on a Friday, when I don't have anything pressing the next day.", 0
+    ch30t48_004 db "Ahaha! Sorry, I know it's not very cute of me.", 0
+    ch30t48_005 db "But a late night on the couch with you...that would be a dream come true.", 0
+    ch30t48_006 db "My heart is pounding, just thinking about it.", 0
+    ch30t49_000 db "Gosh, I used to be so ignorant about certain things...", 0
+    ch30t49_001 db "When I was in middle school, I thought that taking medication was an easy way out, or something like that.", 0
+    ch30t49_002 db "Like anyone could just solve their mental problems with enough willpower...", 0
+    ch30t49_003 db "I guess if you don't suffer from a mental illness, it's not possible to know what it's really like.", 0
+    ch30t49_004 db "Are there some disorders that are over-diagnosed? Probably...I never really looked into it, though.", 0
+    ch30t49_005 db "But that doesn't change the fact that a lot of them go undiagnosed too, you know?", 0
+    ch30t49_006 db "But medication aside...people even look down on seeing a mental health professional.", 0
+    ch30t49_007 db "Like, sorry that I want to learn more about my own mind, right?", 0
+    ch30t49_008 db "Everyone has all kinds of struggles and stresses...and professionals dedicate their lives to helping with those.", 0
+    ch30t49_009 db "If you think it could help you become a better person, don't be shy to consider something like that.", 0
+    ch30t49_010 db "We're on a never-ending journey to improve ourselves, you know?", 0
+    ch30t49_011 db "Well...I say that, but I think you're pretty perfect already.", 0
+    ch30t50_000 db "[player], how much do you read?", 0
+    ch30t50_001 db "It's way too easy to neglect reading books...", 0
+    ch30t50_002 db "If you don't read much, it almost feels like a chore, compared to all the other entertainment we have.", 0
+    ch30t50_003 db "But once you get into a good book, it's like magic...you get swept away.", 0
+    ch30t50_004 db "I think doing some reading before bed every night is a pretty easy way to make your life a little bit better.", 0
+    ch30t50_005 db "It helps you get good sleep, and it's really good for your imagination...", 0
+    ch30t50_006 db "It's not hard at all to just pick some random book that's short and captivating.", 0
+    ch30t50_007 db "Before you know it, you might be a pretty avid reader!", 0
+    ch30t50_008 db "Wouldn't that be wonderful?", 0
+    ch30t50_009 db "And the two of us could talk about the latest book you're reading...that sounds super amazing.", 0
     ch30_main_script:
         dq ENTRY_SCENE, 11, 1, -1, -1       ; monika_bg
         dq ENTRY_MUSIC, 11, 0, -1, -1       ; m1
@@ -1588,6 +1670,105 @@
         dq ENTRY_SAY, name_monika, ch30t44_011, -1, -1
         dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
+    ch30_topic45_script:
+        dq ENTRY_SAY, name_monika, ch30t45_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t45_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t45_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t45_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t45_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t45_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t45_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t45_007, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic46_script:
+        dq ENTRY_SAY, name_monika, ch30t46_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_017, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_018, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_019, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t46_020, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic47_script:
+        dq ENTRY_SAY, name_monika, ch30t47_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t47_017, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic48_script:
+        dq ENTRY_SAY, name_monika, ch30t48_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t48_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t48_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t48_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t48_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t48_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t48_006, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic49_script:
+        dq ENTRY_SAY, name_monika, ch30t49_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t49_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t49_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t49_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t49_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t49_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t49_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t49_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t49_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t49_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t49_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t49_011, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic50_script:
+        dq ENTRY_SAY, name_monika, ch30t50_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t50_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t50_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t50_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t50_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t50_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t50_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t50_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t50_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t50_009, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
     ch30_loop_script:
         dq ENTRY_MENU, 8, ch30_menu_caption, -1, -1
         dq ENTRY_OPTION, ch30_topic1_script, ch30_opt1, -1, -1
@@ -1668,7 +1849,19 @@
         dq ENTRY_OPTION, ch30_topic42_script, ch30_opt42b, -1, -1
         dq ENTRY_OPTION, ch30_topic43_script, ch30_opt43b, -1, -1
         dq ENTRY_OPTION, ch30_topic44_script, ch30_opt44b, -1, -1
+        dq ENTRY_OPTION, ch30_menu8_script, ch30_opt_more, -1, -1
         dq ENTRY_OPTION, ch30_menu6_script, ch30_opt_back, -1, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_menu8_script:
+        dq ENTRY_MENU, 8, ch30_menu_caption, -1, -1
+        dq ENTRY_OPTION, ch30_topic45_script, ch30_opt45b, -1, -1
+        dq ENTRY_OPTION, ch30_topic46_script, ch30_opt46b, -1, -1
+        dq ENTRY_OPTION, ch30_topic47_script, ch30_opt47b, -1, -1
+        dq ENTRY_OPTION, ch30_topic48_script, ch30_opt48b, -1, -1
+        dq ENTRY_OPTION, ch30_topic49_script, ch30_opt49b, -1, -1
+        dq ENTRY_OPTION, ch30_topic50_script, ch30_opt50b, -1, -1
+        dq ENTRY_OPTION, ch30_menu7_script, ch30_opt_back, -1, -1
         dq ENTRY_OPTION, ch30_end_script, ch30_opt4, -1, -1
         dq ENTRY_END, 0, 0, 0, -1
 
