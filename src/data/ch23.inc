@@ -400,6 +400,11 @@ ch23_end_script_ch1x_else_002:
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 15       ; show monika zorder 3 at f32
         dq ENTRY_SAY, name_monika, ch23e_053, 123, -1
         dq ENTRY_SAY, name_monika, ch23e_054, 120, -1
+        dq ENTRY_MENU, 3, ch23_choice_caption, -1, -1
+        dq ENTRY_OPTION, ch23_choice_done, ch23_choice_n, -1, -1
+        dq ENTRY_OPTION, ch23_choice_done, ch23_choice_y, -1, -1
+        dq ENTRY_OPTION, ch23_choice_done, ch23_choice_m, -1, -1
+    ch23_choice_done:
         dq ENTRY_SHOW, CHAR_MONIKA, 0, -1, 12       ; show monika zorder 2 at t32
         dq ENTRY_HIDE, CHAR_NATSUKI, 0, 0, -1       ; hide natsuki
         dq ENTRY_HIDE, CHAR_YURI, 0, 0, -1       ; hide yuri
@@ -579,3 +584,8 @@ ch23_end_script_ch1x_else_002:
         dq ENTRY_RETURN, 0, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
 
+
+    ch23_choice_caption db "...", 0
+    ch23_choice_n db "Natsuki.", 0
+    ch23_choice_y db "Yuri.", 0
+    ch23_choice_m db "Monika.", 0

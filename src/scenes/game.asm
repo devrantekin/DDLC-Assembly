@@ -3654,6 +3654,12 @@ cg_render:
     lea r11, [rel cg_hiding]
     cmp dword [r11 + rax*4], 0
     je .no_hiding
+    ; Texture isaretcisini kaydet (fade sirasinda .draw bunu kullanir).
+    lea r11, [rel cg_tex]
+    mov rsi, [r11 + rax*8]
+    test rsi, rsi
+    jz .next
+    mov [rbp-8], rsi
     lea r11, [rel cg_hide_t]
     mov rdx, [r11 + rax*8]
     call SDL_GetTicks wrt ..plt
