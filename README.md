@@ -135,7 +135,10 @@ Proje şu an **ch0'ın tamamını oynatabilecek** seviyede.
 
 ### Henüz yok
 
-- screen tear/glitch animasyonları ve credits sekansı (credits.rpy) hâlâ eksik
+- **credits** (basitleştirilmiş): 10 kredi sayfası (CG + başlık/isim), `end-voice`
+  ve `credits` müzikleri, final kartı. Orijinaldeki kayan yazılar, `mcredits`
+  katmanları ve `credits2` animasyonları (kaynakta görselleri olmadığı için) yok.
+- **screen tear** efekti yaklaşık olarak renkli yatay bozulma bantlarıyla çiziliyor.
 - **ch5:** Festival günü ve Sayori'nin odası sahnesi (`ch5_main`) port
   edildi; `sayori_confess` dalları, `s_kill_*` CG'leri ve `td` müziği.
   `ENTRY_WAIT` ile `pause` tabanlı zamanlamalar, sahte Ren'Py hata ekranı

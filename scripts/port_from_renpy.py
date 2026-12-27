@@ -469,6 +469,12 @@ def main():
                 top['else'] = None
             continue
 
+        if re.match(r'^show screen tear\(', s):
+            entries.append('        dq ENTRY_TEAR, 1, 0, 0, -1       ; show screen tear')
+            continue
+        if s == 'hide screen tear':
+            entries.append('        dq ENTRY_TEAR, 0, 0, 0, -1       ; hide screen tear')
+            continue
         if s == 'show exception_bg zorder 2':
             entries.append('        dq ENTRY_EXCEPTION, 0, 0, 0, -1       ; fake exception')
             continue

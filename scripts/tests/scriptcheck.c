@@ -10,6 +10,7 @@ extern long ch3_end_script[];
 extern long ch4_main_script[];
 extern long ch4_end_script[];
 extern long ch5_main_script[];
+extern long credits_script[];
 
 static int check(const char *name, long *script, int expr_count, int trans_count){
     int fails=0, i=0;
@@ -17,12 +18,12 @@ static int check(const char *name, long *script, int expr_count, int trans_count
         long *e = script + i*5;
         long type = e[0];
         if (type == 1) break;                 /* END */
-        if (type < 0 || type > 22) { printf("%s girdi %d: gecersiz tip %ld\n", name, i, type); fails++; break; }
+        if (type < 0 || type > 24) { printf("%s girdi %d: gecersiz tip %ld\n", name, i, type); fails++; break; }
         if (type == 2 || type == 3) {         /* SHOW/HIDE */
             if (e[1] < 1 || e[1] > 4) { printf("%s girdi %d: gecersiz karakter %ld\n", name, i, e[1]); fails++; }
         }
         if (type == 5) {                     /* MUSIC */
-            if (e[1] < -1 || e[1] > 8) { printf("%s girdi %d: gecersiz parca %ld\n", name, i, e[1]); fails++; }
+            if (e[1] < -1 || e[1] > 10) { printf("%s girdi %d: gecersiz parca %ld\n", name, i, e[1]); fails++; }
         }
         if (type == 4) {                     /* SCENE */
             if (e[1] < 0 || e[1] > 9) { printf("%s girdi %d: gecersiz bg %ld\n", name, i, e[1]); fails++; }
@@ -64,5 +65,6 @@ int main(void){
     fails += check("ch4_main", ch4_main_script, expr_count, trans_count);
     fails += check("ch4_end", ch4_end_script, expr_count, trans_count);
     fails += check("ch5_main", ch5_main_script, expr_count, trans_count);
+    fails += check("credits", credits_script, expr_count, trans_count);
     return fails;
 }

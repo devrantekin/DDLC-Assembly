@@ -46,6 +46,8 @@ default rel
 %define ENTRY_FLASH 20
 %define ENTRY_WAIT 21
 %define ENTRY_EXCEPTION 22
+%define ENTRY_TEAR 23
+%define ENTRY_CREDIT 24
 %define CG_MAX 16
 
 ; Bellekte tutulan en fazla kompozit ifade dokusu (her biri 960x960).
@@ -124,11 +126,14 @@ section .rodata
     music_9 db "assets/bgm/9.wav", 0
     music_10 db "assets/bgm/10.wav", 0
     music_d db "assets/bgm/d.wav", 0
+    music_endvoice db "assets/bgm/end-voice.wav", 0
+    music_credits db "assets/bgm/credits.wav", 0
     music_paths:
-        dq music_1, music_2, music_3, music_7, music_6, music_8, music_9, music_10, music_d
+        dq music_1, music_2, music_3, music_7, music_6, music_8, music_9, music_10, music_d, music_endvoice, music_credits
     music_loops:
-        dd 22073, 4499, 4618, 2291, 10893, 9938, 3172, 5861, 36782
+        dd 22073, 4499, 4618, 2291, 10893, 9938, 3172, 5861, 36782, 41048, 181720
 
+    gc_font_path db "assets/fonts/Aller_Rg.ttf", 0
     ge_font_path db "assets/fonts/Aller_Rg.ttf", 0
     ge_font_small_path db "assets/fonts/Aller_Rg.ttf", 0
     ge_line1 db "An exception has occurred.", 0
@@ -1679,6 +1684,7 @@ section .rodata
         dq ENTRY_SET, 6, 5, -1, -1        ; chapter = 5
         dq ENTRY_CALL, ch5_main_script, 0, 0, -1 ; ch5_main
         dq ENTRY_CALL, endgame_script, 0, 0, -1 ; endgame
+        dq ENTRY_CALL, credits_script, 0, 0, -1 ; credits
         dq ENTRY_END, 0,           0,      0,  -1
 
     ; Karaktere ozel ch1_end dallari (uretilmis).
@@ -1689,6 +1695,7 @@ section .rodata
     %include "src/data/ch4_story.inc"
     %include "src/data/ch5_story.inc"
     %include "src/data/endgame.inc"
+    %include "src/data/credits.inc"
 
     ; Katman dosyalari (index ile).
     sf_1l db "assets/images/sayori/1l.png", 0
@@ -1859,6 +1866,16 @@ section .rodata
     cg_splash_glitch_m db "assets/images/cg/splash_glitch_m.png", 0
     cg_splash_glitch_n db "assets/images/cg/splash_glitch_n.png", 0
     cg_splash_glitch_y db "assets/images/cg/splash_glitch_y.png", 0
+    cg_credits1 db "assets/images/cg/credits/1.png", 0
+    cg_credits2 db "assets/images/cg/credits/2.png", 0
+    cg_credits3 db "assets/images/cg/credits/3.png", 0
+    cg_credits4 db "assets/images/cg/credits/4.png", 0
+    cg_credits5 db "assets/images/cg/credits/5.png", 0
+    cg_credits6 db "assets/images/cg/credits/6.png", 0
+    cg_credits7 db "assets/images/cg/credits/7.png", 0
+    cg_credits8 db "assets/images/cg/credits/8.png", 0
+    cg_credits9 db "assets/images/cg/credits/9.png", 0
+    cg_credits10 db "assets/images/cg/credits/10.png", 0
     cg_paths:
         dq cg_n_cg1_bg, cg_n_cg1_base, cg_n_cg1_exp1, cg_n_cg1_exp2, cg_n_cg1_exp3
         dq cg_y_cg1_base, cg_y_cg1_exp1, cg_y_cg1_exp2
@@ -1867,6 +1884,7 @@ section .rodata
         dq cg_s_kill_bg, cg_s_kill_bg2, cg_s_kill, cg_s_kill2
         dq cg_white, cg_noise, cg_vignette, cg_splash_glitch, cg_splash_glitch2, cg_splash_glitch_m, cg_splash_glitch_n, cg_splash_glitch_y
         dq cg_end
+        dq cg_credits1, cg_credits2, cg_credits3, cg_credits4, cg_credits5, cg_credits6, cg_credits7, cg_credits8, cg_credits9, cg_credits10
 
     sf_s db "assets/images/sayori/s.png", 0
 
@@ -2792,6 +2810,7 @@ section .rodata
     f_216_g     dd 21.6
     f_720_g     dd 720.0
     f_1280_g    dd 1280.0
+    f_1400_g    dd 1400.0
     f_1250_g    dd 1250.0
     f_750_g     dd 750.0
     f_3000_g    dd 3000.0
@@ -2859,6 +2878,16 @@ section .bss
     game_flash_alpha resd 1
     game_wait_until  resq 1
     game_exception_active resd 1
+    game_tear_active resd 1
+    game_credit_active resd 1
+    gc_header resq 1
+    gc_body resq 1
+    gc_font1 resq 1
+    gc_font2 resq 1
+    gc_htex resq 1
+    gc_btex resq 1
+    gc_last_h resq 1
+    gc_last_b resq 1
     ge_font resq 1
     ge_tex1 resq 1
     ge_tex2 resq 1
@@ -2896,6 +2925,7 @@ section .text
     global game_poemview_active
     global game_wait_until
     global game_exception_active
+    global game_credit_active
     global game_active
     global game_ch1_choice
     global game_chapter
@@ -2928,6 +2958,7 @@ section .text
     global ch4_end_script
     global ch5_main_script
     global endgame_script
+    global credits_script
     global ch4ex_natsuki_script
     global ch4ex_yuri_script
     global ch4end_yes_script
@@ -3084,6 +3115,10 @@ game_init:
     mov dword [rel game_flash_alpha], 0
     mov qword [rel game_wait_until], 0
     mov dword [rel game_exception_active], 0
+    mov dword [rel game_tear_active], 0
+    mov dword [rel game_credit_active], 0
+    mov qword [rel gc_header], 0
+    mov qword [rel gc_body], 0
     mov dword [rel game_active], 0
     mov dword [rel game_last_slot], 0
     mov dword [rel game_z_counter], 0
@@ -3808,6 +3843,10 @@ game_next_line:
     je .wait_entry
     cmp rcx, ENTRY_EXCEPTION
     je .exception_entry
+    cmp rcx, ENTRY_TEAR
+    je .tear_entry
+    cmp rcx, ENTRY_CREDIT
+    je .credit_entry
 
     ; SAY
     mov [rbp-8], rax                  ; entry
@@ -3985,6 +4024,36 @@ game_next_line:
     ret
 
 ; FLASH: beyaz ekran parlamasi + slap sesi.
+.credit_entry:
+    mov [rbp-8], rax
+    call cg_clear_all
+    mov rax, [rbp-8]
+    mov edi, [rax+8]
+    cmp edi, -1
+    je .ce_nocg
+    xor esi, esi
+    call cg_show
+.ce_nocg:
+    mov rax, [rbp-8]
+    mov rcx, [rax+16]
+    mov [rel gc_header], rcx
+    mov rcx, [rax+24]
+    mov [rel gc_body], rcx
+    mov dword [rel game_credit_active], 1
+    mov rax, [rbp-8]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    jmp .next
+
+.tear_entry:
+    mov [rbp-8], rax
+    mov ecx, [rax+8]
+    mov [rel game_tear_active], ecx
+    mov rax, [rbp-8]
+    add rax, ENTRY_SIZE
+    mov [rel game_script_pos], rax
+    jmp .next
+
 .wait_entry:
     mov [rbp-8], rax
     mov edi, [rax+8]
@@ -5163,6 +5232,176 @@ game_wait_update:
     ret
 
 
+game_draw_credits:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    ; Fontlar.
+    cmp qword [rel gc_font1], 0
+    jne .fonts_ok
+    lea rdi, [rel gc_font_path]
+    mov esi, 36
+    call text_load_font
+    mov [rel gc_font1], rax
+    lea rdi, [rel gc_font_path]
+    mov esi, 26
+    call text_load_font
+    mov [rel gc_font2], rax
+.fonts_ok:
+    ; Header texture yenile.
+    mov rax, [rel gc_header]
+    cmp rax, [rel gc_last_h]
+    je .h_ok
+    mov [rel gc_last_h], rax
+    mov rdi, [rel gc_htex]
+    call text_destroy_texture
+    mov qword [rel gc_htex], 0
+    mov rdx, [rel gc_header]
+    test rdx, rdx
+    jz .h_ok
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel gc_font1]
+    mov ecx, 0xFFFFFFFF
+    xor r8d, r8d
+    call text_create_texture_wrapped
+    mov [rel gc_htex], rax
+.h_ok:
+    mov rax, [rel gc_body]
+    cmp rax, [rel gc_last_b]
+    je .b_ok
+    mov [rel gc_last_b], rax
+    mov rdi, [rel gc_btex]
+    call text_destroy_texture
+    mov qword [rel gc_btex], 0
+    mov rdx, [rel gc_body]
+    test rdx, rdx
+    jz .b_ok
+    mov rdi, [rel game_renderer]
+    mov rsi, [rel gc_font2]
+    mov ecx, 0xFFFFFFFF
+    xor r8d, r8d
+    call text_create_texture_wrapped
+    mov [rel gc_btex], rax
+.b_ok:
+    mov rsi, [rel gc_htex]
+    test rsi, rsi
+    jz .no_h
+    mov rdi, [rel game_renderer]
+    mov edx, 96
+    mov ecx, 560
+    call text_draw_texture
+.no_h:
+    mov rsi, [rel gc_btex]
+    test rsi, rsi
+    jz .no_b
+    mov rdi, [rel game_renderer]
+    mov edx, 96
+    mov ecx, 626
+    call text_draw_texture
+.no_b:
+    leave
+    ret
+
+
+game_draw_tear:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 64
+
+    mov rdi, [rel game_renderer]
+    mov esi, 1
+    call SDL_SetRenderDrawBlendMode wrt ..plt
+    call SDL_GetTicks wrt ..plt
+    mov [rbp-56], rax
+    mov dword [rbp-52], 0
+.band:
+    mov eax, [rbp-52]
+    cmp eax, 24
+    jae .done
+    ; y = ((ticks * 2654435761 + i * 40503) >> 8) % 700
+    mov rax, [rbp-56]
+    mov rcx, 2654435761
+    imul rax, rcx
+    mov ecx, [rbp-52]
+    imul ecx, ecx, 40503
+    add rax, rcx
+    shr rax, 8
+    xor edx, edx
+    mov ecx, 700
+    div rcx
+    mov [rbp-48], edx
+    ; h = 4..35
+    mov rax, [rbp-56]
+    shr rax, 3
+    mov ecx, [rbp-52]
+    imul ecx, ecx, 17
+    add eax, ecx
+    and eax, 31
+    add eax, 4
+    mov [rbp-44], eax
+    ; renk (i % 4)
+    mov eax, [rbp-52]
+    and eax, 3
+    cmp eax, 0
+    jne .c1
+    mov esi, 0
+    mov edx, 0
+    mov ecx, 0
+    mov r8d, 140
+    jmp .fill
+.c1:
+    cmp eax, 1
+    jne .c2
+    mov esi, 255
+    mov edx, 255
+    mov ecx, 255
+    mov r8d, 70
+    jmp .fill
+.c2:
+    cmp eax, 2
+    jne .c3
+    mov esi, 180
+    mov edx, 80
+    mov ecx, 170
+    mov r8d, 120
+    jmp .fill
+.c3:
+    mov esi, 30
+    mov edx, 10
+    mov ecx, 40
+    mov r8d, 160
+.fill:
+    mov rdi, [rel game_renderer]
+    call SDL_SetRenderDrawColor wrt ..plt
+    ; rect: x, y, w, h (float)
+    mov rax, [rbp-56]
+    mov ecx, [rbp-52]
+    imul ecx, ecx, 73
+    add eax, ecx
+    shr eax, 5
+    and eax, 127
+    sub eax, 64
+    cvtsi2ss xmm0, eax
+    movss [rbp-16], xmm0
+    mov eax, [rbp-48]
+    cvtsi2ss xmm0, eax
+    movss [rbp-12], xmm0
+    movss xmm0, [rel f_1400_g]
+    movss [rbp-8], xmm0
+    mov eax, [rbp-44]
+    cvtsi2ss xmm0, eax
+    movss [rbp-4], xmm0
+    mov rdi, [rel game_renderer]
+    lea rsi, [rbp-16]
+    call SDL_RenderFillRect wrt ..plt
+    inc dword [rbp-52]
+    jmp .band
+.done:
+    leave
+    ret
+
+
 game_draw_exception:
     push rbp
     mov rbp, rsp
@@ -6153,8 +6392,20 @@ game_render:
 .no_auto:
 
 .ui_done:
+    ; Kredi ekrani metinleri.
+    cmp dword [rel game_credit_active], 0
+    je .no_credits
+    call game_draw_credits
+.no_credits:
+
     ; Beyaz flash (show white zorder 4) spritelerin uzerinde.
     call game_draw_flash
+
+    ; Glitch yirtilma efektleri.
+    cmp dword [rel game_tear_active], 0
+    je .no_tear
+    call game_draw_tear
+.no_tear:
 
     ; Sahte hata ekrani en ustte.
     cmp dword [rel game_exception_active], 0

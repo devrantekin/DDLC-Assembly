@@ -307,7 +307,9 @@ ch5_main_script_ch1x_end_006:
         dq ENTRY_CG_SHOW, 36, 0, 0, -1       ; show s_kill_bg2 as s_kill_bg
         dq ENTRY_CG_SHOW, 38, 0, 0, -1       ; show s_kill2 as s_kill
         dq ENTRY_WAIT, 10, 0, 0, -1       ; pause 0.01
+        dq ENTRY_TEAR, 1, 0, 0, -1       ; show screen tear
         dq ENTRY_WAIT, 250, 0, 0, -1       ; pause 0.25
+        dq ENTRY_TEAR, 0, 0, 0, -1       ; hide screen tear
         dq ENTRY_CG_HIDE, 35, 0, 0, -1       ; hide s_kill_bg
         dq ENTRY_CG_HIDE, 37, 0, 0, -1       ; hide s_kill
         dq ENTRY_CG_SHOW, 35, 0, 0, -1       ; show s_kill_bg_zoom zorder 1
@@ -322,9 +324,13 @@ ch5_main_script_ch1x_end_006:
         dq ENTRY_CG_SHOW, 39, 0, 0, -1       ; show white zorder 2
         dq ENTRY_CG_SHOW, 42, 0, 0, -1       ; show splash_glitch zorder 2
         dq ENTRY_WAIT, 1500, 0, 0, -1       ; pause 1.5
+        dq ENTRY_TEAR, 1, 0, 0, -1       ; show screen tear
         dq ENTRY_WAIT, 200, 0, 0, -1       ; pause 0.2
+        dq ENTRY_TEAR, 0, 0, 0, -1       ; hide screen tear
         dq ENTRY_WAIT, 4000, 0, 0, -1       ; pause 4.0
+        dq ENTRY_TEAR, 1, 0, 0, -1       ; show screen tear
         dq ENTRY_WAIT, 200, 0, 0, -1       ; pause 0.2
+        dq ENTRY_TEAR, 0, 0, 0, -1       ; hide screen tear
         dq ENTRY_CG_HIDE, 42, 0, 0, -1       ; hide splash_glitch
         dq ENTRY_CG_SHOW, 43, 0, 0, -1       ; show splash_glitch2 zorder 2
         dq ENTRY_CG_SHOW, 44, 0, 0, -1       ; show splash_glitch_m zorder 2
