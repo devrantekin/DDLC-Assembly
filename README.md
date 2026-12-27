@@ -133,9 +133,9 @@ saklanır ve diyaloglarda `[player]` yerine kullanılır.
   itibar puanı hesabı.
 - **Hikâye akışı:** ch0 → şiir → ch1 → ch2 → ch3 → ch4 → ch5 → ch10 (Act 2
   glitch girişi) → ch20 → ch21_main → ch21_end → endgame → credits. ch0–ch5,
-  ch10, ch20, ch21_main, ch21_end, ch22_main ve ch22_end, karaktere özel
-  sahneler, şiir tepkileri, menüler, dallar, `ch0_kill` anti-tamper dalı ve tüm
-  yan içerikler port edildi. Act 2'nin devamı (ch23) henüz eklenmedi.
+  ch10, ch20, ch21, ch22 ve ch23 (ana akış + sadeleştirilmiş yuri_kill sonu)
+  port edildi. Act 2 ana rotası tamamlandı. Act 3 (Monika odası) ve ch40
+  epiloğu henüz yok.
 - **Kredi sekansı:** Monika kredi şiiri, 10 kredi sayfası, sticker ve konsol
   animasyonları, final kartı ve kredi sonrası hata ekranı.
 - **Kaydetme/yükleme:** 6 yuvalı kayıt ekranı (`save1.dat` .. `save6.dat`),
@@ -149,9 +149,8 @@ saklanır ve diyaloglarda `[player]` yerine kullanılır.
 
 ### Henüz yok
 
-- **Act 2'nin devamı (`script-ch23.rpy`):** ch10–ch22 port edildi; ch23,
-  özel şiir ekranı, ch21 sonundaki 9 tıklamalı glitch menü döngüsü ve tam
-  glitch efektleri henüz eklenmedi.
+- **Act 2 cilası:** özel şiir ekranı, ch21 sonundaki 9 tıklamalı glitch menü
+  döngüsü, ch23 rigged-choice ve kanlı yuri_kill animasyonları sadeleştirildi.
 - **Act 3 (Monika oda sahnesi, `script-ch30.rpy`) ve `script-ch40.rpy`
   epiloğu:** ilgili Monika oda görselleri ve uzun özel mantık nedeniyle henüz
   port edilmedi.

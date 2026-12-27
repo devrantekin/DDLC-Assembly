@@ -17,6 +17,9 @@ extern long ch21_main_script[];
 extern long ch21_end_script[];
 extern long ch22_main_script[];
 extern long ch22_end_script[];
+extern long ch23_main_script[];
+extern long ch23_end_script[];
+extern long ch23_kill_label[];
 
 static int check(const char *name, long *script, int expr_count, int trans_count){
     int fails=0, i=0;
@@ -78,5 +81,8 @@ int main(void){
     fails += check("ch21_end", ch21_end_script, expr_count, trans_count);
     fails += check("ch22_main", ch22_main_script, expr_count, trans_count);
     fails += check("ch22_end", ch22_end_script, expr_count, trans_count);
+    fails += check("ch23_main", ch23_main_script, expr_count, trans_count);
+    fails += check("ch23_end", ch23_end_script, expr_count, trans_count);
+    fails += check("ch23_kill", ch23_kill_label, expr_count, trans_count);
     return fails;
 }

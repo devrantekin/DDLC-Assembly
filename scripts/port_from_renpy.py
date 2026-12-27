@@ -59,6 +59,7 @@ JUMP_MAP = {
     'ch3_end_monika': 'ch3end_monika_script',
     'ch3_s_bad': 'ch3pr_s_bad_script',
     'ch22_main2': 'ch22_main2',
+    'yuri_kill': 'ch23_kill_label',
     'natsuki_exclusive_2_ch3': 'natsuki_exclusive_2_ch3_script',
     'yuri_exclusive_2_ch3': 'yuri_exclusive_2_ch3_script',
 }
