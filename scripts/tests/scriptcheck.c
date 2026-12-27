@@ -11,6 +11,7 @@ extern long ch4_main_script[];
 extern long ch4_end_script[];
 extern long ch5_main_script[];
 extern long credits_script[];
+extern long ch10_main_script[];
 
 static int check(const char *name, long *script, int expr_count, int trans_count){
     int fails=0, i=0;
@@ -66,5 +67,6 @@ int main(void){
     fails += check("ch4_end", ch4_end_script, expr_count, trans_count);
     fails += check("ch5_main", ch5_main_script, expr_count, trans_count);
     fails += check("credits", credits_script, expr_count, trans_count);
+    fails += check("ch10", ch10_main_script, expr_count, trans_count);
     return fails;
 }

@@ -131,9 +131,10 @@ saklanır ve diyaloglarda `[player]` yerine kullanılır.
 - **Şiir mini-oyunu:** defter sahnesi, 228 kelimelik havuz, 2x5 ızgara, fare ile
   seçim, hover sesi, ilerleme göstergesi, sticker salınımı/zıplaması ve
   itibar puanı hesabı.
-- **Hikâye akışı:** ch0 → şiir → ch1 → ch2 → ch3 → ch4 → ch5 → endgame →
-  credits. ch0–ch5, karaktere özel sahneler, şiir tepkileri, menüler, dallar,
-  `ch0_kill` anti-tamper dalı ve tüm yan içerikler port edildi.
+- **Hikâye akışı:** ch0 → şiir → ch1 → ch2 → ch3 → ch4 → ch5 → ch10 (Act 2
+  glitch girişi) → endgame → credits. ch0–ch5, karaktere özel sahneler, şiir
+  tepkileri, menüler, dallar, `ch0_kill` anti-tamper dalı ve tüm yan içerikler
+  port edildi. Act 2'nin devamı (ch20–ch23) henüz eklenmedi.
 - **Kredi sekansı:** Monika kredi şiiri, 10 kredi sayfası, sticker ve konsol
   animasyonları, final kartı ve kredi sonrası hata ekranı.
 - **Kaydetme/yükleme:** 6 yuvalı kayıt ekranı (`save1.dat` .. `save6.dat`),
@@ -147,6 +148,9 @@ saklanır ve diyaloglarda `[player]` yerine kullanılır.
 
 ### Henüz yok
 
+- **Act 2'nin devamı (`script-ch20.rpy`–`script-ch23.rpy`):** ch10 glitch
+  girişi eklendi; ch20–ch23 ve glitch mekaniklerinin tamamı henüz port
+  edilmedi.
 - **Act 3 (Monika oda sahnesi, `script-ch30.rpy`) ve `script-ch40.rpy`
   epiloğu:** ilgili Monika oda görselleri ve uzun özel mantık nedeniyle henüz
   port edilmedi.
