@@ -139,6 +139,7 @@ section .rodata
         dq pv_m3_title, pv_m3_text, 3
         dq pv_y3b_title, pv_y3b_text, 5
         dq pv_n3b_title, pv_n3b_text, 1
+        dq pv_m4_title, pv_m4_text, 3
 
     ; Secim menusu (screen choice).
     dlg_choice_idle_path  db "assets/images/gui/choice_idle_background.png", 0
@@ -2432,7 +2433,7 @@ poemview_open:
 
     cmp dword [rbp-4], 0
     jl .fail
-    cmp dword [rbp-4], 13
+    cmp dword [rbp-4], 14
     jg .fail
 
     ; Tablo girdisi: baslik, metin, font slotu.

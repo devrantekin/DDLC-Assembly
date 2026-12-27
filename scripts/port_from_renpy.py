@@ -27,9 +27,9 @@ NAME_SYM = {'sayori': 'name_sayori', 'yuri': 'name_yuri', 'natsuki': 'name_natsu
             'monika': 'name_monika', 'mc': 'name_mc', 'ny': 'name_ny'}
 SPEAKER = {'s': 'sayori', 'n': 'natsuki', 'y': 'yuri', 'm': 'monika', 'mc': 'mc', 'ny': 'ny'}
 BG = {'residential_day': 0, 'corridor': 1, 'club_day': 2, 'class_day': 3, 'black': 4, 'closet': 5,
-      'house': 6, 'kitchen': 7, 'bedroom': 8, 'sayori_bedroom': 9, 'club_day2': 10}
+      'house': 6, 'kitchen': 7, 'bedroom': 8, 'sayori_bedroom': 9, 'club_day2': 10, 'monika_bg': 11, 'monika_room': 12, 'monika_scare': 13}
 TRANS = {'dissolve_scene_full': 4, 'wipeleft_scene': 3, 'wipeleft': 2, 'dissolve': 1, 'dissolve_scene_half': 4, 'open_eyes': 1, 'close_eyes': 1, 'dissolve_cg': 1}
-MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4, 't8': 5, 't9': 6, 't10': 7, 'td': 8}
+MUSIC = {'t1': 0, 't2': 1, 't3': 2, 't7': 3, 't6': 4, 't8': 5, 't9': 6, 't10': 7, 'td': 8, 'm1': 11}
 COND_CHAR = {'s': 0, 'n': 1, 'y': 2, 'm': 3}
 TRANS_ALIAS = {'h32': 'h11', 'face': 't11', 'f41': 39, 'hf32': 46, 'l31': 43, 'f32': 15, 'f11': 15, 'd11': 3, 's22': 47, 'i11': 44, 'hf21': 48, 'l21': 45, 'face(y=600)': 15}
 
@@ -64,7 +64,7 @@ JUMP_MAP = {
     'yuri_exclusive_2_ch3': 'yuri_exclusive_2_ch3_script',
 }
 SHOWPOEM = {'s1': 0, 'n1': 1, 'y1': 2, 'm1': 3, 's2': 4, 'n2': 5, 'y2': 6, 'm2': 7,
-            's3': 8, 'n3': 9, 'y3': 10, 'm3': 11, 'y3b': 12, 'n3b': 13}
+            's3': 8, 'n3': 9, 'y3': 10, 'm3': 11, 'y3b': 12, 'n3b': 13, 'm4': 14}
 
 
 def parse_game_asm(src):

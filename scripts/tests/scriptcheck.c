@@ -20,6 +20,13 @@ extern long ch22_end_script[];
 extern long ch23_main_script[];
 extern long ch23_end_script[];
 extern long ch23_kill_label[];
+extern long ch30_main_script[];
+extern long ch30_main2_script[];
+extern long ch30_loop_script[];
+extern long ch30_topic1_script[];
+extern long ch30_topic2_script[];
+extern long ch30_topic3_script[];
+extern long ch30_end_script[];
 
 static int check(const char *name, long *script, int expr_count, int trans_count){
     int fails=0, i=0;
@@ -32,10 +39,10 @@ static int check(const char *name, long *script, int expr_count, int trans_count
             if (e[1] < 1 || e[1] > 4) { printf("%s girdi %d: gecersiz karakter %ld\n", name, i, e[1]); fails++; }
         }
         if (type == 5) {                     /* MUSIC */
-            if (e[1] < -1 || e[1] > 10) { printf("%s girdi %d: gecersiz parca %ld\n", name, i, e[1]); fails++; }
+            if (e[1] < -1 || e[1] > 11) { printf("%s girdi %d: gecersiz parca %ld\n", name, i, e[1]); fails++; }
         }
         if (type == 4) {                     /* SCENE */
-            if (e[1] < 0 || e[1] > 10) { printf("%s girdi %d: gecersiz bg %ld\n", name, i, e[1]); fails++; }
+            if (e[1] < 0 || e[1] > 14) { printf("%s girdi %d: gecersiz bg %ld\n", name, i, e[1]); fails++; }
             if (e[2] < 0 || e[2] > 4) { printf("%s girdi %d: gecersiz gecis %ld\n", name, i, e[2]); fails++; }
         }
         if (type == 0 || type == 2) {
@@ -52,7 +59,7 @@ static int check(const char *name, long *script, int expr_count, int trans_count
             if (e[3] < -1 || e[3] > 5) { printf("%s girdi %d: gecersiz kosul %ld\n", name, i, e[3]); fails++; }
         }
         if ((type == 8 || type == 13 || type == 15) && e[1] == 0) { printf("%s girdi %d: call hedefi yok\n", name, i); fails++; }
-        if (type == 16 && (e[1] < 0 || e[1] > 13)) { printf("%s girdi %d: gecersiz siir %ld\n", name, i, e[1]); fails++; }
+        if (type == 16 && (e[1] < 0 || e[1] > 14)) { printf("%s girdi %d: gecersiz siir %ld\n", name, i, e[1]); fails++; }
         i++;
     }
     printf(fails ? "%s: %d SENARYO HATASI (%d girdi)\n" : "%s: SENARYO TUTARLI (%d girdi)\n",
@@ -84,5 +91,9 @@ int main(void){
     fails += check("ch23_main", ch23_main_script, expr_count, trans_count);
     fails += check("ch23_end", ch23_end_script, expr_count, trans_count);
     fails += check("ch23_kill", ch23_kill_label, expr_count, trans_count);
+    fails += check("ch30_main", ch30_main_script, expr_count, trans_count);
+    fails += check("ch30_main2", ch30_main2_script, expr_count, trans_count);
+    fails += check("ch30_loop", ch30_loop_script, expr_count, trans_count);
+    fails += check("ch30_end", ch30_end_script, expr_count, trans_count);
     return fails;
 }

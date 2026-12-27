@@ -140,6 +140,9 @@ section .rodata
     bg_corridor    db "assets/images/bg/corridor.png", 0
     bg_club        db "assets/images/bg/club.png", 0
     bg_club_day2   db "assets/images/bg/club_day2.png", 0
+    bg_monika_bg   db "assets/images/bg/monika_bg.png", 0
+    bg_monika_room db "assets/images/bg/monika_room.png", 0
+    bg_monika_scare db "assets/images/bg/monika_scare.png", 0
     bg_class       db "assets/images/bg/class_day.png", 0
     bg_black       db "assets/images/bg/black.png", 0
     bg_closet      db "assets/images/bg/closet.png", 0
@@ -149,7 +152,7 @@ section .rodata
     bg_sayori_bed  db "assets/images/bg/sayori_bedroom.png", 0
 
     bg_paths:
-        dq bg_residential, bg_corridor, bg_club, bg_class, bg_black, bg_closet, bg_house, bg_kitchen, bg_bedroom, bg_sayori_bed, bg_club_day2
+        dq bg_residential, bg_corridor, bg_club, bg_class, bg_black, bg_closet, bg_house, bg_kitchen, bg_bedroom, bg_sayori_bed, bg_club_day2, bg_monika_bg, bg_monika_room, bg_monika_scare
 
     music_1 db "assets/bgm/1.wav", 0
     music_2 db "assets/bgm/2.wav", 0
@@ -163,10 +166,11 @@ section .rodata
     music_d db "assets/bgm/d.wav", 0
     music_endvoice db "assets/bgm/end-voice.wav", 0
     music_credits db "assets/bgm/credits.wav", 0
+    music_m1 db "assets/bgm/m1.wav", 0
     music_paths:
-        dq music_1, music_2, music_3, music_7, music_6, music_8, music_9, music_10, music_d, music_endvoice, music_credits
+        dq music_1, music_2, music_3, music_7, music_6, music_8, music_9, music_10, music_d, music_endvoice, music_credits, music_m1
     music_loops:
-        dd 22073, 4499, 4618, 2291, 10893, 9938, 3172, 5861, 36782, 41048, 181720
+        dd 22073, 4499, 4618, 2291, 10893, 9938, 3172, 5861, 36782, 41048, 181720, 22073
 
     save_mode_wb db "wb", 0
     save_mode_rb db "rb", 0
@@ -1763,6 +1767,7 @@ section .rodata
         dq ENTRY_CALL, ch22_end_script, 0, 0, -1 ; ch22_end (Monika + festival)
         dq ENTRY_CALL, ch23_main_script, 0, 0, -1 ; ch23 (Act 2 dorduncu gun)
         dq ENTRY_CALL, ch23_end_script, 0, 0, -1 ; ch23_end (festival + Yuri)
+        dq ENTRY_CALL, ch30_main_script, 0, 0, -1 ; ch30 (Act 3 Monika odasi)
         dq ENTRY_CALL, endgame_script, 0, 0, -1 ; endgame
         dq ENTRY_CALL, credits_script, 0, 0, -1 ; credits
         dq ENTRY_END, 0,           0,      0,  -1
@@ -1782,6 +1787,7 @@ section .rodata
     %include "src/data/ch21.inc"
     %include "src/data/ch22.inc"
     %include "src/data/ch23.inc"
+    %include "src/data/ch30.inc"
 
     ; Katman dosyalari (index ile).
     sf_1l db "assets/images/sayori/1l.png", 0
@@ -3089,6 +3095,13 @@ section .text
     global ch23_main_script
     global ch23_end_script
     global ch23_kill_label
+    global ch30_main_script
+    global ch30_main2_script
+    global ch30_loop_script
+    global ch30_topic1_script
+    global ch30_topic2_script
+    global ch30_topic3_script
+    global ch30_end_script
     global credits_script
     global ch4ex_natsuki_script
     global ch4ex_yuri_script
@@ -7508,7 +7521,7 @@ game_load_slot:
     lea r11, [rel bg_paths]
     cmp edi, 0
     jl .bg_ok
-    cmp edi, 11
+    cmp edi, 14
     jge .bg_ok
     xor esi, esi
     call game_start_scene
@@ -7519,7 +7532,7 @@ game_load_slot:
     mov eax, [r10 + SV_MUSIC_INDEX]
     cmp eax, 0
     jl .music_stop
-    cmp eax, 11
+    cmp eax, 12
     jge .music_stop
     lea rcx, [rel music_paths]
     mov rdi, [rcx + rax*8]

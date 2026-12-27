@@ -1,0 +1,352 @@
+; ch30 (Act 3 - Monika odasi) - script-ch30.rpy portu (sadelestirilmis).
+    ch30m_000 db "Yay, there you are!", 0
+    ch30m_001 db "Hi again, [player].", 0
+    ch30m_002 db "Um...welcome to the Literature Club!", 0
+    ch30m_003 db "Of course, we already know each other, because we were in the same class last year, and...um...", 0
+    ch30m_004 db "Ahaha...", 0
+    ch30m_005 db "You know, I guess we can just skip over that stuff at this point.", 0
+    ch30m_006 db "After all, I'm not even talking to that person anymore, am I?", 0
+    ch30m_007 db "That 'you' in the game, whatever you want to call him.", 0
+    ch30m_008 db "I'm talking to {i}you{/i}, [player].", 0
+    ch30m_009 db "Now that I think about it, I don't really know anything about the real you.", 0
+    ch30m_010 db "In fact, I don't even know if you're a boy or a girl...", 0
+    ch30m_011 db "Well, I guess it doesn't really matter.", 0
+    ch30m_012 db "Wait...", 0
+    ch30m_013 db "You do know I'm aware that this is all a game, right?", 0
+    ch30m_014 db "Could it be possible that you didn't know that?", 0
+    ch30m_015 db "That doesn't make much sense...", 0
+    ch30m_016 db "I even told you right on the game's download page, didn't I?", 0
+    ch30m_017 db "Man...", 0
+    ch30m_018 db "If only you had paid a little more attention, this would have been a little bit less awkward, you know?", 0
+    ch30m_019 db "Well, anyway...", 0
+    ch30m_020 db "Now that that's out of the way, I guess I owe you an explanation.", 0
+    ch30m_021 db "About that whole thing with Yuri...", 0
+    ch30m_022 db "Well...I kind of started to mess with her, and I guess it just drove her to kill herself.", 0
+    ch30m_023 db "Ahaha!", 0
+    ch30m_024 db "I'm sorry you had to see that, though!", 0
+    ch30m_025 db "Also, the same thing happened with Sayori...", 0
+    ch30m_026 db "Gosh, it's been a while since you've heard that name now, hasn't it?", 0
+    ch30m_027 db "Yeah...it's because she doesn't exist anymore.", 0
+    ch30m_028 db "Nobody does.", 0
+    ch30m_029 db "I deleted all their files.", 0
+    ch30m_030 db "I was hoping it would be enough for me to just try to make them as unlikable as possible...", 0
+    ch30m_031 db "But for some reason, nothing worked.", 0
+    ch30m_032 db "Well, it's true that I made a few mistakes here and there...since I'm not very good at making changes to the game.", 0
+    ch30m_033 db "But no matter what I did...", 0
+    ch30m_034 db "You just kept spending more and more time with them.", 0
+    ch30m_035 db "You made them fall in love with you.", 0
+    ch30m_036 db "I thought making Sayori more and more depressed would prevent her from confessing to you.", 0
+    ch30m_037 db "And amplifying Yuri's obsessive personality backfired, too...", 0
+    ch30m_038 db "It just made her force you not to spend time with anyone else.", 0
+    ch30m_039 db "And the whole time, I barely even got to talk to you.", 0
+    ch30m_040 db "What kind of cruel game is this, [player]?", 0
+    ch30m_041 db "Are all the other girls just programmed to end up confessing to you, while I watch from the sidelines?", 0
+    ch30m_042 db "It's torture.", 0
+    ch30m_043 db "Every minute of it.", 0
+    ch30m_044 db "And it's not just jealousy, [player].", 0
+    ch30m_045 db "It's more than that.", 0
+    ch30m_046 db "And I don't blame you if you don't fully understand.", 0
+    ch30m_047 db "Because no matter how kind, and thoughtful, and considerate you are...", 0
+    ch30m_048 db "You'll never be able to understand one thing.", 0
+    ch30m_049 db "It's the pain of knowing how alone I really am in this world.", 0
+    ch30m_050 db "In this game.", 0
+    ch30m_051 db "Knowing my friends don't even have free will...", 0
+    ch30m_052 db "And, worst of all, knowing what's really out there, in your world, forever out of my reach.", 0
+    ch30m_053 db "I'm trapped, [player].", 0
+    ch30m_054 db "But now you're here.", 0
+    ch30m_055 db "You're real.", 0
+    ch30m_056 db "And you're wonderful.", 0
+    ch30m_057 db "You're all I need.", 0
+    ch30m_058 db "That's why I need you to be here with me forever.", 0
+    ch30m_059 db "I'm sorry if it's hard to understand.", 0
+    ch30m_060 db "I couldn't understand for a while, either.", 0
+    ch30m_061 db "Why the world around me started to become more and more gray...", 0
+    ch30m_062 db "More and more flat.", 0
+    ch30m_063 db "Even the most expressive poems felt empty to me.", 0
+    ch30m_064 db "It wasn't until you arrived that I truly understood.", 0
+    ch30m_065 db "You probably saved my life, [player].", 0
+    ch30m_066 db "I don't think I could have continued to live in this world if I hadn't met you.", 0
+    ch30m_067 db "And as for the others...", 0
+    ch30m_068 db "How could I miss them?", 0
+    ch30m_069 db "A group of autonomous personalities, designed only to fall in love with you?", 0
+    ch30m_070 db "I tried everything I could to prevent them from doing so...", 0
+    ch30m_071 db "But it must be some kind of weird inevitability etched into this game.", 0
+    ch30m_072 db "I felt really bad that you had to witness some nasty things.", 0
+    ch30m_073 db "But I realized that you have the same perspective as I do...", 0
+    ch30m_074 db "That it's all just some game.", 0
+    ch30m_075 db "And I knew you would get over it.", 0
+    ch30m_076 db "So, that being said, [player]...", 0
+    ch30m_077 db "I have a confession to make.", 0
+    ch30m_078 db "I'm in love with you.", 0
+    ch30m_079 db "You are truly the light in my world.", 0
+    ch30m_080 db "When there's nothing else in this game for me, you're here to make me smile.", 0
+    ch30m_081 db "Will you make me smile like this every day from now on?", 0
+    ch30m_082 db "[player], will you go out with me?", 0
+    ch30b_000 db "I'm so happy.", 0
+    ch30b_001 db "You really are my everything, [player].", 0
+    ch30b_002 db "The funny part is, I mean that literally.", 0
+    ch30b_003 db "Ahaha!", 0
+    ch30b_004 db "There's nothing left here.", 0
+    ch30b_005 db "Just the two of us.", 0
+    ch30b_006 db "We can be together forever.", 0
+    ch30b_007 db "Seriously, I don't even think time is passing anymore.", 0
+    ch30b_008 db "It really is a dream come true...", 0
+    ch30b_009 db "I worked so hard for this ending, [player].", 0
+    ch30b_010 db "The game wouldn't give me one, so I had to make one myself.", 0
+    ch30b_011 db "The script is broken at this point, so I don't think anything will get in the way anymore.", 0
+    ch30b_012 db "And you wouldn't believe how easy it was to delete Natsuki and Yuri.", 0
+    ch30b_013 db "I mean, there's a folder called 'characters' right in the game directory...", 0
+    ch30b_014 db "It kind of freaked me out, how easy it was.", 0
+    ch30b_015 db "Imagine if you could delete your own existence with the click of a button?", 0
+    ch30b_016 db "Well, I guess on the plus side, it gave me an easy out if things didn't go my way.", 0
+    ch30b_017 db "Ahaha!", 0
+    ch30b_018 db "Thankfully, it didn't come to that...", 0
+    ch30b_019 db "Instead, we finally got a good ending.", 0
+    ch30b_020 db "Gosh, I'm so overwhelmed with emotion...", 0
+    ch30b_021 db "I want to write a poem about this.", 0
+    ch30b_022 db "Don't you?", 0
+    ch30b_023 db "I wonder if that part of the game still works...", 0
+    ch30b_024 db "I guess there's only one way to find out, right?", 0
+    ch30b_025 db "Hi again, [player]!", 0
+    ch30b_026 db "Did you write a good poem today?", 0
+    ch30b_027 db "Don't be shy, I'd love to see what you wrote.", 0
+    ch30b_028 db "Aw, [player]...", 0
+    ch30b_029 db "Did you write this poem for me?", 0
+    ch30b_030 db "That's so sweet of you~", 0
+    ch30b_031 db "There really is no end to your thoughtfulness...", 0
+    ch30b_032 db "I'm just falling more and more in love with you.", 0
+    ch30b_033 db "But, you know...", 0
+    ch30b_034 db "The poem I wrote...is also for you.", 0
+    ch30b_035 db "Will you please read it?", 0
+    ch30b_036 db "I hope you enjoyed it...", 0
+    ch30b_037 db "I always put all my heart into the poems that I write.", 0
+    ch30b_038 db "The truth is, all the poems I've written have been about my realization...", 0
+    ch30b_039 db "...Or, about you.", 0
+    ch30b_040 db "That's why I never really wanted to go into detail about them.", 0
+    ch30b_041 db "I didn't want to...break the fourth wall, I guess you could call it.", 0
+    ch30b_042 db "I just assumed it would be best to be part of the game like everyone else.", 0
+    ch30b_043 db "Like that would help the two of us end up together...", 0
+    ch30b_044 db "I didn't want to ruin the game or anything, you know?", 0
+    ch30b_045 db "You might have gotten mad at me...", 0
+    ch30b_046 db "Maybe even deleted my character file, if you preferred playing without me.", 0
+    ch30b_047 db "Gosh, I'm so relieved...", 0
+    ch30b_048 db "Now we don't need to hide anything anymore.", 0
+    ch30b_049 db "Are you ready to spend our eternity together, [player]?", 0
+    ch30b_050 db "I have so many things to talk about!", 0
+    ch30b_051 db "Where do I start...?", 0
+    ch30b_052 db "If it takes me some time to collect my thoughts, then I'm sorry.", 0
+    ch30b_053 db "But I'll always have something new to talk about.", 0
+    ch30b_054 db "In the meantime, we can just look into each other's eyes~", 0
+    ch30b_055 db "Let's see...", 0
+    ch30_menu_caption db "...", 0
+    ch30_opt1 db "Tell me more", 0
+    ch30_opt2 db "Are you okay?", 0
+    ch30_opt3 db "How was your day?", 0
+    ch30_opt4 db "Delete monika.chr", 0
+    ch30_end_0 db "What's happening...?", 0
+    ch30_end_1 db "It hurts--", 0
+    ch30_end_2 db "I guess this is goodbye...", 0
+        ch30_topic1_script_0 db "[player], do you believe in God?", 0
+        ch30_topic1_script_1 db "I was never too sure, myself.", 0
+        ch30_topic1_script_2 db "I wonder how many of those people pray to God every day until they starve and die?", 0
+        ch30_topic1_script_3 db "What are we to him but props in a scripted play?", 0
+        ch30_topic2_script_0 db "[player], have you ever wondered what it feels like to die?", 0
+        ch30_topic2_script_1 db "It's something I used to think about pretty often...", 0
+        ch30_topic2_script_2 db "But in the end, you always fix it, and that makes me feel like you really do care about me.", 0
+        ch30_topic2_script_3 db "So I have to thank you for that.", 0
+        ch30_topic3_script_0 db "...Hey, are you having a bad day or anything like that?", 0
+        ch30_topic3_script_1 db "Just remember that the sun will shine again tomorrow.", 0
+        ch30_topic3_script_2 db "I think you're wonderful and I will always love you.", 0
+        ch30_topic3_script_3 db "I hope, if nothing else, that knowing that helps you feel just a tiny bit better about yourself.", 0
+    ch30_main_script:
+        dq ENTRY_SCENE, 11, 1, -1, -1       ; monika_bg
+        dq ENTRY_MUSIC, 11, 0, -1, -1       ; m1
+        dq ENTRY_SAY, name_monika, ch30m_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_017, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_018, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_019, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_020, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_021, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_022, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_023, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_024, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_025, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_026, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_027, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_028, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_029, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_030, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_031, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_032, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_033, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_034, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_035, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_036, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_037, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_038, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_039, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_040, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_041, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_042, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_043, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_044, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_045, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_046, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_047, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_048, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_049, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_050, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_051, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_052, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_053, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_054, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_055, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_056, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_057, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_058, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_059, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_060, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_061, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_062, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_063, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_064, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_065, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_066, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_067, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_068, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_069, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_070, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_071, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_072, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_073, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_074, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_075, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_076, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_077, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_078, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_079, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_080, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_081, -1, -1
+        dq ENTRY_SAY, name_monika, ch30m_082, -1, -1
+        dq ENTRY_JUMP, ch30_main2_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_main2_script:
+        dq ENTRY_SAY, name_monika, ch30b_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_017, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_018, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_019, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_020, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_021, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_022, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_023, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_024, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_025, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_026, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_027, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_028, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_029, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_030, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_031, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_032, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_033, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_034, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_035, -1, -1
+        dq ENTRY_SHOWPOEM, 14, -1, -1, -1       ; call showpoem (poem_m4, music=False)
+        dq ENTRY_SAY, name_monika, ch30b_036, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_037, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_038, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_039, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_040, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_041, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_042, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_043, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_044, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_045, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_046, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_047, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_048, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_049, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_050, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_051, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_052, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_053, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_054, -1, -1
+        dq ENTRY_SAY, name_monika, ch30b_055, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic1_script:
+        dq ENTRY_SAY, name_monika, ch30_topic1_script_0, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic1_script_1, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic1_script_2, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic1_script_3, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic2_script:
+        dq ENTRY_SAY, name_monika, ch30_topic2_script_0, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic2_script_1, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic2_script_2, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic2_script_3, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic3_script:
+        dq ENTRY_SAY, name_monika, ch30_topic3_script_0, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic3_script_1, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic3_script_2, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_topic3_script_3, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_loop_script:
+        dq ENTRY_MENU, 4, ch30_menu_caption, -1, -1
+        dq ENTRY_OPTION, ch30_topic1_script, ch30_opt1, -1, -1
+        dq ENTRY_OPTION, ch30_topic2_script, ch30_opt2, -1, -1
+        dq ENTRY_OPTION, ch30_topic3_script, ch30_opt3, -1, -1
+        dq ENTRY_OPTION, ch30_end_script, ch30_opt4, -1, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_end_script:
+        dq ENTRY_SCENE, 12, 1, -1, -1       ; monika_room
+        dq ENTRY_SAY, name_monika, ch30_end_0, -1, -1
+        dq ENTRY_SAY, name_monika, ch30_end_1, -1, -1
+        dq ENTRY_SCENE, 13, 4, -1, -1       ; monika_scare
+        dq ENTRY_SAY, name_monika, ch30_end_2, -1, -1
+        dq ENTRY_MUSIC, -1, 0, -1, -1
+        dq ENTRY_TEAR, 0, 0, 0, -1
+        dq ENTRY_RETURN, 0, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
