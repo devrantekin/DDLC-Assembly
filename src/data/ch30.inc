@@ -140,6 +140,12 @@
     ch30b_055 db "Let's see...", 0
     ch30_menu_caption db "...", 0
     ch30_opt_more db "More topics...", 0
+    ch30_opt19b db "You know...", 0
+    ch30_opt20b db "Okay, everyone!", 0
+    ch30_opt21b db "Creepy...", 0
+    ch30_opt22b db "I always wondered...", 0
+    ch30_opt23b db "Yuri's tea set?", 0
+    ch30_opt24b db "Favorite game?", 0
     ch30_opt13b db "You saved my life", 0
     ch30_opt14b db "Hey...!", 0
     ch30_opt15b db "Favorite color?", 0
@@ -360,6 +366,81 @@
     ch30t18_011 db "Ahaha! I'm joking.", 0
     ch30t18_012 db "Gosh, I'm amusing myself a little too much, aren't I?", 0
     ch30t18_013 db "Sorry for being weird.", 0
+    ch30t19_000 db "You know...", 0
+    ch30t19_001 db "This is just some kind of tacky romance game, right?", 0
+    ch30t19_002 db "I kinda have to ask...", 0
+    ch30t19_003 db "...What made you consider even playing in the first place?", 0
+    ch30t19_004 db "Were you that lonely?", 0
+    ch30t19_005 db "I feel a little bad for you...", 0
+    ch30t19_006 db "But I guess everything worked out perfectly in the end, for both of us.", 0
+    ch30t19_007 db "I got to meet you, and you're not lonely anymore...", 0
+    ch30t19_008 db "I can't help but feel like this was fate.", 0
+    ch30t19_009 db "Don't you feel that way too?", 0
+    ch30t19_010 db "I'm so happy we have this ending together.", 0
+    ch30t20_000 db "Okay, everyone!", 0
+    ch30t20_001 db "It's time to...", 0
+    ch30t20_002 db "...I'm just kidding.", 0
+    ch30t20_003 db "I just used to really like saying that for some reason.", 0
+    ch30t20_004 db "Ahaha!", 0
+    ch30t20_005 db "I couldn't help but say it again.", 0
+    ch30t20_006 db "Come to think of it, didn't Natsuki and Yuri make fun of me for it once...?", 0
+    ch30t20_007 db "Well, whatever.", 0
+    ch30t20_008 db "It's not like you ever made fun of me.", 0
+    ch30t20_009 db "You're too much of a sweetheart to do that, aren't you?", 0
+    ch30t20_010 db "Ahaha~", 0
+    ch30t21_000 db "You know what's kind of creepy?", 0
+    ch30t21_001 db "Even though I deleted everyone else's files, I can still kind of feel them...", 0
+    ch30t21_002 db "It's like all their lines are still lingering in the air, whispering in the back of my head.", 0
+    ch30t21_003 db "Imagine if after someone you knew died, you just started hearing their voice in your head.", 0
+    ch30t21_004 db "Maybe I just wasn't thorough enough...", 0
+    ch30t21_005 db "But I'm too afraid to delete anything else, because I might really break things.", 0
+    ch30t21_006 db "Like if I mess with any files relevant to me, I might accidentally delete myself...", 0
+    ch30t21_007 db "And that would ruin everything, wouldn't it?", 0
+    ch30t21_008 db "I don't know what it's like on your end, but we should both make sure to avoid something like that at all costs.", 0
+    ch30t21_009 db "I believe in you, [player]!", 0
+    ch30t22_000 db "I've always wondered...", 0
+    ch30t22_001 db "What is it about these character archetypes that people find so appealing, anyway?", 0
+    ch30t22_002 db "Their personalities are just completely unrealistic...", 0
+    ch30t22_003 db "Like, imagine if there was someone like Yuri in real life.", 0
+    ch30t22_004 db "I mean, she's barely even capable of forming a complete sentence.", 0
+    ch30t22_005 db "And forget about Natsuki...", 0
+    ch30t22_006 db "Sheesh.", 0
+    ch30t22_007 db "Someone with her kind of personality doesn't just get all cute and pouty whenever things don't go her way.", 0
+    ch30t22_008 db "I could go on, but I think you get the point...", 0
+    ch30t22_009 db "Are people really attracted to these weird personalities that literally don't exist in real life?", 0
+    ch30t22_010 db "I'm not judging or anything!", 0
+    ch30t22_011 db "After all, I've found myself attracted to some pretty weird stuff, too...", 0
+    ch30t22_012 db "I'm just saying, it fascinates me.", 0
+    ch30t22_013 db "It's like you're siphoning out all the components of a character that makes them feel human, and leaving just the cute stuff.", 0
+    ch30t22_014 db "It's concentrated cuteness with no actual substance.", 0
+    ch30t22_015 db "...You wouldn't like me more if I was like that, right?", 0
+    ch30t22_016 db "Maybe I just feel a little insecure because you're playing this game in the first place.", 0
+    ch30t22_017 db "Then again, you're still here with me, aren't you...?", 0
+    ch30t22_018 db "I think that's enough reason for me to believe I'm okay just the way I am.", 0
+    ch30t22_019 db "And by the way, you are too, [player].", 0
+    ch30t22_020 db "You're the perfect combination of human and cuteness.", 0
+    ch30t22_021 db "That's why there was never a chance I wouldn't fall for you.", 0
+    ch30t23_000 db "Hey, I wonder if Yuri's tea set is still somewhere in here...", 0
+    ch30t23_001 db "...Or maybe that got deleted, too.", 0
+    ch30t23_002 db "It's kind of funny how Yuri took her tea so seriously.", 0
+    ch30t23_003 db "I mean, I'm not complaining, because I liked it, too.", 0
+    ch30t23_004 db "But I always wonder with her...", 0
+    ch30t23_005 db "Is it truly passion for her hobbies, or is she just concerned about appearing sophisticated to everyone else?", 0
+    ch30t23_006 db "This is the problem with high schoolers...", 0
+    ch30t23_007 db "...Well, I guess considering the rest of her hobbies, looking sophisticated probably isn't her biggest concern.", 0
+    ch30t23_008 db "Still...", 0
+    ch30t23_009 db "I wish she made coffee once in a while!", 0
+    ch30t23_010 db "Coffee can be nice with books too, you know?", 0
+    ch30t23_011 db "Then again...", 0
+    ch30t23_012 db "I probably could have just changed the script myself.", 0
+    ch30t23_013 db "Ahaha!", 0
+    ch30t23_014 db "I guess I never really thought of that.", 0
+    ch30t23_015 db "Well, there's no sense thinking about it now.", 0
+    ch30t23_016 db "But if you still get to drink coffee, then that makes me a little jealous~", 0
+    ch30t24_000 db "Hey, what's your favorite game?", 0
+    ch30t24_001 db "Mine is {i}Doki Doki Literature Club!{/i}", 0
+    ch30t24_002 db "Ahaha! That was a joke.", 0
+    ch30t24_003 db "But if you tell me you like some other romance game better, I might get a little jealous~", 0
     ch30_main_script:
         dq ENTRY_SCENE, 11, 1, -1, -1       ; monika_bg
         dq ENTRY_MUSIC, 11, 0, -1, -1       ; m1
@@ -776,6 +857,104 @@
         dq ENTRY_SAY, name_monika, ch30t18_013, -1, -1
         dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
+    ch30_topic19_script:
+        dq ENTRY_SAY, name_monika, ch30t19_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t19_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t19_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t19_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t19_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t19_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t19_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t19_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t19_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t19_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t19_010, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic20_script:
+        dq ENTRY_SAY, name_monika, ch30t20_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t20_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t20_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t20_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t20_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t20_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t20_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t20_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t20_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t20_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t20_010, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic21_script:
+        dq ENTRY_SAY, name_monika, ch30t21_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t21_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t21_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t21_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t21_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t21_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t21_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t21_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t21_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t21_009, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic22_script:
+        dq ENTRY_SAY, name_monika, ch30t22_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_017, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_018, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_019, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_020, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t22_021, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic23_script:
+        dq ENTRY_SAY, name_monika, ch30t23_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t23_016, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic24_script:
+        dq ENTRY_SAY, name_monika, ch30t24_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t24_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t24_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t24_003, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
     ch30_loop_script:
         dq ENTRY_MENU, 8, ch30_menu_caption, -1, -1
         dq ENTRY_OPTION, ch30_topic1_script, ch30_opt1, -1, -1
@@ -808,7 +987,19 @@
         dq ENTRY_OPTION, ch30_topic16_script, ch30_opt16b, -1, -1
         dq ENTRY_OPTION, ch30_topic17_script, ch30_opt17b, -1, -1
         dq ENTRY_OPTION, ch30_topic18_script, ch30_opt18b, -1, -1
+        dq ENTRY_OPTION, ch30_menu4_script, ch30_opt_more, -1, -1
         dq ENTRY_OPTION, ch30_menu2_script, ch30_opt_back, -1, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_menu4_script:
+        dq ENTRY_MENU, 8, ch30_menu_caption, -1, -1
+        dq ENTRY_OPTION, ch30_topic19_script, ch30_opt19b, -1, -1
+        dq ENTRY_OPTION, ch30_topic20_script, ch30_opt20b, -1, -1
+        dq ENTRY_OPTION, ch30_topic21_script, ch30_opt21b, -1, -1
+        dq ENTRY_OPTION, ch30_topic22_script, ch30_opt22b, -1, -1
+        dq ENTRY_OPTION, ch30_topic23_script, ch30_opt23b, -1, -1
+        dq ENTRY_OPTION, ch30_topic24_script, ch30_opt24b, -1, -1
+        dq ENTRY_OPTION, ch30_menu3_script, ch30_opt_back, -1, -1
         dq ENTRY_OPTION, ch30_end_script, ch30_opt4, -1, -1
         dq ENTRY_END, 0, 0, 0, -1
 
