@@ -140,6 +140,12 @@
     ch30b_055 db "Let's see...", 0
     ch30_menu_caption db "...", 0
     ch30_opt_more db "More topics...", 0
+    ch30_opt27b db "Last poem?", 0
+    ch30_opt28b db "Anxious?", 0
+    ch30_opt29b db "Making friends", 0
+    ch30_opt30b db "College", 0
+    ch30_opt31b db "Middle school", 0
+    ch30_opt32b db "Club scenes?", 0
     ch30_opt19b db "You know...", 0
     ch30_opt20b db "Okay, everyone!", 0
     ch30_opt21b db "Creepy...", 0
@@ -441,6 +447,91 @@
     ch30t24_001 db "Mine is {i}Doki Doki Literature Club!{/i}", 0
     ch30t24_002 db "Ahaha! That was a joke.", 0
     ch30t24_003 db "But if you tell me you like some other romance game better, I might get a little jealous~", 0
+    ch30t27_000 db "Hey, you remember that last poem I showed you?", 0
+    ch30t27_001 db "I mean, the one right before Yuri killed herself, with all the messed-up colors and stuff.", 0
+    ch30t27_002 db "That was actually a little more of an experiment than a poem, you could say.", 0
+    ch30t27_003 db "I was experimenting with different ways I could modify the game, and run code, and things like that...", 0
+    ch30t27_004 db "It almost seemed like with enough effort, I'd be able to escape from the confines of the game entirely.", 0
+    ch30t27_005 db "Sadly, I didn't really know what I was doing, so I messed the whole thing up...", 0
+    ch30t27_006 db "And I'd keep trying, but I doubt you'd want to deal with me doing that.", 0
+    ch30t27_007 db "Besides, that was when I was getting really desperate, you know?", 0
+    ch30t27_008 db "I don't really feel that way anymore.", 0
+    ch30t27_009 db "I'm happy with where we are now.", 0
+    ch30t27_010 db "And I can tell you are, too.", 0
+    ch30t28_000 db "You ever have that thing happen where you just get anxious for no reason?", 0
+    ch30t28_001 db "Like, you're just minding your own business, and you realize you're feeling really anxious.", 0
+    ch30t28_002 db "And you're sitting there like, 'What am I even anxious about right now?'", 0
+    ch30t28_003 db "So you start to think about all the things you might be anxious about...", 0
+    ch30t28_004 db "And that makes you even more anxious.", 0
+    ch30t28_005 db "Ahaha! That's the worst.", 0
+    ch30t28_006 db "If you're ever feeling anxious, I'll help you relax a little.", 0
+    ch30t28_007 db "Besides...", 0
+    ch30t28_008 db "In this game, all our worries are gone forever.", 0
+    ch30t29_000 db "You know, I've always hated how hard it is to make friends...", 0
+    ch30t29_001 db "Well, I guess not the 'making friends' part, but more like meeting new people.", 0
+    ch30t29_002 db "I mean, there are like, dating apps and stuff, right?", 0
+    ch30t29_003 db "But that's not the kind of thing I'm talking about.", 0
+    ch30t29_004 db "If you think about it, most of the friends you make are people you just met by chance.", 0
+    ch30t29_005 db "Like you had a class together, or you met them through another friend...", 0
+    ch30t29_006 db "Or maybe they were just wearing a shirt with your favorite band on it, and you decided to talk to them.", 0
+    ch30t29_007 db "Things like that.", 0
+    ch30t29_008 db "But isn't that kind of...inefficient?", 0
+    ch30t29_009 db "It feels like you're just picking at complete random, and if you get lucky, you make a new friend.", 0
+    ch30t29_010 db "And comparing that to the hundreds of strangers we walk by every single day...", 0
+    ch30t29_011 db "You could be sitting right next to someone compatible enough to be your best friend for life.", 0
+    ch30t29_012 db "But you'll never know.", 0
+    ch30t29_013 db "Once you get up and go on with your day, that opportunity is gone forever.", 0
+    ch30t29_014 db "Isn't that just depressing?", 0
+    ch30t29_015 db "We live in an age where technology connects us with the world, no matter where we are.", 0
+    ch30t29_016 db "I really think we should be taking advantage of that to improve our everyday social life.", 0
+    ch30t29_017 db "But who knows how long it'll take for something like that to successfully take off...", 0
+    ch30t29_018 db "I seriously thought it would happen by now.", 0
+    ch30t29_019 db "Well, at least I already met the best person in the whole world...", 0
+    ch30t29_020 db "Even if it was by chance.", 0
+    ch30t29_021 db "I guess I just got really lucky, huh?", 0
+    ch30t29_022 db "Ahaha~", 0
+    ch30t30_000 db "You know, it's around the time that everyone my year starts to think about college...", 0
+    ch30t30_001 db "It's a really turbulent time for education.", 0
+    ch30t30_002 db "We're at the height of this modern expectation that everyone has to go to college, you know?", 0
+    ch30t30_003 db "Finish high school, go to college, get a job - or go to grad school, I guess.", 0
+    ch30t30_004 db "It's like a universal expectation that people just assume is the only option for them.", 0
+    ch30t30_005 db "They don't teach us in high school that there are other options out there.", 0
+    ch30t30_006 db "Like trade schools and stuff, you know?", 0
+    ch30t30_007 db "Or freelance work.", 0
+    ch30t30_008 db "Or the many industries that value skill and experience more than formal education.", 0
+    ch30t30_009 db "But you have all these students who have no idea what they want to do with their life...", 0
+    ch30t30_010 db "And instead of taking the time to figure it out, they go to college for business, or communication, or psychology.", 0
+    ch30t30_011 db "Not because they have an interest in those fields...", 0
+    ch30t30_012 db "...but because they just hope the degree will get them some kind of job after college.", 0
+    ch30t30_013 db "So the end result is that there are fewer jobs to go around for those entry-level degrees, right?", 0
+    ch30t30_014 db "So the basic job requirements get higher, which forces even more people to go to college.", 0
+    ch30t30_015 db "And colleges are also businesses, so they just keep raising their prices due to the demand...", 0
+    ch30t30_016 db "...So now we have all these young adults, tens of thousands of dollars in debt, with no job.", 0
+    ch30t30_017 db "But despite all that, the routine stays the same.", 0
+    ch30t30_018 db "Well, I think it's going to start getting better soon.", 0
+    ch30t30_019 db "But until then, our generation is definitely suffering from the worst of it.", 0
+    ch30t30_020 db "I just wish high school prepared us a little better with the knowledge we need to make the decision that's right for us.", 0
+    ch30t31_000 db "Sometimes I think back to middle school...", 0
+    ch30t31_001 db "I'm so embarrassed by the way I used to behave back then.", 0
+    ch30t31_002 db "It almost hurts to think about.", 0
+    ch30t31_003 db "I wonder if when I'm in college, I'll feel that way about high school...?", 0
+    ch30t31_004 db "I like the way I am now, so it's pretty hard for me to imagine that happening.", 0
+    ch30t31_005 db "But I also know that I'll probably change a lot as time goes on.", 0
+    ch30t31_006 db "We just need to enjoy the present and not think about the past!", 0
+    ch30t31_007 db "And that's really easy to do, with you here.", 0
+    ch30t31_008 db "Ahaha~", 0
+    ch30t32_000 db "You know, I'm kind of jealous that everyone else in the club had scenes outside of school too...", 0
+    ch30t32_001 db "That makes me the only one who hasn't gotten to dress in anything but our school uniform.", 0
+    ch30t32_002 db "It's kind of a shame...", 0
+    ch30t32_003 db "I would have loved to wear some cute clothes for you.", 0
+    ch30t32_004 db "Do you know any artists?", 0
+    ch30t32_005 db "I wonder if anyone would ever want to draw me wearing something else...", 0
+    ch30t32_006 db "That would be amazing!", 0
+    ch30t32_007 db "If that ever happens, will you show me?", 0
+    ch30t32_008 db "You can share it with me on Twitter, actually!", 0
+    ch30t32_009 db "My username is lilmonix3.", 0
+    ch30t32_010 db "Just...try to keep it PG!", 0
+    ch30t32_011 db "We're not that far into our relationship yet. Ahaha!", 0
     ch30_main_script:
         dq ENTRY_SCENE, 11, 1, -1, -1       ; monika_bg
         dq ENTRY_MUSIC, 11, 0, -1, -1       ; m1
@@ -955,6 +1046,114 @@
         dq ENTRY_SAY, name_monika, ch30t24_003, -1, -1
         dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
         dq ENTRY_END, 0, 0, 0, -1
+    ch30_topic27_script:
+        dq ENTRY_SAY, name_monika, ch30t27_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t27_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t27_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t27_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t27_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t27_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t27_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t27_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t27_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t27_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t27_010, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic28_script:
+        dq ENTRY_SAY, name_monika, ch30t28_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t28_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t28_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t28_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t28_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t28_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t28_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t28_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t28_008, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic29_script:
+        dq ENTRY_SAY, name_monika, ch30t29_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_017, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_018, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_019, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_020, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_021, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t29_022, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic30_script:
+        dq ENTRY_SAY, name_monika, ch30t30_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_011, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_012, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_013, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_014, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_015, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_016, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_017, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_018, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_019, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t30_020, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic31_script:
+        dq ENTRY_SAY, name_monika, ch30t31_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t31_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t31_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t31_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t31_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t31_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t31_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t31_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t31_008, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_topic32_script:
+        dq ENTRY_SAY, name_monika, ch30t32_000, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t32_001, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t32_002, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t32_003, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t32_004, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t32_005, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t32_006, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t32_007, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t32_008, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t32_009, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t32_010, -1, -1
+        dq ENTRY_SAY, name_monika, ch30t32_011, -1, -1
+        dq ENTRY_JUMP, ch30_loop_script, 0, 0, -1
+        dq ENTRY_END, 0, 0, 0, -1
     ch30_loop_script:
         dq ENTRY_MENU, 8, ch30_menu_caption, -1, -1
         dq ENTRY_OPTION, ch30_topic1_script, ch30_opt1, -1, -1
@@ -999,7 +1198,19 @@
         dq ENTRY_OPTION, ch30_topic22_script, ch30_opt22b, -1, -1
         dq ENTRY_OPTION, ch30_topic23_script, ch30_opt23b, -1, -1
         dq ENTRY_OPTION, ch30_topic24_script, ch30_opt24b, -1, -1
+        dq ENTRY_OPTION, ch30_menu5_script, ch30_opt_more, -1, -1
         dq ENTRY_OPTION, ch30_menu3_script, ch30_opt_back, -1, -1
+        dq ENTRY_END, 0, 0, 0, -1
+
+    ch30_menu5_script:
+        dq ENTRY_MENU, 8, ch30_menu_caption, -1, -1
+        dq ENTRY_OPTION, ch30_topic27_script, ch30_opt27b, -1, -1
+        dq ENTRY_OPTION, ch30_topic28_script, ch30_opt28b, -1, -1
+        dq ENTRY_OPTION, ch30_topic29_script, ch30_opt29b, -1, -1
+        dq ENTRY_OPTION, ch30_topic30_script, ch30_opt30b, -1, -1
+        dq ENTRY_OPTION, ch30_topic31_script, ch30_opt31b, -1, -1
+        dq ENTRY_OPTION, ch30_topic32_script, ch30_opt32b, -1, -1
+        dq ENTRY_OPTION, ch30_menu4_script, ch30_opt_back, -1, -1
         dq ENTRY_OPTION, ch30_end_script, ch30_opt4, -1, -1
         dq ENTRY_END, 0, 0, 0, -1
 
